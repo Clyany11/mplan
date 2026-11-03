@@ -1,0 +1,17 @@
+{
+  "L2": {
+    "total": 500,
+    "empty": 0,
+    "pass": 439,
+    "partial": 0,
+    "fail": 61,
+    "pass_rate": 87.8,
+    "pass_partial_rate": 87.8,
+    "detected_types": {
+      "spatial": 497,
+      "db_query": 3
+    },
+    "top_errors": {},
+    "faction_mismatches": 9
+  }
+}

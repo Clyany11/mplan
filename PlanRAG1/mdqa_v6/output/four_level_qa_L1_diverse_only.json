@@ -1,0 +1,3601 @@
+[
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 1,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "红方拦截资源中，哪些型号速度达到 4.0 马赫以上？请返回其中最大射程的一型，并列出射程、速度和制导方式。",
+    "answer": "符合条件且射程最大的红方拦截器型号是“红旗-19反导拦截弹”，最大射程约 3000.0 km，速度约 10.00 马赫，制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，筛选 faction='红方' 且 category/name 属于防空、反导、拦截弹的装备。",
+      "Step 2: 使用 JSON_EXTRACT(core_specs, '$.speed_mach') >= 4.0 继续过滤候选。",
+      "Step 3: 以 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1，得到射程最大的目标装备。",
+      "Step 4: 返回“红旗-19反导拦截弹”的 max_range_km=3000.0、speed_mach=10.00、guidance='中段修正+红外动能杀伤'。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 2,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请筛选蓝方 max_range_km BETWEEN 150 AND 400 的来袭装备，返回型号、射程和 threat_class。",
+    "answer": "蓝方最大射程位于 150~400 km 的来袭目标共有 7 型：“AGM-88E AARGM”（150.0 km，anti_radiation_missile）；“Naval Strike Missile (NSM)”（185.0 km，anti_ship_missile）；“MQ-9 Reaper察打一体无人机”（200.0 km，uav）；“AGM-84H/K SLAM-ER”（270.0 km，anti_ship_missile）；“Joint Strike Missile (JSM)”（280.0 km，anti_ship_missile）；“AGM-88G AARGM-ER”（300.0 km，anti_radiation_missile）；“AGM-158C LRASM”（370.0 km，anti_ship_missile）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 150 AND 400 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 3,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "蓝方来袭目标中 speed_band='supersonic' 的装备共有多少型？请列出型号和 threat_class。",
+    "answer": "蓝方 speed_band='supersonic' 的来袭目标共有 5 型：“AGM-114R Hellfire II”（air_to_surface_missile）；“Brimstone 2”（air_to_surface_missile）；“AGM-88E AARGM”（anti_radiation_missile）；“AGM-88G AARGM-ER”（anti_radiation_missile）；“M31A1 GMLRS制导火箭弹”（rocket_artillery）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于可拦截来袭目标的记录。",
+      "Step 2: 用 core_specs.speed_band = 'supersonic' 过滤。",
+      "Step 3: COUNT 统计数量，并返回型号与 threat_class 清单。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 4,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "基于静态字段，比较“Joint Strike Missile (JSM)”与“Brimstone 2”的速度差和射程差。",
+    "answer": "“Joint Strike Missile (JSM)”速度约 0.90 马赫、射程约 280.0 km；“Brimstone 2”速度约 1.30 马赫、射程约 60.0 km。两者速度相差约 0.40 马赫，最大射程相差约 220.0 km；速度更快的是“Brimstone 2”，射程更远的是“Joint Strike Missile (JSM)”。",
+    "reasoning_steps": [
+      "Step 1: 查询“Joint Strike Missile (JSM)”和“Brimstone 2”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 5,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "若只考虑速度达到 1.5 马赫及以上的红方拦截器，哪一个覆盖距离最远？请给出型号、射程、速度和 guidance。",
+    "answer": "符合条件且射程最大的红方拦截器型号是“红旗-19反导拦截弹”，最大射程约 3000.0 km，速度约 10.00 马赫，制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，筛选 faction='红方' 且 category/name 属于防空、反导、拦截弹的装备。",
+      "Step 2: 使用 JSON_EXTRACT(core_specs, '$.speed_mach') >= 1.5 继续过滤候选。",
+      "Step 3: 以 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1，得到射程最大的目标装备。",
+      "Step 4: 返回“红旗-19反导拦截弹”的 max_range_km=3000.0、speed_mach=10.00、guidance='中段修正+红外动能杀伤'。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 6,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "若筛选条件是射程至少 1 km、速度至少 1.4 马赫，“AGM-65G Maverick”是否合格？",
+    "answer": "不满足。“AGM-65G Maverick”的最大射程约 28.0 km，速度约 0.90 马赫；对照门槛 max_range_km >= 1、speed_mach >= 1.4，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“AGM-65G Maverick”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=28.0 与 1 km 比较，将 speed_mach=0.90 与 1.4 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 7,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对指定蓝方威胁类别 'ballistic_missile'、'guided_bomb'、'rocket_artillery' 分别执行 RCS 最小值查询，并返回型号和关键参数。",
+    "answer": "分组 RCS 最小结果为：ballistic_missile: “Precision Strike Missile (PrSM)”（RCS 0.20，射程 500.0 km）；guided_bomb: “GBU-39/B SDB I”（RCS 0.03，射程 110.0 km）；rocket_artillery: “M31A1 GMLRS制导火箭弹”（RCS 0.15，射程 84.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('ballistic_missile'、'guided_bomb'、'rocket_artillery')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 8,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请从关系库读取“GBU-31 JDAM”“GBU-54 Laser JDAM”两型装备的 max_range_km、speed_mach、RCS 和 guidance，并做对比。",
+    "answer": "“GBU-31 JDAM”：射程约 28.0 km，速度约 0.00 马赫，RCS 约 0.05，制导方式为“GPS/INS制导”。“GBU-54 Laser JDAM”：射程约 28.0 km，速度约 0.00 马赫，RCS 约 0.05，制导方式为“GPS/INS+半主动激光末制导”。速度更快的是“两者相同”，射程更远的是“两者相同”，RCS 更低的是“两者相同”。",
+    "reasoning_steps": [
+      "Step 1: 分别按 name 查询“GBU-31 JDAM”与“GBU-54 Laser JDAM”。",
+      "Step 2: 读取 max_range_km、speed_mach、rcs、guidance 字段。",
+      "Step 3: 分别比较速度、射程和 RCS，输出三项对比结论。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 9,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“AGM-88E AARGM”的 threat_class、launch_domain、flight_profile 和 speed_band 分别是什么？",
+    "answer": "“AGM-88E AARGM”的类别为“反辐射导弹”，threat_class 为“anti_radiation_missile”，launch_domain 为“land”，flight_profile 为“direct_attack”，speed_band 为“supersonic”。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询“AGM-88E AARGM”。",
+      "Step 2: 读取 category 以及 core_specs 中的 threat_class、launch_domain、flight_profile、speed_band。",
+      "Step 3: 原样返回分类标签。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 10,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对指定蓝方威胁类别 'uav'、'guided_bomb'、'air_to_surface_missile' 分别执行 RCS 最小值查询，并返回型号和关键参数。",
+    "answer": "分组 RCS 最小结果为：uav: “小型四轴攻击无人机”（RCS 0.01，射程 15.0 km）；guided_bomb: “GBU-39/B SDB I”（RCS 0.03，射程 110.0 km）；air_to_surface_missile: “APKWS II”（RCS 0.06，射程 11.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('uav'、'guided_bomb'、'air_to_surface_missile')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 11,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "基于静态字段，比较“AGM-158C LRASM”与“GBU-54 Laser JDAM”的速度差和射程差。",
+    "answer": "“AGM-158C LRASM”速度约 0.85 马赫、射程约 370.0 km；“GBU-54 Laser JDAM”速度约 0.00 马赫、射程约 28.0 km。两者速度相差约 0.85 马赫，最大射程相差约 342.0 km；速度更快的是“AGM-158C LRASM”，射程更远的是“AGM-158C LRASM”。",
+    "reasoning_steps": [
+      "Step 1: 查询“AGM-158C LRASM”和“GBU-54 Laser JDAM”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 12,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“AGM-84H/K SLAM-ER”的 threat_class、launch_domain、flight_profile 和 speed_band 分别是什么？",
+    "answer": "“AGM-84H/K SLAM-ER”的类别为“空对地/反舰巡航导弹”，threat_class 为“anti_ship_missile”，launch_domain 为“air”，flight_profile 为“sea_skimming”，speed_band 为“transonic”。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询“AGM-84H/K SLAM-ER”。",
+      "Step 2: 读取 category 以及 core_specs 中的 threat_class、launch_domain、flight_profile、speed_band。",
+      "Step 3: 原样返回分类标签。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 13,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对蓝方反舰导弹类来袭目标执行 RCS 最小值查询，返回命中的型号、RCS、最大射程和弹道/突防描述。",
+    "answer": "蓝方反舰导弹类来袭目标中 RCS 最小的型号是“AGM-158C LRASM”，其 RCS 约为 0.06，射程约 370.0 km，速度约 0.85 马赫，突防/弹道特征为“隐身突防”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且 threat_class='anti_ship_missile' 的来袭目标。",
+      "Step 2: 排除 RCS 缺失或非正值记录。",
+      "Step 3: 按 JSON_EXTRACT(core_specs, '$.rcs') ASC, max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“AGM-158C LRASM”的 RCS、max_range_km、speed_mach 与 trajectory/penetration 特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 14,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "蓝方来袭目标中 speed_band='transonic' 的装备共有多少型？请列出型号和 threat_class。",
+    "answer": "蓝方 speed_band='transonic' 的来袭目标共有 13 型：“AGM-65G Maverick”（air_to_surface_missile）；“APKWS II”（air_to_surface_missile）；“AGM-158C LRASM”（anti_ship_missile）；“AGM-84H/K SLAM-ER”（anti_ship_missile）；“Joint Strike Missile (JSM)”（anti_ship_missile）；“Naval Strike Missile (NSM)”（anti_ship_missile）；“RGM-84L Harpoon Block II”（anti_ship_missile）；“AGM-158B JASSM-ER”（cruise_missile）；“AGM-158D JASSM-XR”（cruise_missile）；“SPEAR 3”（cruise_missile）；“Storm Shadow”（cruise_missile）；“Taurus KEPD 350”（cruise_missile）；“MQ-28 Ghost Bat协同无人机”（uav）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于可拦截来袭目标的记录。",
+      "Step 2: 用 core_specs.speed_band = 'transonic' 过滤。",
+      "Step 3: COUNT 统计数量，并返回型号与 threat_class 清单。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 15,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询“海红旗-10近程舰空导弹”的基础性能字段：所属方、类别、最大射程、速度、RCS、制导方式和飞行/弹道特征。",
+    "answer": "“海红旗-10近程舰空导弹”所属方为“红方”，类别为“近程舰空导弹”，threat_class 为“未标注”。其最大射程约 9.0 km，速度约 2.50 马赫，RCS 约 0.50，制导方式为“红外/被动射频复合”，飞行/弹道特征为“末端点防御”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“海红旗-10近程舰空导弹”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 16,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "在蓝方威胁目标与红方拦截资源中，哪一型装备的制导方式包含“毫米波”且射程最大？请给出关键参数。",
+    "answer": "制导方式包含“毫米波”且射程最大的型号是“AGM-88G AARGM-ER”，类别为“反辐射导弹”，速度约 2.20 马赫，最大射程约 300.0 km。",
+    "reasoning_steps": [
+      "Step 1: 在 Relational DB 中对 equipment_catalog 执行蓝方来袭目标与红方拦截器的联合筛选。",
+      "Step 2: 再用 JSON_EXTRACT(core_specs, '$.guidance') LIKE '%毫米波%' 过滤制导方式。",
+      "Step 3: 按 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“AGM-88G AARGM-ER”的 category、speed_mach 与 max_range_km。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 17,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请检索所有红方防空/反导武器，找出在速度不低于 3.0 马赫的前提下射程最大的具体型号，并给出其射程、速度与制导方式。",
+    "answer": "符合条件且射程最大的红方拦截器型号是“红旗-19反导拦截弹”，最大射程约 3000.0 km，速度约 10.00 马赫，制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，筛选 faction='红方' 且 category/name 属于防空、反导、拦截弹的装备。",
+      "Step 2: 使用 JSON_EXTRACT(core_specs, '$.speed_mach') >= 3.0 继续过滤候选。",
+      "Step 3: 以 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1，得到射程最大的目标装备。",
+      "Step 4: 返回“红旗-19反导拦截弹”的 max_range_km=3000.0、speed_mach=10.00、guidance='中段修正+红外动能杀伤'。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 18,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "蓝方来袭导弹里，若要求 max_range_km >= 150 且 speed_mach >= 3.0，RCS 最低的是哪一型？请补充其突防或弹道描述。",
+    "answer": "满足条件且 RCS 最小的蓝方来袭型号是“Precision Strike Missile (PrSM)”，其 RCS 约为 0.20，射程约 500.0 km，速度约 5.00 马赫，突防/弹道特征为“高速突防”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于可拦截来袭导弹的记录。",
+      "Step 2: 增加数值过滤条件：max_range_km >= 150 且 JSON_EXTRACT(core_specs, '$.speed_mach') >= 3.0。",
+      "Step 3: 按 JSON_EXTRACT(core_specs, '$.rcs') ASC, max_range_km DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“Precision Strike Missile (PrSM)”的 rcs=0.20，并补充其 trajectory/penetration 特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 19,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "若筛选条件是射程至少 170 km、速度至少 3.0 马赫，“AGM-88E AARGM”是否合格？",
+    "answer": "不满足。“AGM-88E AARGM”的最大射程约 150.0 km，速度约 2.00 马赫；对照门槛 max_range_km >= 170、speed_mach >= 3.0，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“AGM-88E AARGM”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=150.0 与 170 km 比较，将 speed_mach=2.00 与 3.0 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 20,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询“LD-2000近防炮”可优先拦截的目标类型列表，并说明其拦截层级。",
+    "answer": "“LD-2000近防炮”的 interceptor_class 为“ciws_gun”，preferred_targets 包含：guided_bomb、uav、rocket_artillery、cruise_missile。其最大射程约 3.0 km，速度约 0.00 马赫。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询红方拦截资源“LD-2000近防炮”。",
+      "Step 2: 读取 core_specs.interceptor_class、preferred_targets、speed_mach 以及 max_range_km。",
+      "Step 3: 返回拦截层级、偏好目标类型与关键参数。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 21,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请判断装备“M31A1 GMLRS制导火箭弹”能否通过 max_range_km >= 104、speed_mach >= 2.5 这两个静态门槛。",
+    "answer": "不满足。“M31A1 GMLRS制导火箭弹”的最大射程约 84.0 km，速度约 2.50 马赫；对照门槛 max_range_km >= 104、speed_mach >= 2.5，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“M31A1 GMLRS制导火箭弹”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=84.0 与 104 km 比较，将 speed_mach=2.50 与 2.5 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 22,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对装备“AGM-84H/K SLAM-ER”做一次单条属性检索，列出 faction、category、threat_class、max_range_km、speed_mach 和 RCS。",
+    "answer": "“AGM-84H/K SLAM-ER”所属方为“蓝方”，类别为“空对地/反舰巡航导弹”，threat_class 为“anti_ship_missile”。其最大射程约 270.0 km，速度约 0.80 马赫，RCS 约 0.10，制导方式为“GPS/INS+红外成像+数据链”，飞行/弹道特征为“低空巡航”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“AGM-84H/K SLAM-ER”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 23,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "关系库中“M31A1 GMLRS制导火箭弹”这型装备的核心参数是什么？请返回类别、射程、速度、RCS 与 guidance。",
+    "answer": "“M31A1 GMLRS制导火箭弹”所属方为“蓝方”，类别为“火箭弹”，threat_class 为“rocket_artillery”。其最大射程约 84.0 km，速度约 2.50 马赫，RCS 约 0.15，制导方式为“GPS/INS制导”，飞行/弹道特征为“高抛弹道”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“M31A1 GMLRS制导火箭弹”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 24,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "关系库中蓝方射程在 80 km 至 120 km 之间的威胁装备有哪些？",
+    "answer": "蓝方最大射程位于 80~120 km 的来袭目标共有 3 型：“M31A1 GMLRS制导火箭弹”（84.0 km，rocket_artillery）；“GBU-39/B SDB I”（110.0 km，guided_bomb）；“GBU-53/B StormBreaker (SDB II)”（110.0 km，guided_bomb）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 80 AND 120 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 25,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对装备“Naval Strike Missile (NSM)”做一次单条属性检索，列出 faction、category、threat_class、max_range_km、speed_mach 和 RCS。",
+    "answer": "“Naval Strike Missile (NSM)”所属方为“蓝方”，类别为“反舰巡航导弹”，threat_class 为“anti_ship_missile”。其最大射程约 185.0 km，速度约 0.90 马赫，RCS 约 0.07，制导方式为“GPS/INS+地形匹配+红外成像末制导”，飞行/弹道特征为“超低空掠海/末段机动”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“Naval Strike Missile (NSM)”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 26,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请筛选蓝方 max_range_km BETWEEN 40 AND 1000 的来袭装备，返回型号、射程和 threat_class。",
+    "answer": "蓝方最大射程位于 40~1000 km 的来袭目标共有 20 型：“Switchblade 600”（40.0 km，loitering_munition）；“Phoenix Ghost”（50.0 km，loitering_munition）；“Brimstone 2”（60.0 km，air_to_surface_missile）；“AASM Hammer”（70.0 km，guided_bomb）；“M31A1 GMLRS制导火箭弹”（84.0 km，rocket_artillery）；“GBU-39/B SDB I”（110.0 km，guided_bomb）；“GBU-53/B StormBreaker (SDB II)”（110.0 km，guided_bomb）；“RGM-84L Harpoon Block II”（124.0 km，anti_ship_missile）；“SPEAR 3”（140.0 km，cruise_missile）；“AGM-88E AARGM”（150.0 km，anti_radiation_missile）；“Naval Strike Missile (NSM)”（185.0 km，anti_ship_missile）；“MQ-9 Reaper察打一体无人机”（200.0 km，uav）；“AGM-84H/K SLAM-ER”（270.0 km，anti_ship_missile）；“Joint Strike Missile (JSM)”（280.0 km，anti_ship_missile）；“AGM-88G AARGM-ER”（300.0 km，anti_radiation_missile）；“AGM-158C LRASM”（370.0 km，anti_ship_missile）；“Precision Strike Missile (PrSM)”（500.0 km，ballistic_missile）；“Taurus KEPD 350”（500.0 km，cruise_missile）；“Storm Shadow”（560.0 km，cruise_missile）；“AGM-158B JASSM-ER”（925.0 km，cruise_missile）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 40 AND 1000 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 27,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请判断装备“激光反无人机系统”能否通过 max_range_km >= 1、speed_mach >= 1.0 这两个静态门槛。",
+    "answer": "不满足。“激光反无人机系统”的最大射程约 4.0 km，速度约 0.00 马赫；对照门槛 max_range_km >= 1、speed_mach >= 1.0，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“激光反无人机系统”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=4.0 与 1 km 比较，将 speed_mach=0.00 与 1.0 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 28,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "关系库中蓝方 speed_band=subsonic 的来袭目标有哪些？请返回计数和清单。",
+    "answer": "蓝方 speed_band='subsonic' 的来袭目标共有 11 型：“BGM-109E Tomahawk Block IV”（cruise_missile）；“AASM Hammer”（guided_bomb）；“GBU-31 JDAM”（guided_bomb）；“GBU-39/B SDB I”（guided_bomb）；“GBU-53/B StormBreaker (SDB II)”（guided_bomb）；“GBU-54 Laser JDAM”（guided_bomb）；“Phoenix Ghost”（loitering_munition）；“Switchblade 600”（loitering_munition）；“120mm制导迫击炮弹”（mortar_round）；“MQ-9 Reaper察打一体无人机”（uav）；“小型四轴攻击无人机”（uav）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于可拦截来袭目标的记录。",
+      "Step 2: 用 core_specs.speed_band = 'subsonic' 过滤。",
+      "Step 3: COUNT 统计数量，并返回型号与 threat_class 清单。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 29,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对蓝方 air_to_surface_missile 装备做一次低可探测性过滤：RCS <= 0.12 的候选有哪些？",
+    "answer": "满足条件的蓝方 air_to_surface_missile 来袭目标共有 3 型：“APKWS II”（RCS 0.06，射程 11.0 km，速度 1.00 马赫）；“AGM-114R Hellfire II”（RCS 0.08，射程 12.0 km，速度 1.30 马赫）；“Brimstone 2”（RCS 0.12，射程 60.0 km，速度 1.30 马赫）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且 threat_class='air_to_surface_missile' 的装备。",
+      "Step 2: 增加 RCS <= 0.12 条件。",
+      "Step 3: 按 RCS ASC、max_range_km DESC 排序并返回全部命中型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 30,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "在蓝方巡航类目标集合中，哪一型最符合“速度最快”条件？请给出该型号的马赫数、最大射程和突防/弹道描述。",
+    "answer": "蓝方巡航类来袭目标中速度最快的型号是“Taurus KEPD 350”，速度约 0.95 马赫，射程约 500.0 km，弹道/突防特征为“超低空地形跟随”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于巡航类来袭目标的记录。",
+      "Step 2: 根据题意按 speed_mach DESC 排序，并 LIMIT 1。",
+      "Step 3: 读取 core_specs 中的 speed_mach、trajectory、penetration 等字段。",
+      "Step 4: 输出“Taurus KEPD 350”的关键参数与特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 31,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "在蓝方 cruise_missile 类目标中，哪些型号满足 RCS 不高于 0.07？请返回型号与关键参数。",
+    "answer": "满足条件的蓝方 cruise_missile 来袭目标共有 4 型：“SPEAR 3”（RCS 0.03，射程 140.0 km，速度 0.80 马赫）；“AGM-158D JASSM-XR”（RCS 0.05，射程 1900.0 km，速度 0.85 马赫）；“AGM-158B JASSM-ER”（RCS 0.06，射程 925.0 km，速度 0.80 马赫）；“Taurus KEPD 350”（RCS 0.07，射程 500.0 km，速度 0.95 马赫）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且 threat_class='cruise_missile' 的装备。",
+      "Step 2: 增加 RCS <= 0.07 条件。",
+      "Step 3: 按 RCS ASC、max_range_km DESC 排序并返回全部命中型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 32,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "蓝方来袭目标中最大射程位于 40~200 km 区间的型号有哪些？请按射程升序列出。",
+    "answer": "蓝方最大射程位于 40~200 km 的来袭目标共有 12 型：“Switchblade 600”（40.0 km，loitering_munition）；“Phoenix Ghost”（50.0 km，loitering_munition）；“Brimstone 2”（60.0 km，air_to_surface_missile）；“AASM Hammer”（70.0 km，guided_bomb）；“M31A1 GMLRS制导火箭弹”（84.0 km，rocket_artillery）；“GBU-39/B SDB I”（110.0 km，guided_bomb）；“GBU-53/B StormBreaker (SDB II)”（110.0 km，guided_bomb）；“RGM-84L Harpoon Block II”（124.0 km，anti_ship_missile）；“SPEAR 3”（140.0 km，cruise_missile）；“AGM-88E AARGM”（150.0 km，anti_radiation_missile）；“Naval Strike Missile (NSM)”（185.0 km，anti_ship_missile）；“MQ-9 Reaper察打一体无人机”（200.0 km，uav）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 40 AND 200 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 33,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "若筛选条件是射程至少 420 km、速度至少 1.9 马赫，“AGM-158C LRASM”是否合格？",
+    "answer": "不满足。“AGM-158C LRASM”的最大射程约 370.0 km，速度约 0.85 马赫；对照门槛 max_range_km >= 420、speed_mach >= 1.9，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“AGM-158C LRASM”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=370.0 与 420 km 比较，将 speed_mach=0.85 与 1.9 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 34,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请筛选制导方式包含“红外”的相关装备，并按 max_range_km 降序返回第一名，同时说明类别和速度。",
+    "answer": "制导方式包含“红外”且射程最大的型号是“红旗-19反导拦截弹”，类别为“反导拦截弹”，速度约 10.00 马赫，最大射程约 3000.0 km。",
+    "reasoning_steps": [
+      "Step 1: 在 Relational DB 中对 equipment_catalog 执行蓝方来袭目标与红方拦截器的联合筛选。",
+      "Step 2: 再用 JSON_EXTRACT(core_specs, '$.guidance') LIKE '%红外%' 过滤制导方式。",
+      "Step 3: 按 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“红旗-19反导拦截弹”的 category、speed_mach 与 max_range_km。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 35,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“M31A1 GMLRS制导火箭弹”是否同时满足最大射程不低于 104 km 且速度不低于 2.5 马赫？请给出字段依据。",
+    "answer": "不满足。“M31A1 GMLRS制导火箭弹”的最大射程约 84.0 km，速度约 2.50 马赫；对照门槛 max_range_km >= 104、speed_mach >= 2.5，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“M31A1 GMLRS制导火箭弹”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=84.0 与 104 km 比较，将 speed_mach=2.50 与 2.5 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 36,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "以 speed_mach >= 2.0 为门槛，请在红方防空/反导装备里按 max_range_km 降序选出第一名，并说明关键参数。",
+    "answer": "符合条件且射程最大的红方拦截器型号是“红旗-19反导拦截弹”，最大射程约 3000.0 km，速度约 10.00 马赫，制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，筛选 faction='红方' 且 category/name 属于防空、反导、拦截弹的装备。",
+      "Step 2: 使用 JSON_EXTRACT(core_specs, '$.speed_mach') >= 2.0 继续过滤候选。",
+      "Step 3: 以 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1，得到射程最大的目标装备。",
+      "Step 4: 返回“红旗-19反导拦截弹”的 max_range_km=3000.0、speed_mach=10.00、guidance='中段修正+红外动能杀伤'。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 37,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对指定蓝方威胁类别 'guided_bomb'、'air_to_surface_missile'、'anti_ship_missile' 分别执行 RCS 最小值查询，并返回型号和关键参数。",
+    "answer": "分组 RCS 最小结果为：guided_bomb: “GBU-39/B SDB I”（RCS 0.03，射程 110.0 km）；air_to_surface_missile: “APKWS II”（RCS 0.06，射程 11.0 km）；anti_ship_missile: “AGM-158C LRASM”（RCS 0.06，射程 370.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('guided_bomb'、'air_to_surface_missile'、'anti_ship_missile')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 38,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "蓝方来袭目标中 speed_band='subsonic' 的装备共有多少型？请列出型号和 threat_class。",
+    "answer": "蓝方 speed_band='subsonic' 的来袭目标共有 11 型：“BGM-109E Tomahawk Block IV”（cruise_missile）；“AASM Hammer”（guided_bomb）；“GBU-31 JDAM”（guided_bomb）；“GBU-39/B SDB I”（guided_bomb）；“GBU-53/B StormBreaker (SDB II)”（guided_bomb）；“GBU-54 Laser JDAM”（guided_bomb）；“Phoenix Ghost”（loitering_munition）；“Switchblade 600”（loitering_munition）；“120mm制导迫击炮弹”（mortar_round）；“MQ-9 Reaper察打一体无人机”（uav）；“小型四轴攻击无人机”（uav）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于可拦截来袭目标的记录。",
+      "Step 2: 用 core_specs.speed_band = 'subsonic' 过滤。",
+      "Step 3: COUNT 统计数量，并返回型号与 threat_class 清单。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 39,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "按 threat_class 分组查询：'ballistic_missile'、'air_to_surface_missile'、'guided_bomb' 各自低可探测性最强的蓝方装备是哪一型？",
+    "answer": "分组 RCS 最小结果为：ballistic_missile: “Precision Strike Missile (PrSM)”（RCS 0.20，射程 500.0 km）；air_to_surface_missile: “APKWS II”（RCS 0.06，射程 11.0 km）；guided_bomb: “GBU-39/B SDB I”（RCS 0.03，射程 110.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('ballistic_missile'、'air_to_surface_missile'、'guided_bomb')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 40,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请分别找出蓝方 'ballistic_missile'、'mortar_round'、'rocket_artillery' 这几类来袭目标中 RCS 最小的型号。",
+    "answer": "分组 RCS 最小结果为：ballistic_missile: “Precision Strike Missile (PrSM)”（RCS 0.20，射程 500.0 km）；mortar_round: “120mm制导迫击炮弹”（RCS 0.05，射程 8.0 km）；rocket_artillery: “M31A1 GMLRS制导火箭弹”（RCS 0.15，射程 84.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('ballistic_missile'、'mortar_round'、'rocket_artillery')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 41,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "装备“红旗-17A近程防空导弹”属于哪类目标/资源？请返回 category、threat_class、launch_domain、flight_profile、speed_band。",
+    "answer": "“红旗-17A近程防空导弹”的类别为“近程防空导弹”，threat_class 为“未标注”，launch_domain 为“未标注”，flight_profile 为“未标注”，speed_band 为“未标注”。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询“红旗-17A近程防空导弹”。",
+      "Step 2: 读取 category 以及 core_specs 中的 threat_class、launch_domain、flight_profile、speed_band。",
+      "Step 3: 原样返回分类标签。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 42,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "在蓝方制导炸弹类来袭目标候选集中，哪一型最不容易被雷达发现？请以 RCS 最小为判据回答。",
+    "answer": "蓝方制导炸弹类来袭目标中 RCS 最小的型号是“GBU-39/B SDB I”，其 RCS 约为 0.03，射程约 110.0 km，速度约 0.00 马赫，突防/弹道特征为“小弹径低可探测滑翔”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且 threat_class='guided_bomb' 的来袭目标。",
+      "Step 2: 排除 RCS 缺失或非正值记录。",
+      "Step 3: 按 JSON_EXTRACT(core_specs, '$.rcs') ASC, max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“GBU-39/B SDB I”的 RCS、max_range_km、speed_mach 与 trajectory/penetration 特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 43,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "对“MQ-9 Reaper察打一体无人机”与“MQ-28 Ghost Bat协同无人机”做静态参数对比：谁更快、谁射程更远、谁更隐蔽？",
+    "answer": "“MQ-9 Reaper察打一体无人机”：射程约 200.0 km，速度约 0.20 马赫，RCS 约 0.20，制导方式为“卫星链路/光电侦察”。“MQ-28 Ghost Bat协同无人机”：射程约 2000.0 km，速度约 0.80 马赫，RCS 约 0.08，制导方式为“自主协同+数据链控制”。速度更快的是“MQ-28 Ghost Bat协同无人机”，射程更远的是“MQ-28 Ghost Bat协同无人机”，RCS 更低的是“MQ-28 Ghost Bat协同无人机”。",
+    "reasoning_steps": [
+      "Step 1: 分别按 name 查询“MQ-9 Reaper察打一体无人机”与“MQ-28 Ghost Bat协同无人机”。",
+      "Step 2: 读取 max_range_km、speed_mach、rcs、guidance 字段。",
+      "Step 3: 分别比较速度、射程和 RCS，输出三项对比结论。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 44,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请检索所有红方防空/反导武器，找出在速度不低于 5.0 马赫的前提下射程最大的具体型号，并给出其射程、速度与制导方式。",
+    "answer": "符合条件且射程最大的红方拦截器型号是“红旗-19反导拦截弹”，最大射程约 3000.0 km，速度约 10.00 马赫，制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，筛选 faction='红方' 且 category/name 属于防空、反导、拦截弹的装备。",
+      "Step 2: 使用 JSON_EXTRACT(core_specs, '$.speed_mach') >= 5.0 继续过滤候选。",
+      "Step 3: 以 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1，得到射程最大的目标装备。",
+      "Step 4: 返回“红旗-19反导拦截弹”的 max_range_km=3000.0、speed_mach=10.00、guidance='中段修正+红外动能杀伤'。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 45,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "蓝方巡航类威胁里，按“速度最快”这个判据排序，排名第一的具体型号是什么？请补充速度、射程和飞行特征。",
+    "answer": "蓝方巡航类来袭目标中速度最快的型号是“Taurus KEPD 350”，速度约 0.95 马赫，射程约 500.0 km，弹道/突防特征为“超低空地形跟随”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于巡航类来袭目标的记录。",
+      "Step 2: 根据题意按 speed_mach DESC 排序，并 LIMIT 1。",
+      "Step 3: 读取 core_specs 中的 speed_mach、trajectory、penetration 等字段。",
+      "Step 4: 输出“Taurus KEPD 350”的关键参数与特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 46,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询“红旗-17A近程防空导弹”可优先拦截的目标类型列表，并说明其拦截层级。",
+    "answer": "“红旗-17A近程防空导弹”的 interceptor_class 为“point_defense_missile”，preferred_targets 包含：manned_aircraft、cruise_missile、uav、guided_bomb。其最大射程约 15.0 km，速度约 2.80 马赫。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询红方拦截资源“红旗-17A近程防空导弹”。",
+      "Step 2: 读取 core_specs.interceptor_class、preferred_targets、speed_mach 以及 max_range_km。",
+      "Step 3: 返回拦截层级、偏好目标类型与关键参数。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 47,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "若筛选条件是射程至少 280 km、速度至少 0.4 马赫，“Joint Strike Missile (JSM)”是否合格？",
+    "answer": "满足。“Joint Strike Missile (JSM)”的最大射程约 280.0 km，速度约 0.90 马赫；对照门槛 max_range_km >= 280、speed_mach >= 0.4，因此判定为“合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“Joint Strike Missile (JSM)”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=280.0 与 280 km 比较，将 speed_mach=0.90 与 0.4 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 48,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请筛选蓝方 max_range_km BETWEEN 8 AND 2000 的来袭装备，返回型号、射程和 threat_class。",
+    "answer": "蓝方最大射程位于 8~2000 km 的来袭目标共有 30 型：“120mm制导迫击炮弹”（8.0 km，mortar_round）；“APKWS II”（11.0 km，air_to_surface_missile）；“AGM-114R Hellfire II”（12.0 km，air_to_surface_missile）；“小型四轴攻击无人机”（15.0 km，uav）；“AGM-65G Maverick”（28.0 km，air_to_surface_missile）；“GBU-31 JDAM”（28.0 km，guided_bomb）；“GBU-54 Laser JDAM”（28.0 km，guided_bomb）；“Switchblade 600”（40.0 km，loitering_munition）；“Phoenix Ghost”（50.0 km，loitering_munition）；“Brimstone 2”（60.0 km，air_to_surface_missile）；“AASM Hammer”（70.0 km，guided_bomb）；“M31A1 GMLRS制导火箭弹”（84.0 km，rocket_artillery）；“GBU-39/B SDB I”（110.0 km，guided_bomb）；“GBU-53/B StormBreaker (SDB II)”（110.0 km，guided_bomb）；“RGM-84L Harpoon Block II”（124.0 km，anti_ship_missile）；“SPEAR 3”（140.0 km，cruise_missile）；“AGM-88E AARGM”（150.0 km，anti_radiation_missile）；“Naval Strike Missile (NSM)”（185.0 km，anti_ship_missile）；“MQ-9 Reaper察打一体无人机”（200.0 km，uav）；“AGM-84H/K SLAM-ER”（270.0 km，anti_ship_missile）；“Joint Strike Missile (JSM)”（280.0 km，anti_ship_missile）；“AGM-88G AARGM-ER”（300.0 km，anti_radiation_missile）；“AGM-158C LRASM”（370.0 km，anti_ship_missile）；“Precision Strike Missile (PrSM)”（500.0 km，ballistic_missile）；“Taurus KEPD 350”（500.0 km，cruise_missile）；“Storm Shadow”（560.0 km，cruise_missile）；“AGM-158B JASSM-ER”（925.0 km，cruise_missile）；“BGM-109E Tomahawk Block IV”（1600.0 km，cruise_missile）；“AGM-158D JASSM-XR”（1900.0 km，cruise_missile）；“MQ-28 Ghost Bat协同无人机”（2000.0 km，uav）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 8 AND 2000 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 49,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "如果只看速度指标，蓝方反舰/巡航来袭导弹排名前二的装备是哪两型？请同时返回它们的制导方式。",
+    "answer": "速度排名前两位的型号分别是“Taurus KEPD 350”和“Joint Strike Missile (JSM)”。前者速度约 0.95 马赫，后者约 0.90 马赫。制导方式上，“Taurus KEPD 350”为“GPS/INS+地形匹配+红外成像末制导”，“Joint Strike Missile (JSM)”为“GPS/INS+地形匹配+红外成像末制导”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，在 equipment_catalog 中筛出属于蓝方反舰/巡航来袭导弹的记录。",
+      "Step 2: 按 JSON_EXTRACT(core_specs, '$.speed_mach') DESC 排序，取前 2 条。",
+      "Step 3: 对这两条记录分别读取 speed_mach 和 guidance 字段。",
+      "Step 4: 输出“Taurus KEPD 350”与“Joint Strike Missile (JSM)”的速度排序和制导差异。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 50,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请统计蓝方威胁装备里速度段为“subsonic”的型号数量，并列出名称。",
+    "answer": "蓝方 speed_band='subsonic' 的来袭目标共有 11 型：“BGM-109E Tomahawk Block IV”（cruise_missile）；“AASM Hammer”（guided_bomb）；“GBU-31 JDAM”（guided_bomb）；“GBU-39/B SDB I”（guided_bomb）；“GBU-53/B StormBreaker (SDB II)”（guided_bomb）；“GBU-54 Laser JDAM”（guided_bomb）；“Phoenix Ghost”（loitering_munition）；“Switchblade 600”（loitering_munition）；“120mm制导迫击炮弹”（mortar_round）；“MQ-9 Reaper察打一体无人机”（uav）；“小型四轴攻击无人机”（uav）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于可拦截来袭目标的记录。",
+      "Step 2: 用 core_specs.speed_band = 'subsonic' 过滤。",
+      "Step 3: COUNT 统计数量，并返回型号与 threat_class 清单。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 51,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "在蓝方弹道类目标集合中，哪一型最符合“射程最远”条件？请给出该型号的马赫数、最大射程和突防/弹道描述。",
+    "answer": "蓝方弹道类来袭目标中射程最远的型号是“Precision Strike Missile (PrSM)”，速度约 5.00 马赫，射程约 500.0 km，弹道/突防特征为“准弹道机动飞行”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于弹道类来袭目标的记录。",
+      "Step 2: 根据题意按 max_range_km DESC 排序，并 LIMIT 1。",
+      "Step 3: 读取 core_specs 中的 speed_mach、trajectory、penetration 等字段。",
+      "Step 4: 输出“Precision Strike Missile (PrSM)”的关键参数与特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 52,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请在所有蓝方弹道类来袭目标中找出射程最远的型号，并给出其速度、射程以及弹道/突防特征。",
+    "answer": "蓝方弹道类来袭目标中射程最远的型号是“Precision Strike Missile (PrSM)”，速度约 5.00 马赫，射程约 500.0 km，弹道/突防特征为“准弹道机动飞行”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于弹道类来袭目标的记录。",
+      "Step 2: 根据题意按 max_range_km DESC 排序，并 LIMIT 1。",
+      "Step 3: 读取 core_specs 中的 speed_mach、trajectory、penetration 等字段。",
+      "Step 4: 输出“Precision Strike Missile (PrSM)”的关键参数与特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 53,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "关系库中“反无人机电子干扰系统”的 preferred_targets 字段包含哪些 threat_class？",
+    "answer": "“反无人机电子干扰系统”的 interceptor_class 为“counter_uas_soft_kill”，preferred_targets 包含：uav、loitering_munition。其最大射程约 10.0 km，速度约 0.00 马赫。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询红方拦截资源“反无人机电子干扰系统”。",
+      "Step 2: 读取 core_specs.interceptor_class、preferred_targets、speed_mach 以及 max_range_km。",
+      "Step 3: 返回拦截层级、偏好目标类型与关键参数。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 54,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请检索所有红方防空/反导武器，找出在速度不低于 1.5 马赫的前提下射程最大的具体型号，并给出其射程、速度与制导方式。",
+    "answer": "符合条件且射程最大的红方拦截器型号是“红旗-19反导拦截弹”，最大射程约 3000.0 km，速度约 10.00 马赫，制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，筛选 faction='红方' 且 category/name 属于防空、反导、拦截弹的装备。",
+      "Step 2: 使用 JSON_EXTRACT(core_specs, '$.speed_mach') >= 1.5 继续过滤候选。",
+      "Step 3: 以 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1，得到射程最大的目标装备。",
+      "Step 4: 返回“红旗-19反导拦截弹”的 max_range_km=3000.0、speed_mach=10.00、guidance='中段修正+红外动能杀伤'。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 55,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "关系库中“1130近防炮”的 preferred_targets 字段包含哪些 threat_class？",
+    "answer": "“1130近防炮”的 interceptor_class 为“ciws_gun”，preferred_targets 包含：anti_ship_missile、guided_bomb、uav。其最大射程约 3.5 km，速度约 0.00 马赫。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询红方拦截资源“1130近防炮”。",
+      "Step 2: 读取 core_specs.interceptor_class、preferred_targets、speed_mach 以及 max_range_km。",
+      "Step 3: 返回拦截层级、偏好目标类型与关键参数。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 56,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请从红方防空、反导、拦截弹装备中筛出速度不少于 2.5 马赫的候选，判断射程最远的型号是什么。",
+    "answer": "符合条件且射程最大的红方拦截器型号是“红旗-19反导拦截弹”，最大射程约 3000.0 km，速度约 10.00 马赫，制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，筛选 faction='红方' 且 category/name 属于防空、反导、拦截弹的装备。",
+      "Step 2: 使用 JSON_EXTRACT(core_specs, '$.speed_mach') >= 2.5 继续过滤候选。",
+      "Step 3: 以 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1，得到射程最大的目标装备。",
+      "Step 4: 返回“红旗-19反导拦截弹”的 max_range_km=3000.0、speed_mach=10.00、guidance='中段修正+红外动能杀伤'。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 57,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对蓝方迫击炮弹类来袭目标执行 RCS 最小值查询，返回命中的型号、RCS、最大射程和弹道/突防描述。",
+    "answer": "蓝方迫击炮弹类来袭目标中 RCS 最小的型号是“120mm制导迫击炮弹”，其 RCS 约为 0.05，射程约 8.0 km，速度约 0.30 马赫，突防/弹道特征为“高抛弹道”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且 threat_class='mortar_round' 的来袭目标。",
+      "Step 2: 排除 RCS 缺失或非正值记录。",
+      "Step 3: 按 JSON_EXTRACT(core_specs, '$.rcs') ASC, max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“120mm制导迫击炮弹”的 RCS、max_range_km、speed_mach 与 trajectory/penetration 特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 58,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "基于静态字段，比较“Switchblade 600”与“AGM-88G AARGM-ER”的速度差和射程差。",
+    "answer": "“Switchblade 600”速度约 0.15 马赫、射程约 40.0 km；“AGM-88G AARGM-ER”速度约 2.20 马赫、射程约 300.0 km。两者速度相差约 2.05 马赫，最大射程相差约 260.0 km；速度更快的是“AGM-88G AARGM-ER”，射程更远的是“AGM-88G AARGM-ER”。",
+    "reasoning_steps": [
+      "Step 1: 查询“Switchblade 600”和“AGM-88G AARGM-ER”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 59,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "对“AGM-158C LRASM”与“Joint Strike Missile (JSM)”做静态参数对比：谁更快、谁射程更远、谁更隐蔽？",
+    "answer": "“AGM-158C LRASM”：射程约 370.0 km，速度约 0.85 马赫，RCS 约 0.06，制导方式为“被动射频+红外成像+自主目标识别”。“Joint Strike Missile (JSM)”：射程约 280.0 km，速度约 0.90 马赫，RCS 约 0.06，制导方式为“GPS/INS+地形匹配+红外成像末制导”。速度更快的是“Joint Strike Missile (JSM)”，射程更远的是“AGM-158C LRASM”，RCS 更低的是“两者相同”。",
+    "reasoning_steps": [
+      "Step 1: 分别按 name 查询“AGM-158C LRASM”与“Joint Strike Missile (JSM)”。",
+      "Step 2: 读取 max_range_km、speed_mach、rcs、guidance 字段。",
+      "Step 3: 分别比较速度、射程和 RCS，输出三项对比结论。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 60,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“AGM-158D JASSM-XR”和“红旗-17A近程防空导弹”的速度相差多少马赫？最大射程相差多少 km？",
+    "answer": "“AGM-158D JASSM-XR”速度约 0.85 马赫、射程约 1900.0 km；“红旗-17A近程防空导弹”速度约 2.80 马赫、射程约 15.0 km。两者速度相差约 1.95 马赫，最大射程相差约 1885.0 km；速度更快的是“红旗-17A近程防空导弹”，射程更远的是“AGM-158D JASSM-XR”。",
+    "reasoning_steps": [
+      "Step 1: 查询“AGM-158D JASSM-XR”和“红旗-17A近程防空导弹”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 61,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "按 threat_class 分组查询：'loitering_munition'、'anti_ship_missile'、'rocket_artillery' 各自低可探测性最强的蓝方装备是哪一型？",
+    "answer": "分组 RCS 最小结果为：loitering_munition: “Phoenix Ghost”（RCS 0.01，射程 50.0 km）；anti_ship_missile: “AGM-158C LRASM”（RCS 0.06，射程 370.0 km）；rocket_artillery: “M31A1 GMLRS制导火箭弹”（RCS 0.15，射程 84.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('loitering_munition'、'anti_ship_missile'、'rocket_artillery')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 62,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“AASM Hammer”是否同时满足最大射程不低于 70 km 且速度不低于 0.0 马赫？请给出字段依据。",
+    "answer": "满足。“AASM Hammer”的最大射程约 70.0 km，速度约 0.00 马赫；对照门槛 max_range_km >= 70、speed_mach >= 0.0，因此判定为“合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“AASM Hammer”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=70.0 与 70 km 比较，将 speed_mach=0.00 与 0.0 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 63,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对蓝方反舰/巡航来袭导弹执行速度 Top-2 查询，输出两型装备名称、马赫数及 guidance 差异。",
+    "answer": "速度排名前两位的型号分别是“Taurus KEPD 350”和“Joint Strike Missile (JSM)”。前者速度约 0.95 马赫，后者约 0.90 马赫。制导方式上，“Taurus KEPD 350”为“GPS/INS+地形匹配+红外成像末制导”，“Joint Strike Missile (JSM)”为“GPS/INS+地形匹配+红外成像末制导”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，在 equipment_catalog 中筛出属于蓝方反舰/巡航来袭导弹的记录。",
+      "Step 2: 按 JSON_EXTRACT(core_specs, '$.speed_mach') DESC 排序，取前 2 条。",
+      "Step 3: 对这两条记录分别读取 speed_mach 和 guidance 字段。",
+      "Step 4: 输出“Taurus KEPD 350”与“Joint Strike Missile (JSM)”的速度排序和制导差异。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 64,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“1130近防炮”的 threat_class、launch_domain、flight_profile 和 speed_band 分别是什么？",
+    "answer": "“1130近防炮”的类别为“近防炮”，threat_class 为“未标注”，launch_domain 为“未标注”，flight_profile 为“未标注”，speed_band 为“未标注”。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询“1130近防炮”。",
+      "Step 2: 读取 category 以及 core_specs 中的 threat_class、launch_domain、flight_profile、speed_band。",
+      "Step 3: 原样返回分类标签。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 65,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请计算“APKWS II”相对“AGM-158B JASSM-ER”的 speed_mach 差值和 max_range_km 差值，并指出哪一型更快、哪一型射程更远。",
+    "answer": "“APKWS II”速度约 1.00 马赫、射程约 11.0 km；“AGM-158B JASSM-ER”速度约 0.80 马赫、射程约 925.0 km。两者速度相差约 0.20 马赫，最大射程相差约 914.0 km；速度更快的是“APKWS II”，射程更远的是“AGM-158B JASSM-ER”。",
+    "reasoning_steps": [
+      "Step 1: 查询“APKWS II”和“AGM-158B JASSM-ER”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 66,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查阅所有蓝方可来袭的反舰导弹，找出速度最快且雷达截面积（RCS）小于 0.1 的具体型号，并对比它与红方典型拦截弹“红旗-19反导拦截弹”在制导方式上的差异。",
+    "answer": "满足条件的最快蓝方来袭型号是“Joint Strike Missile (JSM)”，速度约 0.90 马赫，RCS 约 0.06。其制导方式为“GPS/INS+地形匹配+红外成像末制导”；红方“红旗-19反导拦截弹”的制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，在 equipment_catalog 表中设置复合条件：faction='蓝方'、threat_class='anti_ship_missile'，并要求 JSON_EXTRACT(core_specs, '$.rcs') < 0.1。",
+      "Step 2: 使用 ORDER BY CAST(JSON_EXTRACT(core_specs, '$.speed_mach') AS DECIMAL) DESC LIMIT 1，筛出速度最快的蓝方来袭目标。",
+      "Step 3: 再对红方拦截弹“红旗-19反导拦截弹”执行一次定点查询，读取 JSON_EXTRACT(core_specs, '$.guidance') 作为对比基准。",
+      "Step 4: 对比结果显示，“Joint Strike Missile (JSM)”的制导方式为“GPS/INS+地形匹配+红外成像末制导”，而“红旗-19反导拦截弹”为“中段修正+红外动能杀伤”。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 67,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请分别找出蓝方 'mortar_round'、'anti_radiation_missile'、'air_to_surface_missile' 这几类来袭目标中 RCS 最小的型号。",
+    "answer": "分组 RCS 最小结果为：mortar_round: “120mm制导迫击炮弹”（RCS 0.05，射程 8.0 km）；anti_radiation_missile: “AGM-88G AARGM-ER”（RCS 0.10，射程 300.0 km）；air_to_surface_missile: “APKWS II”（RCS 0.06，射程 11.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('mortar_round'、'anti_radiation_missile'、'air_to_surface_missile')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 68,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "红方拦截资源“反无人机电子干扰系统”的 interceptor_class 和 preferred_targets 是什么？同时给出射程与速度。",
+    "answer": "“反无人机电子干扰系统”的 interceptor_class 为“counter_uas_soft_kill”，preferred_targets 包含：uav、loitering_munition。其最大射程约 10.0 km，速度约 0.00 马赫。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询红方拦截资源“反无人机电子干扰系统”。",
+      "Step 2: 读取 core_specs.interceptor_class、preferred_targets、speed_mach 以及 max_range_km。",
+      "Step 3: 返回拦截层级、偏好目标类型与关键参数。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 69,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "在蓝方威胁目标与红方拦截资源中，哪一型装备的制导方式包含“惯导”且射程最大？请给出关键参数。",
+    "answer": "制导方式包含“惯导”且射程最大的型号是“48N6DM (S-400)”，类别为“传统防空导弹”，速度约 6.50 马赫，最大射程约 250.0 km。",
+    "reasoning_steps": [
+      "Step 1: 在 Relational DB 中对 equipment_catalog 执行蓝方来袭目标与红方拦截器的联合筛选。",
+      "Step 2: 再用 JSON_EXTRACT(core_specs, '$.guidance') LIKE '%惯导%' 过滤制导方式。",
+      "Step 3: 按 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“48N6DM (S-400)”的 category、speed_mach 与 max_range_km。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 70,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "红方拦截资源“激光反无人机系统”的 interceptor_class 和 preferred_targets 是什么？同时给出射程与速度。",
+    "answer": "“激光反无人机系统”的 interceptor_class 为“counter_uas_hard_kill”，preferred_targets 包含：uav、guided_bomb、loitering_munition。其最大射程约 4.0 km，速度约 0.00 马赫。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询红方拦截资源“激光反无人机系统”。",
+      "Step 2: 读取 core_specs.interceptor_class、preferred_targets、speed_mach 以及 max_range_km。",
+      "Step 3: 返回拦截层级、偏好目标类型与关键参数。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 71,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "按 threat_class 分组查询：'anti_radiation_missile'、'loitering_munition'、'anti_ship_missile' 各自低可探测性最强的蓝方装备是哪一型？",
+    "answer": "分组 RCS 最小结果为：anti_radiation_missile: “AGM-88G AARGM-ER”（RCS 0.10，射程 300.0 km）；loitering_munition: “Phoenix Ghost”（RCS 0.01，射程 50.0 km）；anti_ship_missile: “AGM-158C LRASM”（RCS 0.06，射程 370.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('anti_radiation_missile'、'loitering_munition'、'anti_ship_missile')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 72,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对蓝方弹道类来袭目标做极值检索：目标是找出射程最远的一型，并列出其核心性能字段。",
+    "answer": "蓝方弹道类来袭目标中射程最远的型号是“Precision Strike Missile (PrSM)”，速度约 5.00 马赫，射程约 500.0 km，弹道/突防特征为“准弹道机动飞行”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于弹道类来袭目标的记录。",
+      "Step 2: 根据题意按 max_range_km DESC 排序，并 LIMIT 1。",
+      "Step 3: 读取 core_specs 中的 speed_mach、trajectory、penetration 等字段。",
+      "Step 4: 输出“Precision Strike Missile (PrSM)”的关键参数与特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 73,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对装备“RGM-84L Harpoon Block II”做一次单条属性检索，列出 faction、category、threat_class、max_range_km、speed_mach 和 RCS。",
+    "answer": "“RGM-84L Harpoon Block II”所属方为“蓝方”，类别为“反舰巡航导弹”，threat_class 为“anti_ship_missile”。其最大射程约 124.0 km，速度约 0.85 马赫，RCS 约 0.12，制导方式为“主动雷达末制导+GPS中段修正”，飞行/弹道特征为“低空掠海”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“RGM-84L Harpoon Block II”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 74,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "在蓝方 guided_bomb 类目标中，哪些型号满足 RCS 不高于 0.05？请返回型号与关键参数。",
+    "answer": "满足条件的蓝方 guided_bomb 来袭目标共有 5 型：“GBU-39/B SDB I”（RCS 0.03，射程 110.0 km，速度 0.00 马赫）；“GBU-53/B StormBreaker (SDB II)”（RCS 0.03，射程 110.0 km，速度 0.00 马赫）；“AASM Hammer”（RCS 0.04，射程 70.0 km，速度 0.00 马赫）；“GBU-31 JDAM”（RCS 0.05，射程 28.0 km，速度 0.00 马赫）；“GBU-54 Laser JDAM”（RCS 0.05，射程 28.0 km，速度 0.00 马赫）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且 threat_class='guided_bomb' 的装备。",
+      "Step 2: 增加 RCS <= 0.05 条件。",
+      "Step 3: 按 RCS ASC、max_range_km DESC 排序并返回全部命中型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 75,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请筛选制导方式包含“主动雷达”的相关装备，并按 max_range_km 降序返回第一名，同时说明类别和速度。",
+    "answer": "制导方式包含“主动雷达”且射程最大的型号是“48N6DM (S-400)”，类别为“传统防空导弹”，速度约 6.50 马赫，最大射程约 250.0 km。",
+    "reasoning_steps": [
+      "Step 1: 在 Relational DB 中对 equipment_catalog 执行蓝方来袭目标与红方拦截器的联合筛选。",
+      "Step 2: 再用 JSON_EXTRACT(core_specs, '$.guidance') LIKE '%主动雷达%' 过滤制导方式。",
+      "Step 3: 按 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“48N6DM (S-400)”的 category、speed_mach 与 max_range_km。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 76,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "将“INS”作为制导关键词时，当前数据集中射程覆盖最远的相关装备是什么？请列出类别、速度和最大射程。",
+    "answer": "制导方式包含“INS”且射程最大的型号是“AGM-158D JASSM-XR”，类别为“巡航导弹”，速度约 0.85 马赫，最大射程约 1900.0 km。",
+    "reasoning_steps": [
+      "Step 1: 在 Relational DB 中对 equipment_catalog 执行蓝方来袭目标与红方拦截器的联合筛选。",
+      "Step 2: 再用 JSON_EXTRACT(core_specs, '$.guidance') LIKE '%INS%' 过滤制导方式。",
+      "Step 3: 按 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“AGM-158D JASSM-XR”的 category、speed_mach 与 max_range_km。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 77,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请分别找出蓝方 'mortar_round'、'rocket_artillery'、'air_to_surface_missile' 这几类来袭目标中 RCS 最小的型号。",
+    "answer": "分组 RCS 最小结果为：mortar_round: “120mm制导迫击炮弹”（RCS 0.05，射程 8.0 km）；rocket_artillery: “M31A1 GMLRS制导火箭弹”（RCS 0.15，射程 84.0 km）；air_to_surface_missile: “APKWS II”（RCS 0.06，射程 11.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('mortar_round'、'rocket_artillery'、'air_to_surface_missile')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 78,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请判断装备“Switchblade 600”能否通过 max_range_km >= 1、speed_mach >= 1.1 这两个静态门槛。",
+    "answer": "不满足。“Switchblade 600”的最大射程约 40.0 km，速度约 0.15 马赫；对照门槛 max_range_km >= 1、speed_mach >= 1.1，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“Switchblade 600”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=40.0 与 1 km 比较，将 speed_mach=0.15 与 1.1 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 79,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "在蓝方 cruise_missile 类目标中，哪些型号满足 RCS 不高于 0.08？请返回型号与关键参数。",
+    "answer": "满足条件的蓝方 cruise_missile 来袭目标共有 5 型：“SPEAR 3”（RCS 0.03，射程 140.0 km，速度 0.80 马赫）；“AGM-158D JASSM-XR”（RCS 0.05，射程 1900.0 km，速度 0.85 马赫）；“AGM-158B JASSM-ER”（RCS 0.06，射程 925.0 km，速度 0.80 马赫）；“Taurus KEPD 350”（RCS 0.07，射程 500.0 km，速度 0.95 马赫）；“Storm Shadow”（RCS 0.08，射程 560.0 km，速度 0.80 马赫）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且 threat_class='cruise_missile' 的装备。",
+      "Step 2: 增加 RCS <= 0.08 条件。",
+      "Step 3: 按 RCS ASC、max_range_km DESC 排序并返回全部命中型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 80,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“1130近防炮”是否同时满足最大射程不低于 1 km 且速度不低于 1.0 马赫？请给出字段依据。",
+    "answer": "不满足。“1130近防炮”的最大射程约 3.5 km，速度约 0.00 马赫；对照门槛 max_range_km >= 1、speed_mach >= 1.0，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“1130近防炮”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=3.5 与 1 km 比较，将 speed_mach=0.00 与 1.0 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 81,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请列出蓝方 threat_class='anti_ship_missile' 且 RCS <= 0.12 的来袭目标，并按 RCS 从小到大排序。",
+    "answer": "满足条件的蓝方 anti_ship_missile 来袭目标共有 5 型：“AGM-158C LRASM”（RCS 0.06，射程 370.0 km，速度 0.85 马赫）；“Joint Strike Missile (JSM)”（RCS 0.06，射程 280.0 km，速度 0.90 马赫）；“Naval Strike Missile (NSM)”（RCS 0.07，射程 185.0 km，速度 0.90 马赫）；“AGM-84H/K SLAM-ER”（RCS 0.10，射程 270.0 km，速度 0.80 马赫）；“RGM-84L Harpoon Block II”（RCS 0.12，射程 124.0 km，速度 0.85 马赫）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且 threat_class='anti_ship_missile' 的装备。",
+      "Step 2: 增加 RCS <= 0.12 条件。",
+      "Step 3: 按 RCS ASC、max_range_km DESC 排序并返回全部命中型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 82,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "按 threat_class 分组查询：'cruise_missile'、'anti_radiation_missile'、'loitering_munition' 各自低可探测性最强的蓝方装备是哪一型？",
+    "answer": "分组 RCS 最小结果为：cruise_missile: “SPEAR 3”（RCS 0.03，射程 140.0 km）；anti_radiation_missile: “AGM-88G AARGM-ER”（RCS 0.10，射程 300.0 km）；loitering_munition: “Phoenix Ghost”（RCS 0.01，射程 50.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('cruise_missile'、'anti_radiation_missile'、'loitering_munition')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 83,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请分别找出蓝方 'anti_radiation_missile'、'cruise_missile'、'mortar_round' 这几类来袭目标中 RCS 最小的型号。",
+    "answer": "分组 RCS 最小结果为：anti_radiation_missile: “AGM-88G AARGM-ER”（RCS 0.10，射程 300.0 km）；cruise_missile: “SPEAR 3”（RCS 0.03，射程 140.0 km）；mortar_round: “120mm制导迫击炮弹”（RCS 0.05，射程 8.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('anti_radiation_missile'、'cruise_missile'、'mortar_round')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 84,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请从关系库读取“AGM-88E AARGM”“AGM-88G AARGM-ER”两型装备的 max_range_km、speed_mach、RCS 和 guidance，并做对比。",
+    "answer": "“AGM-88E AARGM”：射程约 150.0 km，速度约 2.00 马赫，RCS 约 0.12，制导方式为“被动雷达+GPS/INS+毫米波末制导”。“AGM-88G AARGM-ER”：射程约 300.0 km，速度约 2.20 马赫，RCS 约 0.10，制导方式为“被动雷达+GPS/INS+毫米波末制导”。速度更快的是“AGM-88G AARGM-ER”，射程更远的是“AGM-88G AARGM-ER”，RCS 更低的是“AGM-88G AARGM-ER”。",
+    "reasoning_steps": [
+      "Step 1: 分别按 name 查询“AGM-88E AARGM”与“AGM-88G AARGM-ER”。",
+      "Step 2: 读取 max_range_km、speed_mach、rcs、guidance 字段。",
+      "Step 3: 分别比较速度、射程和 RCS，输出三项对比结论。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 85,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请从蓝方反舰来袭目标中找出满足 RCS < 0.4 的高速突防型号；要求返回速度最高者，并补充它与“红旗-19反导拦截弹”在 guidance 字段上的差异。",
+    "answer": "满足条件的最快蓝方来袭型号是“Joint Strike Missile (JSM)”，速度约 0.90 马赫，RCS 约 0.06。其制导方式为“GPS/INS+地形匹配+红外成像末制导”；红方“红旗-19反导拦截弹”的制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，在 equipment_catalog 表中设置复合条件：faction='蓝方'、threat_class='anti_ship_missile'，并要求 JSON_EXTRACT(core_specs, '$.rcs') < 0.4。",
+      "Step 2: 使用 ORDER BY CAST(JSON_EXTRACT(core_specs, '$.speed_mach') AS DECIMAL) DESC LIMIT 1，筛出速度最快的蓝方来袭目标。",
+      "Step 3: 再对红方拦截弹“红旗-19反导拦截弹”执行一次定点查询，读取 JSON_EXTRACT(core_specs, '$.guidance') 作为对比基准。",
+      "Step 4: 对比结果显示，“Joint Strike Missile (JSM)”的制导方式为“GPS/INS+地形匹配+红外成像末制导”，而“红旗-19反导拦截弹”为“中段修正+红外动能杀伤”。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 86,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "红方防空/反导武器中速度优势最明显的两个型号是什么？请给出速度值，并对比各自制导体制。",
+    "answer": "速度排名前两位的型号分别是“红旗-19反导拦截弹”和“48N6DM (S-400)”。前者速度约 10.00 马赫，后者约 6.50 马赫。制导方式上，“红旗-19反导拦截弹”为“中段修正+红外动能杀伤”，“48N6DM (S-400)”为“惯导+指令修正+半主动/主动雷达末制导”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，在 equipment_catalog 中筛出属于红方防空/反导武器的记录。",
+      "Step 2: 按 JSON_EXTRACT(core_specs, '$.speed_mach') DESC 排序，取前 2 条。",
+      "Step 3: 对这两条记录分别读取 speed_mach 和 guidance 字段。",
+      "Step 4: 输出“红旗-19反导拦截弹”与“48N6DM (S-400)”的速度排序和制导差异。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 87,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "在蓝方 anti_ship_missile 装备中，若限定 RCS < 0.1，哪一型速度最高？请给出该型号，并说明它与“红旗-19反导拦截弹”的制导方式差别。",
+    "answer": "满足条件的最快蓝方来袭型号是“Joint Strike Missile (JSM)”，速度约 0.90 马赫，RCS 约 0.06。其制导方式为“GPS/INS+地形匹配+红外成像末制导”；红方“红旗-19反导拦截弹”的制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，在 equipment_catalog 表中设置复合条件：faction='蓝方'、threat_class='anti_ship_missile'，并要求 JSON_EXTRACT(core_specs, '$.rcs') < 0.1。",
+      "Step 2: 使用 ORDER BY CAST(JSON_EXTRACT(core_specs, '$.speed_mach') AS DECIMAL) DESC LIMIT 1，筛出速度最快的蓝方来袭目标。",
+      "Step 3: 再对红方拦截弹“红旗-19反导拦截弹”执行一次定点查询，读取 JSON_EXTRACT(core_specs, '$.guidance') 作为对比基准。",
+      "Step 4: 对比结果显示，“Joint Strike Missile (JSM)”的制导方式为“GPS/INS+地形匹配+红外成像末制导”，而“红旗-19反导拦截弹”为“中段修正+红外动能杀伤”。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 88,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请在所有蓝方可来袭导弹中，筛选射程不低于 150 km 且速度不低于 0.8 马赫的目标，找出其中雷达截面积（RCS）最小的型号，并说明其突防/弹道特征。",
+    "answer": "满足条件且 RCS 最小的蓝方来袭型号是“AGM-158D JASSM-XR”，其 RCS 约为 0.05，射程约 1900.0 km，速度约 0.85 马赫，突防/弹道特征为“远程隐身突防”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于可拦截来袭导弹的记录。",
+      "Step 2: 增加数值过滤条件：max_range_km >= 150 且 JSON_EXTRACT(core_specs, '$.speed_mach') >= 0.8。",
+      "Step 3: 按 JSON_EXTRACT(core_specs, '$.rcs') ASC, max_range_km DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“AGM-158D JASSM-XR”的 rcs=0.05，并补充其 trajectory/penetration 特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 89,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "若筛选条件是射程至少 8 km、速度至少 1.0 马赫，“GBU-54 Laser JDAM”是否合格？",
+    "answer": "不满足。“GBU-54 Laser JDAM”的最大射程约 28.0 km，速度约 0.00 马赫；对照门槛 max_range_km >= 8、speed_mach >= 1.0，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“GBU-54 Laser JDAM”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=28.0 与 8 km 比较，将 speed_mach=0.00 与 1.0 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 90,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请计算“AGM-88G AARGM-ER”相对“GBU-53/B StormBreaker (SDB II)”的 speed_mach 差值和 max_range_km 差值，并指出哪一型更快、哪一型射程更远。",
+    "answer": "“AGM-88G AARGM-ER”速度约 2.20 马赫、射程约 300.0 km；“GBU-53/B StormBreaker (SDB II)”速度约 0.00 马赫、射程约 110.0 km。两者速度相差约 2.20 马赫，最大射程相差约 190.0 km；速度更快的是“AGM-88G AARGM-ER”，射程更远的是“AGM-88G AARGM-ER”。",
+    "reasoning_steps": [
+      "Step 1: 查询“AGM-88G AARGM-ER”和“GBU-53/B StormBreaker (SDB II)”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 91,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请计算“MQ-9 Reaper察打一体无人机”相对“海红旗-9B防空导弹”的 speed_mach 差值和 max_range_km 差值，并指出哪一型更快、哪一型射程更远。",
+    "answer": "“MQ-9 Reaper察打一体无人机”速度约 0.20 马赫、射程约 200.0 km；“海红旗-9B防空导弹”速度约 4.20 马赫、射程约 200.0 km。两者速度相差约 4.00 马赫，最大射程相差约 0.0 km；速度更快的是“海红旗-9B防空导弹”，射程更远的是“两者相同”。",
+    "reasoning_steps": [
+      "Step 1: 查询“MQ-9 Reaper察打一体无人机”和“海红旗-9B防空导弹”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 92,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "关系库中“红旗-19反导拦截弹”这型装备的核心参数是什么？请返回类别、射程、速度、RCS 与 guidance。",
+    "answer": "“红旗-19反导拦截弹”所属方为“红方”，类别为“反导拦截弹”，threat_class 为“未标注”。其最大射程约 3000.0 km，速度约 10.00 马赫，RCS 约 0.50，制导方式为“中段修正+红外动能杀伤”，飞行/弹道特征为“高层反导拦截”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“红旗-19反导拦截弹”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 93,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "红方拦截资源中，哪些型号速度达到 3.0 马赫以上？请返回其中最大射程的一型，并列出射程、速度和制导方式。",
+    "answer": "符合条件且射程最大的红方拦截器型号是“红旗-19反导拦截弹”，最大射程约 3000.0 km，速度约 10.00 马赫，制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，筛选 faction='红方' 且 category/name 属于防空、反导、拦截弹的装备。",
+      "Step 2: 使用 JSON_EXTRACT(core_specs, '$.speed_mach') >= 3.0 继续过滤候选。",
+      "Step 3: 以 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1，得到射程最大的目标装备。",
+      "Step 4: 返回“红旗-19反导拦截弹”的 max_range_km=3000.0、speed_mach=10.00、guidance='中段修正+红外动能杀伤'。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 94,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请在所有蓝方巡航类来袭目标中找出速度最快的型号，并给出其速度、射程以及弹道/突防特征。",
+    "answer": "蓝方巡航类来袭目标中速度最快的型号是“Taurus KEPD 350”，速度约 0.95 马赫，射程约 500.0 km，弹道/突防特征为“超低空地形跟随”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于巡航类来袭目标的记录。",
+      "Step 2: 根据题意按 speed_mach DESC 排序，并 LIMIT 1。",
+      "Step 3: 读取 core_specs 中的 speed_mach、trajectory、penetration 等字段。",
+      "Step 4: 输出“Taurus KEPD 350”的关键参数与特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 95,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "蓝方来袭目标中最大射程位于 100~600 km 区间的型号有哪些？请按射程升序列出。",
+    "answer": "蓝方最大射程位于 100~600 km 的来袭目标共有 14 型：“GBU-39/B SDB I”（110.0 km，guided_bomb）；“GBU-53/B StormBreaker (SDB II)”（110.0 km，guided_bomb）；“RGM-84L Harpoon Block II”（124.0 km，anti_ship_missile）；“SPEAR 3”（140.0 km，cruise_missile）；“AGM-88E AARGM”（150.0 km，anti_radiation_missile）；“Naval Strike Missile (NSM)”（185.0 km，anti_ship_missile）；“MQ-9 Reaper察打一体无人机”（200.0 km，uav）；“AGM-84H/K SLAM-ER”（270.0 km，anti_ship_missile）；“Joint Strike Missile (JSM)”（280.0 km，anti_ship_missile）；“AGM-88G AARGM-ER”（300.0 km，anti_radiation_missile）；“AGM-158C LRASM”（370.0 km，anti_ship_missile）；“Precision Strike Missile (PrSM)”（500.0 km，ballistic_missile）；“Taurus KEPD 350”（500.0 km，cruise_missile）；“Storm Shadow”（560.0 km，cruise_missile）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 100 AND 600 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 96,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“MQ-28 Ghost Bat协同无人机”是否同时满足最大射程不低于 2000 km 且速度不低于 1.8 马赫？请给出字段依据。",
+    "answer": "不满足。“MQ-28 Ghost Bat协同无人机”的最大射程约 2000.0 km，速度约 0.80 马赫；对照门槛 max_range_km >= 2000、speed_mach >= 1.8，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“MQ-28 Ghost Bat协同无人机”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=2000.0 与 2000 km 比较，将 speed_mach=0.80 与 1.8 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 97,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "装备“Taurus KEPD 350”属于哪类目标/资源？请返回 category、threat_class、launch_domain、flight_profile、speed_band。",
+    "answer": "“Taurus KEPD 350”的类别为“巡航导弹”，threat_class 为“cruise_missile”，launch_domain 为“air”，flight_profile 为“terrain_following”，speed_band 为“transonic”。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询“Taurus KEPD 350”。",
+      "Step 2: 读取 category 以及 core_specs 中的 threat_class、launch_domain、flight_profile、speed_band。",
+      "Step 3: 原样返回分类标签。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 98,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请在当前防空反导数据集中检索制导方式包含“毫米波”的蓝方来袭目标或红方拦截器，找出其中射程最大的一个，并给出其类别、速度和射程。",
+    "answer": "制导方式包含“毫米波”且射程最大的型号是“AGM-88G AARGM-ER”，类别为“反辐射导弹”，速度约 2.20 马赫，最大射程约 300.0 km。",
+    "reasoning_steps": [
+      "Step 1: 在 Relational DB 中对 equipment_catalog 执行蓝方来袭目标与红方拦截器的联合筛选。",
+      "Step 2: 再用 JSON_EXTRACT(core_specs, '$.guidance') LIKE '%毫米波%' 过滤制导方式。",
+      "Step 3: 按 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“AGM-88G AARGM-ER”的 category、speed_mach 与 max_range_km。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 99,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "关系库中蓝方 speed_band=hypersonic 的来袭目标有哪些？请返回计数和清单。",
+    "answer": "蓝方 speed_band='hypersonic' 的来袭目标共有 1 型：“Precision Strike Missile (PrSM)”（ballistic_missile）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于可拦截来袭目标的记录。",
+      "Step 2: 用 core_specs.speed_band = 'hypersonic' 过滤。",
+      "Step 3: COUNT 统计数量，并返回型号与 threat_class 清单。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 100,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "基于静态字段，比较“AGM-158D JASSM-XR”与“AASM Hammer”的速度差和射程差。",
+    "answer": "“AGM-158D JASSM-XR”速度约 0.85 马赫、射程约 1900.0 km；“AASM Hammer”速度约 0.00 马赫、射程约 70.0 km。两者速度相差约 0.85 马赫，最大射程相差约 1830.0 km；速度更快的是“AGM-158D JASSM-XR”，射程更远的是“AGM-158D JASSM-XR”。",
+    "reasoning_steps": [
+      "Step 1: 查询“AGM-158D JASSM-XR”和“AASM Hammer”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 101,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "在蓝方 loitering_munition 类目标中，哪些型号满足 RCS 不高于 0.01？请返回型号与关键参数。",
+    "answer": "满足条件的蓝方 loitering_munition 来袭目标共有 2 型：“Phoenix Ghost”（RCS 0.01，射程 50.0 km，速度 0.12 马赫）；“Switchblade 600”（RCS 0.01，射程 40.0 km，速度 0.15 马赫）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且 threat_class='loitering_munition' 的装备。",
+      "Step 2: 增加 RCS <= 0.01 条件。",
+      "Step 3: 按 RCS ASC、max_range_km DESC 排序并返回全部命中型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 102,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询“海红旗-10近程舰空导弹”可优先拦截的目标类型列表，并说明其拦截层级。",
+    "answer": "“海红旗-10近程舰空导弹”的 interceptor_class 为“point_defense_missile”，preferred_targets 包含：anti_ship_missile、guided_bomb、uav。其最大射程约 9.0 km，速度约 2.50 马赫。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询红方拦截资源“海红旗-10近程舰空导弹”。",
+      "Step 2: 读取 core_specs.interceptor_class、preferred_targets、speed_mach 以及 max_range_km。",
+      "Step 3: 返回拦截层级、偏好目标类型与关键参数。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 103,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请在当前防空反导数据集中检索制导方式包含“惯导”的蓝方来袭目标或红方拦截器，找出其中射程最大的一个，并给出其类别、速度和射程。",
+    "answer": "制导方式包含“惯导”且射程最大的型号是“48N6DM (S-400)”，类别为“传统防空导弹”，速度约 6.50 马赫，最大射程约 250.0 km。",
+    "reasoning_steps": [
+      "Step 1: 在 Relational DB 中对 equipment_catalog 执行蓝方来袭目标与红方拦截器的联合筛选。",
+      "Step 2: 再用 JSON_EXTRACT(core_specs, '$.guidance') LIKE '%惯导%' 过滤制导方式。",
+      "Step 3: 按 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“48N6DM (S-400)”的 category、speed_mach 与 max_range_km。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 104,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "关系库中“红旗-19反导拦截弹”的 preferred_targets 字段包含哪些 threat_class？",
+    "answer": "“红旗-19反导拦截弹”的 interceptor_class 为“terminal_missile_defense”，preferred_targets 包含：ballistic_missile、hypersonic_glide。其最大射程约 3000.0 km，速度约 10.00 马赫。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询红方拦截资源“红旗-19反导拦截弹”。",
+      "Step 2: 读取 core_specs.interceptor_class、preferred_targets、speed_mach 以及 max_range_km。",
+      "Step 3: 返回拦截层级、偏好目标类型与关键参数。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 105,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请从关系库中找出红方防空/反导武器的最快两型装备，并说明它们在制导方式上的不同。",
+    "answer": "速度排名前两位的型号分别是“红旗-19反导拦截弹”和“48N6DM (S-400)”。前者速度约 10.00 马赫，后者约 6.50 马赫。制导方式上，“红旗-19反导拦截弹”为“中段修正+红外动能杀伤”，“48N6DM (S-400)”为“惯导+指令修正+半主动/主动雷达末制导”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，在 equipment_catalog 中筛出属于红方防空/反导武器的记录。",
+      "Step 2: 按 JSON_EXTRACT(core_specs, '$.speed_mach') DESC 排序，取前 2 条。",
+      "Step 3: 对这两条记录分别读取 speed_mach 和 guidance 字段。",
+      "Step 4: 输出“红旗-19反导拦截弹”与“48N6DM (S-400)”的速度排序和制导差异。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 106,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询“激光反无人机系统”可优先拦截的目标类型列表，并说明其拦截层级。",
+    "answer": "“激光反无人机系统”的 interceptor_class 为“counter_uas_hard_kill”，preferred_targets 包含：uav、guided_bomb、loitering_munition。其最大射程约 4.0 km，速度约 0.00 马赫。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询红方拦截资源“激光反无人机系统”。",
+      "Step 2: 读取 core_specs.interceptor_class、preferred_targets、speed_mach 以及 max_range_km。",
+      "Step 3: 返回拦截层级、偏好目标类型与关键参数。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 107,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请统计蓝方威胁装备里速度段为“supersonic”的型号数量，并列出名称。",
+    "answer": "蓝方 speed_band='supersonic' 的来袭目标共有 5 型：“AGM-114R Hellfire II”（air_to_surface_missile）；“Brimstone 2”（air_to_surface_missile）；“AGM-88E AARGM”（anti_radiation_missile）；“AGM-88G AARGM-ER”（anti_radiation_missile）；“M31A1 GMLRS制导火箭弹”（rocket_artillery）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于可拦截来袭目标的记录。",
+      "Step 2: 用 core_specs.speed_band = 'supersonic' 过滤。",
+      "Step 3: COUNT 统计数量，并返回型号与 threat_class 清单。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 108,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "基于静态字段，比较“海红旗-9B防空导弹”与“Joint Strike Missile (JSM)”的速度差和射程差。",
+    "answer": "“海红旗-9B防空导弹”速度约 4.20 马赫、射程约 200.0 km；“Joint Strike Missile (JSM)”速度约 0.90 马赫、射程约 280.0 km。两者速度相差约 3.30 马赫，最大射程相差约 80.0 km；速度更快的是“海红旗-9B防空导弹”，射程更远的是“Joint Strike Missile (JSM)”。",
+    "reasoning_steps": [
+      "Step 1: 查询“海红旗-9B防空导弹”和“Joint Strike Missile (JSM)”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 109,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询“Naval Strike Missile (NSM)”在关系库 core_specs 中的分类标签：威胁类型、发射域、飞行剖面和速度段。",
+    "answer": "“Naval Strike Missile (NSM)”的类别为“反舰巡航导弹”，threat_class 为“anti_ship_missile”，launch_domain 为“sea”，flight_profile 为“sea_skimming”，speed_band 为“transonic”。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询“Naval Strike Missile (NSM)”。",
+      "Step 2: 读取 category 以及 core_specs 中的 threat_class、launch_domain、flight_profile、speed_band。",
+      "Step 3: 原样返回分类标签。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 110,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请计算“GBU-53/B StormBreaker (SDB II)”相对“APKWS II”的 speed_mach 差值和 max_range_km 差值，并指出哪一型更快、哪一型射程更远。",
+    "answer": "“GBU-53/B StormBreaker (SDB II)”速度约 0.00 马赫、射程约 110.0 km；“APKWS II”速度约 1.00 马赫、射程约 11.0 km。两者速度相差约 1.00 马赫，最大射程相差约 99.0 km；速度更快的是“APKWS II”，射程更远的是“GBU-53/B StormBreaker (SDB II)”。",
+    "reasoning_steps": [
+      "Step 1: 查询“GBU-53/B StormBreaker (SDB II)”和“APKWS II”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 111,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请筛选蓝方 max_range_km BETWEEN 40 AND 200 的来袭装备，返回型号、射程和 threat_class。",
+    "answer": "蓝方最大射程位于 40~200 km 的来袭目标共有 12 型：“Switchblade 600”（40.0 km，loitering_munition）；“Phoenix Ghost”（50.0 km，loitering_munition）；“Brimstone 2”（60.0 km，air_to_surface_missile）；“AASM Hammer”（70.0 km，guided_bomb）；“M31A1 GMLRS制导火箭弹”（84.0 km，rocket_artillery）；“GBU-39/B SDB I”（110.0 km，guided_bomb）；“GBU-53/B StormBreaker (SDB II)”（110.0 km，guided_bomb）；“RGM-84L Harpoon Block II”（124.0 km，anti_ship_missile）；“SPEAR 3”（140.0 km，cruise_missile）；“AGM-88E AARGM”（150.0 km，anti_radiation_missile）；“Naval Strike Missile (NSM)”（185.0 km，anti_ship_missile）；“MQ-9 Reaper察打一体无人机”（200.0 km，uav）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 40 AND 200 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 112,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "以 RCS 小于 0.3 作为低可探测条件，请筛选蓝方反舰导弹并按速度降序判断第一名，同时比较其制导方式和红方“红旗-19反导拦截弹”。",
+    "answer": "满足条件的最快蓝方来袭型号是“Joint Strike Missile (JSM)”，速度约 0.90 马赫，RCS 约 0.06。其制导方式为“GPS/INS+地形匹配+红外成像末制导”；红方“红旗-19反导拦截弹”的制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，在 equipment_catalog 表中设置复合条件：faction='蓝方'、threat_class='anti_ship_missile'，并要求 JSON_EXTRACT(core_specs, '$.rcs') < 0.3。",
+      "Step 2: 使用 ORDER BY CAST(JSON_EXTRACT(core_specs, '$.speed_mach') AS DECIMAL) DESC LIMIT 1，筛出速度最快的蓝方来袭目标。",
+      "Step 3: 再对红方拦截弹“红旗-19反导拦截弹”执行一次定点查询，读取 JSON_EXTRACT(core_specs, '$.guidance') 作为对比基准。",
+      "Step 4: 对比结果显示，“Joint Strike Missile (JSM)”的制导方式为“GPS/INS+地形匹配+红外成像末制导”，而“红旗-19反导拦截弹”为“中段修正+红外动能杀伤”。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 113,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询“Brimstone 2”在关系库 core_specs 中的分类标签：威胁类型、发射域、飞行剖面和速度段。",
+    "answer": "“Brimstone 2”的类别为“空对地导弹”，threat_class 为“air_to_surface_missile”，launch_domain 为“air”，flight_profile 为“direct_attack”，speed_band 为“supersonic”。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询“Brimstone 2”。",
+      "Step 2: 读取 category 以及 core_specs 中的 threat_class、launch_domain、flight_profile、speed_band。",
+      "Step 3: 原样返回分类标签。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 114,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "关系库中“GBU-39/B SDB I”这型装备的核心参数是什么？请返回类别、射程、速度、RCS 与 guidance。",
+    "answer": "“GBU-39/B SDB I”所属方为“蓝方”，类别为“制导炸弹”，threat_class 为“guided_bomb”。其最大射程约 110.0 km，速度约 0.00 马赫，RCS 约 0.03，制导方式为“GPS/INS制导”，飞行/弹道特征为“远程滑翔”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“GBU-39/B SDB I”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 115,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "若筛选条件是射程至少 3 km、速度至少 0.0 马赫，“LD-2000近防炮”是否合格？",
+    "answer": "满足。“LD-2000近防炮”的最大射程约 3.0 km，速度约 0.00 马赫；对照门槛 max_range_km >= 3、speed_mach >= 0.0，因此判定为“合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“LD-2000近防炮”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=3.0 与 3 km 比较，将 speed_mach=0.00 与 0.0 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 116,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询“AGM-114R Hellfire II”在关系库 core_specs 中的分类标签：威胁类型、发射域、飞行剖面和速度段。",
+    "answer": "“AGM-114R Hellfire II”的类别为“空对地导弹”，threat_class 为“air_to_surface_missile”，launch_domain 为“air”，flight_profile 为“direct_attack”，speed_band 为“supersonic”。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询“AGM-114R Hellfire II”。",
+      "Step 2: 读取 category 以及 core_specs 中的 threat_class、launch_domain、flight_profile、speed_band。",
+      "Step 3: 原样返回分类标签。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 117,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对指定蓝方威胁类别 'mortar_round'、'anti_ship_missile'、'guided_bomb' 分别执行 RCS 最小值查询，并返回型号和关键参数。",
+    "answer": "分组 RCS 最小结果为：mortar_round: “120mm制导迫击炮弹”（RCS 0.05，射程 8.0 km）；anti_ship_missile: “AGM-158C LRASM”（RCS 0.06，射程 370.0 km）；guided_bomb: “GBU-39/B SDB I”（RCS 0.03，射程 110.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('mortar_round'、'anti_ship_missile'、'guided_bomb')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 118,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "蓝方来袭目标中最大射程位于 80~400 km 区间的型号有哪些？请按射程升序列出。",
+    "answer": "蓝方最大射程位于 80~400 km 的来袭目标共有 12 型：“M31A1 GMLRS制导火箭弹”（84.0 km，rocket_artillery）；“GBU-39/B SDB I”（110.0 km，guided_bomb）；“GBU-53/B StormBreaker (SDB II)”（110.0 km，guided_bomb）；“RGM-84L Harpoon Block II”（124.0 km，anti_ship_missile）；“SPEAR 3”（140.0 km，cruise_missile）；“AGM-88E AARGM”（150.0 km，anti_radiation_missile）；“Naval Strike Missile (NSM)”（185.0 km，anti_ship_missile）；“MQ-9 Reaper察打一体无人机”（200.0 km，uav）；“AGM-84H/K SLAM-ER”（270.0 km，anti_ship_missile）；“Joint Strike Missile (JSM)”（280.0 km，anti_ship_missile）；“AGM-88G AARGM-ER”（300.0 km，anti_radiation_missile）；“AGM-158C LRASM”（370.0 km，anti_ship_missile）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 80 AND 400 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 119,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询 faction='蓝方' 的弹道类来袭装备，返回射程最远者，并说明它的 trajectory 或 penetration 特征。",
+    "answer": "蓝方弹道类来袭目标中射程最远的型号是“Precision Strike Missile (PrSM)”，速度约 5.00 马赫，射程约 500.0 km，弹道/突防特征为“准弹道机动飞行”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于弹道类来袭目标的记录。",
+      "Step 2: 根据题意按 max_range_km DESC 排序，并 LIMIT 1。",
+      "Step 3: 读取 core_specs 中的 speed_mach、trajectory、penetration 等字段。",
+      "Step 4: 输出“Precision Strike Missile (PrSM)”的关键参数与特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 120,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询“AGM-88G AARGM-ER”的基础性能字段：所属方、类别、最大射程、速度、RCS、制导方式和飞行/弹道特征。",
+    "answer": "“AGM-88G AARGM-ER”所属方为“蓝方”，类别为“反辐射导弹”，threat_class 为“anti_radiation_missile”。其最大射程约 300.0 km，速度约 2.20 马赫，RCS 约 0.10，制导方式为“被动雷达+GPS/INS+毫米波末制导”，飞行/弹道特征为“高亚音速突防/末段俯冲”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“AGM-88G AARGM-ER”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 121,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "基于静态字段，比较“激光反无人机系统”与“LD-2000近防炮”的速度差和射程差。",
+    "answer": "“激光反无人机系统”速度约 0.00 马赫、射程约 4.0 km；“LD-2000近防炮”速度约 0.00 马赫、射程约 3.0 km。两者速度相差约 0.00 马赫，最大射程相差约 1.0 km；速度更快的是“两者相同”，射程更远的是“激光反无人机系统”。",
+    "reasoning_steps": [
+      "Step 1: 查询“激光反无人机系统”和“LD-2000近防炮”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 122,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "在蓝方 anti_ship_missile 装备中，若限定 RCS < 0.2，哪一型速度最高？请给出该型号，并说明它与“红旗-19反导拦截弹”的制导方式差别。",
+    "answer": "满足条件的最快蓝方来袭型号是“Joint Strike Missile (JSM)”，速度约 0.90 马赫，RCS 约 0.06。其制导方式为“GPS/INS+地形匹配+红外成像末制导”；红方“红旗-19反导拦截弹”的制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，在 equipment_catalog 表中设置复合条件：faction='蓝方'、threat_class='anti_ship_missile'，并要求 JSON_EXTRACT(core_specs, '$.rcs') < 0.2。",
+      "Step 2: 使用 ORDER BY CAST(JSON_EXTRACT(core_specs, '$.speed_mach') AS DECIMAL) DESC LIMIT 1，筛出速度最快的蓝方来袭目标。",
+      "Step 3: 再对红方拦截弹“红旗-19反导拦截弹”执行一次定点查询，读取 JSON_EXTRACT(core_specs, '$.guidance') 作为对比基准。",
+      "Step 4: 对比结果显示，“Joint Strike Missile (JSM)”的制导方式为“GPS/INS+地形匹配+红外成像末制导”，而“红旗-19反导拦截弹”为“中段修正+红外动能杀伤”。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 123,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请判断装备“海红旗-9B防空导弹”能否通过 max_range_km >= 220、speed_mach >= 5.2 这两个静态门槛。",
+    "answer": "不满足。“海红旗-9B防空导弹”的最大射程约 200.0 km，速度约 4.20 马赫；对照门槛 max_range_km >= 220、speed_mach >= 5.2，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“海红旗-9B防空导弹”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=200.0 与 220 km 比较，将 speed_mach=4.20 与 5.2 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 124,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对蓝方 loitering_munition 装备做一次低可探测性过滤：RCS <= 0.01 的候选有哪些？",
+    "answer": "满足条件的蓝方 loitering_munition 来袭目标共有 2 型：“Phoenix Ghost”（RCS 0.01，射程 50.0 km，速度 0.12 马赫）；“Switchblade 600”（RCS 0.01，射程 40.0 km，速度 0.15 马赫）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且 threat_class='loitering_munition' 的装备。",
+      "Step 2: 增加 RCS <= 0.01 条件。",
+      "Step 3: 按 RCS ASC、max_range_km DESC 排序并返回全部命中型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 125,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "蓝方来袭导弹里，若要求 max_range_km >= 200 且 speed_mach >= 0.8，RCS 最低的是哪一型？请补充其突防或弹道描述。",
+    "answer": "满足条件且 RCS 最小的蓝方来袭型号是“AGM-158D JASSM-XR”，其 RCS 约为 0.05，射程约 1900.0 km，速度约 0.85 马赫，突防/弹道特征为“远程隐身突防”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于可拦截来袭导弹的记录。",
+      "Step 2: 增加数值过滤条件：max_range_km >= 200 且 JSON_EXTRACT(core_specs, '$.speed_mach') >= 0.8。",
+      "Step 3: 按 JSON_EXTRACT(core_specs, '$.rcs') ASC, max_range_km DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“AGM-158D JASSM-XR”的 rcs=0.05，并补充其 trajectory/penetration 特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 126,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "在红方防空/反导武器里按 speed_mach 从高到低排序，前两名分别是谁？请比较二者速度和 guidance 字段。",
+    "answer": "速度排名前两位的型号分别是“红旗-19反导拦截弹”和“48N6DM (S-400)”。前者速度约 10.00 马赫，后者约 6.50 马赫。制导方式上，“红旗-19反导拦截弹”为“中段修正+红外动能杀伤”，“48N6DM (S-400)”为“惯导+指令修正+半主动/主动雷达末制导”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，在 equipment_catalog 中筛出属于红方防空/反导武器的记录。",
+      "Step 2: 按 JSON_EXTRACT(core_specs, '$.speed_mach') DESC 排序，取前 2 条。",
+      "Step 3: 对这两条记录分别读取 speed_mach 和 guidance 字段。",
+      "Step 4: 输出“红旗-19反导拦截弹”与“48N6DM (S-400)”的速度排序和制导差异。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 127,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请从关系库读取“AGM-158C LRASM”“AGM-84H/K SLAM-ER”两型装备的 max_range_km、speed_mach、RCS 和 guidance，并做对比。",
+    "answer": "“AGM-158C LRASM”：射程约 370.0 km，速度约 0.85 马赫，RCS 约 0.06，制导方式为“被动射频+红外成像+自主目标识别”。“AGM-84H/K SLAM-ER”：射程约 270.0 km，速度约 0.80 马赫，RCS 约 0.10，制导方式为“GPS/INS+红外成像+数据链”。速度更快的是“AGM-158C LRASM”，射程更远的是“AGM-158C LRASM”，RCS 更低的是“AGM-158C LRASM”。",
+    "reasoning_steps": [
+      "Step 1: 分别按 name 查询“AGM-158C LRASM”与“AGM-84H/K SLAM-ER”。",
+      "Step 2: 读取 max_range_km、speed_mach、rcs、guidance 字段。",
+      "Step 3: 分别比较速度、射程和 RCS，输出三项对比结论。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 128,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "关系库中蓝方射程在 100 km 至 1000 km 之间的威胁装备有哪些？",
+    "answer": "蓝方最大射程位于 100~1000 km 的来袭目标共有 15 型：“GBU-39/B SDB I”（110.0 km，guided_bomb）；“GBU-53/B StormBreaker (SDB II)”（110.0 km，guided_bomb）；“RGM-84L Harpoon Block II”（124.0 km，anti_ship_missile）；“SPEAR 3”（140.0 km，cruise_missile）；“AGM-88E AARGM”（150.0 km，anti_radiation_missile）；“Naval Strike Missile (NSM)”（185.0 km，anti_ship_missile）；“MQ-9 Reaper察打一体无人机”（200.0 km，uav）；“AGM-84H/K SLAM-ER”（270.0 km，anti_ship_missile）；“Joint Strike Missile (JSM)”（280.0 km，anti_ship_missile）；“AGM-88G AARGM-ER”（300.0 km，anti_radiation_missile）；“AGM-158C LRASM”（370.0 km，anti_ship_missile）；“Precision Strike Missile (PrSM)”（500.0 km，ballistic_missile）；“Taurus KEPD 350”（500.0 km，cruise_missile）；“Storm Shadow”（560.0 km，cruise_missile）；“AGM-158B JASSM-ER”（925.0 km，cruise_missile）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 100 AND 1000 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 129,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请筛选蓝方 max_range_km BETWEEN 150 AND 600 的来袭装备，返回型号、射程和 threat_class。",
+    "answer": "蓝方最大射程位于 150~600 km 的来袭目标共有 10 型：“AGM-88E AARGM”（150.0 km，anti_radiation_missile）；“Naval Strike Missile (NSM)”（185.0 km，anti_ship_missile）；“MQ-9 Reaper察打一体无人机”（200.0 km，uav）；“AGM-84H/K SLAM-ER”（270.0 km，anti_ship_missile）；“Joint Strike Missile (JSM)”（280.0 km，anti_ship_missile）；“AGM-88G AARGM-ER”（300.0 km，anti_radiation_missile）；“AGM-158C LRASM”（370.0 km，anti_ship_missile）；“Precision Strike Missile (PrSM)”（500.0 km，ballistic_missile）；“Taurus KEPD 350”（500.0 km，cruise_missile）；“Storm Shadow”（560.0 km，cruise_missile）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 150 AND 600 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 130,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询“GBU-39/B SDB I”在关系库 core_specs 中的分类标签：威胁类型、发射域、飞行剖面和速度段。",
+    "answer": "“GBU-39/B SDB I”的类别为“制导炸弹”，threat_class 为“guided_bomb”，launch_domain 为“air”，flight_profile 为“glide”，speed_band 为“subsonic”。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询“GBU-39/B SDB I”。",
+      "Step 2: 读取 category 以及 core_specs 中的 threat_class、launch_domain、flight_profile、speed_band。",
+      "Step 3: 原样返回分类标签。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 131,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对装备“GBU-54 Laser JDAM”做一次单条属性检索，列出 faction、category、threat_class、max_range_km、speed_mach 和 RCS。",
+    "answer": "“GBU-54 Laser JDAM”所属方为“蓝方”，类别为“制导炸弹”，threat_class 为“guided_bomb”。其最大射程约 28.0 km，速度约 0.00 马赫，RCS 约 0.05，制导方式为“GPS/INS+半主动激光末制导”，飞行/弹道特征为“中高空投放后滑翔/末段激光修正”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“GBU-54 Laser JDAM”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 132,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请列出蓝方 threat_class='cruise_missile' 且 RCS <= 0.06 的来袭目标，并按 RCS 从小到大排序。",
+    "answer": "满足条件的蓝方 cruise_missile 来袭目标共有 3 型：“SPEAR 3”（RCS 0.03，射程 140.0 km，速度 0.80 马赫）；“AGM-158D JASSM-XR”（RCS 0.05，射程 1900.0 km，速度 0.85 马赫）；“AGM-158B JASSM-ER”（RCS 0.06，射程 925.0 km，速度 0.80 马赫）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且 threat_class='cruise_missile' 的装备。",
+      "Step 2: 增加 RCS <= 0.06 条件。",
+      "Step 3: 按 RCS ASC、max_range_km DESC 排序并返回全部命中型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 133,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "将“指令修正”作为制导关键词时，当前数据集中射程覆盖最远的相关装备是什么？请列出类别、速度和最大射程。",
+    "answer": "制导方式包含“指令修正”且射程最大的型号是“48N6DM (S-400)”，类别为“传统防空导弹”，速度约 6.50 马赫，最大射程约 250.0 km。",
+    "reasoning_steps": [
+      "Step 1: 在 Relational DB 中对 equipment_catalog 执行蓝方来袭目标与红方拦截器的联合筛选。",
+      "Step 2: 再用 JSON_EXTRACT(core_specs, '$.guidance') LIKE '%指令修正%' 过滤制导方式。",
+      "Step 3: 按 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“48N6DM (S-400)”的 category、speed_mach 与 max_range_km。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 134,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请计算“Storm Shadow”相对“红旗-17A近程防空导弹”的 speed_mach 差值和 max_range_km 差值，并指出哪一型更快、哪一型射程更远。",
+    "answer": "“Storm Shadow”速度约 0.80 马赫、射程约 560.0 km；“红旗-17A近程防空导弹”速度约 2.80 马赫、射程约 15.0 km。两者速度相差约 2.00 马赫，最大射程相差约 545.0 km；速度更快的是“红旗-17A近程防空导弹”，射程更远的是“Storm Shadow”。",
+    "reasoning_steps": [
+      "Step 1: 查询“Storm Shadow”和“红旗-17A近程防空导弹”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 135,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "若筛选条件是射程至少 1 km、速度至少 0.0 马赫，“LD-2000近防炮”是否合格？",
+    "answer": "满足。“LD-2000近防炮”的最大射程约 3.0 km，速度约 0.00 马赫；对照门槛 max_range_km >= 1、speed_mach >= 0.0，因此判定为“合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“LD-2000近防炮”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=3.0 与 1 km 比较，将 speed_mach=0.00 与 0.0 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 136,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请检索 faction='蓝方' 且 threat_class='anti_ship_missile' 的装备，在 RCS < 0.2 的约束下找出 speed_mach 最高的型号，并与“红旗-19反导拦截弹”比较制导方式。",
+    "answer": "满足条件的最快蓝方来袭型号是“Joint Strike Missile (JSM)”，速度约 0.90 马赫，RCS 约 0.06。其制导方式为“GPS/INS+地形匹配+红外成像末制导”；红方“红旗-19反导拦截弹”的制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，在 equipment_catalog 表中设置复合条件：faction='蓝方'、threat_class='anti_ship_missile'，并要求 JSON_EXTRACT(core_specs, '$.rcs') < 0.2。",
+      "Step 2: 使用 ORDER BY CAST(JSON_EXTRACT(core_specs, '$.speed_mach') AS DECIMAL) DESC LIMIT 1，筛出速度最快的蓝方来袭目标。",
+      "Step 3: 再对红方拦截弹“红旗-19反导拦截弹”执行一次定点查询，读取 JSON_EXTRACT(core_specs, '$.guidance') 作为对比基准。",
+      "Step 4: 对比结果显示，“Joint Strike Missile (JSM)”的制导方式为“GPS/INS+地形匹配+红外成像末制导”，而“红旗-19反导拦截弹”为“中段修正+红外动能杀伤”。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 137,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对蓝方无人机类来袭目标执行 RCS 最小值查询，返回命中的型号、RCS、最大射程和弹道/突防描述。",
+    "answer": "蓝方无人机类来袭目标中 RCS 最小的型号是“小型四轴攻击无人机”，其 RCS 约为 0.01，射程约 15.0 km，速度约 0.05 马赫，突防/弹道特征为“低空慢小目标”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且 threat_class='uav' 的来袭目标。",
+      "Step 2: 排除 RCS 缺失或非正值记录。",
+      "Step 3: 按 JSON_EXTRACT(core_specs, '$.rcs') ASC, max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“小型四轴攻击无人机”的 RCS、max_range_km、speed_mach 与 trajectory/penetration 特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 138,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "关系库中蓝方射程在 8 km 至 2000 km 之间的威胁装备有哪些？",
+    "answer": "蓝方最大射程位于 8~2000 km 的来袭目标共有 30 型：“120mm制导迫击炮弹”（8.0 km，mortar_round）；“APKWS II”（11.0 km，air_to_surface_missile）；“AGM-114R Hellfire II”（12.0 km，air_to_surface_missile）；“小型四轴攻击无人机”（15.0 km，uav）；“AGM-65G Maverick”（28.0 km，air_to_surface_missile）；“GBU-31 JDAM”（28.0 km，guided_bomb）；“GBU-54 Laser JDAM”（28.0 km，guided_bomb）；“Switchblade 600”（40.0 km，loitering_munition）；“Phoenix Ghost”（50.0 km，loitering_munition）；“Brimstone 2”（60.0 km，air_to_surface_missile）；“AASM Hammer”（70.0 km，guided_bomb）；“M31A1 GMLRS制导火箭弹”（84.0 km，rocket_artillery）；“GBU-39/B SDB I”（110.0 km，guided_bomb）；“GBU-53/B StormBreaker (SDB II)”（110.0 km，guided_bomb）；“RGM-84L Harpoon Block II”（124.0 km，anti_ship_missile）；“SPEAR 3”（140.0 km，cruise_missile）；“AGM-88E AARGM”（150.0 km，anti_radiation_missile）；“Naval Strike Missile (NSM)”（185.0 km，anti_ship_missile）；“MQ-9 Reaper察打一体无人机”（200.0 km，uav）；“AGM-84H/K SLAM-ER”（270.0 km，anti_ship_missile）；“Joint Strike Missile (JSM)”（280.0 km，anti_ship_missile）；“AGM-88G AARGM-ER”（300.0 km，anti_radiation_missile）；“AGM-158C LRASM”（370.0 km，anti_ship_missile）；“Precision Strike Missile (PrSM)”（500.0 km，ballistic_missile）；“Taurus KEPD 350”（500.0 km，cruise_missile）；“Storm Shadow”（560.0 km，cruise_missile）；“AGM-158B JASSM-ER”（925.0 km，cruise_missile）；“BGM-109E Tomahawk Block IV”（1600.0 km，cruise_missile）；“AGM-158D JASSM-XR”（1900.0 km，cruise_missile）；“MQ-28 Ghost Bat协同无人机”（2000.0 km，uav）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 8 AND 2000 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 139,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "以 RCS 小于 0.25 作为低可探测条件，请筛选蓝方反舰导弹并按速度降序判断第一名，同时比较其制导方式和红方“红旗-19反导拦截弹”。",
+    "answer": "满足条件的最快蓝方来袭型号是“Joint Strike Missile (JSM)”，速度约 0.90 马赫，RCS 约 0.06。其制导方式为“GPS/INS+地形匹配+红外成像末制导”；红方“红旗-19反导拦截弹”的制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，在 equipment_catalog 表中设置复合条件：faction='蓝方'、threat_class='anti_ship_missile'，并要求 JSON_EXTRACT(core_specs, '$.rcs') < 0.25。",
+      "Step 2: 使用 ORDER BY CAST(JSON_EXTRACT(core_specs, '$.speed_mach') AS DECIMAL) DESC LIMIT 1，筛出速度最快的蓝方来袭目标。",
+      "Step 3: 再对红方拦截弹“红旗-19反导拦截弹”执行一次定点查询，读取 JSON_EXTRACT(core_specs, '$.guidance') 作为对比基准。",
+      "Step 4: 对比结果显示，“Joint Strike Missile (JSM)”的制导方式为“GPS/INS+地形匹配+红外成像末制导”，而“红旗-19反导拦截弹”为“中段修正+红外动能杀伤”。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 140,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "蓝方来袭目标中 speed_band='hypersonic' 的装备共有多少型？请列出型号和 threat_class。",
+    "answer": "蓝方 speed_band='hypersonic' 的来袭目标共有 1 型：“Precision Strike Missile (PrSM)”（ballistic_missile）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于可拦截来袭目标的记录。",
+      "Step 2: 用 core_specs.speed_band = 'hypersonic' 过滤。",
+      "Step 3: COUNT 统计数量，并返回型号与 threat_class 清单。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 141,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "关系库中“激光反无人机系统”的 preferred_targets 字段包含哪些 threat_class？",
+    "answer": "“激光反无人机系统”的 interceptor_class 为“counter_uas_hard_kill”，preferred_targets 包含：uav、guided_bomb、loitering_munition。其最大射程约 4.0 km，速度约 0.00 马赫。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询红方拦截资源“激光反无人机系统”。",
+      "Step 2: 读取 core_specs.interceptor_class、preferred_targets、speed_mach 以及 max_range_km。",
+      "Step 3: 返回拦截层级、偏好目标类型与关键参数。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 142,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "蓝方来袭目标中最大射程位于 100~120 km 区间的型号有哪些？请按射程升序列出。",
+    "answer": "蓝方最大射程位于 100~120 km 的来袭目标共有 2 型：“GBU-39/B SDB I”（110.0 km，guided_bomb）；“GBU-53/B StormBreaker (SDB II)”（110.0 km，guided_bomb）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 100 AND 120 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 143,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请在当前防空反导数据集中检索制导方式包含“红外”的蓝方来袭目标或红方拦截器，找出其中射程最大的一个，并给出其类别、速度和射程。",
+    "answer": "制导方式包含“红外”且射程最大的型号是“红旗-19反导拦截弹”，类别为“反导拦截弹”，速度约 10.00 马赫，最大射程约 3000.0 km。",
+    "reasoning_steps": [
+      "Step 1: 在 Relational DB 中对 equipment_catalog 执行蓝方来袭目标与红方拦截器的联合筛选。",
+      "Step 2: 再用 JSON_EXTRACT(core_specs, '$.guidance') LIKE '%红外%' 过滤制导方式。",
+      "Step 3: 按 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“红旗-19反导拦截弹”的 category、speed_mach 与 max_range_km。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 144,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请列出蓝方 threat_class='guided_bomb' 且 RCS <= 0.04 的来袭目标，并按 RCS 从小到大排序。",
+    "answer": "满足条件的蓝方 guided_bomb 来袭目标共有 3 型：“GBU-39/B SDB I”（RCS 0.03，射程 110.0 km，速度 0.00 马赫）；“GBU-53/B StormBreaker (SDB II)”（RCS 0.03，射程 110.0 km，速度 0.00 马赫）；“AASM Hammer”（RCS 0.04，射程 70.0 km，速度 0.00 马赫）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且 threat_class='guided_bomb' 的装备。",
+      "Step 2: 增加 RCS <= 0.04 条件。",
+      "Step 3: 按 RCS ASC、max_range_km DESC 排序并返回全部命中型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 145,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请从关系库读取“MQ-28 Ghost Bat协同无人机”“MQ-9 Reaper察打一体无人机”两型装备的 max_range_km、speed_mach、RCS 和 guidance，并做对比。",
+    "answer": "“MQ-28 Ghost Bat协同无人机”：射程约 2000.0 km，速度约 0.80 马赫，RCS 约 0.08，制导方式为“自主协同+数据链控制”。“MQ-9 Reaper察打一体无人机”：射程约 200.0 km，速度约 0.20 马赫，RCS 约 0.20，制导方式为“卫星链路/光电侦察”。速度更快的是“MQ-28 Ghost Bat协同无人机”，射程更远的是“MQ-28 Ghost Bat协同无人机”，RCS 更低的是“MQ-28 Ghost Bat协同无人机”。",
+    "reasoning_steps": [
+      "Step 1: 分别按 name 查询“MQ-28 Ghost Bat协同无人机”与“MQ-9 Reaper察打一体无人机”。",
+      "Step 2: 读取 max_range_km、speed_mach、rcs、guidance 字段。",
+      "Step 3: 分别比较速度、射程和 RCS，输出三项对比结论。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 146,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "蓝方来袭导弹里，若要求 max_range_km >= 80 且 speed_mach >= 2.0，RCS 最低的是哪一型？请补充其突防或弹道描述。",
+    "answer": "满足条件且 RCS 最小的蓝方来袭型号是“AGM-88G AARGM-ER”，其 RCS 约为 0.10，射程约 300.0 km，速度约 2.20 马赫，突防/弹道特征为“压制防空体系”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于可拦截来袭导弹的记录。",
+      "Step 2: 增加数值过滤条件：max_range_km >= 80 且 JSON_EXTRACT(core_specs, '$.speed_mach') >= 2.0。",
+      "Step 3: 按 JSON_EXTRACT(core_specs, '$.rcs') ASC, max_range_km DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“AGM-88G AARGM-ER”的 rcs=0.10，并补充其 trajectory/penetration 特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 147,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "若筛选条件是射程至少 180 km、速度至少 4.7 马赫，“海红旗-9B防空导弹”是否合格？",
+    "answer": "不满足。“海红旗-9B防空导弹”的最大射程约 200.0 km，速度约 4.20 马赫；对照门槛 max_range_km >= 180、speed_mach >= 4.7，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“海红旗-9B防空导弹”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=200.0 与 180 km 比较，将 speed_mach=4.20 与 4.7 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 148,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“MQ-9 Reaper察打一体无人机”和“GBU-39/B SDB I”的速度相差多少马赫？最大射程相差多少 km？",
+    "answer": "“MQ-9 Reaper察打一体无人机”速度约 0.20 马赫、射程约 200.0 km；“GBU-39/B SDB I”速度约 0.00 马赫、射程约 110.0 km。两者速度相差约 0.20 马赫，最大射程相差约 90.0 km；速度更快的是“MQ-9 Reaper察打一体无人机”，射程更远的是“MQ-9 Reaper察打一体无人机”。",
+    "reasoning_steps": [
+      "Step 1: 查询“MQ-9 Reaper察打一体无人机”和“GBU-39/B SDB I”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 149,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询 faction='蓝方' 的巡航类来袭装备，返回速度最快者，并说明它的 trajectory 或 penetration 特征。",
+    "answer": "蓝方巡航类来袭目标中速度最快的型号是“Taurus KEPD 350”，速度约 0.95 马赫，射程约 500.0 km，弹道/突防特征为“超低空地形跟随”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于巡航类来袭目标的记录。",
+      "Step 2: 根据题意按 speed_mach DESC 排序，并 LIMIT 1。",
+      "Step 3: 读取 core_specs 中的 speed_mach、trajectory、penetration 等字段。",
+      "Step 4: 输出“Taurus KEPD 350”的关键参数与特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 150,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请比较“Brimstone 2”和“AGM-65G Maverick”的射程、速度、RCS 与制导方式，并指出速度更快、射程更远、RCS 更低者。",
+    "answer": "“Brimstone 2”：射程约 60.0 km，速度约 1.30 马赫，RCS 约 0.12，制导方式为“毫米波雷达+半主动激光双模”。“AGM-65G Maverick”：射程约 28.0 km，速度约 0.90 马赫，RCS 约 0.20，制导方式为“电视/红外成像末制导”。速度更快的是“Brimstone 2”，射程更远的是“Brimstone 2”，RCS 更低的是“Brimstone 2”。",
+    "reasoning_steps": [
+      "Step 1: 分别按 name 查询“Brimstone 2”与“AGM-65G Maverick”。",
+      "Step 2: 读取 max_range_km、speed_mach、rcs、guidance 字段。",
+      "Step 3: 分别比较速度、射程和 RCS，输出三项对比结论。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 151,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "按 threat_class 分组查询：'anti_radiation_missile'、'anti_ship_missile'、'loitering_munition' 各自低可探测性最强的蓝方装备是哪一型？",
+    "answer": "分组 RCS 最小结果为：anti_radiation_missile: “AGM-88G AARGM-ER”（RCS 0.10，射程 300.0 km）；anti_ship_missile: “AGM-158C LRASM”（RCS 0.06，射程 370.0 km）；loitering_munition: “Phoenix Ghost”（RCS 0.01，射程 50.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('anti_radiation_missile'、'anti_ship_missile'、'loitering_munition')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 152,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请围绕“半主动”制导特征做一次关系库检索：候选包括蓝方来袭武器和红方防空反导装备，返回射程最大的型号。",
+    "answer": "制导方式包含“半主动”且射程最大的型号是“48N6DM (S-400)”，类别为“传统防空导弹”，速度约 6.50 马赫，最大射程约 250.0 km。",
+    "reasoning_steps": [
+      "Step 1: 在 Relational DB 中对 equipment_catalog 执行蓝方来袭目标与红方拦截器的联合筛选。",
+      "Step 2: 再用 JSON_EXTRACT(core_specs, '$.guidance') LIKE '%半主动%' 过滤制导方式。",
+      "Step 3: 按 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“48N6DM (S-400)”的 category、speed_mach 与 max_range_km。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 153,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“APKWS II”是否同时满足最大射程不低于 31 km 且速度不低于 1.5 马赫？请给出字段依据。",
+    "answer": "不满足。“APKWS II”的最大射程约 11.0 km，速度约 1.00 马赫；对照门槛 max_range_km >= 31、speed_mach >= 1.5，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“APKWS II”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=11.0 与 31 km 比较，将 speed_mach=1.00 与 1.5 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 154,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "以 RCS 小于 0.15 作为低可探测条件，请筛选蓝方反舰导弹并按速度降序判断第一名，同时比较其制导方式和红方“红旗-19反导拦截弹”。",
+    "answer": "满足条件的最快蓝方来袭型号是“Joint Strike Missile (JSM)”，速度约 0.90 马赫，RCS 约 0.06。其制导方式为“GPS/INS+地形匹配+红外成像末制导”；红方“红旗-19反导拦截弹”的制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，在 equipment_catalog 表中设置复合条件：faction='蓝方'、threat_class='anti_ship_missile'，并要求 JSON_EXTRACT(core_specs, '$.rcs') < 0.15。",
+      "Step 2: 使用 ORDER BY CAST(JSON_EXTRACT(core_specs, '$.speed_mach') AS DECIMAL) DESC LIMIT 1，筛出速度最快的蓝方来袭目标。",
+      "Step 3: 再对红方拦截弹“红旗-19反导拦截弹”执行一次定点查询，读取 JSON_EXTRACT(core_specs, '$.guidance') 作为对比基准。",
+      "Step 4: 对比结果显示，“Joint Strike Missile (JSM)”的制导方式为“GPS/INS+地形匹配+红外成像末制导”，而“红旗-19反导拦截弹”为“中段修正+红外动能杀伤”。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 155,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请判断装备“Switchblade 600”能否通过 max_range_km >= 60、speed_mach >= 0.0 这两个静态门槛。",
+    "answer": "不满足。“Switchblade 600”的最大射程约 40.0 km，速度约 0.15 马赫；对照门槛 max_range_km >= 60、speed_mach >= 0.0，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“Switchblade 600”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=40.0 与 60 km 比较，将 speed_mach=0.15 与 0.0 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 156,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请判断装备“AGM-158C LRASM”能否通过 max_range_km >= 320、speed_mach >= 0.3 这两个静态门槛。",
+    "answer": "满足。“AGM-158C LRASM”的最大射程约 370.0 km，速度约 0.85 马赫；对照门槛 max_range_km >= 320、speed_mach >= 0.3，因此判定为“合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“AGM-158C LRASM”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=370.0 与 320 km 比较，将 speed_mach=0.85 与 0.3 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 157,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "按 threat_class 分组查询：'guided_bomb'、'air_to_surface_missile'、'uav' 各自低可探测性最强的蓝方装备是哪一型？",
+    "answer": "分组 RCS 最小结果为：guided_bomb: “GBU-39/B SDB I”（RCS 0.03，射程 110.0 km）；air_to_surface_missile: “APKWS II”（RCS 0.06，射程 11.0 km）；uav: “小型四轴攻击无人机”（RCS 0.01，射程 15.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('guided_bomb'、'air_to_surface_missile'、'uav')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 158,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询“海红旗-9B防空导弹”可优先拦截的目标类型列表，并说明其拦截层级。",
+    "answer": "“海红旗-9B防空导弹”的 interceptor_class 为“area_air_defense”，preferred_targets 包含：manned_aircraft、cruise_missile、air_to_surface_missile。其最大射程约 200.0 km，速度约 4.20 马赫。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询红方拦截资源“海红旗-9B防空导弹”。",
+      "Step 2: 读取 core_specs.interceptor_class、preferred_targets、speed_mach 以及 max_range_km。",
+      "Step 3: 返回拦截层级、偏好目标类型与关键参数。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 159,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "以 speed_mach >= 4.0 为门槛，请在红方防空/反导装备里按 max_range_km 降序选出第一名，并说明关键参数。",
+    "answer": "符合条件且射程最大的红方拦截器型号是“红旗-19反导拦截弹”，最大射程约 3000.0 km，速度约 10.00 马赫，制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，筛选 faction='红方' 且 category/name 属于防空、反导、拦截弹的装备。",
+      "Step 2: 使用 JSON_EXTRACT(core_specs, '$.speed_mach') >= 4.0 继续过滤候选。",
+      "Step 3: 以 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1，得到射程最大的目标装备。",
+      "Step 4: 返回“红旗-19反导拦截弹”的 max_range_km=3000.0、speed_mach=10.00、guidance='中段修正+红外动能杀伤'。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 160,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请分别找出蓝方 'ballistic_missile'、'air_to_surface_missile'、'cruise_missile' 这几类来袭目标中 RCS 最小的型号。",
+    "answer": "分组 RCS 最小结果为：ballistic_missile: “Precision Strike Missile (PrSM)”（RCS 0.20，射程 500.0 km）；air_to_surface_missile: “APKWS II”（RCS 0.06，射程 11.0 km）；cruise_missile: “SPEAR 3”（RCS 0.03，射程 140.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('ballistic_missile'、'air_to_surface_missile'、'cruise_missile')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 161,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请围绕“指令修正”制导特征做一次关系库检索：候选包括蓝方来袭武器和红方防空反导装备，返回射程最大的型号。",
+    "answer": "制导方式包含“指令修正”且射程最大的型号是“48N6DM (S-400)”，类别为“传统防空导弹”，速度约 6.50 马赫，最大射程约 250.0 km。",
+    "reasoning_steps": [
+      "Step 1: 在 Relational DB 中对 equipment_catalog 执行蓝方来袭目标与红方拦截器的联合筛选。",
+      "Step 2: 再用 JSON_EXTRACT(core_specs, '$.guidance') LIKE '%指令修正%' 过滤制导方式。",
+      "Step 3: 按 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“48N6DM (S-400)”的 category、speed_mach 与 max_range_km。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 162,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请计算“GBU-54 Laser JDAM”相对“1130近防炮”的 speed_mach 差值和 max_range_km 差值，并指出哪一型更快、哪一型射程更远。",
+    "answer": "“GBU-54 Laser JDAM”速度约 0.00 马赫、射程约 28.0 km；“1130近防炮”速度约 0.00 马赫、射程约 3.5 km。两者速度相差约 0.00 马赫，最大射程相差约 24.5 km；速度更快的是“两者相同”，射程更远的是“GBU-54 Laser JDAM”。",
+    "reasoning_steps": [
+      "Step 1: 查询“GBU-54 Laser JDAM”和“1130近防炮”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 163,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请从关系库读取“MQ-28 Ghost Bat协同无人机”“小型四轴攻击无人机”两型装备的 max_range_km、speed_mach、RCS 和 guidance，并做对比。",
+    "answer": "“MQ-28 Ghost Bat协同无人机”：射程约 2000.0 km，速度约 0.80 马赫，RCS 约 0.08，制导方式为“自主协同+数据链控制”。“小型四轴攻击无人机”：射程约 15.0 km，速度约 0.05 马赫，RCS 约 0.01，制导方式为“GNSS/图传遥控”。速度更快的是“MQ-28 Ghost Bat协同无人机”，射程更远的是“MQ-28 Ghost Bat协同无人机”，RCS 更低的是“小型四轴攻击无人机”。",
+    "reasoning_steps": [
+      "Step 1: 分别按 name 查询“MQ-28 Ghost Bat协同无人机”与“小型四轴攻击无人机”。",
+      "Step 2: 读取 max_range_km、speed_mach、rcs、guidance 字段。",
+      "Step 3: 分别比较速度、射程和 RCS，输出三项对比结论。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 164,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "蓝方来袭目标中最大射程位于 150~1000 km 区间的型号有哪些？请按射程升序列出。",
+    "answer": "蓝方最大射程位于 150~1000 km 的来袭目标共有 11 型：“AGM-88E AARGM”（150.0 km，anti_radiation_missile）；“Naval Strike Missile (NSM)”（185.0 km，anti_ship_missile）；“MQ-9 Reaper察打一体无人机”（200.0 km，uav）；“AGM-84H/K SLAM-ER”（270.0 km，anti_ship_missile）；“Joint Strike Missile (JSM)”（280.0 km，anti_ship_missile）；“AGM-88G AARGM-ER”（300.0 km，anti_radiation_missile）；“AGM-158C LRASM”（370.0 km，anti_ship_missile）；“Precision Strike Missile (PrSM)”（500.0 km，ballistic_missile）；“Taurus KEPD 350”（500.0 km，cruise_missile）；“Storm Shadow”（560.0 km，cruise_missile）；“AGM-158B JASSM-ER”（925.0 km，cruise_missile）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 150 AND 1000 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 165,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请从蓝方反舰来袭目标中找出满足 RCS < 0.25 的高速突防型号；要求返回速度最高者，并补充它与“红旗-19反导拦截弹”在 guidance 字段上的差异。",
+    "answer": "满足条件的最快蓝方来袭型号是“Joint Strike Missile (JSM)”，速度约 0.90 马赫，RCS 约 0.06。其制导方式为“GPS/INS+地形匹配+红外成像末制导”；红方“红旗-19反导拦截弹”的制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，在 equipment_catalog 表中设置复合条件：faction='蓝方'、threat_class='anti_ship_missile'，并要求 JSON_EXTRACT(core_specs, '$.rcs') < 0.25。",
+      "Step 2: 使用 ORDER BY CAST(JSON_EXTRACT(core_specs, '$.speed_mach') AS DECIMAL) DESC LIMIT 1，筛出速度最快的蓝方来袭目标。",
+      "Step 3: 再对红方拦截弹“红旗-19反导拦截弹”执行一次定点查询，读取 JSON_EXTRACT(core_specs, '$.guidance') 作为对比基准。",
+      "Step 4: 对比结果显示，“Joint Strike Missile (JSM)”的制导方式为“GPS/INS+地形匹配+红外成像末制导”，而“红旗-19反导拦截弹”为“中段修正+红外动能杀伤”。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 166,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "若只在 threat_class='uav' 的蓝方来袭目标内评估隐蔽性，RCS 最小的是哪一型？",
+    "answer": "蓝方无人机类来袭目标中 RCS 最小的型号是“小型四轴攻击无人机”，其 RCS 约为 0.01，射程约 15.0 km，速度约 0.05 马赫，突防/弹道特征为“低空慢小目标”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且 threat_class='uav' 的来袭目标。",
+      "Step 2: 排除 RCS 缺失或非正值记录。",
+      "Step 3: 按 JSON_EXTRACT(core_specs, '$.rcs') ASC, max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“小型四轴攻击无人机”的 RCS、max_range_km、speed_mach 与 trajectory/penetration 特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 167,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "如果按突防速度评估蓝方巡航类目标，最突出的型号是哪一个？请说明速度、射程和飞行特征。",
+    "answer": "蓝方巡航类来袭目标中速度最快的型号是“Taurus KEPD 350”，速度约 0.95 马赫，射程约 500.0 km，弹道/突防特征为“超低空地形跟随”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于巡航类来袭目标的记录。",
+      "Step 2: 根据题意按 speed_mach DESC 排序，并 LIMIT 1。",
+      "Step 3: 读取 core_specs 中的 speed_mach、trajectory、penetration 等字段。",
+      "Step 4: 输出“Taurus KEPD 350”的关键参数与特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 168,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请分别找出蓝方 'uav'、'loitering_munition'、'anti_radiation_missile' 这几类来袭目标中 RCS 最小的型号。",
+    "answer": "分组 RCS 最小结果为：uav: “小型四轴攻击无人机”（RCS 0.01，射程 15.0 km）；loitering_munition: “Phoenix Ghost”（RCS 0.01，射程 50.0 km）；anti_radiation_missile: “AGM-88G AARGM-ER”（RCS 0.10，射程 300.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('uav'、'loitering_munition'、'anti_radiation_missile')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 169,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“SPEAR 3”的 threat_class、launch_domain、flight_profile 和 speed_band 分别是什么？",
+    "answer": "“SPEAR 3”的类别为“防区外空地巡航弹”，threat_class 为“cruise_missile”，launch_domain 为“air”，flight_profile 为“terrain_following”，speed_band 为“transonic”。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询“SPEAR 3”。",
+      "Step 2: 读取 category 以及 core_specs 中的 threat_class、launch_domain、flight_profile、speed_band。",
+      "Step 3: 原样返回分类标签。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 170,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "关系库中“120mm制导迫击炮弹”这型装备的核心参数是什么？请返回类别、射程、速度、RCS 与 guidance。",
+    "answer": "“120mm制导迫击炮弹”所属方为“蓝方”，类别为“迫击炮弹”，threat_class 为“mortar_round”。其最大射程约 8.0 km，速度约 0.30 马赫，RCS 约 0.05，制导方式为“半主动激光/GPS修正”，飞行/弹道特征为“高抛弹道”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“120mm制导迫击炮弹”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 171,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请分别找出蓝方 'uav'、'rocket_artillery'、'cruise_missile' 这几类来袭目标中 RCS 最小的型号。",
+    "answer": "分组 RCS 最小结果为：uav: “小型四轴攻击无人机”（RCS 0.01，射程 15.0 km）；rocket_artillery: “M31A1 GMLRS制导火箭弹”（RCS 0.15，射程 84.0 km）；cruise_missile: “SPEAR 3”（RCS 0.03，射程 140.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('uav'、'rocket_artillery'、'cruise_missile')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 172,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "关系库中“AGM-65G Maverick”这型装备的核心参数是什么？请返回类别、射程、速度、RCS 与 guidance。",
+    "answer": "“AGM-65G Maverick”所属方为“蓝方”，类别为“空对地导弹”，threat_class 为“air_to_surface_missile”。其最大射程约 28.0 km，速度约 0.90 马赫，RCS 约 0.20，制导方式为“电视/红外成像末制导”，飞行/弹道特征为“低空直攻”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“AGM-65G Maverick”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 173,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "将“毫米波”作为制导关键词时，当前数据集中射程覆盖最远的相关装备是什么？请列出类别、速度和最大射程。",
+    "answer": "制导方式包含“毫米波”且射程最大的型号是“AGM-88G AARGM-ER”，类别为“反辐射导弹”，速度约 2.20 马赫，最大射程约 300.0 km。",
+    "reasoning_steps": [
+      "Step 1: 在 Relational DB 中对 equipment_catalog 执行蓝方来袭目标与红方拦截器的联合筛选。",
+      "Step 2: 再用 JSON_EXTRACT(core_specs, '$.guidance') LIKE '%毫米波%' 过滤制导方式。",
+      "Step 3: 按 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“AGM-88G AARGM-ER”的 category、speed_mach 与 max_range_km。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 174,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "对“AGM-65G Maverick”与“APKWS II”做静态参数对比：谁更快、谁射程更远、谁更隐蔽？",
+    "answer": "“AGM-65G Maverick”：射程约 28.0 km，速度约 0.90 马赫，RCS 约 0.20，制导方式为“电视/红外成像末制导”。“APKWS II”：射程约 11.0 km，速度约 1.00 马赫，RCS 约 0.06，制导方式为“半主动激光制导”。速度更快的是“APKWS II”，射程更远的是“AGM-65G Maverick”，RCS 更低的是“APKWS II”。",
+    "reasoning_steps": [
+      "Step 1: 分别按 name 查询“AGM-65G Maverick”与“APKWS II”。",
+      "Step 2: 读取 max_range_km、speed_mach、rcs、guidance 字段。",
+      "Step 3: 分别比较速度、射程和 RCS，输出三项对比结论。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 175,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "关系库中蓝方射程在 10 km 至 1000 km 之间的威胁装备有哪些？",
+    "answer": "蓝方最大射程位于 10~1000 km 的来袭目标共有 26 型：“APKWS II”（11.0 km，air_to_surface_missile）；“AGM-114R Hellfire II”（12.0 km，air_to_surface_missile）；“小型四轴攻击无人机”（15.0 km，uav）；“AGM-65G Maverick”（28.0 km，air_to_surface_missile）；“GBU-31 JDAM”（28.0 km，guided_bomb）；“GBU-54 Laser JDAM”（28.0 km，guided_bomb）；“Switchblade 600”（40.0 km，loitering_munition）；“Phoenix Ghost”（50.0 km，loitering_munition）；“Brimstone 2”（60.0 km，air_to_surface_missile）；“AASM Hammer”（70.0 km，guided_bomb）；“M31A1 GMLRS制导火箭弹”（84.0 km，rocket_artillery）；“GBU-39/B SDB I”（110.0 km，guided_bomb）；“GBU-53/B StormBreaker (SDB II)”（110.0 km，guided_bomb）；“RGM-84L Harpoon Block II”（124.0 km，anti_ship_missile）；“SPEAR 3”（140.0 km，cruise_missile）；“AGM-88E AARGM”（150.0 km，anti_radiation_missile）；“Naval Strike Missile (NSM)”（185.0 km，anti_ship_missile）；“MQ-9 Reaper察打一体无人机”（200.0 km，uav）；“AGM-84H/K SLAM-ER”（270.0 km，anti_ship_missile）；“Joint Strike Missile (JSM)”（280.0 km，anti_ship_missile）；“AGM-88G AARGM-ER”（300.0 km，anti_radiation_missile）；“AGM-158C LRASM”（370.0 km，anti_ship_missile）；“Precision Strike Missile (PrSM)”（500.0 km，ballistic_missile）；“Taurus KEPD 350”（500.0 km，cruise_missile）；“Storm Shadow”（560.0 km，cruise_missile）；“AGM-158B JASSM-ER”（925.0 km，cruise_missile）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 10 AND 1000 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 176,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请统计蓝方威胁装备里速度段为“hypersonic”的型号数量，并列出名称。",
+    "answer": "蓝方 speed_band='hypersonic' 的来袭目标共有 1 型：“Precision Strike Missile (PrSM)”（ballistic_missile）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于可拦截来袭目标的记录。",
+      "Step 2: 用 core_specs.speed_band = 'hypersonic' 过滤。",
+      "Step 3: COUNT 统计数量，并返回型号与 threat_class 清单。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 177,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请限定在蓝方反舰导弹类来袭目标中比较低可探测性，找出 RCS 最小的具体型号，并给出射程、速度和飞行特征。",
+    "answer": "蓝方反舰导弹类来袭目标中 RCS 最小的型号是“AGM-158C LRASM”，其 RCS 约为 0.06，射程约 370.0 km，速度约 0.85 马赫，突防/弹道特征为“隐身突防”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且 threat_class='anti_ship_missile' 的来袭目标。",
+      "Step 2: 排除 RCS 缺失或非正值记录。",
+      "Step 3: 按 JSON_EXTRACT(core_specs, '$.rcs') ASC, max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“AGM-158C LRASM”的 RCS、max_range_km、speed_mach 与 trajectory/penetration 特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 178,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "若筛选条件是射程至少 250 km、速度至少 1.2 马赫，“MQ-9 Reaper察打一体无人机”是否合格？",
+    "answer": "不满足。“MQ-9 Reaper察打一体无人机”的最大射程约 200.0 km，速度约 0.20 马赫；对照门槛 max_range_km >= 250、speed_mach >= 1.2，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“MQ-9 Reaper察打一体无人机”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=200.0 与 250 km 比较，将 speed_mach=0.20 与 1.2 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 179,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请分别找出蓝方 'anti_ship_missile'、'cruise_missile'、'guided_bomb' 这几类来袭目标中 RCS 最小的型号。",
+    "answer": "分组 RCS 最小结果为：anti_ship_missile: “AGM-158C LRASM”（RCS 0.06，射程 370.0 km）；cruise_missile: “SPEAR 3”（RCS 0.03，射程 140.0 km）；guided_bomb: “GBU-39/B SDB I”（RCS 0.03，射程 110.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('anti_ship_missile'、'cruise_missile'、'guided_bomb')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 180,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“反无人机电子干扰系统”是否同时满足最大射程不低于 30 km 且速度不低于 0.5 马赫？请给出字段依据。",
+    "answer": "不满足。“反无人机电子干扰系统”的最大射程约 10.0 km，速度约 0.00 马赫；对照门槛 max_range_km >= 30、speed_mach >= 0.5，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“反无人机电子干扰系统”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=10.0 与 30 km 比较，将 speed_mach=0.00 与 0.5 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 181,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询“48N6DM (S-400)”可优先拦截的目标类型列表，并说明其拦截层级。",
+    "answer": "“48N6DM (S-400)”的 interceptor_class 为“area_air_defense”，preferred_targets 包含：manned_aircraft、cruise_missile、ballistic_missile。其最大射程约 250.0 km，速度约 6.50 马赫。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询红方拦截资源“48N6DM (S-400)”。",
+      "Step 2: 读取 core_specs.interceptor_class、preferred_targets、speed_mach 以及 max_range_km。",
+      "Step 3: 返回拦截层级、偏好目标类型与关键参数。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 182,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请围绕“红外”制导特征做一次关系库检索：候选包括蓝方来袭武器和红方防空反导装备，返回射程最大的型号。",
+    "answer": "制导方式包含“红外”且射程最大的型号是“红旗-19反导拦截弹”，类别为“反导拦截弹”，速度约 10.00 马赫，最大射程约 3000.0 km。",
+    "reasoning_steps": [
+      "Step 1: 在 Relational DB 中对 equipment_catalog 执行蓝方来袭目标与红方拦截器的联合筛选。",
+      "Step 2: 再用 JSON_EXTRACT(core_specs, '$.guidance') LIKE '%红外%' 过滤制导方式。",
+      "Step 3: 按 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“红旗-19反导拦截弹”的 category、speed_mach 与 max_range_km。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 183,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "红方拦截资源“红旗-17A近程防空导弹”的 interceptor_class 和 preferred_targets 是什么？同时给出射程与速度。",
+    "answer": "“红旗-17A近程防空导弹”的 interceptor_class 为“point_defense_missile”，preferred_targets 包含：manned_aircraft、cruise_missile、uav、guided_bomb。其最大射程约 15.0 km，速度约 2.80 马赫。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询红方拦截资源“红旗-17A近程防空导弹”。",
+      "Step 2: 读取 core_specs.interceptor_class、preferred_targets、speed_mach 以及 max_range_km。",
+      "Step 3: 返回拦截层级、偏好目标类型与关键参数。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 184,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "若筛选条件是射程至少 280 km、速度至少 3.2 马赫，“AGM-88G AARGM-ER”是否合格？",
+    "answer": "不满足。“AGM-88G AARGM-ER”的最大射程约 300.0 km，速度约 2.20 马赫；对照门槛 max_range_km >= 280、speed_mach >= 3.2，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“AGM-88G AARGM-ER”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=300.0 与 280 km 比较，将 speed_mach=2.20 与 3.2 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 185,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "将“主动雷达”作为制导关键词时，当前数据集中射程覆盖最远的相关装备是什么？请列出类别、速度和最大射程。",
+    "answer": "制导方式包含“主动雷达”且射程最大的型号是“48N6DM (S-400)”，类别为“传统防空导弹”，速度约 6.50 马赫，最大射程约 250.0 km。",
+    "reasoning_steps": [
+      "Step 1: 在 Relational DB 中对 equipment_catalog 执行蓝方来袭目标与红方拦截器的联合筛选。",
+      "Step 2: 再用 JSON_EXTRACT(core_specs, '$.guidance') LIKE '%主动雷达%' 过滤制导方式。",
+      "Step 3: 按 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“48N6DM (S-400)”的 category、speed_mach 与 max_range_km。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 186,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "若筛选条件是射程至少 300 km、速度至少 2.2 马赫，“AGM-88G AARGM-ER”是否合格？",
+    "answer": "满足。“AGM-88G AARGM-ER”的最大射程约 300.0 km，速度约 2.20 马赫；对照门槛 max_range_km >= 300、speed_mach >= 2.2，因此判定为“合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“AGM-88G AARGM-ER”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=300.0 与 300 km 比较，将 speed_mach=2.20 与 2.2 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 187,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请限定在蓝方巡航导弹类来袭目标中比较低可探测性，找出 RCS 最小的具体型号，并给出射程、速度和飞行特征。",
+    "answer": "蓝方巡航导弹类来袭目标中 RCS 最小的型号是“SPEAR 3”，其 RCS 约为 0.03，射程约 140.0 km，速度约 0.80 马赫，突防/弹道特征为“隐身低空突防”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且 threat_class='cruise_missile' 的来袭目标。",
+      "Step 2: 排除 RCS 缺失或非正值记录。",
+      "Step 3: 按 JSON_EXTRACT(core_specs, '$.rcs') ASC, max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“SPEAR 3”的 RCS、max_range_km、speed_mach 与 trajectory/penetration 特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 188,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请限定在蓝方制导炸弹类来袭目标中比较低可探测性，找出 RCS 最小的具体型号，并给出射程、速度和飞行特征。",
+    "answer": "蓝方制导炸弹类来袭目标中 RCS 最小的型号是“GBU-39/B SDB I”，其 RCS 约为 0.03，射程约 110.0 km，速度约 0.00 马赫，突防/弹道特征为“小弹径低可探测滑翔”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且 threat_class='guided_bomb' 的来袭目标。",
+      "Step 2: 排除 RCS 缺失或非正值记录。",
+      "Step 3: 按 JSON_EXTRACT(core_specs, '$.rcs') ASC, max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“GBU-39/B SDB I”的 RCS、max_range_km、speed_mach 与 trajectory/penetration 特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 189,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询“海红旗-9B防空导弹”在关系库 core_specs 中的分类标签：威胁类型、发射域、飞行剖面和速度段。",
+    "answer": "“海红旗-9B防空导弹”的类别为“地对空/舰对空导弹”，threat_class 为“未标注”，launch_domain 为“未标注”，flight_profile 为“未标注”，speed_band 为“未标注”。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询“海红旗-9B防空导弹”。",
+      "Step 2: 读取 category 以及 core_specs 中的 threat_class、launch_domain、flight_profile、speed_band。",
+      "Step 3: 原样返回分类标签。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 190,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请筛选蓝方 max_range_km BETWEEN 100 AND 200 的来袭装备，返回型号、射程和 threat_class。",
+    "answer": "蓝方最大射程位于 100~200 km 的来袭目标共有 7 型：“GBU-39/B SDB I”（110.0 km，guided_bomb）；“GBU-53/B StormBreaker (SDB II)”（110.0 km，guided_bomb）；“RGM-84L Harpoon Block II”（124.0 km，anti_ship_missile）；“SPEAR 3”（140.0 km，cruise_missile）；“AGM-88E AARGM”（150.0 km，anti_radiation_missile）；“Naval Strike Missile (NSM)”（185.0 km，anti_ship_missile）；“MQ-9 Reaper察打一体无人机”（200.0 km，uav）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 100 AND 200 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 191,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "蓝方弹道类威胁里，按“射程最远”这个判据排序，排名第一的具体型号是什么？请补充速度、射程和飞行特征。",
+    "answer": "蓝方弹道类来袭目标中射程最远的型号是“Precision Strike Missile (PrSM)”，速度约 5.00 马赫，射程约 500.0 km，弹道/突防特征为“准弹道机动飞行”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于弹道类来袭目标的记录。",
+      "Step 2: 根据题意按 max_range_km DESC 排序，并 LIMIT 1。",
+      "Step 3: 读取 core_specs 中的 speed_mach、trajectory、penetration 等字段。",
+      "Step 4: 输出“Precision Strike Missile (PrSM)”的关键参数与特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 192,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对装备“Switchblade 600”做一次单条属性检索，列出 faction、category、threat_class、max_range_km、speed_mach 和 RCS。",
+    "answer": "“Switchblade 600”所属方为“蓝方”，类别为“巡飞弹”，threat_class 为“loitering_munition”。其最大射程约 40.0 km，速度约 0.15 马赫，RCS 约 0.01，制导方式为“图传/光电识别+人工回路”，飞行/弹道特征为“低空盘旋后俯冲攻击”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“Switchblade 600”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 193,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "若筛选条件是射程至少 61 km、速度至少 2.0 马赫，“APKWS II”是否合格？",
+    "answer": "不满足。“APKWS II”的最大射程约 11.0 km，速度约 1.00 马赫；对照门槛 max_range_km >= 61、speed_mach >= 2.0，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“APKWS II”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=11.0 与 61 km 比较，将 speed_mach=1.00 与 2.0 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 194,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对蓝方巡航类来袭目标做极值检索：目标是找出速度最快的一型，并列出其核心性能字段。",
+    "answer": "蓝方巡航类来袭目标中速度最快的型号是“Taurus KEPD 350”，速度约 0.95 马赫，射程约 500.0 km，弹道/突防特征为“超低空地形跟随”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于巡航类来袭目标的记录。",
+      "Step 2: 根据题意按 speed_mach DESC 排序，并 LIMIT 1。",
+      "Step 3: 读取 core_specs 中的 speed_mach、trajectory、penetration 等字段。",
+      "Step 4: 输出“Taurus KEPD 350”的关键参数与特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 195,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "蓝方来袭目标中最大射程位于 150~200 km 区间的型号有哪些？请按射程升序列出。",
+    "answer": "蓝方最大射程位于 150~200 km 的来袭目标共有 3 型：“AGM-88E AARGM”（150.0 km，anti_radiation_missile）；“Naval Strike Missile (NSM)”（185.0 km，anti_ship_missile）；“MQ-9 Reaper察打一体无人机”（200.0 km，uav）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 150 AND 200 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 196,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请比较“SPEAR 3”和“AGM-158B JASSM-ER”的射程、速度、RCS 与制导方式，并指出速度更快、射程更远、RCS 更低者。",
+    "answer": "“SPEAR 3”：射程约 140.0 km，速度约 0.80 马赫，RCS 约 0.03，制导方式为“GPS/INS+毫米波雷达+红外成像末制导”。“AGM-158B JASSM-ER”：射程约 925.0 km，速度约 0.80 马赫，RCS 约 0.06，制导方式为“GPS/INS+红外成像末制导”。速度更快的是“两者相同”，射程更远的是“AGM-158B JASSM-ER”，RCS 更低的是“SPEAR 3”。",
+    "reasoning_steps": [
+      "Step 1: 分别按 name 查询“SPEAR 3”与“AGM-158B JASSM-ER”。",
+      "Step 2: 读取 max_range_km、speed_mach、rcs、guidance 字段。",
+      "Step 3: 分别比较速度、射程和 RCS，输出三项对比结论。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 197,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请列出蓝方 threat_class='air_to_surface_missile' 且 RCS <= 0.20 的来袭目标，并按 RCS 从小到大排序。",
+    "answer": "满足条件的蓝方 air_to_surface_missile 来袭目标共有 4 型：“APKWS II”（RCS 0.06，射程 11.0 km，速度 1.00 马赫）；“AGM-114R Hellfire II”（RCS 0.08，射程 12.0 km，速度 1.30 马赫）；“Brimstone 2”（RCS 0.12，射程 60.0 km，速度 1.30 马赫）；“AGM-65G Maverick”（RCS 0.20，射程 28.0 km，速度 0.90 马赫）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且 threat_class='air_to_surface_missile' 的装备。",
+      "Step 2: 增加 RCS <= 0.20 条件。",
+      "Step 3: 按 RCS ASC、max_range_km DESC 排序并返回全部命中型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 198,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "以 speed_mach >= 5.0 为门槛，请在红方防空/反导装备里按 max_range_km 降序选出第一名，并说明关键参数。",
+    "answer": "符合条件且射程最大的红方拦截器型号是“红旗-19反导拦截弹”，最大射程约 3000.0 km，速度约 10.00 马赫，制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，筛选 faction='红方' 且 category/name 属于防空、反导、拦截弹的装备。",
+      "Step 2: 使用 JSON_EXTRACT(core_specs, '$.speed_mach') >= 5.0 继续过滤候选。",
+      "Step 3: 以 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1，得到射程最大的目标装备。",
+      "Step 4: 返回“红旗-19反导拦截弹”的 max_range_km=3000.0、speed_mach=10.00、guidance='中段修正+红外动能杀伤'。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 199,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“LD-2000近防炮”和“GBU-53/B StormBreaker (SDB II)”的速度相差多少马赫？最大射程相差多少 km？",
+    "answer": "“LD-2000近防炮”速度约 0.00 马赫、射程约 3.0 km；“GBU-53/B StormBreaker (SDB II)”速度约 0.00 马赫、射程约 110.0 km。两者速度相差约 0.00 马赫，最大射程相差约 107.0 km；速度更快的是“两者相同”，射程更远的是“GBU-53/B StormBreaker (SDB II)”。",
+    "reasoning_steps": [
+      "Step 1: 查询“LD-2000近防炮”和“GBU-53/B StormBreaker (SDB II)”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 200,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对装备“Storm Shadow”做一次单条属性检索，列出 faction、category、threat_class、max_range_km、speed_mach 和 RCS。",
+    "answer": "“Storm Shadow”所属方为“蓝方”，类别为“巡航导弹”，threat_class 为“cruise_missile”。其最大射程约 560.0 km，速度约 0.80 马赫，RCS 约 0.08，制导方式为“GPS/INS+地形匹配+红外成像末制导”，飞行/弹道特征为“低空隐身巡航”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“Storm Shadow”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 201,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请筛选蓝方 max_range_km BETWEEN 150 AND 2000 的来袭装备，返回型号、射程和 threat_class。",
+    "answer": "蓝方最大射程位于 150~2000 km 的来袭目标共有 14 型：“AGM-88E AARGM”（150.0 km，anti_radiation_missile）；“Naval Strike Missile (NSM)”（185.0 km，anti_ship_missile）；“MQ-9 Reaper察打一体无人机”（200.0 km，uav）；“AGM-84H/K SLAM-ER”（270.0 km，anti_ship_missile）；“Joint Strike Missile (JSM)”（280.0 km，anti_ship_missile）；“AGM-88G AARGM-ER”（300.0 km，anti_radiation_missile）；“AGM-158C LRASM”（370.0 km，anti_ship_missile）；“Precision Strike Missile (PrSM)”（500.0 km，ballistic_missile）；“Taurus KEPD 350”（500.0 km，cruise_missile）；“Storm Shadow”（560.0 km，cruise_missile）；“AGM-158B JASSM-ER”（925.0 km，cruise_missile）；“BGM-109E Tomahawk Block IV”（1600.0 km，cruise_missile）；“AGM-158D JASSM-XR”（1900.0 km，cruise_missile）；“MQ-28 Ghost Bat协同无人机”（2000.0 km，uav）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 150 AND 2000 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 202,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询“SPEAR 3”的基础性能字段：所属方、类别、最大射程、速度、RCS、制导方式和飞行/弹道特征。",
+    "answer": "“SPEAR 3”所属方为“蓝方”，类别为“防区外空地巡航弹”，threat_class 为“cruise_missile”。其最大射程约 140.0 km，速度约 0.80 马赫，RCS 约 0.03，制导方式为“GPS/INS+毫米波雷达+红外成像末制导”，飞行/弹道特征为“低空隐身巡航”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“SPEAR 3”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 203,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对装备“BGM-109E Tomahawk Block IV”做一次单条属性检索，列出 faction、category、threat_class、max_range_km、speed_mach 和 RCS。",
+    "answer": "“BGM-109E Tomahawk Block IV”所属方为“蓝方”，类别为“巡航导弹”，threat_class 为“cruise_missile”。其最大射程约 1600.0 km，速度约 0.75 马赫，RCS 约 0.10，制导方式为“GPS/INS+TERCOM+DSMAC”，飞行/弹道特征为“低空巡航/地形匹配”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“BGM-109E Tomahawk Block IV”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 204,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请分别找出蓝方 'mortar_round'、'rocket_artillery'、'cruise_missile' 这几类来袭目标中 RCS 最小的型号。",
+    "answer": "分组 RCS 最小结果为：mortar_round: “120mm制导迫击炮弹”（RCS 0.05，射程 8.0 km）；rocket_artillery: “M31A1 GMLRS制导火箭弹”（RCS 0.15，射程 84.0 km）；cruise_missile: “SPEAR 3”（RCS 0.03，射程 140.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('mortar_round'、'rocket_artillery'、'cruise_missile')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 205,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请列出蓝方 threat_class='cruise_missile' 且 RCS <= 0.10 的来袭目标，并按 RCS 从小到大排序。",
+    "answer": "满足条件的蓝方 cruise_missile 来袭目标共有 6 型：“SPEAR 3”（RCS 0.03，射程 140.0 km，速度 0.80 马赫）；“AGM-158D JASSM-XR”（RCS 0.05，射程 1900.0 km，速度 0.85 马赫）；“AGM-158B JASSM-ER”（RCS 0.06，射程 925.0 km，速度 0.80 马赫）；“Taurus KEPD 350”（RCS 0.07，射程 500.0 km，速度 0.95 马赫）；“Storm Shadow”（RCS 0.08，射程 560.0 km，速度 0.80 马赫）；“BGM-109E Tomahawk Block IV”（RCS 0.10，射程 1600.0 km，速度 0.75 马赫）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且 threat_class='cruise_missile' 的装备。",
+      "Step 2: 增加 RCS <= 0.10 条件。",
+      "Step 3: 按 RCS ASC、max_range_km DESC 排序并返回全部命中型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 206,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "按 threat_class 分组查询：'air_to_surface_missile'、'rocket_artillery'、'uav' 各自低可探测性最强的蓝方装备是哪一型？",
+    "answer": "分组 RCS 最小结果为：air_to_surface_missile: “APKWS II”（RCS 0.06，射程 11.0 km）；rocket_artillery: “M31A1 GMLRS制导火箭弹”（RCS 0.15，射程 84.0 km）；uav: “小型四轴攻击无人机”（RCS 0.01，射程 15.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('air_to_surface_missile'、'rocket_artillery'、'uav')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 207,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“Taurus KEPD 350”是否同时满足最大射程不低于 500 km 且速度不低于 0.4 马赫？请给出字段依据。",
+    "answer": "满足。“Taurus KEPD 350”的最大射程约 500.0 km，速度约 0.95 马赫；对照门槛 max_range_km >= 500、speed_mach >= 0.4，因此判定为“合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“Taurus KEPD 350”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=500.0 与 500 km 比较，将 speed_mach=0.95 与 0.4 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 208,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请从关系库读取“RGM-84L Harpoon Block II”“AGM-84H/K SLAM-ER”两型装备的 max_range_km、speed_mach、RCS 和 guidance，并做对比。",
+    "answer": "“RGM-84L Harpoon Block II”：射程约 124.0 km，速度约 0.85 马赫，RCS 约 0.12，制导方式为“主动雷达末制导+GPS中段修正”。“AGM-84H/K SLAM-ER”：射程约 270.0 km，速度约 0.80 马赫，RCS 约 0.10，制导方式为“GPS/INS+红外成像+数据链”。速度更快的是“RGM-84L Harpoon Block II”，射程更远的是“AGM-84H/K SLAM-ER”，RCS 更低的是“AGM-84H/K SLAM-ER”。",
+    "reasoning_steps": [
+      "Step 1: 分别按 name 查询“RGM-84L Harpoon Block II”与“AGM-84H/K SLAM-ER”。",
+      "Step 2: 读取 max_range_km、speed_mach、rcs、guidance 字段。",
+      "Step 3: 分别比较速度、射程和 RCS，输出三项对比结论。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 209,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询“GBU-53/B StormBreaker (SDB II)”在关系库 core_specs 中的分类标签：威胁类型、发射域、飞行剖面和速度段。",
+    "answer": "“GBU-53/B StormBreaker (SDB II)”的类别为“制导炸弹”，threat_class 为“guided_bomb”，launch_domain 为“air”，flight_profile 为“glide”，speed_band 为“subsonic”。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询“GBU-53/B StormBreaker (SDB II)”。",
+      "Step 2: 读取 category 以及 core_specs 中的 threat_class、launch_domain、flight_profile、speed_band。",
+      "Step 3: 原样返回分类标签。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 210,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“海红旗-9B防空导弹”和“激光反无人机系统”的速度相差多少马赫？最大射程相差多少 km？",
+    "answer": "“海红旗-9B防空导弹”速度约 4.20 马赫、射程约 200.0 km；“激光反无人机系统”速度约 0.00 马赫、射程约 4.0 km。两者速度相差约 4.20 马赫，最大射程相差约 196.0 km；速度更快的是“海红旗-9B防空导弹”，射程更远的是“海红旗-9B防空导弹”。",
+    "reasoning_steps": [
+      "Step 1: 查询“海红旗-9B防空导弹”和“激光反无人机系统”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 211,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请判断装备“Switchblade 600”能否通过 max_range_km >= 40、speed_mach >= 0.7 这两个静态门槛。",
+    "answer": "不满足。“Switchblade 600”的最大射程约 40.0 km，速度约 0.15 马赫；对照门槛 max_range_km >= 40、speed_mach >= 0.7，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“Switchblade 600”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=40.0 与 40 km 比较，将 speed_mach=0.15 与 0.7 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 212,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请分别找出蓝方 'air_to_surface_missile'、'guided_bomb'、'rocket_artillery' 这几类来袭目标中 RCS 最小的型号。",
+    "answer": "分组 RCS 最小结果为：air_to_surface_missile: “APKWS II”（RCS 0.06，射程 11.0 km）；guided_bomb: “GBU-39/B SDB I”（RCS 0.03，射程 110.0 km）；rocket_artillery: “M31A1 GMLRS制导火箭弹”（RCS 0.15，射程 84.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('air_to_surface_missile'、'guided_bomb'、'rocket_artillery')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 213,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询关系库中的红方防空反导装备，按“速度达标 2.5 马赫、射程最大”这一规则返回最优型号。",
+    "answer": "符合条件且射程最大的红方拦截器型号是“红旗-19反导拦截弹”，最大射程约 3000.0 km，速度约 10.00 马赫，制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，筛选 faction='红方' 且 category/name 属于防空、反导、拦截弹的装备。",
+      "Step 2: 使用 JSON_EXTRACT(core_specs, '$.speed_mach') >= 2.5 继续过滤候选。",
+      "Step 3: 以 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1，得到射程最大的目标装备。",
+      "Step 4: 返回“红旗-19反导拦截弹”的 max_range_km=3000.0、speed_mach=10.00、guidance='中段修正+红外动能杀伤'。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 214,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请统计蓝方威胁装备里速度段为“transonic”的型号数量，并列出名称。",
+    "answer": "蓝方 speed_band='transonic' 的来袭目标共有 13 型：“AGM-65G Maverick”（air_to_surface_missile）；“APKWS II”（air_to_surface_missile）；“AGM-158C LRASM”（anti_ship_missile）；“AGM-84H/K SLAM-ER”（anti_ship_missile）；“Joint Strike Missile (JSM)”（anti_ship_missile）；“Naval Strike Missile (NSM)”（anti_ship_missile）；“RGM-84L Harpoon Block II”（anti_ship_missile）；“AGM-158B JASSM-ER”（cruise_missile）；“AGM-158D JASSM-XR”（cruise_missile）；“SPEAR 3”（cruise_missile）；“Storm Shadow”（cruise_missile）；“Taurus KEPD 350”（cruise_missile）；“MQ-28 Ghost Bat协同无人机”（uav）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且属于可拦截来袭目标的记录。",
+      "Step 2: 用 core_specs.speed_band = 'transonic' 过滤。",
+      "Step 3: COUNT 统计数量，并返回型号与 threat_class 清单。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 215,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "按 threat_class 分组查询：'mortar_round'、'loitering_munition'、'rocket_artillery' 各自低可探测性最强的蓝方装备是哪一型？",
+    "answer": "分组 RCS 最小结果为：mortar_round: “120mm制导迫击炮弹”（RCS 0.05，射程 8.0 km）；loitering_munition: “Phoenix Ghost”（RCS 0.01，射程 50.0 km）；rocket_artillery: “M31A1 GMLRS制导火箭弹”（RCS 0.15，射程 84.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('mortar_round'、'loitering_munition'、'rocket_artillery')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 216,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对指定蓝方威胁类别 'anti_ship_missile'、'rocket_artillery'、'cruise_missile' 分别执行 RCS 最小值查询，并返回型号和关键参数。",
+    "answer": "分组 RCS 最小结果为：anti_ship_missile: “AGM-158C LRASM”（RCS 0.06，射程 370.0 km）；rocket_artillery: “M31A1 GMLRS制导火箭弹”（RCS 0.15，射程 84.0 km）；cruise_missile: “SPEAR 3”（RCS 0.03，射程 140.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('anti_ship_missile'、'rocket_artillery'、'cruise_missile')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 217,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "对“Brimstone 2”与“AGM-65G Maverick”做静态参数对比：谁更快、谁射程更远、谁更隐蔽？",
+    "answer": "“Brimstone 2”：射程约 60.0 km，速度约 1.30 马赫，RCS 约 0.12，制导方式为“毫米波雷达+半主动激光双模”。“AGM-65G Maverick”：射程约 28.0 km，速度约 0.90 马赫，RCS 约 0.20，制导方式为“电视/红外成像末制导”。速度更快的是“Brimstone 2”，射程更远的是“Brimstone 2”，RCS 更低的是“Brimstone 2”。",
+    "reasoning_steps": [
+      "Step 1: 分别按 name 查询“Brimstone 2”与“AGM-65G Maverick”。",
+      "Step 2: 读取 max_range_km、speed_mach、rcs、guidance 字段。",
+      "Step 3: 分别比较速度、射程和 RCS，输出三项对比结论。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 218,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“激光反无人机系统”的 threat_class、launch_domain、flight_profile 和 speed_band 分别是什么？",
+    "answer": "“激光反无人机系统”的类别为“近程防空定向能武器”，threat_class 为“未标注”，launch_domain 为“未标注”，flight_profile 为“未标注”，speed_band 为“未标注”。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询“激光反无人机系统”。",
+      "Step 2: 读取 category 以及 core_specs 中的 threat_class、launch_domain、flight_profile、speed_band。",
+      "Step 3: 原样返回分类标签。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 219,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对装备“AGM-158C LRASM”做一次单条属性检索，列出 faction、category、threat_class、max_range_km、speed_mach 和 RCS。",
+    "answer": "“AGM-158C LRASM”所属方为“蓝方”，类别为“隐身反舰导弹”，threat_class 为“anti_ship_missile”。其最大射程约 370.0 km，速度约 0.85 马赫，RCS 约 0.06，制导方式为“被动射频+红外成像+自主目标识别”，飞行/弹道特征为“低空掠海/隐身突防”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“AGM-158C LRASM”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 220,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“120mm制导迫击炮弹”和“反无人机电子干扰系统”的速度相差多少马赫？最大射程相差多少 km？",
+    "answer": "“120mm制导迫击炮弹”速度约 0.30 马赫、射程约 8.0 km；“反无人机电子干扰系统”速度约 0.00 马赫、射程约 10.0 km。两者速度相差约 0.30 马赫，最大射程相差约 2.0 km；速度更快的是“120mm制导迫击炮弹”，射程更远的是“反无人机电子干扰系统”。",
+    "reasoning_steps": [
+      "Step 1: 查询“120mm制导迫击炮弹”和“反无人机电子干扰系统”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 221,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“小型四轴攻击无人机”的 threat_class、launch_domain、flight_profile 和 speed_band 分别是什么？",
+    "answer": "“小型四轴攻击无人机”的类别为“无人机”，threat_class 为“uav”，launch_domain 为“land”，flight_profile 为“direct_attack”，speed_band 为“subsonic”。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询“小型四轴攻击无人机”。",
+      "Step 2: 读取 category 以及 core_specs 中的 threat_class、launch_domain、flight_profile、speed_band。",
+      "Step 3: 原样返回分类标签。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 222,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "红方拦截资源“海红旗-9B防空导弹”的 interceptor_class 和 preferred_targets 是什么？同时给出射程与速度。",
+    "answer": "“海红旗-9B防空导弹”的 interceptor_class 为“area_air_defense”，preferred_targets 包含：manned_aircraft、cruise_missile、air_to_surface_missile。其最大射程约 200.0 km，速度约 4.20 马赫。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询红方拦截资源“海红旗-9B防空导弹”。",
+      "Step 2: 读取 core_specs.interceptor_class、preferred_targets、speed_mach 以及 max_range_km。",
+      "Step 3: 返回拦截层级、偏好目标类型与关键参数。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 223,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请从关系库读取“红旗-17A近程防空导弹”“红旗-19反导拦截弹”两型装备的 max_range_km、speed_mach、RCS 和 guidance，并做对比。",
+    "answer": "“红旗-17A近程防空导弹”：射程约 15.0 km，速度约 2.80 马赫，RCS 约 0.50，制导方式为“指令修正+末段红外/雷达复合”。“红旗-19反导拦截弹”：射程约 3000.0 km，速度约 10.00 马赫，RCS 约 0.50，制导方式为“中段修正+红外动能杀伤”。速度更快的是“红旗-19反导拦截弹”，射程更远的是“红旗-19反导拦截弹”，RCS 更低的是“两者相同”。",
+    "reasoning_steps": [
+      "Step 1: 分别按 name 查询“红旗-17A近程防空导弹”与“红旗-19反导拦截弹”。",
+      "Step 2: 读取 max_range_km、speed_mach、rcs、guidance 字段。",
+      "Step 3: 分别比较速度、射程和 RCS，输出三项对比结论。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 224,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询“MQ-9 Reaper察打一体无人机”在关系库 core_specs 中的分类标签：威胁类型、发射域、飞行剖面和速度段。",
+    "answer": "“MQ-9 Reaper察打一体无人机”的类别为“无人机”，threat_class 为“uav”，launch_domain 为“air”，flight_profile 为“direct_attack”，speed_band 为“subsonic”。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询“MQ-9 Reaper察打一体无人机”。",
+      "Step 2: 读取 category 以及 core_specs 中的 threat_class、launch_domain、flight_profile、speed_band。",
+      "Step 3: 原样返回分类标签。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 225,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对装备“120mm制导迫击炮弹”做一次单条属性检索，列出 faction、category、threat_class、max_range_km、speed_mach 和 RCS。",
+    "answer": "“120mm制导迫击炮弹”所属方为“蓝方”，类别为“迫击炮弹”，threat_class 为“mortar_round”。其最大射程约 8.0 km，速度约 0.30 马赫，RCS 约 0.05，制导方式为“半主动激光/GPS修正”，飞行/弹道特征为“高抛弹道”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“120mm制导迫击炮弹”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 226,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "蓝方来袭目标中最大射程位于 10~200 km 区间的型号有哪些？请按射程升序列出。",
+    "answer": "蓝方最大射程位于 10~200 km 的来袭目标共有 18 型：“APKWS II”（11.0 km，air_to_surface_missile）；“AGM-114R Hellfire II”（12.0 km，air_to_surface_missile）；“小型四轴攻击无人机”（15.0 km，uav）；“AGM-65G Maverick”（28.0 km，air_to_surface_missile）；“GBU-31 JDAM”（28.0 km，guided_bomb）；“GBU-54 Laser JDAM”（28.0 km，guided_bomb）；“Switchblade 600”（40.0 km，loitering_munition）；“Phoenix Ghost”（50.0 km，loitering_munition）；“Brimstone 2”（60.0 km，air_to_surface_missile）；“AASM Hammer”（70.0 km，guided_bomb）；“M31A1 GMLRS制导火箭弹”（84.0 km，rocket_artillery）；“GBU-39/B SDB I”（110.0 km，guided_bomb）；“GBU-53/B StormBreaker (SDB II)”（110.0 km，guided_bomb）；“RGM-84L Harpoon Block II”（124.0 km，anti_ship_missile）；“SPEAR 3”（140.0 km，cruise_missile）；“AGM-88E AARGM”（150.0 km，anti_radiation_missile）；“Naval Strike Missile (NSM)”（185.0 km，anti_ship_missile）；“MQ-9 Reaper察打一体无人机”（200.0 km，uav）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 10 AND 200 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 227,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "基于静态字段，比较“1130近防炮”与“小型四轴攻击无人机”的速度差和射程差。",
+    "answer": "“1130近防炮”速度约 0.00 马赫、射程约 3.5 km；“小型四轴攻击无人机”速度约 0.05 马赫、射程约 15.0 km。两者速度相差约 0.05 马赫，最大射程相差约 11.5 km；速度更快的是“小型四轴攻击无人机”，射程更远的是“小型四轴攻击无人机”。",
+    "reasoning_steps": [
+      "Step 1: 查询“1130近防炮”和“小型四轴攻击无人机”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 228,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "关系库中“海红旗-9B防空导弹”这型装备的核心参数是什么？请返回类别、射程、速度、RCS 与 guidance。",
+    "answer": "“海红旗-9B防空导弹”所属方为“红方”，类别为“地对空/舰对空导弹”，threat_class 为“未标注”。其最大射程约 200.0 km，速度约 4.20 马赫，RCS 约 0.50，制导方式为“主动/半主动雷达复合”，飞行/弹道特征为“高空拦截”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“海红旗-9B防空导弹”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 229,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对指定蓝方威胁类别 'guided_bomb'、'uav'、'air_to_surface_missile' 分别执行 RCS 最小值查询，并返回型号和关键参数。",
+    "answer": "分组 RCS 最小结果为：guided_bomb: “GBU-39/B SDB I”（RCS 0.03，射程 110.0 km）；uav: “小型四轴攻击无人机”（RCS 0.01，射程 15.0 km）；air_to_surface_missile: “APKWS II”（RCS 0.06，射程 11.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('guided_bomb'、'uav'、'air_to_surface_missile')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 230,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请筛选蓝方 max_range_km BETWEEN 150 AND 1000 的来袭装备，返回型号、射程和 threat_class。",
+    "answer": "蓝方最大射程位于 150~1000 km 的来袭目标共有 11 型：“AGM-88E AARGM”（150.0 km，anti_radiation_missile）；“Naval Strike Missile (NSM)”（185.0 km，anti_ship_missile）；“MQ-9 Reaper察打一体无人机”（200.0 km，uav）；“AGM-84H/K SLAM-ER”（270.0 km，anti_ship_missile）；“Joint Strike Missile (JSM)”（280.0 km，anti_ship_missile）；“AGM-88G AARGM-ER”（300.0 km，anti_radiation_missile）；“AGM-158C LRASM”（370.0 km，anti_ship_missile）；“Precision Strike Missile (PrSM)”（500.0 km，ballistic_missile）；“Taurus KEPD 350”（500.0 km，cruise_missile）；“Storm Shadow”（560.0 km，cruise_missile）；“AGM-158B JASSM-ER”（925.0 km，cruise_missile）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且属于可拦截来袭目标的装备。",
+      "Step 2: 增加 max_range_km BETWEEN 150 AND 1000 条件。",
+      "Step 3: 按 max_range_km ASC 排序，返回型号、射程和 threat_class。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 231,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请判断装备“红旗-19反导拦截弹”能否通过 max_range_km >= 3020、speed_mach >= 11.0 这两个静态门槛。",
+    "answer": "不满足。“红旗-19反导拦截弹”的最大射程约 3000.0 km，速度约 10.00 马赫；对照门槛 max_range_km >= 3020、speed_mach >= 11.0，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“红旗-19反导拦截弹”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=3000.0 与 3020 km 比较，将 speed_mach=10.00 与 11.0 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 232,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请查询“Precision Strike Missile (PrSM)”的基础性能字段：所属方、类别、最大射程、速度、RCS、制导方式和飞行/弹道特征。",
+    "answer": "“Precision Strike Missile (PrSM)”所属方为“蓝方”，类别为“战术弹道导弹”，threat_class 为“ballistic_missile”。其最大射程约 500.0 km，速度约 5.00 马赫，RCS 约 0.20，制导方式为“GPS/INS惯性导航”，飞行/弹道特征为“准弹道机动飞行”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中按 name 精确查询“Precision Strike Missile (PrSM)”。",
+      "Step 2: 读取 faction、category、max_range_km 与 core_specs 中的 threat_class、speed_mach、rcs、guidance、trajectory/penetration 字段。",
+      "Step 3: 汇总为单装备属性答案。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 233,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“GBU-53/B StormBreaker (SDB II)”的 threat_class、launch_domain、flight_profile 和 speed_band 分别是什么？",
+    "answer": "“GBU-53/B StormBreaker (SDB II)”的类别为“制导炸弹”，threat_class 为“guided_bomb”，launch_domain 为“air”，flight_profile 为“glide”，speed_band 为“subsonic”。",
+    "reasoning_steps": [
+      "Step 1: 按 name 查询“GBU-53/B StormBreaker (SDB II)”。",
+      "Step 2: 读取 category 以及 core_specs 中的 threat_class、launch_domain、flight_profile、speed_band。",
+      "Step 3: 原样返回分类标签。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 234,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "若只考虑速度达到 2.5 马赫及以上的红方拦截器，哪一个覆盖距离最远？请给出型号、射程、速度和 guidance。",
+    "answer": "符合条件且射程最大的红方拦截器型号是“红旗-19反导拦截弹”，最大射程约 3000.0 km，速度约 10.00 马赫，制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，筛选 faction='红方' 且 category/name 属于防空、反导、拦截弹的装备。",
+      "Step 2: 使用 JSON_EXTRACT(core_specs, '$.speed_mach') >= 2.5 继续过滤候选。",
+      "Step 3: 以 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1，得到射程最大的目标装备。",
+      "Step 4: 返回“红旗-19反导拦截弹”的 max_range_km=3000.0、speed_mach=10.00、guidance='中段修正+红外动能杀伤'。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 235,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "蓝方反舰/巡航来袭导弹中速度优势最明显的两个型号是什么？请给出速度值，并对比各自制导体制。",
+    "answer": "速度排名前两位的型号分别是“Taurus KEPD 350”和“Joint Strike Missile (JSM)”。前者速度约 0.95 马赫，后者约 0.90 马赫。制导方式上，“Taurus KEPD 350”为“GPS/INS+地形匹配+红外成像末制导”，“Joint Strike Missile (JSM)”为“GPS/INS+地形匹配+红外成像末制导”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，在 equipment_catalog 中筛出属于蓝方反舰/巡航来袭导弹的记录。",
+      "Step 2: 按 JSON_EXTRACT(core_specs, '$.speed_mach') DESC 排序，取前 2 条。",
+      "Step 3: 对这两条记录分别读取 speed_mach 和 guidance 字段。",
+      "Step 4: 输出“Taurus KEPD 350”与“Joint Strike Missile (JSM)”的速度排序和制导差异。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 236,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“海红旗-9B防空导弹”和“Storm Shadow”的速度相差多少马赫？最大射程相差多少 km？",
+    "answer": "“海红旗-9B防空导弹”速度约 4.20 马赫、射程约 200.0 km；“Storm Shadow”速度约 0.80 马赫、射程约 560.0 km。两者速度相差约 3.40 马赫，最大射程相差约 360.0 km；速度更快的是“海红旗-9B防空导弹”，射程更远的是“Storm Shadow”。",
+    "reasoning_steps": [
+      "Step 1: 查询“海红旗-9B防空导弹”和“Storm Shadow”的 speed_mach 与 max_range_km。",
+      "Step 2: 对两个 speed_mach 做绝对差计算，对两个 max_range_km 做绝对差计算。",
+      "Step 3: 根据数值大小判断更快型号与更远射程型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 237,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "对“BGM-109E Tomahawk Block IV”与“SPEAR 3”做静态参数对比：谁更快、谁射程更远、谁更隐蔽？",
+    "answer": "“BGM-109E Tomahawk Block IV”：射程约 1600.0 km，速度约 0.75 马赫，RCS 约 0.10，制导方式为“GPS/INS+TERCOM+DSMAC”。“SPEAR 3”：射程约 140.0 km，速度约 0.80 马赫，RCS 约 0.03，制导方式为“GPS/INS+毫米波雷达+红外成像末制导”。速度更快的是“SPEAR 3”，射程更远的是“BGM-109E Tomahawk Block IV”，RCS 更低的是“SPEAR 3”。",
+    "reasoning_steps": [
+      "Step 1: 分别按 name 查询“BGM-109E Tomahawk Block IV”与“SPEAR 3”。",
+      "Step 2: 读取 max_range_km、speed_mach、rcs、guidance 字段。",
+      "Step 3: 分别比较速度、射程和 RCS，输出三项对比结论。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 238,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "若只在 threat_class='air_to_surface_missile' 的蓝方来袭目标内评估隐蔽性，RCS 最小的是哪一型？",
+    "answer": "蓝方空对地导弹类来袭目标中 RCS 最小的型号是“APKWS II”，其 RCS 约为 0.06，射程约 11.0 km，速度约 1.00 马赫，突防/弹道特征为“低成本饱和打击”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且 threat_class='air_to_surface_missile' 的来袭目标。",
+      "Step 2: 排除 RCS 缺失或非正值记录。",
+      "Step 3: 按 JSON_EXTRACT(core_specs, '$.rcs') ASC, max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“APKWS II”的 RCS、max_range_km、speed_mach 与 trajectory/penetration 特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 239,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对蓝方空对地导弹类来袭目标执行 RCS 最小值查询，返回命中的型号、RCS、最大射程和弹道/突防描述。",
+    "answer": "蓝方空对地导弹类来袭目标中 RCS 最小的型号是“APKWS II”，其 RCS 约为 0.06，射程约 11.0 km，速度约 1.00 马赫，突防/弹道特征为“低成本饱和打击”。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 且 threat_class='air_to_surface_missile' 的来袭目标。",
+      "Step 2: 排除 RCS 缺失或非正值记录。",
+      "Step 3: 按 JSON_EXTRACT(core_specs, '$.rcs') ASC, max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“APKWS II”的 RCS、max_range_km、speed_mach 与 trajectory/penetration 特征。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 240,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对指定蓝方威胁类别 'ballistic_missile'、'cruise_missile'、'rocket_artillery' 分别执行 RCS 最小值查询，并返回型号和关键参数。",
+    "answer": "分组 RCS 最小结果为：ballistic_missile: “Precision Strike Missile (PrSM)”（RCS 0.20，射程 500.0 km）；cruise_missile: “SPEAR 3”（RCS 0.03，射程 140.0 km）；rocket_artillery: “M31A1 GMLRS制导火箭弹”（RCS 0.15，射程 84.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('ballistic_missile'、'cruise_missile'、'rocket_artillery')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 241,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "在蓝方 anti_ship_missile 装备中，若限定 RCS < 0.25，哪一型速度最高？请给出该型号，并说明它与“红旗-19反导拦截弹”的制导方式差别。",
+    "answer": "满足条件的最快蓝方来袭型号是“Joint Strike Missile (JSM)”，速度约 0.90 马赫，RCS 约 0.06。其制导方式为“GPS/INS+地形匹配+红外成像末制导”；红方“红旗-19反导拦截弹”的制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，在 equipment_catalog 表中设置复合条件：faction='蓝方'、threat_class='anti_ship_missile'，并要求 JSON_EXTRACT(core_specs, '$.rcs') < 0.25。",
+      "Step 2: 使用 ORDER BY CAST(JSON_EXTRACT(core_specs, '$.speed_mach') AS DECIMAL) DESC LIMIT 1，筛出速度最快的蓝方来袭目标。",
+      "Step 3: 再对红方拦截弹“红旗-19反导拦截弹”执行一次定点查询，读取 JSON_EXTRACT(core_specs, '$.guidance') 作为对比基准。",
+      "Step 4: 对比结果显示，“Joint Strike Missile (JSM)”的制导方式为“GPS/INS+地形匹配+红外成像末制导”，而“红旗-19反导拦截弹”为“中段修正+红外动能杀伤”。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 242,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "按 threat_class 分组查询：'uav'、'loitering_munition'、'rocket_artillery' 各自低可探测性最强的蓝方装备是哪一型？",
+    "answer": "分组 RCS 最小结果为：uav: “小型四轴攻击无人机”（RCS 0.01，射程 15.0 km）；loitering_munition: “Phoenix Ghost”（RCS 0.01，射程 50.0 km）；rocket_artillery: “M31A1 GMLRS制导火箭弹”（RCS 0.15，射程 84.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('uav'、'loitering_munition'、'rocket_artillery')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 243,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "在蓝方威胁目标与红方拦截资源中，哪一型装备的制导方式包含“主动雷达”且射程最大？请给出关键参数。",
+    "answer": "制导方式包含“主动雷达”且射程最大的型号是“48N6DM (S-400)”，类别为“传统防空导弹”，速度约 6.50 马赫，最大射程约 250.0 km。",
+    "reasoning_steps": [
+      "Step 1: 在 Relational DB 中对 equipment_catalog 执行蓝方来袭目标与红方拦截器的联合筛选。",
+      "Step 2: 再用 JSON_EXTRACT(core_specs, '$.guidance') LIKE '%主动雷达%' 过滤制导方式。",
+      "Step 3: 按 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“48N6DM (S-400)”的 category、speed_mach 与 max_range_km。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 244,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请分别找出蓝方 'rocket_artillery'、'ballistic_missile'、'loitering_munition' 这几类来袭目标中 RCS 最小的型号。",
+    "answer": "分组 RCS 最小结果为：rocket_artillery: “M31A1 GMLRS制导火箭弹”（RCS 0.15，射程 84.0 km）；ballistic_missile: “Precision Strike Missile (PrSM)”（RCS 0.20，射程 500.0 km）；loitering_munition: “Phoenix Ghost”（RCS 0.01，射程 50.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('rocket_artillery'、'ballistic_missile'、'loitering_munition')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 245,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请对指定蓝方威胁类别 'loitering_munition'、'uav'、'mortar_round' 分别执行 RCS 最小值查询，并返回型号和关键参数。",
+    "answer": "分组 RCS 最小结果为：loitering_munition: “Phoenix Ghost”（RCS 0.01，射程 50.0 km）；uav: “小型四轴攻击无人机”（RCS 0.01，射程 15.0 km）；mortar_round: “120mm制导迫击炮弹”（RCS 0.05，射程 8.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('loitering_munition'、'uav'、'mortar_round')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 246,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "若只考虑速度达到 2.0 马赫及以上的红方拦截器，哪一个覆盖距离最远？请给出型号、射程、速度和 guidance。",
+    "answer": "符合条件且射程最大的红方拦截器型号是“红旗-19反导拦截弹”，最大射程约 3000.0 km，速度约 10.00 马赫，制导方式为“中段修正+红外动能杀伤”。",
+    "reasoning_steps": [
+      "Step 1: 访问 Relational DB (MySQL)，筛选 faction='红方' 且 category/name 属于防空、反导、拦截弹的装备。",
+      "Step 2: 使用 JSON_EXTRACT(core_specs, '$.speed_mach') >= 2.0 继续过滤候选。",
+      "Step 3: 以 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1，得到射程最大的目标装备。",
+      "Step 4: 返回“红旗-19反导拦截弹”的 max_range_km=3000.0、speed_mach=10.00、guidance='中段修正+红外动能杀伤'。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 247,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "按 threat_class 分组查询：'mortar_round'、'ballistic_missile'、'anti_radiation_missile' 各自低可探测性最强的蓝方装备是哪一型？",
+    "answer": "分组 RCS 最小结果为：mortar_round: “120mm制导迫击炮弹”（RCS 0.05，射程 8.0 km）；ballistic_missile: “Precision Strike Missile (PrSM)”（RCS 0.20，射程 500.0 km）；anti_radiation_missile: “AGM-88G AARGM-ER”（RCS 0.10，射程 300.0 km）。",
+    "reasoning_steps": [
+      "Step 1: 在 equipment_catalog 中筛选 faction='蓝方' 的可拦截来袭目标。",
+      "Step 2: 分别限定 threat_class in ('mortar_round'、'ballistic_missile'、'anti_radiation_missile')。",
+      "Step 3: 对每个 threat_class 按 RCS ASC、max_range_km DESC 排序取第一名。",
+      "Step 4: 汇总各组的最低 RCS 型号。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 248,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "“Precision Strike Missile (PrSM)”是否同时满足最大射程不低于 520 km 且速度不低于 5.5 马赫？请给出字段依据。",
+    "answer": "不满足。“Precision Strike Missile (PrSM)”的最大射程约 500.0 km，速度约 5.00 马赫；对照门槛 max_range_km >= 520、speed_mach >= 5.5，因此判定为“不合格”。",
+    "reasoning_steps": [
+      "Step 1: 定点查询“Precision Strike Missile (PrSM)”的 max_range_km 与 core_specs.speed_mach。",
+      "Step 2: 将 max_range_km=500.0 与 520 km 比较，将 speed_mach=5.00 与 5.5 马赫比较。",
+      "Step 3: 两个条件同时为真才返回满足；本题结果为 不满足。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 249,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "请围绕“主动雷达”制导特征做一次关系库检索：候选包括蓝方来袭武器和红方防空反导装备，返回射程最大的型号。",
+    "answer": "制导方式包含“主动雷达”且射程最大的型号是“48N6DM (S-400)”，类别为“传统防空导弹”，速度约 6.50 马赫，最大射程约 250.0 km。",
+    "reasoning_steps": [
+      "Step 1: 在 Relational DB 中对 equipment_catalog 执行蓝方来袭目标与红方拦截器的联合筛选。",
+      "Step 2: 再用 JSON_EXTRACT(core_specs, '$.guidance') LIKE '%主动雷达%' 过滤制导方式。",
+      "Step 3: 按 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
+      "Step 4: 返回“48N6DM (S-400)”的 category、speed_mach 与 max_range_km。"
+    ]
+  },
+  {
+    "scenario": "FactoidRetrieval",
+    "level": "L1",
+    "question_num": 250,
+    "target_gdb": "military-hybrid-2hop",
+    "tactical_rules": "【静态属性检索规则】：在关系数据库中进行复合筛选、排序、限制返回与字段对比，不进行跨库推理。",
+    "question": "在蓝方 anti_radiation_missile 类目标中，哪些型号满足 RCS 不高于 0.12？请返回型号与关键参数。",
+    "answer": "满足条件的蓝方 anti_radiation_missile 来袭目标共有 2 型：“AGM-88G AARGM-ER”（RCS 0.10，射程 300.0 km，速度 2.20 马赫）；“AGM-88E AARGM”（RCS 0.12，射程 150.0 km，速度 2.00 马赫）。",
+    "reasoning_steps": [
+      "Step 1: 筛选 faction='蓝方' 且 threat_class='anti_radiation_missile' 的装备。",
+      "Step 2: 增加 RCS <= 0.12 条件。",
+      "Step 3: 按 RCS ASC、max_range_km DESC 排序并返回全部命中型号。"
+    ]
+  }
+]

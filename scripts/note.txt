@@ -1,0 +1,16 @@
+bash scripts/train_level.sh all
+python scripts/generate_levels.py --levels L1,L2,L3,L4 --target 500
+
+方法 A：DOMINO（四级，带实体约束）
+# 训练（四个层级各一个，产出 public_soft_token_embeddings.pth）
+bash scripts/train_level.sh all          # 或 bash scripts/train_level.sh L4
+
+# 生成（带 World 实体约束，可直接喂规则引擎）
+python scripts/generate_levels.py --target 500
+
+方法 B：soft_prompt baseline（四级，纯自由文本）
+# 训练（四个层级各一个，产出 soft_token_embeddings.pth）
+bash scripts/train_soft_prompt_level.sh all    # 或 ... L4
+
+# 生成（无实体约束，仅用于对照实验）
+python scripts/generate_soft_prompt_levels.py --target 500

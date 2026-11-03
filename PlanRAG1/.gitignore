@@ -1,0 +1,5 @@
+*.pyc
+config.json
+outputs/*
+frontend/node_modules/
+frontend/dist/

@@ -1,0 +1,62 @@
+图数据库包含以下节点类型和关系：
+
+=== 节点类型 ===
+
+1. Location：
+   属性：
+     - loc
+     - name
+     - id
+     - type
+   数量：23
+
+1. Platform：
+   属性：
+     - name
+     - id
+     - type
+   数量：38
+
+1. Equipment：
+   属性：
+     - max_range_km
+     - rcs
+     - guidance
+     - core_specs_json
+     - faction
+     - name
+     - id
+     - category
+     - speed_mach
+     - trajectory
+   数量：96
+
+1. Red：
+   属性：
+     - name
+     - id
+     - type
+   数量：20
+
+1. Blue：
+   属性：
+     - name
+     - id
+     - type
+   数量：18
+
+=== 关系类型 ===
+
+- DEPLOYED_AT
+  数量：38
+- LOS_BLOCKED
+  数量：4
+- THREAT_ZONE
+  数量：4
+- SHALLOW_WATER
+  数量：4
+- MOUNTS
+  数量：104
+
+=== 查询示例 ===
+MATCH (n) RETURN n LIMIT 10

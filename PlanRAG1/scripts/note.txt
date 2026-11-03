@@ -1,0 +1,2 @@
+bash scripts/train_level.sh all
+python scripts/generate_levels.py --levels L1,L2,L3,L4 --target 500

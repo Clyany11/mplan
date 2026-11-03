@@ -1,0 +1,170 @@
+meta:
+  profile: academic-paper
+  theme: academic-color
+  layout: horizontal
+  canvas: 1100x900
+  routing: orthogonal
+  title: 情景记忆系统架构：存储、检索与推理链捕获
+  description: 完整的 Episodic Memory 系统，含检索注入、推理链捕获、持久化存储三模块。
+  legend: 实线=流程，虚线=数据访问，点线=回调事件
+modules:
+  - id: mod_retrieval
+    label: 推理前：检索 & 注入
+  - id: mod_store
+    label: 推理中：Agent 执行 & 回调捕获
+  - id: mod_persist
+    label: 推理后：持久化 & 积累
+  - id: mod_shared
+    label: 共享组件
+nodes:
+  - id: new_q
+    label: |-
+      新问题
+      输入
+    type: terminal
+    module: mod_retrieval
+  - id: embed_q
+    label: |-
+      查询向量化
+      (Sentence-Transformers)
+    type: process
+    module: mod_retrieval
+  - id: search
+    label: |-
+      余弦相似度
+      检索 Top-3
+    type: process
+    module: mod_retrieval
+  - id: topk
+    label: |-
+      Top-3 相似
+      历史案例
+    type: service
+    module: mod_retrieval
+  - id: inject
+    label: |-
+      Prompt 注入
+      (问题+推理链+决策)
+    type: process
+    module: mod_retrieval
+  - id: llm_plan
+    label: |-
+      LLM 制定
+      查询计划 Plan
+    type: process
+    module: mod_store
+  - id: callback
+    label: |-
+      ReasoningCapture
+      Callback
+    type: process
+    module: mod_store
+  - id: step1
+    label: |-
+      Action: 查 DB
+      Observation: 结果
+    type: service
+    module: mod_store
+  - id: llm_final
+    label: |-
+      LLM 综合决策
+      Final Answer
+    type: terminal
+    module: mod_store
+  - id: extract
+    label: |-
+      Episode 提取
+      (计划+推理链+事实+决策)
+    type: process
+    module: mod_persist
+  - id: embed_ep
+    label: |-
+      Episode 向量化
+      (Sentence-Transformers)
+    type: process
+    module: mod_persist
+  - id: store_ep
+    label: |-
+      存入 ChromaDB
+      (向量+元数据+文本)
+    type: process
+    module: mod_persist
+  - id: chroma
+    label: |-
+      ChromaDB
+      情景记忆库
+    type: database
+    module: mod_shared
+    size: large
+  - id: embed_model
+    label: |-
+      Sentence-Transformers
+      (MiniLM-L12-v2, 384维)
+    type: cloud
+    module: mod_shared
+    size: medium
+  - id: tools
+    label: |-
+      军事数据库
+      MySQL + Neo4j
+    type: database
+    module: mod_shared
+    size: medium
+edges:
+  - from: new_q
+    to: embed_q
+    type: primary
+  - from: embed_q
+    to: search
+    type: primary
+  - from: search
+    to: topk
+    type: primary
+    label: 召回
+  - from: topk
+    to: inject
+    type: primary
+  - from: inject
+    to: llm_plan
+    type: primary
+    label: 含历史案例的 prompt
+  - from: llm_plan
+    to: callback
+    type: primary
+  - from: callback
+    to: step1
+    type: primary
+    label: 循环 N 步
+  - from: step1
+    to: llm_final
+    type: primary
+  - from: callback
+    to: extract
+    type: optional
+    label: steps + plan + facts
+  - from: extract
+    to: embed_ep
+    type: primary
+  - from: embed_ep
+    to: store_ep
+    type: primary
+  - from: store_ep
+    to: chroma
+    type: data
+    label: 写入
+  - from: chroma
+    to: search
+    type: data
+    label: 检索 top-3
+  - from: embed_model
+    to: embed_q
+    type: optional
+    label: 编码
+  - from: embed_model
+    to: embed_ep
+    type: optional
+    label: 编码
+  - from: step1
+    to: tools
+    type: data
+    label: SQL / Cypher 查询

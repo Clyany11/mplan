@@ -1,0 +1,44 @@
+{
+  "pass_rate": {
+    "旧版batch2": {
+      "L4": 99.19
+    },
+    "新版batch4": {
+      "L4": 100.0
+    }
+  },
+  "compliance_rate": {
+    "旧版batch2": {
+      "L4": 99.59
+    },
+    "新版batch4": {
+      "L4": 99.6
+    }
+  },
+  "diversity": {
+    "旧版batch2": {
+      "L4": {
+        "n": 500,
+        "exact_dup_rate": 0.028,
+        "ngram_dup_rate": 0.264,
+        "distinct_2": 0.031
+      }
+    },
+    "新版batch4": {
+      "L4": {
+        "n": 500,
+        "exact_dup_rate": 0.01,
+        "ngram_dup_rate": 0.24,
+        "distinct_2": 0.0322
+      }
+    }
+  },
+  "config": {
+    "levels": [
+      "L4"
+    ],
+    "pattern": "constrained_generated_500_samples_temp0.9.jsonl",
+    "limit": 0,
+    "embed_model": null
+  }
+}

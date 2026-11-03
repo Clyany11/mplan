@@ -1,0 +1,16 @@
+{
+  "L1": {
+    "total": 500,
+    "empty": 1,
+    "pass": 496,
+    "partial": 0,
+    "fail": 3,
+    "pass_rate": 99.4,
+    "pass_partial_rate": 99.4,
+    "detected_types": {
+      "db_query": 499
+    },
+    "top_errors": {},
+    "faction_mismatches": 0
+  }
+}

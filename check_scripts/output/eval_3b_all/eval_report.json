@@ -1,0 +1,133 @@
+{
+  "pass_rate": {
+    "本文方法": {
+      "L1": 99.4,
+      "L2": 88.0,
+      "L3": 99.0,
+      "L4": 99.19
+    },
+    "公有only": {
+      "L1": 99.4,
+      "L2": 88.6,
+      "L3": 96.4,
+      "L4": 100.0
+    },
+    "纯LLM": {
+      "L1": 99.8,
+      "L2": 87.8,
+      "L3": 99.2,
+      "L4": 100.0
+    }
+  },
+  "compliance_rate": {
+    "本文方法": {
+      "L1": 65.13,
+      "L2": 97.0,
+      "L3": 7.0,
+      "L4": 99.59
+    },
+    "公有only": {
+      "L1": 68.47,
+      "L2": 97.6,
+      "L3": 5.8,
+      "L4": 100.0
+    },
+    "纯LLM": {
+      "L1": 73.0,
+      "L2": 99.4,
+      "L3": 3.2,
+      "L4": 99.0
+    }
+  },
+  "diversity": {
+    "本文方法": {
+      "L1": {
+        "n": 500,
+        "exact_dup_rate": 0.0,
+        "ngram_dup_rate": 0.0,
+        "distinct_2": 0.0949
+      },
+      "L2": {
+        "n": 500,
+        "exact_dup_rate": 0.004,
+        "ngram_dup_rate": 0.064,
+        "distinct_2": 0.0357
+      },
+      "L3": {
+        "n": 500,
+        "exact_dup_rate": 0.0,
+        "ngram_dup_rate": 0.056,
+        "distinct_2": 0.0676
+      },
+      "L4": {
+        "n": 500,
+        "exact_dup_rate": 0.028,
+        "ngram_dup_rate": 0.264,
+        "distinct_2": 0.031
+      }
+    },
+    "公有only": {
+      "L1": {
+        "n": 500,
+        "exact_dup_rate": 0.028,
+        "ngram_dup_rate": 0.162,
+        "distinct_2": 0.0965
+      },
+      "L2": {
+        "n": 500,
+        "exact_dup_rate": 0.006,
+        "ngram_dup_rate": 0.04,
+        "distinct_2": 0.0445
+      },
+      "L3": {
+        "n": 500,
+        "exact_dup_rate": 0.0,
+        "ngram_dup_rate": 0.074,
+        "distinct_2": 0.0761
+      },
+      "L4": {
+        "n": 500,
+        "exact_dup_rate": 0.004,
+        "ngram_dup_rate": 0.138,
+        "distinct_2": 0.0424
+      }
+    },
+    "纯LLM": {
+      "L1": {
+        "n": 500,
+        "exact_dup_rate": 0.002,
+        "ngram_dup_rate": 0.024,
+        "distinct_2": 0.0969
+      },
+      "L2": {
+        "n": 500,
+        "exact_dup_rate": 0.026,
+        "ngram_dup_rate": 0.14,
+        "distinct_2": 0.0388
+      },
+      "L3": {
+        "n": 500,
+        "exact_dup_rate": 0.01,
+        "ngram_dup_rate": 0.21,
+        "distinct_2": 0.0452
+      },
+      "L4": {
+        "n": 500,
+        "exact_dup_rate": 0.006,
+        "ngram_dup_rate": 0.134,
+        "distinct_2": 0.0411
+      }
+    }
+  },
+  "config": {
+    "levels": [
+      "L1",
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "pattern": "constrained_generated_500_samples_temp0.9.jsonl",
+    "limit": 0,
+    "embed_model": null
+  }
+}

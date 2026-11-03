@@ -1,0 +1,33 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from backend.api.routes.health import router as health_router
+from backend.api.routes.qa import router as qa_router
+from backend.api.routes.questions import router as questions_router
+from backend.api.routes.root import router as root_router
+from backend.core.bootstrap import bootstrap_src_path
+
+
+bootstrap_src_path()
+
+app = FastAPI(
+    title="PlanRAG Backend",
+    version="0.1.0",
+    description="Minimal FastAPI wrapper for the existing PlanRAG Python business logic.",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(root_router)
+app.include_router(health_router)
+app.include_router(questions_router)
+app.include_router(qa_router)

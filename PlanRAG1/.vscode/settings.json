@@ -1,0 +1,4 @@
+{
+  "python.defaultInterpreterPath": "/home/chen/miniconda3/envs/planRAG/bin/python",
+  "python.terminal.activateEnvironment": true
+}

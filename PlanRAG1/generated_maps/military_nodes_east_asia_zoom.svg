@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+
+        <defs>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#eef7ff"/>
+            <stop offset="100%" stop-color="#cfe8ff"/>
+          </linearGradient>
+          <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#93b7d4" flood-opacity="0.28"/>
+          </filter>
+        </defs>
+        
+<rect width="100%" height="100%" fill="#f8fbff"/>
+<text x="80" y="58" font-size="38" font-weight="700" fill="#0f172a" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">东亚局部放大图</text>
+<text x="80" y="88" font-size="18" fill="#536b85" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">聚焦台湾海峡、巴士海峡、菲律宾海与关岛方向，更适合汇报作战空间关系。</text>
+<rect x="80" y="120" width="1260" height="820" rx="28" fill="url(#sea)" stroke="#c5d9ec" stroke-width="2.5" filter="url(#shadow)"/>
+<line x1="80.0" y1="940.0" x2="80.0" y2="120.0" stroke="#bcd1e5" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="80.0" y="965" font-size="14" fill="#64809a" text-anchor="middle" font-family="Arial, sans-serif">105°E</text>
+<line x1="220.0" y1="940.0" x2="220.0" y2="120.0" stroke="#bcd1e5" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="220.0" y="965" font-size="14" fill="#64809a" text-anchor="middle" font-family="Arial, sans-serif">110°E</text>
+<line x1="360.0" y1="940.0" x2="360.0" y2="120.0" stroke="#bcd1e5" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="360.0" y="965" font-size="14" fill="#64809a" text-anchor="middle" font-family="Arial, sans-serif">115°E</text>
+<line x1="500.0" y1="940.0" x2="500.0" y2="120.0" stroke="#bcd1e5" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="500.0" y="965" font-size="14" fill="#64809a" text-anchor="middle" font-family="Arial, sans-serif">120°E</text>
+<line x1="640.0" y1="940.0" x2="640.0" y2="120.0" stroke="#bcd1e5" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="640.0" y="965" font-size="14" fill="#64809a" text-anchor="middle" font-family="Arial, sans-serif">125°E</text>
+<line x1="780.0" y1="940.0" x2="780.0" y2="120.0" stroke="#bcd1e5" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="780.0" y="965" font-size="14" fill="#64809a" text-anchor="middle" font-family="Arial, sans-serif">130°E</text>
+<line x1="920.0" y1="940.0" x2="920.0" y2="120.0" stroke="#bcd1e5" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="920.0" y="965" font-size="14" fill="#64809a" text-anchor="middle" font-family="Arial, sans-serif">135°E</text>
+<line x1="1060.0" y1="940.0" x2="1060.0" y2="120.0" stroke="#bcd1e5" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="1060.0" y="965" font-size="14" fill="#64809a" text-anchor="middle" font-family="Arial, sans-serif">140°E</text>
+<line x1="1200.0" y1="940.0" x2="1200.0" y2="120.0" stroke="#bcd1e5" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="1200.0" y="965" font-size="14" fill="#64809a" text-anchor="middle" font-family="Arial, sans-serif">145°E</text>
+<line x1="1340.0" y1="940.0" x2="1340.0" y2="120.0" stroke="#bcd1e5" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="1340.0" y="965" font-size="14" fill="#64809a" text-anchor="middle" font-family="Arial, sans-serif">150°E</text>
+<line x1="80.0" y1="940.0" x2="1340.0" y2="940.0" stroke="#bcd1e5" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="66" y="945.0" font-size="14" fill="#64809a" text-anchor="end" font-family="Arial, sans-serif">10°N</text>
+<line x1="80.0" y1="761.7" x2="1340.0" y2="761.7" stroke="#bcd1e5" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="66" y="766.7" font-size="14" fill="#64809a" text-anchor="end" font-family="Arial, sans-serif">15°N</text>
+<line x1="80.0" y1="583.5" x2="1340.0" y2="583.5" stroke="#bcd1e5" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="66" y="588.5" font-size="14" fill="#64809a" text-anchor="end" font-family="Arial, sans-serif">20°N</text>
+<line x1="80.0" y1="405.2" x2="1340.0" y2="405.2" stroke="#bcd1e5" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="66" y="410.2" font-size="14" fill="#64809a" text-anchor="end" font-family="Arial, sans-serif">25°N</text>
+<line x1="80.0" y1="227.0" x2="1340.0" y2="227.0" stroke="#bcd1e5" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="66" y="232.0" font-size="14" fill="#64809a" text-anchor="end" font-family="Arial, sans-serif">30°N</text>
+<polygon points="164.0,583.5 262.0,537.1 332.0,458.7 444.0,405.2 542.0,280.4 584.0,173.5 388.0,173.5 248.0,298.3 164.0,440.9" fill="#dcebd4" stroke="#9cb390" stroke-width="1.5"/>
+<polygon points="528.0,519.3 570.0,490.8 564.4,394.5 539.2,380.3 522.4,455.1" fill="#dcebd4" stroke="#9cb390" stroke-width="1.5"/>
+<polygon points="500.0,797.4 542.0,637.0 592.4,661.9 626.0,790.3 556.0,886.5" fill="#dcebd4" stroke="#9cb390" stroke-width="1.5"/>
+<polygon points="1172.0,833.0 1200.0,825.9 1202.8,790.3 1177.6,779.6 1166.4,811.7" fill="#dcebd4" stroke="#9cb390" stroke-width="1.5"/>
+<text x="472.0" y="412.3" font-size="20" fill="#5f7f9a" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">台湾海峡</text>
+<text x="542.0" y="558.5" font-size="20" fill="#5f7f9a" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">巴士海峡</text>
+<text x="822.0" y="590.6" font-size="20" fill="#5f7f9a" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">菲律宾海</text>
+<text x="1172.0" y="736.8" font-size="20" fill="#5f7f9a" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">关岛方向</text>
+<circle cx="360.0" cy="280.4" r="17" fill="#ef4444" stroke="white" stroke-width="3"/>
+<text x="360.0" y="285.4" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">R1</text>
+<circle cx="486.0" cy="387.4" r="17" fill="#ef4444" stroke="white" stroke-width="3"/>
+<text x="486.0" y="392.4" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">R2</text>
+<circle cx="206.0" cy="647.7" r="17" fill="#ef4444" stroke="white" stroke-width="3"/>
+<text x="206.0" y="652.7" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">R3</text>
+<circle cx="505.6" cy="412.3" r="17" fill="#ef4444" stroke="white" stroke-width="3"/>
+<text x="505.6" y="417.3" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">R4</text>
+<circle cx="444.0" cy="333.9" r="17" fill="#ef4444" stroke="white" stroke-width="3"/>
+<text x="444.0" y="338.9" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">R5</text>
+<circle cx="284.4" cy="697.6" r="17" fill="#ef4444" stroke="white" stroke-width="3"/>
+<text x="284.4" y="702.6" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">R6</text>
+<circle cx="301.2" cy="708.3" r="17" fill="#ef4444" stroke="white" stroke-width="3"/>
+<text x="301.2" y="713.3" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">R7</text>
+<circle cx="712.8" cy="362.4" r="17" fill="#2563eb" stroke="white" stroke-width="3"/>
+<text x="712.8" y="367.4" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">B1</text>
+<circle cx="780.0" cy="601.3" r="17" fill="#2563eb" stroke="white" stroke-width="3"/>
+<text x="780.0" y="606.3" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">B2</text>
+<circle cx="525.2" cy="779.6" r="17" fill="#2563eb" stroke="white" stroke-width="3"/>
+<text x="525.2" y="784.6" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">B3</text>
+<circle cx="1194.4" cy="815.2" r="17" fill="#2563eb" stroke="white" stroke-width="3"/>
+<text x="1194.4" y="820.2" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">B4</text>
+<circle cx="640.0" cy="547.8" r="17" fill="#2563eb" stroke="white" stroke-width="3"/>
+<text x="640.0" y="552.8" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">B5</text>
+<circle cx="570.0" cy="458.7" r="17" fill="#2563eb" stroke="white" stroke-width="3"/>
+<text x="570.0" y="463.7" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">B6</text>
+<circle cx="735.2" cy="376.7" r="17" fill="#2563eb" stroke="white" stroke-width="3"/>
+<text x="735.2" y="381.7" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">B7</text>
+<circle cx="550.4" cy="754.6" r="17" fill="#2563eb" stroke="white" stroke-width="3"/>
+<text x="550.4" y="759.6" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">B8</text>
+<circle cx="1177.6" cy="804.5" r="17" fill="#2563eb" stroke="white" stroke-width="3"/>
+<text x="1177.6" y="809.5" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">B9</text>
+<circle cx="528.0" cy="448.0" r="17" fill="#16a34a" stroke="white" stroke-width="3"/>
+<text x="528.0" y="453.0" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">N1</text>
+<circle cx="458.0" cy="476.5" r="17" fill="#16a34a" stroke="white" stroke-width="3"/>
+<text x="458.0" y="481.5" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">N2</text>
+<circle cx="542.0" cy="537.1" r="17" fill="#16a34a" stroke="white" stroke-width="3"/>
+<text x="542.0" y="542.1" font-size="13" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">N3</text>
+<rect x="1370" y="120" width="500" height="820" rx="28" fill="#ffffff" stroke="#d5e2ee" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="1400" y="160" font-size="28" font-weight="700" fill="#0f172a" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">局部图解读</text>
+<text x="1400" y="220" font-size="18" fill="#334e68" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">1. 红蓝节点主要集中在第一岛链、巴士海峡、菲律宾海和关岛方向。</text>
+<text x="1400" y="262" font-size="18" fill="#334e68" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">2. 红方节点呈“内陆纵深 + 沿海基地 + 前哨岛礁”分层部署。</text>
+<text x="1400" y="304" font-size="18" fill="#334e68" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">3. 蓝方节点呈“第一岛链前沿 + 深海机动 + 关岛支撑”布局。</text>
+<text x="1400" y="346" font-size="18" fill="#334e68" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">4. N1/N2/N3 分别对应地形、浅滩和强电磁对峙环境，可作为规则触发条件。</text>
+<text x="1400" y="388" font-size="18" fill="#334e68" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">5. 该图更适合在汇报中解释战术空间关系和场景构造逻辑。</text>
+<text x="1400" y="480" font-size="24" font-weight="700" fill="#102a43" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">颜色</text>
+<circle cx="1410" cy="515" r="8" fill="#ef4444"/>
+<text x="1432" y="520" font-size="20" fill="#334e68" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">红方节点</text>
+<circle cx="1410" cy="555" r="8" fill="#2563eb"/>
+<text x="1432" y="560" font-size="20" fill="#334e68" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">蓝方节点</text>
+<circle cx="1410" cy="595" r="8" fill="#16a34a"/>
+<text x="1432" y="600" font-size="20" fill="#334e68" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">中立/特殊地貌</text>
+</svg>

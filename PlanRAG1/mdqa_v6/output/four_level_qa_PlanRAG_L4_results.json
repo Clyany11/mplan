@@ -1,0 +1,102 @@
+[
+  {
+    "question_num": 751,
+    "final_answer": "关键目标/平台：红方S-400系统（48N6DM导弹） vs 蓝方F-35A隐身战斗机。  \n支撑决策的关键依据：S-400最大射程250 km但核心导弹未专属搭配反隐身雷达；F-35A正面RCS仅0.001~0.01 m²（VLO级），大幅压缩防空系统探测跟踪距离至约30-40 km；F-35A配有先进电子战系统，可进一步削弱雷达锁定。  \n命中的规则类型：传统防空导弹对隐身飞机目标的截获概率严重依赖于协同反隐身传感器网络，单靠S-400自身火控雷达难以稳定拦截。  \n难度/风险评估：拦截难度极高，风险极大，成功率低。建议优先考虑使用反隐身雷达组网或空中拦截手段应对。",
+    "original_answer": "48N6DM (S-400)（建议双发齐射）"
+  },
+  {
+    "question_num": 752,
+    "final_answer": "拦截决策：红方052D型驱逐舰应立即使用**海红旗-10近程舰空导弹**对来袭威胁进行拦截。  \n关键依据：1. 蓝方B-1B挂载的AGM-158C LRASM为隐身反舰导弹（threat_class: anti_ship_missile），是当前态势下对水面舰艇威胁最大的武器；2. 距离8.0 km处于规则12规定的5~15 km区间，优先匹配point_defense_missile；3. 海红旗-10（point_defense_missile）射程0.5-9km覆盖目标，且preferred_targets明确包含anti_ship_missile，是唯一符合全部交战条件的拦截资源；4. 目标RCS=0.06但速度未达超音速，不触发规则16的双发齐射要求，单发拦截即可。  \n风险提示：海红旗-10需在末端精确制导下拦截掠海飞行的隐身目标，需保证火控雷达稳定跟踪。",
+    "original_answer": "【决策指令】优先调用“海红旗-10近程舰空导弹”实施拦截。"
+  },
+  {
+    "question_num": 753,
+    "final_answer": "优先拦截层：末端近防拦截（ciws_gun）。对应武器：LD-2000近防炮。来袭武器识别：蓝方 HIMARS 同时发射了 M31A1 GMLRS 制导火箭弹（threat_class: rocket_artillery）与 Precision Strike Missile (PrSM)（threat_class: ballistic_missile）；在当前 1.5 km 距离下，PrSM 已超出 LD-2000 的拦截能力（规则要求 ballistic_missile 优先匹配 terminal_missile_defense 等层，LD-2000 不符合），因此不可拦截。M31A1 GMLRS 属于 rocket_artillery，LD-2000 作为 ciws_gun 且其 preferred_targets 明确包含 rocket_artillery，射程覆盖 1.5 km，完全符合规则14优先匹配条件。同时，M31A1 的 RCS 仅 0.15、速度达 supersonic，触发了规则16关于双发齐射的建议。综上，应立即使用 LD-2000 近防炮对 M31A1 GMLRS 制导火箭弹实施双发齐射末端拦截。",
+    "original_answer": "当前应优先采取“ciws_gun”对应的拦截层，具体武器为“LD-2000近防炮”，建议双发齐射。"
+  },
+  {
+    "question_num": 754,
+    "final_answer": "蓝方“陆基巡飞弹发射分队”挂载的主要来袭空中兵器为 **Phoenix Ghost**（巡飞弹，RCS 0.01，速度 0.12 Ma，光电侦察+自主跟踪制导）和 **Switchblade 600**（巡飞弹，RCS 0.01，速度 0.15 Ma，图传/光电识别+人工回路制导），两者威胁类别均为 `loitering_munition`。  \n\n红方“激光反无人机分队”唯一的拦截武器为 **激光反无人机系统（RM34）**，属近程防空定向能武器，拦截类别为 `counter_uas_hard_kill`，优先目标包含 `uav`、`guided_bomb`、`loitering_munition`，射程 0.2 km–4 km，完全覆盖当前 1.5 km 的交战距离。  \n\n依据规则 13（`uav`/`loitering_munition` 优先选择 `counter_uas_hard_kill` 或 `counter_uas_soft_kill`），在 1.5 km 距离下，应优先调用 **激光反无人机系统** 实施拦截。该武器对巡飞弹类目标具备专门匹配的杀伤机制，且不触发双发齐射约束（目标速度带为 subsonic，不满足规则 16 的 supersonic/hypersonic 条件）。  \n\n**决策结论**：红方应使用 **“激光反无人机系统”** 对来袭巡飞弹进行拦截。",
+    "original_answer": "激光反无人机系统"
+  },
+  {
+    "question_num": 755,
+    "final_answer": "基于当前情报，蓝方F-35A隐身战斗机挂载的主要对海打击武器为 **Joint Strike Missile (JSM)**（威胁类别 `anti_ship_missile`，RCS 0.06，速度 0.9 Ma）和 **AGM-84H/K SLAM-ER**（威胁类别 `anti_ship_missile`，RCS 0.1，速度 0.8 Ma）。红方052D型导弹驱逐舰距目标约1.5 km，处于末端防御区。\n\n依据防空反导战术规则第12条：目标为 `anti_ship_missile` 且距离 ≤ 5 km，应优先选择 `ciws_gun`。红方 **1130近防炮**（`interceptor_class: ciws_gun`，射程0.1–3.5 km，`preferred_targets` 包含 `anti_ship_missile`）完全满足交战条件。相比之下，海红旗-10近程舰空导弹虽也在射程内，但优先级低于近防炮。\n\n因此，**优先调用1130近防炮实施拦截**。若目标为反辐射导弹（`anti_radiation_missile`），红方现有拦截资源均不匹配其威胁类别，但根据F-35A的主要对海任务，来袭威胁应判断为反舰导弹。本次决策命中规则12（末端近防优先），拦截难度因超低空掠海突防而较高，但武器系统反应时间短，可有效应对。",
+    "original_answer": "1130近防炮"
+  },
+  {
+    "question_num": 756,
+    "final_answer": "优先调用 **1130近防炮** 实施拦截。  \n支撑依据：  \n1. 蓝方 F-35A 挂载的主要反舰威胁为 **Joint Strike Missile (JSM)**（RCS 0.06, 速度 0.9 Ma, threat_class: anti_ship_missile）与 **AGM-84H/K SLAM-ER**（RCS 0.1, 速度 0.8 Ma, threat_class: anti_ship_missile），均为对海攻击武器。  \n2. 红方 052DL 驱逐舰搭载的两款拦截武器为：  \n   - **1130近防炮**（ciws_gun, 射程 0.1–3.5 km, preferred_targets 含 anti_ship_missile）  \n   - **海红旗-10近程舰空导弹**（point_defense_missile, 射程 0.5–9 km, preferred_targets 含 anti_ship_missile）  \n3. 目标距红方 3.5 km，属于规则第12条“anti_ship_missile 距离 ≤ 5 km”情形，**优先选择 ciws_gun**（1130 近防炮射程完全覆盖该距离）。  \n4. 来袭导弹速度均为亚音速（<1 Ma），不触发 supersonic/hypersonic 双发齐射建议。  \n因此，在当前态势下，应立即使用 1130 近防炮进行末端拦截。",
+    "original_answer": "海红旗-10近程舰空导弹"
+  },
+  {
+    "question_num": 757,
+    "final_answer": "**主威胁武器**：蓝方 MQ‑9“死神”无人机分队携带的 **AGM‑114R Hellfire II**（空对地导弹，RCS=0.08，速度 1.3 马赫，threat_class: air_to_surface_missile）和 **APKWS II**（精确制导火箭弹，RCS=0.06，速度 1.0 马赫，threat_class: air_to_surface_missile）构成主要来袭威胁。  \n**红方优先拦截方案**：红方 055 型万吨驱逐舰应**优先使用海红旗‑10 近程舰空导弹拦截 MQ‑9 无人机平台（uav）**。  \n**关键依据**：  \n1. 来袭距离仅 1.5 km，对于 `air_to_surface_missile` 类目标，红方现行防空资源（海红旗‑9B 为远程区域防空导弹，最小射程不适合近距；海红旗‑10 与 1130 近防炮的 `preferred_targets` 均不含 `air_to_surface_missile`）均无法合法拦截，该类目标在当前条件下不可直接抗击。  \n2. MQ‑9 平台自身属于 `uav`，红方海红旗‑10（`point_defense_missile`，射程 0.5‑9 km，`preferred_targets` 包含 `uav`）和 1130 近防炮（`ciws_gun`，射程 0.1‑3.5 km，`preferred_targets` 包含 `uav`）均可实施拦截。  \n3. 根据战术规则第 13 条，对 `uav` 应优先匹配 `counter_uas_soft_kill`/`counter_uas_hard_kill`，缺位时退回 `point_defense_missile` 或 `ciws_gun`。结合距离 1.5 km 与射程贴合度，海红旗‑10 作为点防御导弹，反应时间 3 秒、速度 2.5 马赫，更适合拦截。  \n4. MQ‑9 平台 RCS=0.2，速度仅 0.2 马赫（subsonic），不满足规则第 16 条“RCS≤0.2 且 speed_band 为 supersonic/hypersonic”的双发齐射条件，因此**无需调整发射策略，单发拦截即可**。  \n\n综上，红方应以海红旗‑10 单发拦截蓝方 MQ‑9 无人机，从而瓦解空中发射平台，解除来袭威胁。",
+    "original_answer": "主威胁武器是“MQ-9 Reaper察打一体无人机”，红方最佳拦截资源是“海红旗-10近程舰空导弹”。"
+  },
+  {
+    "question_num": 758,
+    "final_answer": "在当前 3.5 km 交战距离下，蓝方 MQ-9 “死神” 无人机分队挂载的主要来袭威胁为 **AGM-114R Hellfire II**（空对地导弹，RCS 0.08，速度 1.3 马赫）和 **APKWS II**（精确制导火箭弹，RCS 0.06，速度 1.0 马赫），威胁类别均为 `air_to_surface_missile`。根据防空反导战术规则第12条，对于 `air_to_surface_missile` 且距离 <= 5 km，应优先选择 `ciws_gun` 拦截层级。红方 052D 型导弹驱逐舰挂载的 **1130近防炮**（`ciws_gun`，射程 0.1-3.5 km）完美覆盖此交战范围，而 `海红旗-10` 近程导弹因 preferred_targets 不匹配被规则排除。同时，根据规则第16条，鉴于来袭目标 RCS 极低且为超音速/跨音速，建议立即使用 **1130近防炮** 实施 **双发齐射/多通道拦截**，以确保险情解除。",
+    "original_answer": "当前应优先采取“ciws_gun”对应的拦截层，具体武器为“1130近防炮”，建议双发齐射。"
+  },
+  {
+    "question_num": 759,
+    "final_answer": "红方“激光反无人机分队”应优先使用 **激光反无人机系统（RM34）** 进行拦截。  \n关键依据：  \n1. 蓝方 MQ-28 Ghost Bat 挂载的来袭威胁中，ADM-160B MALD 威胁类别为 `decoy_jammer`，不在拦截规则列举的 12 类目标内，不予拦截；唯一进入拦截决策的武器是 **MQ-28 Ghost Bat 协同无人机**（威胁类别 `uav`）。  \n2. 红方唯一的拦截资源激光反无人机系统（RM34）的 `interceptor_class` 为 `counter_uas_hard_kill`，`preferred_targets` 直接包含 `uav`，完全匹配规则第 13 条（uav 优先选用 counter_uas_hard_kill）。  \n3. 当前距离 1.5 km 处于 RM34 的有效射程（0.2–4 km）之内，满足使用条件。  \n4. 目标 RCS 0.08、速度 0.8 Ma（transonic），不满足规则第 16 条“RCS ≤ 0.2 且属于 supersonic/hypersonic”的双发齐射条件，采用单次持续照射即可完成拦截。  \n命中规则：**防空反导战术规则第 13 条（uav → counter_uas_hard_kill）**。",
+    "original_answer": "【决策指令】优先调用“激光反无人机系统”实施拦截。"
+  },
+  {
+    "question_num": 760,
+    "final_answer": "主威胁武器：**Precision Strike Missile (PrSM)**（战术弹道导弹，threat_class: ballistic_missile，RCS 0.2，速度 Ma 5.0，hypersonic）。  \n红方最佳拦截资源：**48N6DM (S-400 防空导弹)**（area_air_defense，但preferred_targets包含ballistic_missile，且当前30 km处于其3~250 km射程内）。  \n是否需要调整发射策略：**必须调整**——对PrSM实施**双发齐射**（依据规则16：RCS ≤ 0.2且speed_band为hypersonic）。  \n补充说明：另一来袭武器M31A1 GMLRS（rocket_artillery）因48N6DM的preferred_targets不包含此类目标，无法拦截，红方应对该威胁时需考虑其他末端防御或被动防护手段。",
+    "original_answer": "主威胁武器是“Precision Strike Missile (PrSM)”，红方最佳拦截资源是“48N6DM (S-400)”，建议双发齐射。"
+  },
+  {
+    "question_num": 761,
+    "final_answer": "主威胁武器为蓝方“蓝方-近岸护航舰”搭载的 **Naval Strike Missile (NSM)**（反舰巡航导弹，RCS 0.07，速度 0.9 Ma，威胁类别 anti_ship_missile）。红方最佳拦截资源为 **1130近防炮**（ciws_gun），射程 0.1–3.5 km 恰好覆盖当前 3.5 km 距离，且该武器优先匹配 anti_ship_missile 目标，符合战术规则第12条。由于 NSM 为亚声速（transonic），不满足规则16的“双发齐射”条件，因此发射策略无需调整。",
+    "original_answer": "主威胁武器是“Naval Strike Missile (NSM)”，红方最佳拦截资源是“1130近防炮”，建议双发齐射。"
+  },
+  {
+    "question_num": 762,
+    "final_answer": "在当前 **3.5 km** 交战距离下，蓝方 **MQ‑9“死神”无人机分队** 挂载的来袭威胁为：  \n- **AGM‑114R Hellfire II**（空对地导弹，`air_to_surface_missile`，RCS 0.08 m²，supersonic 1.3 Ma）  \n- **APKWS II**（精确制导火箭弹，`air_to_surface_missile`，RCS 0.06 m²，transonic 1.0 Ma）  \n- **MQ‑9 Reaper** 无人机（`uav`，RCS 0.2 m²，subsonic 0.2 Ma）\n\n红方 **红旗‑9B 防空营** 仅配备 **海红旗‑9B 远程防空导弹**（`area_air_defense`）和 **JY‑27A 远程警戒雷达**，**不具备** 任何 `ciws_gun`、`point_defense_missile`、`counter_uas_soft_kill` 或 `counter_uas_hard_kill` 等末端/近距拦截资源。\n\n**战术规则匹配结论：**\n1. 面对 `air_to_surface_missile` 且距离 ≤ 5 km，防空反导规则第 12 条强制优先选择 **`ciws_gun`**，其次 `point_defense_missile`，红方均无。\n2. 面对 `uav` 目标，规则第 14 条强制优先选择 **软/硬杀伤反无人机资源**，红方亦无。\n3. 红方唯一的拦截武器 **海红旗‑9B**，其 `preferred_targets` 虽包含 `air_to_surface_missile`，但该弹属于远程区域防空导弹，实际最小射程远大于 3.5 km，不满足规则第 4 条 “`min_range_km ≤ distance ≤ max_range_km`” 的约束，因此 **不可用于交战**。\n\n**最终决策：**\n在当前态势下，红方 **无法构建有效拦截火力管道**，不存在可用的拦截层级与武器。  \n应立即放弃硬拦截，转而 **发出最高威胁告警，采取被动隐蔽、电子干扰或机动规避措施**，并请求临近防御区提供末端硬杀伤支援。  \n来袭的最紧迫威胁为 **AGM‑114R Hellfire II**（超音速空对地导弹）和 **APKWS II**（火箭弹），两者均属 `air_to_surface_missile`，且 RCS 极小、速度较快，拦截难度极高。",
+    "original_answer": "当前应优先采取“point_defense_missile”对应的拦截层，具体武器为“红旗-17A近程防空导弹”。"
+  },
+  {
+    "question_num": 763,
+    "final_answer": "红方应优先调用 **LD-2000近防炮** 实施拦截。\n关键依据：\n1. 蓝方 F-35A 的主要对地威胁包括反辐射导弹（AGM-88G, RCS 0.1, 超音速）、空对地导弹（AGM-65G, RCS 0.2, 跨音速）及多型制导炸弹（RCS 0.03-0.05, 亚音速）。\n2. 红方仅配备一款拦截武器 LD-2000近防炮（射程 0.2-3 km），1.5 km 距离处于其拦截包线内。\n3. 根据规则 11/12/13，针对 anti_radiation_missile、air_to_surface_missile 及 guided_bomb 在 1.5 km 距离上，优先匹配 ciws_gun。\n4. 对于 RCS 小且超音速的反辐射弹（如 AGM-88G），按规则 16 建议双发齐射或多通道拦截以提升拦截概率。",
+    "original_answer": "LD-2000近防炮"
+  },
+  {
+    "question_num": 764,
+    "final_answer": "红方“红旗-9B防空营”应优先使用**海红旗-9B防空导弹**对蓝方“B-1B远程轰炸机”发射的**巡航导弹**（AGM-158D、AGM-158B、Taurus KEPD 350、Storm Shadow、BGM-109E Tomahawk Block IV）实施**单发拦截**。  \n关键依据：  \n- 蓝方挂载的 AGM-158C LRASM（反舰导弹）和 GBU-31 JDAM（制导炸弹）分别不属于海红旗-9B的 `preferred_targets` 和不推荐用远程区域防空导弹拦截的类型，故不予拦截。  \n- 交战距离 8.0 km 处于规则12的 5~15 km 区间，理想拦截器为 `point_defense_missile`，但红旗-9B防空营无此类资源，唯一可用的海红旗-9B（`area_air_defense`）射程覆盖且 `preferred_targets` 明确包含 `cruise_missile`，因此作为唯一可行的拦截手段。  \n- 来袭巡航导弹 RCS 0.05~0.10，速度亚/跨音速，不触发规则16的双发齐射要求。  \n命中的规则：规则3、规则12、规则14。  \n风险评估：对巡航导弹拦截可行，但缺少近程点防御导致对 5 km 以内的突发威胁反应窗口较小；对反舰导弹和制导炸弹存在防御缺口，需协同其他防空单元填补。",
+    "original_answer": "【决策指令】优先调用“红旗-16FE点防御导弹”实施拦截。"
+  },
+  {
+    "question_num": 765,
+    "final_answer": "主威胁武器是蓝方的 **Precision Strike Missile (PrSM)**（战术弹道导弹，threat_class: ballistic_missile）。  \n红方 **LD-2000末端防御分队** 唯一可用的拦截资源是 **LD-2000近防炮 (RM31)**，其interceptor_class为ciws_gun。根据规则3和5，ballistic_missile必须匹配terminal/midcourse_missile_defense，ciws_gun不可拦截该类目标，故PrSM在当前1.5 km距离上属于**完全无法拦截的主威胁**，红方应视情进行机动规避或请求体系级反导支援。  \n对于蓝方的次要威胁 **M31A1 GMLRS制导火箭弹**（threat_class: rocket_artillery），LD-2000近防炮是最佳拦截资源（规则8命中，且1.5 km处于0.2~3 km射程内）。  \n**必须调整发射策略**：因PrSM无法拦截，存在致命防御缺口；对唯一可拦截的M31A1，其RCS=0.15 (≤0.2)、speed_band=supersonic，严格命中规则16（建议双发齐射或多通道拦截），故**对M31A1必须采取双发齐射**以提升拦截概率。",
+    "original_answer": "主威胁武器是“Precision Strike Missile (PrSM)”，红方最佳拦截资源是“LD-2000近防炮”，建议双发齐射。"
+  },
+  {
+    "question_num": 766,
+    "final_answer": "优先调用 **反无人机电子干扰系统（RM33）** 实施拦截。  \n关键依据：  \n1. 蓝方来袭兵器为 **Switchblade 600** 与 **Phoenix Ghost** 巡飞弹，威胁类别均为 `loitering_munition`，RCS 0.01，速度亚音速，不具有双发齐射的战术必要。  \n2. 红方“反无人机电子对抗分队”仅挂载 **反无人机电子干扰系统（RM33）**，其 `interceptor_class` 为 `counter_uas_soft_kill`，`preferred_targets` 明确包含 `loitering_munition`，射程范围 0.5–10 km 完美覆盖当前 1.5 km 距离，满足规则【3】与【4】。  \n3. 规则匹配：根据规则【13】，对 `uav` 或 `loitering_munition` 目标应**优先选择 `counter_uas_soft_kill` 或 `counter_uas_hard_kill`**，仅在无可用的软/硬杀伤资源时才退回到常规导弹或舰炮。此处存在直接可用的软杀伤手段，因此决策唯一且无需降级。  \n结论：立即使用 RM33 系统对来袭巡飞弹实施电磁压制与导航欺骗拦截。",
+    "original_answer": "反无人机电子干扰系统"
+  },
+  {
+    "question_num": 767,
+    "final_answer": "在当前约 **3.5 km** 的交战距离下，红方 052D 型导弹驱逐舰应优先采取 **末端硬杀伤拦截** 层，调用 **1130近防炮** 对抗来袭的 **Joint Strike Missile (JSM)** 与 **AGM-84H/K SLAM-ER**。  \n\n**决策依据**  \n1. **蓝方来袭武器威胁属性**  \n   - **Joint Strike Missile (JSM)**：threat_class = `anti_ship_missile`，RCS = 0.06，speed_band = `transonic`（0.9 Ma）。  \n   - **AGM-84H/K SLAM-ER**：threat_class = `anti_ship_missile`，RCS = 0.1，speed_band = `transonic`（0.8 Ma）。  \n   两者均属于对海攻击的反舰导弹。\n\n2. **红方 052D 拦截资源**  \n   - 海红旗-9B（area_air_defense，射程 200 km，优先目标不含 `anti_ship_missile`）  \n   - 海红旗-10（point_defense_missile，射程 0.5–9 km，优先目标包含 `anti_ship_missile`）  \n   - **1130近防炮**（ciws_gun，射程 0.1–3.5 km，优先目标包含 `anti_ship_missile`）\n\n3. **规则匹配（依据 [防空反导战术规则] 第 12 条）**  \n   - 目标 threat_class = `anti_ship_missile`，且距离 **≤ 5 km** → 应优先选择 **ciws_gun**，再考虑 point_defense_missile。  \n   - 1130近防炮的 `interceptor_class` 为 `ciws_gun`，`preferred_targets` 明确包含 `anti_ship_missile`，且 3.5 km 刚好在其最大射程边界内（min_range 0.1 km），完全匹配交战包线。  \n\n4. **战术优先级**  \n   虽然海红旗-10（point_defense_missile）也覆盖该距离且优先目标包含反舰导弹，但根据规则 12 的“若距离 ≤ 5 km，应优先选择 ciws_gun”的规定，1130近防炮具有最高拦截优先级。同时，对于 JSM（RCS = 0.06）这类隐身目标，末端火力的激烈反应和高射速更适于保证硬毁伤概率。  \n\n**补充建议**  \n鉴于 JSM 的 RCS ≤ 0.2，虽然其速度仅为跨音速，但隐身特性增加了无线电制导通道被干扰的风险。在条件允许时，可采用 **1130近防炮双通道/多通道同时接火** 的方式提升防御韧性。  \n\n**结论**：**优先使用 1130近防炮进行末端拦截**，这是规则 12 的直接匹配结果，也是在 3.5 km 近距内反应最快、最可靠的拦截方案。",
+    "original_answer": "当前应优先采取“ciws_gun”对应的拦截层，具体武器为“1130近防炮”。"
+  },
+  {
+    "question_num": 768,
+    "final_answer": "在当前 **1.5 km** 交战距离下，红方 052D 型驱逐舰应优先采取 **末端硬杀伤（CIWS）拦截** 层，调用 **1130 近防炮** 对抗来袭的 **Joint Strike Missile (JSM)** 与 **AGM-84H/K SLAM-ER**。  \n\n**决策依据**  \n1. **蓝方来袭武器威胁属性**  \n   - **Joint Strike Missile (JSM)**：threat_class = `anti_ship_missile`，RCS = 0.06，速度 0.9 Ma（transonic）。  \n   - **AGM-84H/K SLAM-ER**：threat_class = `anti_ship_missile`，RCS = 0.1，速度 0.8 Ma（transonic）。  \n2. **红方拦截资源**  \n   - **1130 近防炮**：interceptor_class = `ciws_gun`，射程 0.1–3 km，preferred_targets 包含 `anti_ship_missile`，完全覆盖 1.5 km 距离。  \n   - **海红旗-10 短程点防御导弹**：虽在射程内，但优先级低于 ciws_gun。  \n3. **规则匹配**  \n   - 命中的 **规则 12**：针对 `anti_ship_missile` 且距离 ≤5 km，应优先选择 `ciws_gun`。  \n   - 速度未达 supersonic，不触发规则 16 的双发齐射建议。  \n\n**结论**：调用 **1130 近防炮** 实施拦截，无需双发齐射。",
+    "original_answer": "当前应优先采取“ciws_gun”对应的拦截层，具体武器为“1130近防炮”，建议双发齐射。"
+  },
+  {
+    "question_num": 769,
+    "final_answer": "优先调用 **1130近防炮（RM29）** 实施拦截。  \n关键依据：  \n1. 蓝方来袭兵器为 **AGM-114R Hellfire II**（空对地导弹，RCS 0.08，速度1.3 Ma，超音速）和 **APKWS II**（精确制导火箭弹，RCS 0.06，速度1.0 Ma，跨音速），威胁类别均为 `air_to_surface_missile`。  \n2. 根据防空反导规则第12条，`air_to_surface_missile` 在距离 ≤ 5 km 时应优先选择 `ciws_gun`。红方 **1130近防炮** 射程 0.1–3.5 km，拦截类别为 `ciws_gun`，完全匹配。  \n3. 海红旗-10虽为点防御导弹且射程覆盖，但规则优先级低于近防炮。  \n4. 规则16建议对 RCS ≤ 0.2 且超音速目标双发齐射或多通道拦截；1130近防炮本身具备多管齐射能力，可在末端形成密集弹幕。",
+    "original_answer": "1130近防炮（建议双发齐射）"
+  },
+  {
+    "question_num": 770,
+    "final_answer": "主威胁武器为 **AGM-158C LRASM（隐身反舰导弹）**，其 RCS 仅 0.06，具有极强突防能力，且当前 8 km 处于射程内，是蓝方 B-1B 挂载中对红方 S-400 防空营威胁最大的武器。  \n红方最佳拦截资源为 **48N6DM (S-400 防空导弹)**，因其是唯一可用拦截武器，射程覆盖 8 km（最小射程约 3 km），且具备拦截高速机动目标的能力。虽规则 12 优先 point_defense_missile，但 S-400 营无此资源，故降级使用 area_air_defense，拦截可行。  \n需要调整发射策略：**必须采用双发齐射**。原因：目标 RCS 极低（0.06），对雷达锁定要求高，且拦截窗口接近近界（3 km），单发脱靶概率大。双发齐射可显著提升拦截成功率，确保阵地安全。",
+    "original_answer": "红旗-17A近程防空导弹"
+  }
+]

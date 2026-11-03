@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fbff"/><stop offset="100%" stop-color="#e6eef8"/></linearGradient><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#7b95ad" flood-opacity="0.18"/></filter></defs>
+<rect width="100%" height="100%" fill="url(#bg)"/>
+<text x="72" y="86" font-size="44" font-weight="700" fill="#0f172a" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">四级样本核心答案实体分布图</text>
+<g transform="translate(40 20) translate(420 320) scale(1.1) translate(-420 -320)">
+<g filter="url(#shadow)"><rect x="100" y="140" width="640" height="360" rx="28" fill="#ffffff" stroke="#d7e4f0" stroke-width="2"/></g>
+<text x="420" y="195" font-size="28" font-weight="700" fill="#102a43" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">L1 核心答案实体</text>
+<circle cx="290" cy="345" r="94" fill="none" stroke="#e8eef5" stroke-width="42"/>
+<path d="M 290.00 230.00 A 115.00 115.00 0 0 1 401.74 372.20 L 348.30 359.19 A 60.00 60.00 0 0 0 290.00 285.00 Z" fill="#ef4444" stroke="#ffffff" stroke-width="2.2"/>
+<text x="360.0" y="290.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">28.8%</text>
+<path d="M 401.74 372.20 A 115.00 115.00 0 0 1 278.46 459.42 L 283.98 404.70 A 60.00 60.00 0 0 0 348.30 359.19 Z" fill="#f97316" stroke="#ffffff" stroke-width="2.2"/>
+<text x="341.4" y="417.7" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">22.8%</text>
+<path d="M 278.46 459.42 A 115.00 115.00 0 0 1 178.98 375.00 L 232.08 360.65 A 60.00 60.00 0 0 0 283.98 404.70 Z" fill="#f59e0b" stroke="#ffffff" stroke-width="2.2"/>
+<text x="232.4" y="412.9" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">19.2%</text>
+<path d="M 178.98 375.00 A 115.00 115.00 0 0 1 199.58 273.95 L 242.82 307.93 A 60.00 60.00 0 0 0 232.08 360.65 Z" fill="#10b981" stroke="#ffffff" stroke-width="2.2"/>
+<text x="202.8" y="327.2" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">14.8%</text>
+<path d="M 199.58 273.95 A 115.00 115.00 0 0 1 290.00 230.00 L 290.00 285.00 A 60.00 60.00 0 0 0 242.82 307.93 Z" fill="#3b82f6" stroke="#ffffff" stroke-width="2.2"/>
+<text x="251.1" y="265.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">14.4%</text>
+<circle cx="290" cy="345" r="58" fill="#ffffff"/>
+<text x="290" y="336" font-size="14" fill="#61788f" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">250 题</text>
+<text x="290" y="358" font-size="14" fill="#61788f" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">5 类核心答案</text>
+<rect x="425" y="254" width="13" height="13" rx="3" fill="#ef4444"/>
+<text x="447" y="265" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">红旗-19</text>
+<text x="645" y="265" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">72 | 28.8%</text>
+<rect x="425" y="288" width="13" height="13" rx="3" fill="#f97316"/>
+<text x="447" y="299" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">PrSM</text>
+<text x="645" y="299" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">57 | 22.8%</text>
+<rect x="425" y="322" width="13" height="13" rx="3" fill="#f59e0b"/>
+<text x="447" y="333" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">JSM</text>
+<text x="645" y="333" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">48 | 19.2%</text>
+<rect x="425" y="356" width="13" height="13" rx="3" fill="#10b981"/>
+<text x="447" y="367" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">Taurus</text>
+<text x="645" y="367" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">37 | 14.8%</text>
+<rect x="425" y="390" width="13" height="13" rx="3" fill="#3b82f6"/>
+<text x="447" y="401" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">48N6DM</text>
+<text x="645" y="401" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">36 | 14.4%</text>
+</g>
+<g transform="translate(-40 20) translate(1500 320) scale(1.1) translate(-1500 -320)">
+<g filter="url(#shadow)"><rect x="1180" y="140" width="640" height="360" rx="28" fill="#ffffff" stroke="#d7e4f0" stroke-width="2"/></g>
+<text x="1500" y="195" font-size="28" font-weight="700" fill="#102a43" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">L2 核心来袭目标</text>
+<circle cx="1370" cy="345" r="94" fill="none" stroke="#e8eef5" stroke-width="42"/>
+<path d="M 1370.00 230.00 A 115.00 115.00 0 0 1 1480.23 312.22 L 1427.51 327.90 A 60.00 60.00 0 0 0 1370.00 285.00 Z" fill="#ef4444" stroke="#ffffff" stroke-width="2.2"/>
+<text x="1423.2" y="273.7" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">20.4%</text>
+<path d="M 1480.23 312.22 A 115.00 115.00 0 0 1 1465.52 409.04 L 1419.84 378.41 A 60.00 60.00 0 0 0 1427.51 327.90 Z" fill="#f97316" stroke="#ffffff" stroke-width="2.2"/>
+<text x="1458.0" y="358.4" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">14.0%</text>
+<path d="M 1465.52 409.04 A 115.00 115.00 0 0 1 1381.54 459.42 L 1376.02 404.70 A 60.00 60.00 0 0 0 1419.84 378.41 Z" fill="#f59e0b" stroke="#ffffff" stroke-width="2.2"/>
+<text x="1415.8" y="421.3" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">14.0%</text>
+<path d="M 1381.54 459.42 A 115.00 115.00 0 0 1 1291.28 428.83 L 1328.93 388.74 A 60.00 60.00 0 0 0 1376.02 404.70 Z" fill="#10b981" stroke="#ffffff" stroke-width="2.2"/>
+<text x="1341.4" y="429.3" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">13.6%</text>
+<path d="M 1291.28 428.83 A 115.00 115.00 0 0 1 1261.56 383.27 L 1313.42 364.97 A 60.00 60.00 0 0 0 1328.93 388.74 Z" fill="#3b82f6" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 1261.56 383.27 A 115.00 115.00 0 0 1 1370.00 230.00 L 1370.00 285.00 A 60.00 60.00 0 0 0 1313.42 364.97 Z" fill="#06b6d4" stroke="#ffffff" stroke-width="2.2"/>
+<text x="1297.3" y="293.6" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">30.4%</text>
+<circle cx="1370" cy="345" r="58" fill="#ffffff"/>
+<text x="1370" y="336" font-size="14" fill="#61788f" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">250 题</text>
+<text x="1370" y="358" font-size="14" fill="#61788f" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">10 类核心答案</text>
+<rect x="1505" y="254" width="13" height="13" rx="3" fill="#ef4444"/>
+<text x="1527" y="265" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">Laser JDAM</text>
+<text x="1725" y="265" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">51 | 20.4%</text>
+<rect x="1505" y="288" width="13" height="13" rx="3" fill="#f97316"/>
+<text x="1527" y="299" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">AARGM-ER</text>
+<text x="1725" y="299" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">35 | 14.0%</text>
+<rect x="1505" y="322" width="13" height="13" rx="3" fill="#f59e0b"/>
+<text x="1527" y="333" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">NSM</text>
+<text x="1725" y="333" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">35 | 14.0%</text>
+<rect x="1505" y="356" width="13" height="13" rx="3" fill="#10b981"/>
+<text x="1527" y="367" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">APKWS II</text>
+<text x="1725" y="367" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">34 | 13.6%</text>
+<rect x="1505" y="390" width="13" height="13" rx="3" fill="#3b82f6"/>
+<text x="1527" y="401" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">120mm迫击炮弹</text>
+<text x="1725" y="401" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">19 | 7.6%</text>
+<rect x="1505" y="424" width="13" height="13" rx="3" fill="#06b6d4"/>
+<text x="1527" y="435" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">Others</text>
+<text x="1725" y="435" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">76 | 30.4%</text>
+</g>
+<g transform="translate(40 10) translate(420 760) scale(1.15) translate(-420 -760)">
+<g filter="url(#shadow)"><rect x="100" y="580" width="640" height="360" rx="28" fill="#ffffff" stroke="#d7e4f0" stroke-width="2"/></g>
+<text x="420" y="635" font-size="28" font-weight="700" fill="#102a43" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">L3 核心识别目标</text>
+<circle cx="290" cy="785" r="94" fill="none" stroke="#e8eef5" stroke-width="42"/>
+<path d="M 290.00 670.00 A 115.00 115.00 0 0 1 366.59 699.22 L 329.96 740.24 A 60.00 60.00 0 0 0 290.00 725.00 Z" fill="#ef4444" stroke="#ffffff" stroke-width="2.2"/>
+<text x="321.7" y="701.8" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">11.6%</text>
+<path d="M 366.59 699.22 A 115.00 115.00 0 0 1 402.96 763.45 L 348.94 773.76 A 60.00 60.00 0 0 0 329.96 740.24 Z" fill="#f97316" stroke="#ffffff" stroke-width="2.2"/>
+<text x="367.4" y="741.1" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">10.4%</text>
+<path d="M 402.96 763.45 A 115.00 115.00 0 0 1 400.23 817.78 L 347.51 802.10 A 60.00 60.00 0 0 0 348.94 773.76 Z" fill="#f59e0b" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 400.23 817.78 A 115.00 115.00 0 0 1 374.81 862.66 L 334.25 825.52 A 60.00 60.00 0 0 0 347.51 802.10 Z" fill="#10b981" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 374.81 862.66 A 115.00 115.00 0 0 1 332.33 891.92 L 312.09 840.79 A 60.00 60.00 0 0 0 334.25 825.52 Z" fill="#3b82f6" stroke="#ffffff" stroke-width="2.2"/>
+<path d="M 332.33 891.92 A 115.00 115.00 0 1 1 290.00 670.00 L 290.00 725.00 A 60.00 60.00 0 1 0 312.09 840.79 Z" fill="#06b6d4" stroke="#ffffff" stroke-width="2.2"/>
+<text x="202.6" y="801.7" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">56.0%</text>
+<circle cx="290" cy="785" r="58" fill="#ffffff"/>
+<text x="290" y="756" font-size="14" fill="#61788f" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">250 题</text>
+<text x="290" y="778" font-size="14" fill="#61788f" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">24 类核心答案</text>
+<rect x="425" y="674" width="13" height="13" rx="3" fill="#ef4444"/>
+<text x="447" y="685" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">NSM</text>
+<text x="645" y="685" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">29 | 11.6%</text>
+<rect x="425" y="708" width="13" height="13" rx="3" fill="#f97316"/>
+<text x="447" y="719" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">AARGM-ER</text>
+<text x="645" y="719" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">26 | 10.4%</text>
+<rect x="425" y="742" width="13" height="13" rx="3" fill="#f59e0b"/>
+<text x="447" y="753" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">MQ-28 Ghost Bat</text>
+<text x="645" y="753" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">19 | 7.6%</text>
+<rect x="425" y="776" width="13" height="13" rx="3" fill="#10b981"/>
+<text x="447" y="787" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">LRASM</text>
+<text x="645" y="787" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">18 | 7.2%</text>
+<rect x="425" y="810" width="13" height="13" rx="3" fill="#3b82f6"/>
+<text x="447" y="821" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">四轴攻击无人机</text>
+<text x="645" y="821" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">18 | 7.2%</text>
+<rect x="425" y="844" width="13" height="13" rx="3" fill="#06b6d4"/>
+<text x="447" y="855" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">Others</text>
+<text x="645" y="855" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">140 | 56.0%</text>
+</g>
+<g transform="translate(-40 30) translate(1500 740) scale(1.15) translate(-1500 -740)">
+<g filter="url(#shadow)"><rect x="1180" y="560" width="640" height="360" rx="28" fill="#ffffff" stroke="#d7e4f0" stroke-width="2"/></g>
+<text x="1500" y="615" font-size="28" font-weight="700" fill="#102a43" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">L4 核心拦截器</text>
+<circle cx="1370" cy="765" r="94" fill="none" stroke="#e8eef5" stroke-width="42"/>
+<path d="M 1370.00 650.00 A 115.00 115.00 0 0 1 1480.23 797.78 L 1427.51 782.10 A 60.00 60.00 0 0 0 1370.00 705.00 Z" fill="#ef4444" stroke="#ffffff" stroke-width="2.2"/>
+<text x="1441.3" y="711.8" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">29.6%</text>
+<path d="M 1480.23 797.78 A 115.00 115.00 0 0 1 1349.87 878.22 L 1359.50 824.07 A 60.00 60.00 0 0 0 1427.51 782.10 Z" fill="#f97316" stroke="#ffffff" stroke-width="2.2"/>
+<text x="1416.7" y="840.7" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">23.2%</text>
+<path d="M 1349.87 878.22 A 115.00 115.00 0 0 1 1268.54 819.13 L 1317.06 793.24 A 60.00 60.00 0 0 0 1359.50 824.07 Z" fill="#f59e0b" stroke="#ffffff" stroke-width="2.2"/>
+<text x="1317.7" y="837.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">14.4%</text>
+<path d="M 1268.54 819.13 A 115.00 115.00 0 0 1 1255.08 760.67 L 1310.04 762.74 A 60.00 60.00 0 0 0 1317.06 793.24 Z" fill="#10b981" stroke="#ffffff" stroke-width="2.2"/>
+<text x="1283.3" y="785.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">8.4%</text>
+<path d="M 1255.08 760.67 A 115.00 115.00 0 0 1 1268.54 710.87 L 1317.06 736.76 A 60.00 60.00 0 0 0 1310.04 762.74 Z" fill="#3b82f6" stroke="#ffffff" stroke-width="2.2"/>
+<text x="1284.1" y="741.8" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">7.2%</text>
+<path d="M 1268.54 710.87 A 115.00 115.00 0 0 1 1297.82 675.48 L 1332.34 718.29 A 60.00 60.00 0 0 0 1317.06 736.76 Z" fill="#06b6d4" stroke="#ffffff" stroke-width="2.2"/>
+<text x="1301.4" y="708.3" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">6.4%</text>
+<path d="M 1297.82 675.48 A 115.00 115.00 0 0 1 1338.61 654.37 L 1353.62 707.28 A 60.00 60.00 0 0 0 1332.34 718.29 Z" fill="#8b5cf6" stroke="#ffffff" stroke-width="2.2"/>
+<text x="1329.1" y="686.0" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">6.4%</text>
+<path d="M 1338.61 654.37 A 115.00 115.00 0 0 1 1370.00 650.00 L 1370.00 705.00 A 60.00 60.00 0 0 0 1353.62 707.28 Z" fill="#94a3b8" stroke="#ffffff" stroke-width="2.2"/>
+<text x="1357.7" y="676.8" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">4.4%</text>
+<circle cx="1370" cy="765" r="58" fill="#ffffff"/>
+<text x="1370" y="756" font-size="14" fill="#61788f" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">250 题</text>
+<text x="1370" y="778" font-size="14" fill="#61788f" text-anchor="middle" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">8 类核心答案</text>
+<rect x="1505" y="664" width="13" height="13" rx="3" fill="#ef4444"/>
+<text x="1527" y="675" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">海红旗-10</text>
+<text x="1725" y="675" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">74 | 29.6%</text>
+<rect x="1505" y="698" width="13" height="13" rx="3" fill="#f97316"/>
+<text x="1527" y="709" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">海红旗-9B</text>
+<text x="1725" y="709" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">58 | 23.2%</text>
+<rect x="1505" y="732" width="13" height="13" rx="3" fill="#f59e0b"/>
+<text x="1527" y="743" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">LD-2000</text>
+<text x="1725" y="743" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">36 | 14.4%</text>
+<rect x="1505" y="766" width="13" height="13" rx="3" fill="#10b981"/>
+<text x="1527" y="777" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">激光反无人机</text>
+<text x="1725" y="777" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">21 | 8.4%</text>
+<rect x="1505" y="800" width="13" height="13" rx="3" fill="#3b82f6"/>
+<text x="1527" y="811" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">红旗-19</text>
+<text x="1725" y="811" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">18 | 7.2%</text>
+<rect x="1505" y="834" width="13" height="13" rx="3" fill="#06b6d4"/>
+<text x="1527" y="845" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">48N6DM</text>
+<text x="1725" y="845" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">16 | 6.4%</text>
+<rect x="1505" y="868" width="13" height="13" rx="3" fill="#8b5cf6"/>
+<text x="1527" y="879" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">电子干扰系统</text>
+<text x="1725" y="879" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">16 | 6.4%</text>
+<rect x="1505" y="902" width="13" height="13" rx="3" fill="#94a3b8"/>
+<text x="1527" y="913" font-size="17" font-weight="700" fill="#17324d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">红旗-17A</text>
+<text x="1725" y="913" font-size="15" fill="#5e768e" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">11 | 4.4%</text>
+</g>
+</svg>
