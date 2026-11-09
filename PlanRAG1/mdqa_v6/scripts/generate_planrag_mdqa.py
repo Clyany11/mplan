@@ -185,15 +185,13 @@ def parse_insert_rows(sql_text: str, table: str) -> List[Dict[str, Any]]:
         rf"INSERT INTO\s+{re.escape(table)}\s*\((.*?)\)\s*VALUES\s*(.*?);",
         re.DOTALL,
     )
-    match = pattern.search(sql_text)
-    if not match:
-        return []
-    columns = [col.strip() for col in match.group(1).split(",")]
-    blob = re.sub(r"--.*?$", "", match.group(2), flags=re.MULTILINE)
     rows: List[Dict[str, Any]] = []
-    for raw_tuple in split_sql_tuples(blob):
-        fields = split_top_level(raw_tuple[1:-1])
-        rows.append({col: sql_literal_to_value(val) for col, val in zip(columns, fields)})
+    for match in pattern.finditer(sql_text):
+        columns = [col.strip() for col in match.group(1).split(",")]
+        blob = re.sub(r"--.*?$", "", match.group(2), flags=re.MULTILINE)
+        for raw_tuple in split_sql_tuples(blob):
+            fields = split_top_level(raw_tuple[1:-1])
+            rows.append({col: sql_literal_to_value(val) for col, val in zip(columns, fields)})
     return rows
 
 

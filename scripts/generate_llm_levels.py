@@ -22,10 +22,11 @@ import argparse
 import sys
 import os
 import glob
+import json
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-from domino.contrastive.generate import generate_level_with_constraints
+from domino.contrastive.generate import generate_level_with_constraints, generate_conditioned_questions
 
 
 def main():
@@ -51,6 +52,13 @@ def main():
                         help="vLLM 多卡并行（单卡设为 1）")
     parser.add_argument("--batch_size", type=int, default=32,
                         help="vLLM 批次大小")
+    # 条件式推理（condition_only 模式，纯 LLM 对照组：相同 condition，不加载软 Token）
+    parser.add_argument("--mode", type=str, default="prompt",
+                        choices=["prompt", "condition_only"],
+                        help="prompt=旧的自然语言 prompt 生成；condition_only=序列化 condition JSON 生成")
+    parser.add_argument("--cond_root", type=str, default="./data/conditioned_v1",
+                        help="condition_only 模式下的条件式数据目录")
+    parser.add_argument("--max_new_tokens", type=int, default=200)
 
     args = parser.parse_args()
     levels = [l.strip() for l in args.levels.split(",") if l.strip()]
@@ -58,6 +66,32 @@ def main():
     for level in levels:
         out_dir = os.path.join(args.output_root, level)
         os.makedirs(out_dir, exist_ok=True)
+
+        if args.mode == "condition_only":
+            cond_path = os.path.join(args.cond_root, f"valid_{level}.jsonl")
+            if not os.path.exists(cond_path):
+                print(f"⚠️  {level}: 跳过（未找到 {cond_path}）")
+                continue
+            print(f"\n{'='*60}")
+            print(f"  {level}: 条件式推理 (纯 LLM 对照组, temp={args.temp})")
+            print(f"{'='*60}\n")
+            results = generate_conditioned_questions(
+                pretrained_model_name_or_path=args.model_path,
+                soft_prompt_dir=out_dir,
+                public_soft_token_count=0,
+                temp=args.temp,
+                level=level,
+                cond_jsonl_path=cond_path,
+                device=args.device,
+                max_new_tokens=args.max_new_tokens,
+                use_soft_prompt=False,
+            )
+            out_path = os.path.join(out_dir, f"conditioned_{level}_llm.jsonl")
+            with open(out_path, "w", encoding="utf-8") as f:
+                for item in results:
+                    f.write(json.dumps(item, ensure_ascii=False) + "\n")
+            print(f"  {level}: ✅ 条件式推理结果 → {out_path}")
+            continue
 
         print(f"\n{'='*60}")
         print(f"  {level}: 生成 {args.target} 条 (纯 LLM, 引擎={args.inference_engine}, temp={args.temp})")

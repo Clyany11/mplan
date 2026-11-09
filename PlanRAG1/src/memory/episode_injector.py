@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import List
 
 from .episode_types import Episode
@@ -26,7 +27,8 @@ def inject_episodes_into_prompt(
     cases = episodes[:max_cases]
     lines = [
         "【历史相似案例 — 来自情景记忆（Episodic Memory）】",
-        "以下是以往推理中与当前问题相似的案例，供参考决策模式。",
+        "以下是以往推理中与当前问题相似的案例，按“情境 → 决策 → 执行”组织，供参考行动方式。",
+        "案例的正确性标注为自动判定（字符串匹配），仅供参考。",
         "",
     ]
 
@@ -48,38 +50,36 @@ def format_episode_for_prompt(
 ) -> str:
     """Format a single episode for inclusion in the prompt.
 
-    Kept compact to avoid consuming too many tokens.
+    以“情境 / 决策 / 执行”三段呈现，关键实体与 plan 不重复注入：实体本就来自
+    问题文本，plan 已包含在执行轨迹的开头。保持紧凑以免占用过多 token。
     """
-    status = "✅ 正确" if episode.is_correct else "⚠️ 待验证"
+    status = "自动判定为正确" if episode.is_correct else "未通过自动校验"
     sim_pct = f"{similarity * 100:.0f}%"
 
     lines = [
-        f"案例{index} (相似度: {sim_pct}, {status})：",
-        f"  问题：{episode.question[:300]}",
+        f"案例{index}（相似度 {sim_pct}，{status}）：",
+        f"  情境：{episode.question[:300]}",
     ]
 
-    # Key entities
-    if episode.key_entities:
-        lines.append(f"  关键实体：{'、'.join(episode.key_entities[:8])}")
-
-    # Reasoning chain (most valuable part — shows HOW the decision was reached)
-    if episode.reasoning_summary:
-        lines.append(f"  推理链：{episode.reasoning_summary[:350]}")
-
-    # Extracted facts
-    if episode.extracted_facts:
-        fact_items = []
-        for k, v in list(episode.extracted_facts.items())[:6]:
-            if isinstance(v, (list, dict)):
-                continue
-            fact_items.append(f"{k}={v}")
-        if fact_items:
-            lines.append(f"  关键事实：{'，'.join(fact_items)}")
-
-    # Final answer
+    # 决策：只需要结论，去掉解释性长文与“答案：”前缀
     if episode.final_answer:
-        answer_short = episode.final_answer[:250] + "…" if len(episode.final_answer) > 250 else episode.final_answer
-        lines.append(f"  历史决策：{answer_short}")
+        answer = re.sub(r"^(?:最终)?答案[:：]\s*", "", episode.final_answer.strip())
+        answer_short = answer[:250] + "…" if len(answer) > 250 else answer
+        lines.append(f"  决策：{answer_short}")
+
+    # 执行：优先用带工具入参的执行轨迹，没有时退回计划本身
+    trace = episode.reasoning_summary or episode.plan_summary
+    if trace:
+        lines.append(f"  执行：{trace[:400]}")
+
+    # 事实：只保留影响决策的标量事实
+    fact_items = []
+    for k, v in list(episode.extracted_facts.items())[:6]:
+        if isinstance(v, (list, dict)):
+            continue
+        fact_items.append(f"{k}={v}")
+    if fact_items:
+        lines.append(f"  事实：{'，'.join(fact_items)}")
 
     lines.append("")
     return "\n".join(lines)

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -86,26 +87,19 @@ class Episode:
     # ── text for embedding ────────────────────────────────────────────
 
     def to_searchable_text(self) -> str:
-        """Build the text that gets embedded for similarity search."""
-        parts = [f"问题: {self.question}"]
-        if self.key_entities:
-            parts.append(f"关键实体: {', '.join(self.key_entities)}")
-        if self.extracted_facts:
-            fact_str = "; ".join(
-                f"{k}={v}" for k, v in list(self.extracted_facts.items())[:8]
-            )
-            parts.append(f"关键事实: {fact_str}")
-        if self.reasoning_summary:
-            parts.append(f"推理链: {self.reasoning_summary[:400]}")
-        if self.final_answer:
-            answer_short = self.final_answer[:300] + "…" if len(self.final_answer) > 300 else self.final_answer
-            parts.append(f"决策: {answer_short}")
-        return "\n".join(parts)
+        """Build the text that gets embedded for similarity search.
+
+        只编码问题本身：库侧向量与 query 向量必须同口径。答案、推理链只作为
+        payload 存在 metadata 中，否则长答案会稀释问题语义，检索到的“相似”
+        往往是答案措辞相似而不是情境相似。
+        """
+        return self.question
 
     # ── metadata for ChromaDB ─────────────────────────────────────────
 
     def to_metadata(self) -> Dict[str, Any]:
         return {
+            "question": self.question[:500],
             "question_num": self.question_num,
             "level": self.level,
             "technique": self.technique,
@@ -116,6 +110,7 @@ class Episode:
             "key_entities": ", ".join(self.key_entities[:10]),
             "plan_summary": self.plan_summary[:800],
             "reasoning_summary": self.reasoning_summary[:1200],
+            "extracted_facts": json.dumps(self.extracted_facts, ensure_ascii=False)[:1000],
             "final_answer": self.final_answer[:800],
             "ground_truth": self.ground_truth[:500],
         }
@@ -187,15 +182,40 @@ def _make_episode_id(question_num: int, technique: str) -> str:
 def _build_reasoning_summary(
     plan: str, steps: List[Dict[str, Any]]
 ) -> str:
-    """Compress reasoning chain into a compact text for embedding and display."""
+    """Compress the plan and execution steps into a compact, replayable trace.
+
+    每一步保留工具名、入参、决策理由和观察摘要——只有这些都在，检索到的案例
+    才能被当作“行动方式”来参考，而不是只知道调用了哪个工具。
+    """
     parts: list = []
     if plan:
-        parts.append(f"Plan: {plan[:200]}")
+        parts.append(f"P:{plan[:150]}")
     for i, step in enumerate(steps, 1):
         tool = step.get("tool", "?")
-        obs = step.get("observation_summary", "")[:150]
-        parts.append(f"S{i}:{tool}→{obs}")
-    return " | ".join(parts)
+        seg = f"S{i} {tool}"
+        tool_input = _compact_value(step.get("tool_input"))
+        if tool_input:
+            seg += f"({tool_input})"
+        thought = _compact_value(step.get("thought"), limit=60)
+        if thought:
+            seg += f" 决策:{thought}"
+        obs = _compact_value(step.get("observation_summary"), limit=120)
+        if obs:
+            seg += f"→{obs}"
+        parts.append(seg)
+    return " | ".join(parts)[:900]
+
+
+def _compact_value(value: Any, limit: int = 80) -> str:
+    """Render a tool input / observation as one short line."""
+    if isinstance(value, dict):
+        text = ", ".join(f"{k}={v}" for k, v in list(value.items())[:4])
+    elif isinstance(value, (list, tuple)):
+        text = ", ".join(str(v) for v in list(value)[:4])
+    else:
+        text = str(value or "")
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[:limit]
 
 
 def _simple_match(golden: str, predicted: str) -> bool:

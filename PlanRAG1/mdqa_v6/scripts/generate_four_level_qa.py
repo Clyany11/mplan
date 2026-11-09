@@ -139,8 +139,9 @@ class OptionalLLMRefiner:
             candidate = extract_json_object(text)
             if candidate is None:
                 return item
-            for key in ["scenario", "question_num", "target_gdb", "tactical_rules"]:
-                candidate[key] = item[key]
+            for key in ["scenario", "question_num", "target_gdb", "tactical_rules",
+                        "condition", "metadata", "source_ids"]:
+                candidate[key] = item.get(key, candidate.get(key))
             return candidate
         except Exception:
             return item
@@ -390,7 +391,16 @@ class FourLevelQAGenerator:
     def _is_red_interceptor_equipment(self, eq: Any) -> bool:
         return eq.faction == "红方" and is_air_defense(eq)
 
-    def _wrap_l1(self, qnum: int, question: str, answer: str, reasoning_steps: List[str]) -> Dict[str, Any]:
+    def _wrap_l1(
+        self,
+        qnum: int,
+        question: str,
+        answer: str,
+        reasoning_steps: List[str],
+        condition: Dict[str, Any],
+        metadata: Optional[Dict[str, Any]] = None,
+        source_ids: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
         return self.wrap(
             qnum=qnum,
             level="L1",
@@ -402,6 +412,9 @@ class FourLevelQAGenerator:
             question=question,
             answer=answer,
             reasoning_steps=reasoning_steps,
+            condition=condition,
+            metadata=metadata,
+            source_ids=source_ids,
         )
 
     def _pick_equipment(
@@ -474,6 +487,16 @@ class FourLevelQAGenerator:
                 f"Step 3: 再对红方拦截弹“{reference.name}”执行一次定点查询，读取 JSON_EXTRACT(core_specs, '$.guidance') 作为对比基准。",
                 f"Step 4: 对比结果显示，“{eq.name}”的制导方式为“{eq_guidance}”，而“{reference.name}”为“{ref_guidance}”。",
             ],
+            condition={
+                "faction": "蓝方",
+                "threat_class": "anti_ship_missile",
+                "filter": {"rcs_lt": threshold},
+                "sort_by": "speed_mach",
+                "order": "desc",
+                "limit": 1,
+                "compare_guidance_with": reference.name,
+            },
+            source_ids={"reference_equipment_id": reference.equip_id},
         )
 
     def _build_l1_longest_range_air_defense(self, qnum: int) -> Optional[Dict[str, Any]]:
@@ -506,6 +529,14 @@ class FourLevelQAGenerator:
                 "Step 3: 以 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1，得到射程最大的目标装备。",
                 f"Step 4: 返回“{eq.name}”的 max_range_km={eq.max_range_km:.1f}、speed_mach={weapon_speed(eq):.2f}、guidance='{weapon_guidance(eq) or '未标注'}'。",
             ],
+            condition={
+                "faction": "红方",
+                "category": ["防空", "反导", "拦截弹"],
+                "filter": {"speed_ge": speed_floor},
+                "sort_by": "max_range_km",
+                "order": "desc",
+                "limit": 1,
+            },
         )
 
     def _build_l1_lowest_rcs_under_constraints(self, qnum: int) -> Optional[Dict[str, Any]]:
@@ -554,6 +585,13 @@ class FourLevelQAGenerator:
                         "Step 3: 按 JSON_EXTRACT(core_specs, '$.rcs') ASC, max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
                         f"Step 4: 返回“{eq.name}”的 RCS、max_range_km、speed_mach 与 trajectory/penetration 特征。",
                     ],
+                    condition={
+                        "faction": "蓝方",
+                        "threat_class": threat_class,
+                        "sort_by": "rcs",
+                        "order": "asc",
+                        "limit": 1,
+                    },
                 )
 
         range_floor = self.rng.choice([80.0, 100.0, 150.0, 200.0, 300.0, 500.0])
@@ -591,6 +629,14 @@ class FourLevelQAGenerator:
                 "Step 3: 按 JSON_EXTRACT(core_specs, '$.rcs') ASC, max_range_km DESC 排序并 LIMIT 1。",
                 f"Step 4: 返回“{eq.name}”的 rcs={weapon_rcs(eq):.2f}，并补充其 trajectory/penetration 特征。",
             ],
+            condition={
+                "faction": "蓝方",
+                "threat_class": "all_interceptable_missile",
+                "filter": {"range_ge": range_floor, "speed_ge": speed_floor},
+                "sort_by": "rcs",
+                "order": "asc",
+                "limit": 1,
+            },
         )
 
     def _build_l1_compare_top2_same_category(self, qnum: int) -> Optional[Dict[str, Any]]:
@@ -633,6 +679,13 @@ class FourLevelQAGenerator:
                     f"Step 3: 对这两条记录分别读取 speed_mach 和 guidance 字段。",
                     f"Step 4: 输出“{first.name}”与“{second.name}”的速度排序和制导差异。",
                 ],
+                condition={
+                    "category": category_name,
+                    "sort_by": "speed_mach",
+                    "order": "desc",
+                    "limit": 2,
+                    "compare_fields": ["guidance"],
+                },
             )
         return None
 
@@ -668,6 +721,13 @@ class FourLevelQAGenerator:
                     "Step 3: 按 max_range_km DESC, speed_mach DESC 排序并 LIMIT 1。",
                     f"Step 4: 返回“{eq.name}”的 category、speed_mach 与 max_range_km。",
                 ],
+                condition={
+                    "candidate_scope": ["蓝方来袭目标", "红方拦截器"],
+                    "filter": {"guidance_contains": keyword},
+                    "sort_by": "max_range_km",
+                    "order": "desc",
+                    "limit": 1,
+                },
             )
         return None
 
@@ -705,6 +765,13 @@ class FourLevelQAGenerator:
                 "Step 3: 读取 core_specs 中的 speed_mach、trajectory、penetration 等字段。",
                 f"Step 4: 输出“{eq.name}”的关键参数与特征。",
             ],
+            condition={
+                "faction": "蓝方",
+                "family": family,
+                "sort_by": "max_range_km" if family == "弹道" else "speed_mach",
+                "order": "desc",
+                "limit": 1,
+            },
         )
 
     def generate_l2_spatial(self, qnum: int) -> Optional[Dict[str, Any]]:
@@ -760,6 +827,26 @@ class FourLevelQAGenerator:
                     f"Step 3: 沿 (:Platform {{id:'{attacker.platform_id}'}})-[:MOUNTS]->(:Equipment) 查询蓝方挂载装备，并用 threat_class 过滤可拦截的来袭目标。",
                     f"Step 4: 汇总结果，确认蓝方“{attacker.name}”可对红方“{defender.name}”形成来袭威胁，候选目标包括：{threat_names}。",
                 ],
+                condition={
+                    "red_platform": {"id": defender.platform_id, "name": defender.name},
+                    "blue_platform": {"id": attacker.platform_id, "name": attacker.name},
+                    "relation_types": ["DEPLOYED_AT", "MOUNTS"],
+                },
+                metadata={
+                    "red_location": {"id": defender_loc.id, "name": defender_loc.name,
+                                     "lat": defender_loc.latitude, "lon": defender_loc.longitude},
+                    "blue_location": {"id": attacker_loc.id, "name": attacker_loc.name,
+                                      "lat": attacker_loc.latitude, "lon": attacker_loc.longitude},
+                    "distance_km": round(distance, 1),
+                    "blue_mounted_threats": [{"name": eq.name, "threat_class": weapon_threat_class(eq)}
+                                             for eq in attack_threats],
+                },
+                source_ids={
+                    "red_platform_id": defender.platform_id,
+                    "blue_platform_id": attacker.platform_id,
+                    "red_location_id": defender_loc.id,
+                    "blue_location_id": attacker_loc.id,
+                },
             )
         return None
 
@@ -1015,6 +1102,20 @@ class FourLevelQAGenerator:
                 f"Step 3: 对比探测特征：观测目标速度约 {speed:.1f} 马赫，弹道/突防特征为“{trajectory}”。",
                 f"Step 4: 在候选集中，“{target.name}”与上述速度、弹道/突防特征以及制导线索最匹配，因此判定为具体目标型号。",
             ],
+            condition={
+                "launch_platform": {"id": platform.platform_id, "name": platform.name},
+                "observed_speed_mach": speed,
+                "flight_feature": trajectory,
+            },
+            metadata={
+                "target_weapon": {"id": target.equip_id, "name": target.name},
+                "target_category": category_hint,
+                "target_guidance": guidance_hint,
+            },
+            source_ids={
+                "launch_platform_id": platform.platform_id,
+                "target_equipment_id": target.equip_id,
+            },
         )
 
     def generate_l4_wta(self, qnum: int) -> Optional[Dict[str, Any]]:
@@ -1051,20 +1152,20 @@ class FourLevelQAGenerator:
         difficulty_text = "极高" if weapon_threat_class(threat) in {"ballistic_missile", "hypersonic_glide"} else ("高" if dual_salvo else "中")
         question_builders = [
             (
-                f"部署在“{attacker_loc.name}”的蓝方“{attacker.name}”正使用其主要来袭空中兵器威胁部署在“{defender_loc.name}”的红方“{defender.name}”。请查明来袭兵器型号及参数，并测算双方当前直线距离。若目标当前距红方约 {engagement_distance:.1f} km，根据可拦截规则应优先调用哪款武器拦截？",
-                defender_weapon.name + ("（建议双发齐射）" if dual_salvo else ""),
+                f"部署在“{attacker_loc.name}”的蓝方“{attacker.name}”正使用其主威胁装备“{threat.name}”威胁部署在“{defender_loc.name}”的红方“{defender.name}”。已知目标当前距红方约 {engagement_distance:.1f} km，根据可拦截规则应优先采取哪层拦截、调用哪款武器？",
+                f"应优先采取“{interceptor_class(defender_weapon)}”对应的拦截层，调用“{defender_weapon.name}”" + ("（建议双发齐射）" if dual_salvo else ""),
             ),
             (
-                f"红方“{defender.name}”正面临来自蓝方“{attacker.name}”方向的来袭威胁。已知双方部署点分别为“{attacker_loc.name}”和“{defender_loc.name}”，目标当前距红方约 {engagement_distance:.1f} km。请结合图谱拓扑、搭载武器和可拦截规则，下达拦截决策并指定具体武器。",
-                f"【决策指令】优先调用“{defender_weapon.name}”实施拦截" + ("，建议双发齐射。" if dual_salvo else "。"),
+                f"红方“{defender.name}”正面临来自蓝方“{attacker.name}”方向的“{threat.name}”来袭威胁。已知双方部署点分别为“{attacker_loc.name}”和“{defender_loc.name}”，目标当前距红方约 {engagement_distance:.1f} km。请结合图谱拓扑、搭载武器和可拦截规则，判断应优先采取哪层拦截、指定哪款武器。",
+                f"【决策指令】优先采取“{interceptor_class(defender_weapon)}”拦截层，调用“{defender_weapon.name}”实施拦截" + ("，建议双发齐射。" if dual_salvo else "。"),
             ),
             (
-                f"蓝方平台“{attacker.name}”已从“{attacker_loc.name}”方向发起打击，红方“{defender.name}”部署于“{defender_loc.name}”。请识别来袭武器，并判断在当前 {engagement_distance:.1f} km 交战距离下，应优先采取哪一层拦截，以及对应武器是什么。",
+                f"蓝方平台“{attacker.name}”已从“{attacker_loc.name}”方向使用“{threat.name}”发起打击，红方“{defender.name}”部署于“{defender_loc.name}”。在当前 {engagement_distance:.1f} km 交战距离下，应优先采取哪一层拦截、对应武器是什么？",
                 f"当前应优先采取“{interceptor_class(defender_weapon)}”对应的拦截层，具体武器为“{defender_weapon.name}”" + ("，建议双发齐射。" if dual_salvo else "。"),
             ),
             (
-                f"针对蓝方“{attacker.name}”对红方“{defender.name}”的来袭威胁，请基于战术规则判断：主威胁武器是什么、红方最佳拦截资源是什么、是否需要调整发射策略？当前来袭距红方约 {engagement_distance:.1f} km。",
-                f"主威胁武器是“{threat.name}”，红方最佳拦截资源是“{defender_weapon.name}”" + ("，应采用双发齐射策略。" if dual_salvo else "。"),
+                f"针对蓝方“{attacker.name}”使用“{threat.name}”对红方“{defender.name}”的来袭威胁，请基于战术规则判断：应优先采取哪层拦截、调用哪款拦截武器？当前来袭距红方约 {engagement_distance:.1f} km。",
+                f"应优先采取“{interceptor_class(defender_weapon)}”拦截层，调用“{defender_weapon.name}”" + ("，建议双发齐射。" if dual_salvo else "。"),
             ),
         ]
         question, answer = self.rng.choice(question_builders)
@@ -1084,6 +1185,27 @@ class FourLevelQAGenerator:
             question=question,
             answer=answer,
             reasoning_steps=reasoning_steps,
+            condition={
+                "attacker_platform": {"id": attacker.platform_id, "name": attacker.name},
+                "defender_platform": {"id": defender.platform_id, "name": defender.name},
+                "attacker_location": attacker_loc.name,
+                "defender_location": defender_loc.name,
+                "engagement_distance_km": engagement_distance,
+                "main_threat_equipment": {"name": threat.name, "threat_class": weapon_threat_class(threat)},
+            },
+            metadata={
+                "best_interceptor": defender_weapon.name,
+                "interceptor_class": interceptor_class(defender_weapon),
+                "dual_salvo": dual_salvo,
+                "platform_distance_km": round(platform_distance, 1),
+                "difficulty": difficulty_text,
+            },
+            source_ids={
+                "attacker_platform_id": attacker.platform_id,
+                "defender_platform_id": defender.platform_id,
+                "threat_equipment_id": threat.equip_id,
+                "interceptor_equipment_id": defender_weapon.equip_id,
+            },
         )
 
     def wrap(
@@ -1095,7 +1217,16 @@ class FourLevelQAGenerator:
         question: str,
         answer: str,
         reasoning_steps: List[str],
+        condition: Optional[Dict[str, Any]] = None,
+        metadata: Optional[Dict[str, Any]] = None,
+        source_ids: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
+        """Wrap a QA item with provenance fields.
+
+        ``condition`` 是结构化实体条件（供条件式 Soft Token 作为模型输入），
+        ``metadata`` 是答案元数据（含实际查询结果，不进入模型输入），
+        ``source_ids`` 记录实体的追溯 ID。三者均不得把答案泄漏进 condition。
+        """
         return sanitize_visible_value(
             {
                 "scenario": scenario,
@@ -1106,6 +1237,9 @@ class FourLevelQAGenerator:
                 "question": question,
                 "answer": answer,
                 "reasoning_steps": reasoning_steps,
+                "condition": condition if condition is not None else {},
+                "metadata": metadata if metadata is not None else {},
+                "source_ids": source_ids if source_ids is not None else {},
             }
         )
 

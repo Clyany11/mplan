@@ -57,8 +57,13 @@ class PublicPrivateContrastiveModel(torch.nn.Module):
         self.pretrained_llm.gradient_checkpointing_enable(**kwargs)
 
     def forward(self, input_ids, attention_mask, sample_idx, labels=None, **kwargs):
-        if not self.use_contrastive:
-            return self._forward_public_only(input_ids, attention_mask)
+        if labels is None:
+            # 兼容旧调用（旧版 dataset 不提供 labels）；新版 dataset 一定传入 labels
+            labels = input_ids
+
+        # 验证/推理阶段只走公共 Soft Token 分支，不使用训练集私有 Token
+        if not self.training or not self.use_contrastive:
+            return self._forward_public_only(input_ids, attention_mask, labels)
 
         batch_size = input_ids.size(0)
 
@@ -75,7 +80,7 @@ class PublicPrivateContrastiveModel(torch.nn.Module):
             attention_mask,
             public_soft_token_embeds,
             private_soft_token_embeds,
-            input_ids,
+            labels,
             sample_idx)
 
         # Compute contrastive loss
@@ -96,8 +101,13 @@ class PublicPrivateContrastiveModel(torch.nn.Module):
             "denominator_matrix": denominator_matrix
         }
 
-    def _forward_public_only(self, input_ids, attention_mask):
-        """公有 Token-only 消融：仅用公有软 Token 计算重建损失，不做对比。"""
+    def _forward_public_only(self, input_ids, attention_mask, labels=None):
+        """公有 Token-only 消融：仅用公有软 Token 计算重建损失，不做对比。
+
+        labels 由 Dataset 传入（condition 部分已置 -100，仅 target/EOS 被监督）。
+        """
+        if labels is None:
+            labels = input_ids
         batch_size = input_ids.size(0)
 
         inputs_embeds = self.pretrained_llm.get_input_embeddings()(input_ids)
@@ -107,7 +117,7 @@ class PublicPrivateContrastiveModel(torch.nn.Module):
 
         inputs_embeds_public = torch.cat([public_soft_token_embeds, inputs_embeds], dim=1)
         attention_mask_public = torch.cat([torch.ones(batch_size, self.public_soft_token_count, device=inputs_embeds.device), attention_mask], dim=1)
-        labels_public = torch.cat([torch.full((batch_size, self.public_soft_token_count), -100, device=input_ids.device), input_ids], dim=1)
+        labels_public = torch.cat([torch.full((batch_size, self.public_soft_token_count), -100, device=input_ids.device), labels], dim=1)
 
         outputs_public = self.pretrained_llm(
             inputs_embeds=inputs_embeds_public,
@@ -117,13 +127,14 @@ class PublicPrivateContrastiveModel(torch.nn.Module):
         self.last_loss_parts = {"L1_public": float(outputs_public.loss.detach())}
         return {"loss": outputs_public.loss}
 
-    def _compute_losses(self, inputs_embeds, attention_mask, public_soft_token_embeds, private_soft_token_embeds, input_ids, sample_idx):
+    def _compute_losses(self, inputs_embeds, attention_mask, public_soft_token_embeds, private_soft_token_embeds, labels, sample_idx):
         batch_size = inputs_embeds.size(0)
 
         # --- Compute CE loss with only public soft tokens ---
+        # labels 中 condition 部分已为 -100，仅 target/EOS 参与 CE
         inputs_embeds_public = torch.cat([public_soft_token_embeds, inputs_embeds], dim=1)
         attention_mask_public = torch.cat([torch.ones(batch_size, self.public_soft_token_count, device=inputs_embeds.device), attention_mask], dim=1)
-        labels_public = torch.cat([torch.full((batch_size, self.public_soft_token_count), -100, device=input_ids.device), input_ids], dim=1)
+        labels_public = torch.cat([torch.full((batch_size, self.public_soft_token_count), -100, device=labels.device), labels], dim=1)
 
         outputs_public = self.pretrained_llm(
             inputs_embeds=inputs_embeds_public,
@@ -135,7 +146,7 @@ class PublicPrivateContrastiveModel(torch.nn.Module):
         # --- Compute CE loss with public + private soft tokens ---
         inputs_embeds_public_private = torch.cat([public_soft_token_embeds, private_soft_token_embeds, inputs_embeds], dim=1)
         attention_mask_public_private = torch.cat([torch.ones(batch_size, self.public_soft_token_count + self.private_soft_token_count, device=inputs_embeds.device), attention_mask], dim=1)
-        labels_public_private = torch.cat([torch.full((batch_size, self.public_soft_token_count + self.private_soft_token_count), -100, device=input_ids.device), input_ids], dim=1)
+        labels_public_private = torch.cat([torch.full((batch_size, self.public_soft_token_count + self.private_soft_token_count), -100, device=labels.device), labels], dim=1)
 
         outputs_public_private = self.pretrained_llm(
             inputs_embeds=inputs_embeds_public_private,
@@ -155,7 +166,7 @@ class PublicPrivateContrastiveModel(torch.nn.Module):
 
             inputs_embeds_denominator = torch.cat([public_soft_token_embeds, current_private_embeds, inputs_embeds], dim=1)
             attention_mask_denominator = torch.cat([torch.ones(batch_size, self.public_soft_token_count + self.private_soft_token_count, device=inputs_embeds.device), attention_mask], dim=1)
-            labels_denominator = torch.cat([torch.full((batch_size, self.public_soft_token_count + self.private_soft_token_count), -100, device=input_ids.device), input_ids], dim=1)
+            labels_denominator = torch.cat([torch.full((batch_size, self.public_soft_token_count + self.private_soft_token_count), -100, device=labels.device), labels], dim=1)
 
             if self.training and torch.is_grad_enabled():
                 loss_denominator_per_sample = grad_checkpoint(

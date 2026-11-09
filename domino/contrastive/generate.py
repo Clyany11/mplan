@@ -1175,6 +1175,143 @@ def _generate_with_vllm(
 
 
 # ==========================================================================
+#  条件式推理（condition_only）：公共 Soft Token + 序列化 condition JSON
+# ==========================================================================
+
+def _entities_from_condition(condition, level):
+    """从结构化 condition 里还原实体字典，供 _validate_question 复用（不重新抽取实体）。"""
+    entities = {}
+    if level == "L4":
+        ap = condition.get("attacker_platform") or {}
+        dp = condition.get("defender_platform") or {}
+        threat = condition.get("main_threat_equipment") or {}
+        entities["defender_name"] = dp.get("name", "")
+        entities["attacker_name"] = ap.get("name", "")
+        entities["distance_km"] = condition.get("engagement_distance_km")
+        allowed = [
+            ap.get("name", ""), dp.get("name", ""),
+            condition.get("attacker_location", ""), condition.get("defender_location", ""),
+            threat.get("name", ""),
+        ]
+        entities["allowed_names"] = [n for n in allowed if n]
+    elif level == "L3":
+        lp = condition.get("launch_platform") or {}
+        entities["launch_platform"] = lp.get("name", "")
+    elif level == "L2":
+        rp = condition.get("red_platform") or {}
+        bp = condition.get("blue_platform") or {}
+        entities["red_platform"] = rp.get("name", "")
+        entities["blue_platform"] = bp.get("name", "")
+    return entities
+
+
+def generate_conditioned_questions(
+    pretrained_model_name_or_path,
+    soft_prompt_dir,
+    public_soft_token_count,
+    temp,
+    level,
+    cond_jsonl_path,
+    device="cuda:0",
+    max_new_tokens=200,
+    use_soft_prompt=True,
+    max_retries=3,
+):
+    """条件式推理：仅输入公共 Soft Token + 序列化 condition JSON，生成目标问题。
+
+    不使用自然语言指令，不使用 Few-shot。纯 LLM 对照组（use_soft_prompt=False）
+    使用完全相同的 condition，但不加载 Soft Token。
+
+    Args:
+        cond_jsonl_path: 条件式数据 JSONL（每条含 condition/target/gold_answer/sample_id）
+        use_soft_prompt: 是否加载公共 Soft Token。False=纯 LLM 对照组。
+
+    Returns:
+        list[dict]: [{"sample_id", "condition", "generated_question",
+                      "reference_question", "gold_answer"}, ...]
+    """
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    if not os.path.exists(cond_jsonl_path):
+        raise FileNotFoundError(f"条件式数据不存在: {cond_jsonl_path}")
+
+    with open(cond_jsonl_path, encoding="utf-8") as f:
+        samples = [json.loads(line) for line in f if line.strip()]
+
+    print(f"  [{level}] 加载模型（条件式推理）...")
+    model = AutoModelForCausalLM.from_pretrained(pretrained_model_name_or_path, dtype=torch.bfloat16)
+    model.to(device).eval()
+
+    tokenizer = AutoTokenizer.from_pretrained(pretrained_model_name_or_path)
+    if not tokenizer.pad_token_id:
+        tokenizer.pad_token_id = tokenizer.eos_token_id
+
+    # 加载公共 Soft Token（纯 LLM 对照组跳过）
+    soft_embeds = None
+    if use_soft_prompt:
+        pth_path = os.path.join(soft_prompt_dir, "public_soft_token_embeddings.pth")
+        state_dict = torch.load(pth_path, map_location=device)
+        soft_embed = torch.nn.Embedding(public_soft_token_count, model.config.hidden_size)
+        soft_embed.load_state_dict(state_dict)
+        soft_embed.to(device=device, dtype=torch.bfloat16).eval()
+        soft_ids = torch.arange(public_soft_token_count, device=device).unsqueeze(0)
+        soft_embeds = soft_embed(soft_ids)  # [1, soft_n, hidden]
+    else:
+        print(f"  [{level}] 纯 LLM 对照组：不加载软 Token")
+
+    def _prep_condition(cond_text):
+        text_inputs = tokenizer(cond_text, return_tensors="pt").to(device)
+        text_embeds = model.get_input_embeddings()(text_inputs.input_ids)
+        if use_soft_prompt:
+            embeds = torch.cat([soft_embeds, text_embeds], dim=1)
+            mask = torch.cat([
+                torch.ones(1, public_soft_token_count, device=device),
+                text_inputs.attention_mask,
+            ], dim=1)
+        else:
+            embeds, mask = text_embeds, text_inputs.attention_mask
+        return embeds, mask
+
+    results = []
+    with torch.no_grad():
+        for sample in tqdm(samples, desc=f"{level} 条件式生成"):
+            condition = sample.get("condition") or {}
+            condition_text = json.dumps(condition, ensure_ascii=False, sort_keys=True)
+            reference = sample.get("target", "")
+            gold_answer = sample.get("gold_answer", "")
+            sample_id = sample.get("sample_id", "?")
+
+            generated_question = ""
+            for _ in range(max_retries):
+                inputs_embeds, attention_mask = _prep_condition(condition_text)
+                outputs = model.generate(
+                    inputs_embeds=inputs_embeds, attention_mask=attention_mask,
+                    max_new_tokens=max_new_tokens, temperature=temp, do_sample=True,
+                    top_p=0.95, pad_token_id=tokenizer.eos_token_id, use_cache=False,
+                )
+                text = tokenizer.decode(outputs[0], skip_special_tokens=True).strip()
+                text = _clean_question_text(text)
+                # 复用同一 condition 做实体校验（不重新抽取实体）
+                entities = _entities_from_condition(condition, level)
+                is_valid, _ = _validate_question(text, entities, level)
+                if is_valid:
+                    generated_question = text
+                    break
+
+            results.append({
+                "sample_id": sample_id,
+                "condition": condition,
+                "generated_question": generated_question,
+                "reference_question": reference,
+                "gold_answer": gold_answer,
+            })
+
+    del model
+    torch.cuda.empty_cache()
+    return results
+
+
+# ==========================================================================
 #  直接运行入口（兼容旧 CLI）
 # ==========================================================================
 
@@ -1198,18 +1335,51 @@ if __name__ == "__main__":
     parser.add_argument("--use_soft_prompt", type=lambda x: str(x).lower() != "false",
                         default=True,
                         help="是否加载软 Token；False=纯 LLM 对照组（soft_prompt_dir 仅作输出目录）")
+    # 条件式推理参数（condition_only 模式）
+    parser.add_argument("--mode", type=str, default="prompt",
+                        choices=["prompt", "condition_only"],
+                        help="prompt=旧的自然语言 prompt 生成；condition_only=公共软 Token + 序列化 condition JSON")
+    parser.add_argument("--cond_jsonl_path", type=str, default=None,
+                        help="condition_only 模式下的条件式数据 JSONL 路径")
+    parser.add_argument("--max_new_tokens", type=int, default=200)
+    parser.add_argument("--max_retries", type=int, default=3)
 
     args = parser.parse_args()
-    generate_level_with_constraints(
-        pretrained_model_name_or_path=args.pretrained_model_name_or_path,
-        soft_prompt_dir=args.soft_prompt_dir,
-        public_soft_token_count=args.public_soft_token_count,
-        temp=args.temp,
-        target_count=args.target,
-        level=args.level,
-        device=args.device,
-        inference_engine=args.inference_engine,
-        tensor_parallel_size=args.tensor_parallel_size,
-        batch_size=args.batch_size,
-        use_soft_prompt=args.use_soft_prompt,
-    )
+
+    if args.mode == "condition_only":
+        if not args.cond_jsonl_path:
+            parser.error("--mode condition_only 需要 --cond_jsonl_path")
+        results = generate_conditioned_questions(
+            pretrained_model_name_or_path=args.pretrained_model_name_or_path,
+            soft_prompt_dir=args.soft_prompt_dir,
+            public_soft_token_count=args.public_soft_token_count,
+            temp=args.temp,
+            level=args.level,
+            cond_jsonl_path=args.cond_jsonl_path,
+            device=args.device,
+            max_new_tokens=args.max_new_tokens,
+            use_soft_prompt=args.use_soft_prompt,
+            max_retries=args.max_retries,
+        )
+        out_path = os.path.join(
+            args.soft_prompt_dir,
+            f"conditioned_{args.level}_{'soft' if args.use_soft_prompt else 'llm'}.jsonl",
+        )
+        with open(out_path, "w", encoding="utf-8") as f:
+            for item in results:
+                f.write(json.dumps(item, ensure_ascii=False) + "\n")
+        print(f"  [{args.level}] ✅ 条件式推理结果 → {out_path}")
+    else:
+        generate_level_with_constraints(
+            pretrained_model_name_or_path=args.pretrained_model_name_or_path,
+            soft_prompt_dir=args.soft_prompt_dir,
+            public_soft_token_count=args.public_soft_token_count,
+            temp=args.temp,
+            target_count=args.target,
+            level=args.level,
+            device=args.device,
+            inference_engine=args.inference_engine,
+            tensor_parallel_size=args.tensor_parallel_size,
+            batch_size=args.batch_size,
+            use_soft_prompt=args.use_soft_prompt,
+        )

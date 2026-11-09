@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import os
 from pathlib import Path
@@ -26,6 +27,11 @@ class EpisodeStore:
         store = EpisodeStore(persist_dir="./chroma_db/episodes")
         store.store(episode)
         similar = store.retrieve("某防空拦截问题", n=3)
+
+    Note:
+        向量只由问题文本（``Episode.to_searchable_text``）编码。若改变了该口径，
+        旧库中的向量与新 query 不在同一空间，必须删除 ``persist_dir`` 下已有
+        集合并重新写入。
     """
 
     _EMBEDDING_MODEL_NAME = "paraphrase-multilingual-MiniLM-L12-v2"
@@ -160,7 +166,9 @@ class EpisodeStore:
                 technique=metadata.get("technique", ""),
                 task_type=metadata.get("task_type", ""),
                 key_entities=_parse_list(metadata.get("key_entities", "")),
+                extracted_facts=_parse_dict(metadata.get("extracted_facts", "")),
                 plan_summary=metadata.get("plan_summary", ""),
+                reasoning_summary=metadata.get("reasoning_summary", ""),
                 final_answer=metadata.get("final_answer", ""),
                 ground_truth=metadata.get("ground_truth", ""),
                 is_correct=metadata.get("is_correct", False),
@@ -236,3 +244,14 @@ def _parse_list(raw: str) -> List[str]:
     if not raw:
         return []
     return [item.strip() for item in raw.split(",") if item.strip()]
+
+
+def _parse_dict(raw: str) -> Dict[str, Any]:
+    """Parse a JSON object string stored in metadata back to dict."""
+    if not raw:
+        return {}
+    try:
+        value = json.loads(raw)
+    except (TypeError, ValueError):
+        return {}
+    return value if isinstance(value, dict) else {}

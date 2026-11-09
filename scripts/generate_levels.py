@@ -21,10 +21,11 @@ DOMINO 四级分层生成脚本（带实体约束版）
 import argparse
 import sys
 import os
+import json
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-from domino.contrastive.generate import generate_level_with_constraints
+from domino.contrastive.generate import generate_level_with_constraints, generate_conditioned_questions
 
 
 def main():
@@ -51,6 +52,13 @@ def main():
                         help="vLLM 多卡并行（单卡设为 1）")
     parser.add_argument("--batch_size", type=int, default=32,
                         help="vLLM 批次大小")
+    # 条件式推理（condition_only 模式）
+    parser.add_argument("--mode", type=str, default="prompt",
+                        choices=["prompt", "condition_only"],
+                        help="prompt=旧的自然语言 prompt 生成；condition_only=公共软 Token + 序列化 condition JSON")
+    parser.add_argument("--cond_root", type=str, default="./data/conditioned_v1",
+                        help="condition_only 模式下的条件式数据目录（含 valid_L4.jsonl 等）")
+    parser.add_argument("--max_new_tokens", type=int, default=200)
 
     args = parser.parse_args()
     levels = [l.strip() for l in args.levels.split(",")]
@@ -58,6 +66,32 @@ def main():
     for level in levels:
         soft_dir = os.path.join(args.soft_prompt_root, level)
         pth_path = os.path.join(soft_dir, "public_soft_token_embeddings.pth")
+
+        if args.mode == "condition_only":
+            cond_path = os.path.join(args.cond_root, f"valid_{level}.jsonl")
+            if not os.path.exists(cond_path):
+                print(f"⚠️  {level}: 跳过（未找到 {cond_path}）")
+                continue
+            print(f"\n{'='*60}")
+            print(f"  {level}: 条件式推理 (temp={args.temp}, 公共软 Token={pth_path if os.path.exists(pth_path) else '无'})")
+            print(f"{'='*60}\n")
+            results = generate_conditioned_questions(
+                pretrained_model_name_or_path=args.model_path,
+                soft_prompt_dir=soft_dir,
+                public_soft_token_count=args.public_token_count,
+                temp=args.temp,
+                level=level,
+                cond_jsonl_path=cond_path,
+                device=args.device,
+                max_new_tokens=args.max_new_tokens,
+                use_soft_prompt=os.path.exists(pth_path),
+            )
+            out_path = os.path.join(soft_dir, f"conditioned_{level}_soft.jsonl")
+            with open(out_path, "w", encoding="utf-8") as f:
+                for item in results:
+                    f.write(json.dumps(item, ensure_ascii=False) + "\n")
+            print(f"  {level}: ✅ 条件式推理结果 → {out_path}")
+            continue
 
         if not os.path.exists(pth_path):
             print(f"⚠️  {level}: 跳过（未找到 {pth_path}）")
