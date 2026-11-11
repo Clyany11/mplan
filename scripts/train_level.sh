@@ -11,7 +11,7 @@
 #   LLM_MODEL      基座模型：HF 名称或本地路径（默认 <repo>/../models/Qwen2.5-3B-Instruct）
 #   GPU            使用的 GPU 编号，如 0 或 0,1（默认 0）
 #   CONDA_ENV      conda 环境名（默认 domino）
-#   DATA_DIR       数据目录（默认 <repo>/data/data_raw）
+#   DATA_DIR       数据目录（默认 <repo>/data/conditioned_v2）
 #   OUTPUT_ROOT    输出根目录（默认 <repo>/outputs/contrastive_levels_3b）
 #   EPOCHS / PUBLIC_TOKENS / PRIVATE_TOKENS / MAX_SEQ_LEN / BATCH_SIZE
 #   CONTRASTIVE_LAMBDA 对比项权重 λ（默认 1.0，对应原文 L = L1 + λL2）
@@ -62,7 +62,7 @@ fi
 
 # ---- 配置 ----
 LLM_MODEL="${LLM_MODEL:-${REPO_ROOT}/models/Qwen2.5-3B-Instruct}"
-DATA_DIR="${DATA_DIR:-${REPO_ROOT}/data/data_raw}"
+DATA_DIR="${DATA_DIR:-${REPO_ROOT}/data/conditioned_v2}"
 OUTPUT_ROOT="${OUTPUT_ROOT:-${REPO_ROOT}/outputs/contrastive_levels_3b}"
 
 PUBLIC_TOKENS="${PUBLIC_TOKENS:-256}"
@@ -116,8 +116,8 @@ train_one_level() {
     echo "============================================================"
     echo "  DOMINO 训练 — ${LEVEL}"
     echo "  模型: ${LLM_MODEL}"
-    echo "  训练数据: ${TRAIN_FILE} (200 条)"
-    echo "  验证数据: ${VALID_FILE} (50 条)"
+    echo "  训练数据: ${TRAIN_FILE} ($( [ -f "${TRAIN_FILE}" ] && wc -l < "${TRAIN_FILE}" || echo '?') 条)"
+    echo "  验证数据: ${VALID_FILE} ($( [ -f "${VALID_FILE}" ] && wc -l < "${VALID_FILE}" || echo '?') 条)"
     echo "  输出目录: ${OUTPUT_DIR}"
     echo "  public tokens: ${PUBLIC_TOKENS}  private tokens: ${PRIVATE_TOKENS}"
     echo "  epochs: ${EPOCHS}  batch: ${BATCH_SIZE}  max_seq_len: ${MAX_SEQ_LEN}  lambda: ${CONTRASTIVE_LAMBDA}"

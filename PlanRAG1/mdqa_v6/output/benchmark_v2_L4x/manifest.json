@@ -1,0 +1,35 @@
+{
+  "benchmark_version": "DOMINO-Benchmark-v2.0",
+  "kb_version": "mysql_data_v1.sql@7ff46a629a14+1.cypher@88fa33bd4877",
+  "kb_hash": "781859ece351f4ff76c3b24acfbe4e7e2cb585f39d1a1ad5bb93b0c3d62217f7",
+  "rule_version": "v2.0",
+  "rule_hash": "708a2c199cc7698bffc72c58585fc0d53cce962329dc6ff49dfbfb3865fd3139",
+  "seed": 42,
+  "splits_mode": "all",
+  "levels": {
+    "L4": {
+      "unique_pool_size": 2292,
+      "distinct_conditions": 500,
+      "generated": 500,
+      "shortfall_vs_target": 0,
+      "rule_recheck_mismatch": 0,
+      "split_counts": {
+        "train": 366,
+        "test": 96,
+        "valid": 38
+      }
+    }
+  },
+  "rejections": {
+    "L1:ambiguous_best_candidate": 23,
+    "L1:no_legal_candidate": 54,
+    "L2:missing_deployment": 120,
+    "L2:no_legal_candidate": 270,
+    "L3:ambiguous_observation": 2,
+    "L4:ambiguous_best_candidate": 19
+  },
+  "files": {
+    "benchmark_v2_all.json": "9159c5dad4a62f027be370a3df8439fac30f743410e3e0d3cf1062d2cb0c6c61",
+    "benchmark_v2_L4.json": "9159c5dad4a62f027be370a3df8439fac30f743410e3e0d3cf1062d2cb0c6c61"
+  }
+}

@@ -28,6 +28,38 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 from domino.contrastive.generate import generate_level_with_constraints, generate_conditioned_questions
 
+# ③b 纯 LLM 指令基线的默认提示词模板（仅描述任务与输出格式，不含答案信息）。
+# 支持 {level} 与 {condition_json} 占位符，由 generate_conditioned_questions 填充。
+DEFAULT_LLM_INSTRUCTION = """你是一名领域问答数据构建助手。请根据给定的结构化 Condition，生成一条符合指定任务层级的中文自然语言问题。
+
+**任务层级定义：**
+
+- L1：实体属性查询，考察结构化字段筛选、比较与排序。
+- L2：实体关系与空间信息查询，考察关联关系及位置数据。
+- L3：多源特征匹配与目标辨识，考察候选实体及属性的联合查询。
+- L4：规则约束型决策问答，考察给定规则下的候选项选择与条件判断。
+
+**生成要求：**
+
+1. 严格依据 Condition 中的实体、属性、数值和场景关系构造问题。
+2. 不得编造 Condition 之外的装备名称、位置、参数、部署关系或其他事实。
+3. 问题必须符合指定任务层级，不得随意降低或提高任务复杂度。
+4. 题干应明确查询对象及必要约束，使其能够在固定知识库与规则版本下验证。
+5. 优先生成具有唯一、可核验标准答案的问题，避免主观开放式提问。
+6. 使用自然、准确、简洁的中文，不直接照抄 JSON 字段名。
+7. 仅生成一条问题，不提供答案、推理过程、解释、前言或编号。
+8. 如果 Condition 存在明显缺失或矛盾，无法构造符合要求的问题，仅输出 `INVALID_CONDITION`。
+
+**输入任务层级：**
+
+{level}
+
+**输入结构化条件：**
+
+{condition_json}
+
+**Question：**"""
+
 
 def main():
     parser = argparse.ArgumentParser(description="纯 LLM 对照组四级分层生成")
@@ -58,6 +90,10 @@ def main():
                         help="prompt=旧的自然语言 prompt 生成；condition_only=序列化 condition JSON 生成")
     parser.add_argument("--cond_root", type=str, default="./data/conditioned_v1",
                         help="condition_only 模式下的条件式数据目录")
+    parser.add_argument("--instruction", type=str, default=DEFAULT_LLM_INSTRUCTION,
+                        help="③b 指令基线的提示词模板（默认内置完整模板），"
+                             "支持 {level} 与 {condition_json} 占位符；"
+                             "传空字符串 '' 则恢复无指令协议（③a：仅 condition JSON）")
     parser.add_argument("--max_new_tokens", type=int, default=200)
 
     args = parser.parse_args()
@@ -85,8 +121,10 @@ def main():
                 device=args.device,
                 max_new_tokens=args.max_new_tokens,
                 use_soft_prompt=False,
+                task_instruction=args.instruction or None,
             )
-            out_path = os.path.join(out_dir, f"conditioned_{level}_llm.jsonl")
+            suffix = "llm_instr" if args.instruction else "llm"
+            out_path = os.path.join(out_dir, f"conditioned_{level}_{suffix}.jsonl")
             with open(out_path, "w", encoding="utf-8") as f:
                 for item in results:
                     f.write(json.dumps(item, ensure_ascii=False) + "\n")

@@ -463,9 +463,10 @@ def _validate_question(question, entities, level):
         if marker in question:
             return False, f"包含 prompt 残片: {marker}"
 
+    import re  # L2/L4/L3 分支共用；放在函数级避免各分支重复局部导入
+
     if level in ("L2", "L4"):
         # 提取需要校验的平台名
-        import re
         check_names = []
         for key in ["red_platform", "blue_platform", "defender_name", "attacker_name"]:
             name = entities.get(key, "")
@@ -473,6 +474,9 @@ def _validate_question(question, entities, level):
                 check_names.append(name)
 
         if check_names:
+            # 空格归一化：Qwen 常在英文/数字与中文间插空格（如"P-8A 海神"），
+            # 匹配前把题干与实体名中的所有空白去掉，避免假阴性拒绝。
+            q_norm = re.sub(r'\s+', '', question)
             found = 0
             for ename in check_names:
                 # 去阵营前缀 + 去后缀后的简化名
@@ -481,9 +485,11 @@ def _validate_question(question, entities, level):
                     if simple.startswith(prefix):
                         simple = simple[len(prefix):]
                 simple = re.sub(r'\s*\([A-Za-z]\)$', '', simple).strip()
-                if len(simple) >= 2 and simple in question:
+                simple_norm = re.sub(r'\s+', '', simple)
+                ename_norm = re.sub(r'\s+', '', ename)
+                if len(simple_norm) >= 2 and simple_norm in q_norm:
                     found += 1
-                elif len(ename) >= 2 and ename in question:
+                elif len(ename_norm) >= 2 and ename_norm in q_norm:
                     found += 1
             if found < len(check_names):
                 return False, f'题目中平台名不全: 应含{check_names}, 实际命中{found}个'
@@ -514,7 +520,12 @@ def _validate_question(question, entities, level):
             for prefix in ["蓝方", "蓝方-"]:
                 if simple.startswith(prefix):
                     simple = simple[len(prefix):]
-            if len(simple) >= 2 and simple not in question and platform not in question:
+            # 同 L2/L4：空格归一化后再做子串匹配
+            q_norm = re.sub(r'\s+', '', question)
+            simple_norm = re.sub(r'\s+', '', simple)
+            platform_norm = re.sub(r'\s+', '', platform)
+            if (len(simple_norm) >= 2 and simple_norm not in q_norm
+                    and platform_norm not in q_norm):
                 return False, f"题目中未找到发射平台: {platform}"
 
     return True, "ok"
@@ -1216,6 +1227,7 @@ def generate_conditioned_questions(
     max_new_tokens=200,
     use_soft_prompt=True,
     max_retries=3,
+    task_instruction=None,
 ):
     """条件式推理：仅输入公共 Soft Token + 序列化 condition JSON，生成目标问题。
 
@@ -1225,6 +1237,10 @@ def generate_conditioned_questions(
     Args:
         cond_jsonl_path: 条件式数据 JSONL（每条含 condition/target/gold_answer/sample_id）
         use_soft_prompt: 是否加载公共 Soft Token。False=纯 LLM 对照组。
+        task_instruction: 仅用于纯 LLM 对照组的最简任务指令（不含答案信息）。
+            None=无指令（③a 协议：仅 condition JSON）；
+            传入字符串=③b 协议（指令 + condition JSON），用于区分
+            「soft token 隐式提供任务指令」与「领域知识学习」两种收益来源。
 
     Returns:
         list[dict]: [{"sample_id", "condition", "generated_question",
@@ -1260,7 +1276,21 @@ def generate_conditioned_questions(
         print(f"  [{level}] 纯 LLM 对照组：不加载软 Token")
 
     def _prep_condition(cond_text):
-        text_inputs = tokenizer(cond_text, return_tensors="pt").to(device)
+        # 与训练时的输入结构严格对齐（dataset.py）：
+        #   [soft tokens] + condition + "\n" + target
+        # 推理时也补上换行分隔符，让模型从 target 的起始分布开始生成。
+        # 纯 LLM 指令基线（③b）两种形态：
+        #   1. 完整提示词模板（含 {level}/{condition_json} 占位符）→ 填充后作为全部输入；
+        #   2. 简短指令字符串 → 前缀拼接，condition 随后。
+        if task_instruction and not use_soft_prompt:
+            if "{condition_json}" in task_instruction:
+                cond_input = task_instruction.replace("{level}", level).replace(
+                    "{condition_json}", cond_text)
+            else:
+                cond_input = task_instruction + "\n" + cond_text + "\n"
+        else:
+            cond_input = cond_text + "\n"
+        text_inputs = tokenizer(cond_input, return_tensors="pt").to(device)
         text_embeds = model.get_input_embeddings()(text_inputs.input_ids)
         if use_soft_prompt:
             embeds = torch.cat([soft_embeds, text_embeds], dim=1)
@@ -1282,7 +1312,8 @@ def generate_conditioned_questions(
             sample_id = sample.get("sample_id", "?")
 
             generated_question = ""
-            for _ in range(max_retries):
+            reject_reasons = []   # 记录每次被拒原因，便于离线定位失败模式
+            for attempt in range(max_retries):
                 inputs_embeds, attention_mask = _prep_condition(condition_text)
                 outputs = model.generate(
                     inputs_embeds=inputs_embeds, attention_mask=attention_mask,
@@ -1293,10 +1324,11 @@ def generate_conditioned_questions(
                 text = _clean_question_text(text)
                 # 复用同一 condition 做实体校验（不重新抽取实体）
                 entities = _entities_from_condition(condition, level)
-                is_valid, _ = _validate_question(text, entities, level)
+                is_valid, reason = _validate_question(text, entities, level)
                 if is_valid:
                     generated_question = text
                     break
+                reject_reasons.append(f"[尝试{attempt+1}] {reason} | 原始输出: {text[:120]}")
 
             results.append({
                 "sample_id": sample_id,
@@ -1304,6 +1336,7 @@ def generate_conditioned_questions(
                 "generated_question": generated_question,
                 "reference_question": reference,
                 "gold_answer": gold_answer,
+                **({"reject_trace": reject_reasons} if (not generated_question and reject_reasons) else {}),
             })
 
     del model

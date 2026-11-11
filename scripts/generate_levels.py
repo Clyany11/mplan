@@ -72,8 +72,15 @@ def main():
             if not os.path.exists(cond_path):
                 print(f"⚠️  {level}: 跳过（未找到 {cond_path}）")
                 continue
+            if not os.path.exists(pth_path):
+                # 纯 LLM 对照组请显式走 --soft_prompt_root 指向空目录 + use_soft_prompt=False 的入口；
+                # 条件式主流程 pth 缺失属于配置错误（曾发生过静默降级产出假 soft 结果），直接报错。
+                raise FileNotFoundError(
+                    f"{level}: 未找到 {pth_path}。soft prompt 缺失，中止生成。"
+                    f"请检查 --soft_prompt_root 是否指向训练输出目录，或先运行 train_level.sh。"
+                )
             print(f"\n{'='*60}")
-            print(f"  {level}: 条件式推理 (temp={args.temp}, 公共软 Token={pth_path if os.path.exists(pth_path) else '无'})")
+            print(f"  {level}: 条件式推理 (temp={args.temp}, 公共软 Token={pth_path})")
             print(f"{'='*60}\n")
             results = generate_conditioned_questions(
                 pretrained_model_name_or_path=args.model_path,

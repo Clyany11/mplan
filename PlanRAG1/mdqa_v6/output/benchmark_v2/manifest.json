@@ -1,0 +1,74 @@
+{
+  "benchmark_version": "DOMINO-Benchmark-v2.0",
+  "kb_version": "mysql_data_v1.sql@7ff46a629a14+1.cypher@88fa33bd4877",
+  "kb_hash": "781859ece351f4ff76c3b24acfbe4e7e2cb585f39d1a1ad5bb93b0c3d62217f7",
+  "rule_version": "v2.0",
+  "rule_hash": "708a2c199cc7698bffc72c58585fc0d53cce962329dc6ff49dfbfb3865fd3139",
+  "seed": 42,
+  "splits_mode": "all",
+  "levels": {
+    "L1": {
+      "unique_pool_size": 452,
+      "distinct_conditions": 250,
+      "generated": 250,
+      "shortfall_vs_target": 0,
+      "rule_recheck_mismatch": 0,
+      "split_counts": {
+        "train": 181,
+        "test": 51,
+        "valid": 18
+      }
+    },
+    "L2": {
+      "unique_pool_size": 270,
+      "distinct_conditions": 250,
+      "generated": 250,
+      "shortfall_vs_target": 0,
+      "rule_recheck_mismatch": 0,
+      "split_counts": {
+        "train": 160,
+        "test": 61,
+        "valid": 29
+      }
+    },
+    "L3": {
+      "unique_pool_size": 282,
+      "distinct_conditions": 47,
+      "generated": 250,
+      "shortfall_vs_target": 0,
+      "rule_recheck_mismatch": 0,
+      "split_counts": {
+        "train": 184,
+        "valid": 23,
+        "test": 43
+      }
+    },
+    "L4": {
+      "unique_pool_size": 2292,
+      "distinct_conditions": 250,
+      "generated": 250,
+      "shortfall_vs_target": 0,
+      "rule_recheck_mismatch": 0,
+      "split_counts": {
+        "train": 187,
+        "valid": 22,
+        "test": 41
+      }
+    }
+  },
+  "rejections": {
+    "L1:ambiguous_best_candidate": 23,
+    "L1:no_legal_candidate": 54,
+    "L2:missing_deployment": 120,
+    "L2:no_legal_candidate": 270,
+    "L3:ambiguous_observation": 2,
+    "L4:ambiguous_best_candidate": 19
+  },
+  "files": {
+    "benchmark_v2_all.json": "c8041cf55a07e1fa6fdb3472f071a4463d4e63897128f56dad392c3bdfa4b468",
+    "benchmark_v2_L1.json": "635fd8b707b31d9a1ba03771e060096d3b75bc020c8263ce326f9dc83780e622",
+    "benchmark_v2_L2.json": "30f83fa06acfd20e56732808615a34b5f2973391d2e7c9b3e7bd4d2a60633801",
+    "benchmark_v2_L3.json": "02389fe1c5b4c1c3b7751d4d64bbf289b68a29c30ef9869534255398181dc638",
+    "benchmark_v2_L4.json": "1518a958706e08404b3c0b5f010cdb19f58d454ed136180cf8b41bdff107de5e"
+  }
+}

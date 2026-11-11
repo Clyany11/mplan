@@ -155,6 +155,11 @@ class PublicPrivateContrastiveModel(torch.nn.Module):
         )
         loss_public_private = outputs_public_private.loss
 
+        # --- ④ Public+Private（无对比）消融：λ=0 时 InfoNCE 对损失与梯度均为零 ---
+        # 跳过 batch×batch 的分母矩阵前向（batch 次全量 forward），训练目标严格退化为 L1 + L2。
+        if self.contrastive_lambda == 0:
+            return loss_public_only, loss_public_private, None
+
         # --- Compute denominator (sum of CE losses for all other samples) ---
         # 每行 i 是一次全 batch forward（锚点 i 的私有 token 广播到全 batch），
         # logits 形状 (batch, seq, vocab) 且必须保留到反向 → batch=8 时仅 logits 图就 ~19GB。
@@ -205,6 +210,10 @@ class PublicPrivateContrastiveModel(torch.nn.Module):
         每个锚点 S^(i) 的分母 = Σ_{j≠i} p(X^(j) | D, S^(i))，按行 log-sum-exp 后取均值。
         总损失 = L1 + λ·L2，其中 L2 = CE(X|D,S) + log Σ_{j≠i} exp(-CE(X^(j)|D,S^(i)))。
         """
+        if denominator_matrix is None:
+            # λ=0 消融：无 InfoNCE 项，损失 = L1 + L2
+            zero = torch.zeros((), device=loss_public_only.device)
+            return loss_public_only + loss_public_private, zero
         batch_size = denominator_matrix.size(0)
         exp_neg = torch.exp(-denominator_matrix)
         diag_mask = torch.eye(batch_size, dtype=torch.bool, device=exp_neg.device)
