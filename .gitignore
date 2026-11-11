@@ -5,5 +5,4 @@ __pycache__/
 *.safetensors
 *.bin
 outputs/
-data/
 *.log

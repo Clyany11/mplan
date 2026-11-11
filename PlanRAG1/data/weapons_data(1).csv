@@ -1,0 +1,55 @@
+﻿target_id,target_name,target_type,faction,speed,range_km,rcs,penetration,threat_level
+DF-11,Dong Feng-11,短程弹道导弹,红方,6,600,0.5,,中
+M-11,M-11,短程弹道导弹,红方,6,,0.5,,中
+DF-11A,Dong Feng-11A,短程弹道导弹,红方,6,600,0.5,,中
+DF-11AZT,Dong Feng-11AZT,短程弹道导弹,红方,6,,0.5,,中
+DF-15,Dong Feng-15,短程弹道导弹,红方,6,,0.5,,中
+Ghaznavi,Ghaznavi,短程弹道导弹,,,,0.5,,中
+R-17,Scud B,弹道导弹,,,300,0.5,,中
+DF-16,Dong Feng-16,弹道导弹,红方,,,0.5,,中
+YJ-18,Yingji [Eagle Strike]-18,反舰巡航导弹,红方,3,540,0.1,低空突防,高
+DF-12 / M20,DF-12 (M20 / CSS-X-15),弹道导弹,红方,,280,0.5,机动飞行（末端前拉起机动）,中
+M20A,M20A,弹道导弹,红方,,,0.5,,中
+M20B,M20B,反舰巡航导弹,红方,,,0.1,,中
+DF-15,Dong Feng-15 (CSS-6),弹道导弹,红方,6,600,0.5,,中
+JL-2,Ju Lang-2,弹道导弹,红方,6,8000,0.5,penetration aids and decoys,高
+DF-41,,弹道导弹,红方,6,,0.5,,高
+DF-17,,高超音速导弹,红方,,,0.3,hypersonic glide vehicle,高
+HN-1A,Hong Niao-1A,巡航导弹,红方,0.8,600,0.1,低空突防,中
+HN-1B,Hong Niao-1B,巡航导弹,红方,0.8,650,0.1,低空突防,中
+HN-2A,Hong Niao-2A,巡航导弹,红方,0.8,1800,0.1,,高
+HN-2B,Hong Niao-2B,巡航导弹,红方,0.8,1800,0.1,,高
+HN-2C,Hong Niao-2C,巡航导弹,红方,0.8,1400,0.1,,高
+HN-3A,Hong Niao-3A,巡航导弹,红方,0.8,3000,0.1,,高
+HN-3B,Hong Niao-3B,巡航导弹,红方,0.8,2200,0.1,,高
+YJ-12,YJ-12,反舰巡航导弹,红方,0.8,450,0.1,,高
+HN-1,Hong Niao-1A,巡航导弹,红方,0.8,600,0.1,低空突防,中
+HN-2,Hong Niao-2A,巡航导弹,红方,0.8,1800,0.1,,高
+HN-3,Hong Niao-3A,巡航导弹,红方,0.8,3000,0.1,,高
+YJ-12,YJ-12,反舰巡航导弹,红方,0.8,450,0.1,,中
+MGM-140/-164/-168,Army Tactical Missile System (ATACMS),弹道导弹,蓝方,,,0.5,,
+Block 1A,ATACMS Block 1A,弹道导弹,蓝方,,300,0.5,,
+Block 3/TACMS-Penetrator,ATACMS Block 3,弹道导弹,蓝方,,250,0.5,,
+FGM-148,Javelin,反坦克导弹,蓝方,0.41,2.5,,,高
+AGM-158,Joint Air-to-Surface Standoff Missile,巡航导弹,蓝方,0.8,370,0.1,隐身,高
+LRASM,Long Range Anti-Ship Missile,反舰巡航导弹,蓝方,0.8,320,0.1,,高
+RGM-84/UGM-84/AGM-84,Harpoon,反舰巡航导弹,蓝方,0.8,,0.1,低空突防,中
+AGM-84E,Standoff Land Attack Missile (SLAM),反舰巡航导弹,蓝方,0.8,,0.1,,中
+SLAM-ER,Standoff Land Attack Missile - Extended Response,反舰巡航导弹,蓝方,0.8,,0.1,,中
+Harpoon Block II,Harpoon Block II,反舰巡航导弹,蓝方,0.8,,0.1,,中
+Block II+,Harpoon Block II+,反舰巡航导弹,蓝方,0.8,,0.1,,中
+AGM-84A,Harpoon Block IA (Air-launched),反舰巡航导弹,蓝方,0.8,120,0.1,,中
+RGM/UGM-84A,Harpoon Block IA (Surface/Sub-launched),反舰巡航导弹,蓝方,0.8,92.6,0.1,,中
+RGM84-F,Harpoon Block ID,反舰巡航导弹,蓝方,0.8,240,0.1,低空突防,中
+RGM/UGM-84G,Harpoon Block IG,反舰巡航导弹,蓝方,0.8,,0.1,,中
+长剑-100,长剑-100 (CJ-100/DF-100),超音速巡航导弹,红方,1,4000,0.3,全程超音速突防、临近空间飞行,高
+DF-21,东风-21型弹道导弹,弹道导弹,红方,,2000,0.5,,高
+DF-26,东风-26,反舰弹道导弹,红方,,5000,0.1,,极高
+RIM-174,标准增程主动导弹/标准-6,防空导弹/反舰导弹/弹道导弹防御导弹,蓝方,,240,0.1,,高
+SM-6 Block IB,标准-6 Block IB,高超音速导弹,蓝方,,,0.3,高超音速,极高
+AIM-174B,神枪手空对空导弹,空对空导弹,蓝方,,,0.5,,高
+DF-21D,,反舰弹道导弹,红方,,,0.5,,高
+DF-26B,,反舰弹道导弹,红方,,,0.5,,高
+SM-3,RIM-161,反舰弹道导弹,蓝方,3.68,,0.5,,高
+SM-3 Block IIA,,反舰弹道导弹,蓝方,13.2,,0.5,,高
+标准-6防空导弹,SM-6,多用途舰载导弹,蓝方,3.5,460,0.3,低空突防,极高

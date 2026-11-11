@@ -1,0 +1,200 @@
+{"question_content": "蓝方巡航类威胁里，按“速度最快”这个判据排序，排名第一的具体型号是什么？请补充速度、射程和飞行特征。"}
+{"question_content": "关系库中蓝方 speed_band=hypersonic 的来袭目标有哪些？请返回计数和清单。"}
+{"question_content": "将“主动雷达”作为制导关键词时，当前数据集中射程覆盖最远的相关装备是什么？请列出类别、速度和最大射程。"}
+{"question_content": "请对蓝方 loitering_munition 装备做一次低可探测性过滤：RCS <= 0.01 的候选有哪些？"}
+{"question_content": "在蓝方 anti_ship_missile 装备中，若限定 RCS < 0.2，哪一型速度最高？请给出该型号，并说明它与“红旗-19反导拦截弹”的制导方式差别。"}
+{"question_content": "请分别找出蓝方 'uav'、'loitering_munition'、'anti_radiation_missile' 这几类来袭目标中 RCS 最小的型号。"}
+{"question_content": "请对指定蓝方威胁类别 'uav'、'guided_bomb'、'air_to_surface_missile' 分别执行 RCS 最小值查询，并返回型号和关键参数。"}
+{"question_content": "请限定在蓝方反舰导弹类来袭目标中比较低可探测性，找出 RCS 最小的具体型号，并给出射程、速度和飞行特征。"}
+{"question_content": "以 speed_mach >= 5.0 为门槛，请在红方防空/反导装备里按 max_range_km 降序选出第一名，并说明关键参数。"}
+{"question_content": "关系库中“GBU-39/B SDB I”这型装备的核心参数是什么？请返回类别、射程、速度、RCS 与 guidance。"}
+{"question_content": "基于静态字段，比较“Joint Strike Missile (JSM)”与“Brimstone 2”的速度差和射程差。"}
+{"question_content": "请在所有蓝方弹道类来袭目标中找出射程最远的型号，并给出其速度、射程以及弹道/突防特征。"}
+{"question_content": "在蓝方威胁目标与红方拦截资源中，哪一型装备的制导方式包含“毫米波”且射程最大？请给出关键参数。"}
+{"question_content": "请计算“AGM-88G AARGM-ER”相对“GBU-53/B StormBreaker (SDB II)”的 speed_mach 差值和 max_range_km 差值，并指出哪一型更快、哪一型射程更远。"}
+{"question_content": "“海红旗-9B防空导弹”和“激光反无人机系统”的速度相差多少马赫？最大射程相差多少 km？"}
+{"question_content": "红方防空/反导武器中速度优势最明显的两个型号是什么？请给出速度值，并对比各自制导体制。"}
+{"question_content": "请查询“AGM-114R Hellfire II”在关系库 core_specs 中的分类标签：威胁类型、发射域、飞行剖面和速度段。"}
+{"question_content": "请对装备“AGM-84H/K SLAM-ER”做一次单条属性检索，列出 faction、category、threat_class、max_range_km、speed_mach 和 RCS。"}
+{"question_content": "关系库中“红旗-19反导拦截弹”的 preferred_targets 字段包含哪些 threat_class？"}
+{"question_content": "请查询“激光反无人机系统”可优先拦截的目标类型列表，并说明其拦截层级。"}
+{"question_content": "请筛选蓝方 max_range_km BETWEEN 150 AND 2000 的来袭装备，返回型号、射程和 threat_class。"}
+{"question_content": "请分别找出蓝方 'rocket_artillery'、'ballistic_missile'、'loitering_munition' 这几类来袭目标中 RCS 最小的型号。"}
+{"question_content": "“AASM Hammer”是否同时满足最大射程不低于 70 km 且速度不低于 0.0 马赫？请给出字段依据。"}
+{"question_content": "在蓝方巡航类目标集合中，哪一型最符合“速度最快”条件？请给出该型号的马赫数、最大射程和突防/弹道描述。"}
+{"question_content": "请从关系库读取“AGM-158C LRASM”“AGM-84H/K SLAM-ER”两型装备的 max_range_km、speed_mach、RCS 和 guidance，并做对比。"}
+{"question_content": "请从关系库读取“红旗-17A近程防空导弹”“红旗-19反导拦截弹”两型装备的 max_range_km、speed_mach、RCS 和 guidance，并做对比。"}
+{"question_content": "请对装备“RGM-84L Harpoon Block II”做一次单条属性检索，列出 faction、category、threat_class、max_range_km、speed_mach 和 RCS。"}
+{"question_content": "请查询“红旗-17A近程防空导弹”可优先拦截的目标类型列表，并说明其拦截层级。"}
+{"question_content": "关系库中蓝方射程在 10 km 至 1000 km 之间的威胁装备有哪些？"}
+{"question_content": "请统计蓝方威胁装备里速度段为“transonic”的型号数量，并列出名称。"}
+{"question_content": "请从关系库中找出红方防空/反导武器的最快两型装备，并说明它们在制导方式上的不同。"}
+{"question_content": "“MQ-28 Ghost Bat协同无人机”是否同时满足最大射程不低于 2000 km 且速度不低于 1.8 马赫？请给出字段依据。"}
+{"question_content": "请分别找出蓝方 'mortar_round'、'anti_radiation_missile'、'air_to_surface_missile' 这几类来袭目标中 RCS 最小的型号。"}
+{"question_content": "请从蓝方反舰来袭目标中找出满足 RCS < 0.25 的高速突防型号；要求返回速度最高者，并补充它与“红旗-19反导拦截弹”在 guidance 字段上的差异。"}
+{"question_content": "请围绕“主动雷达”制导特征做一次关系库检索：候选包括蓝方来袭武器和红方防空反导装备，返回射程最大的型号。"}
+{"question_content": "请对装备“Storm Shadow”做一次单条属性检索，列出 faction、category、threat_class、max_range_km、speed_mach 和 RCS。"}
+{"question_content": "在蓝方 cruise_missile 类目标中，哪些型号满足 RCS 不高于 0.08？请返回型号与关键参数。"}
+{"question_content": "“1130近防炮”是否同时满足最大射程不低于 1 km 且速度不低于 1.0 马赫？请给出字段依据。"}
+{"question_content": "请对蓝方反舰导弹类来袭目标执行 RCS 最小值查询，返回命中的型号、RCS、最大射程和弹道/突防描述。"}
+{"question_content": "请列出蓝方 threat_class='air_to_surface_missile' 且 RCS <= 0.20 的来袭目标，并按 RCS 从小到大排序。"}
+{"question_content": "请比较“Brimstone 2”和“AGM-65G Maverick”的射程、速度、RCS 与制导方式，并指出速度更快、射程更远、RCS 更低者。"}
+{"question_content": "关系库中蓝方 speed_band=subsonic 的来袭目标有哪些？请返回计数和清单。"}
+{"question_content": "按 threat_class 分组查询：'cruise_missile'、'anti_radiation_missile'、'loitering_munition' 各自低可探测性最强的蓝方装备是哪一型？"}
+{"question_content": "基于静态字段，比较“AGM-158D JASSM-XR”与“AASM Hammer”的速度差和射程差。"}
+{"question_content": "蓝方反舰/巡航来袭导弹中速度优势最明显的两个型号是什么？请给出速度值，并对比各自制导体制。"}
+{"question_content": "基于静态字段，比较“AGM-158C LRASM”与“GBU-54 Laser JDAM”的速度差和射程差。"}
+{"question_content": "请计算“Storm Shadow”相对“红旗-17A近程防空导弹”的 speed_mach 差值和 max_range_km 差值，并指出哪一型更快、哪一型射程更远。"}
+{"question_content": "蓝方来袭导弹里，若要求 max_range_km >= 200 且 speed_mach >= 0.8，RCS 最低的是哪一型？请补充其突防或弹道描述。"}
+{"question_content": "对“MQ-9 Reaper察打一体无人机”与“MQ-28 Ghost Bat协同无人机”做静态参数对比：谁更快、谁射程更远、谁更隐蔽？"}
+{"question_content": "请查询“MQ-9 Reaper察打一体无人机”在关系库 core_specs 中的分类标签：威胁类型、发射域、飞行剖面和速度段。"}
+{"question_content": "以 RCS 小于 0.3 作为低可探测条件，请筛选蓝方反舰导弹并按速度降序判断第一名，同时比较其制导方式和红方“红旗-19反导拦截弹”。"}
+{"question_content": "基于静态字段，比较“激光反无人机系统”与“LD-2000近防炮”的速度差和射程差。"}
+{"question_content": "以 RCS 小于 0.15 作为低可探测条件，请筛选蓝方反舰导弹并按速度降序判断第一名，同时比较其制导方式和红方“红旗-19反导拦截弹”。"}
+{"question_content": "请对装备“GBU-54 Laser JDAM”做一次单条属性检索，列出 faction、category、threat_class、max_range_km、speed_mach 和 RCS。"}
+{"question_content": "若只考虑速度达到 1.5 马赫及以上的红方拦截器，哪一个覆盖距离最远？请给出型号、射程、速度和 guidance。"}
+{"question_content": "关系库中“反无人机电子干扰系统”的 preferred_targets 字段包含哪些 threat_class？"}
+{"question_content": "按 threat_class 分组查询：'uav'、'loitering_munition'、'rocket_artillery' 各自低可探测性最强的蓝方装备是哪一型？"}
+{"question_content": "在蓝方 guided_bomb 类目标中，哪些型号满足 RCS 不高于 0.05？请返回型号与关键参数。"}
+{"question_content": "请对装备“AGM-158C LRASM”做一次单条属性检索，列出 faction、category、threat_class、max_range_km、speed_mach 和 RCS。"}
+{"question_content": "若筛选条件是射程至少 1 km、速度至少 1.4 马赫，“AGM-65G Maverick”是否合格？"}
+{"question_content": "按 threat_class 分组查询：'loitering_munition'、'anti_ship_missile'、'rocket_artillery' 各自低可探测性最强的蓝方装备是哪一型？"}
+{"question_content": "请检索 faction='蓝方' 且 threat_class='anti_ship_missile' 的装备，在 RCS < 0.2 的约束下找出 speed_mach 最高的型号，并与“红旗-19反导拦截弹”比较制导方式。"}
+{"question_content": "以 RCS 小于 0.25 作为低可探测条件，请筛选蓝方反舰导弹并按速度降序判断第一名，同时比较其制导方式和红方“红旗-19反导拦截弹”。"}
+{"question_content": "在红方防空/反导武器里按 speed_mach 从高到低排序，前两名分别是谁？请比较二者速度和 guidance 字段。"}
+{"question_content": "请查询“Precision Strike Missile (PrSM)”的基础性能字段：所属方、类别、最大射程、速度、RCS、制导方式和飞行/弹道特征。"}
+{"question_content": "在蓝方 cruise_missile 类目标中，哪些型号满足 RCS 不高于 0.07？请返回型号与关键参数。"}
+{"question_content": "请列出蓝方 threat_class='cruise_missile' 且 RCS <= 0.10 的来袭目标，并按 RCS 从小到大排序。"}
+{"question_content": "若筛选条件是射程至少 280 km、速度至少 0.4 马赫，“Joint Strike Missile (JSM)”是否合格？"}
+{"question_content": "红方拦截资源“海红旗-9B防空导弹”的 interceptor_class 和 preferred_targets 是什么？同时给出射程与速度。"}
+{"question_content": "蓝方来袭目标中 speed_band='supersonic' 的装备共有多少型？请列出型号和 threat_class。"}
+{"question_content": "按 threat_class 分组查询：'guided_bomb'、'air_to_surface_missile'、'uav' 各自低可探测性最强的蓝方装备是哪一型？"}
+{"question_content": "请分别找出蓝方 'ballistic_missile'、'air_to_surface_missile'、'cruise_missile' 这几类来袭目标中 RCS 最小的型号。"}
+{"question_content": "请对装备“BGM-109E Tomahawk Block IV”做一次单条属性检索，列出 faction、category、threat_class、max_range_km、speed_mach 和 RCS。"}
+{"question_content": "请统计蓝方威胁装备里速度段为“supersonic”的型号数量，并列出名称。"}
+{"question_content": "“APKWS II”是否同时满足最大射程不低于 31 km 且速度不低于 1.5 马赫？请给出字段依据。"}
+{"question_content": "在蓝方 anti_radiation_missile 类目标中，哪些型号满足 RCS 不高于 0.12？请返回型号与关键参数。"}
+{"question_content": "请筛选蓝方 max_range_km BETWEEN 8 AND 2000 的来袭装备，返回型号、射程和 threat_class。"}
+{"question_content": "请分别找出蓝方 'air_to_surface_missile'、'guided_bomb'、'rocket_artillery' 这几类来袭目标中 RCS 最小的型号。"}
+{"question_content": "关系库中“AGM-65G Maverick”这型装备的核心参数是什么？请返回类别、射程、速度、RCS 与 guidance。"}
+{"question_content": "请判断装备“Switchblade 600”能否通过 max_range_km >= 1、speed_mach >= 1.1 这两个静态门槛。"}
+{"question_content": "请从蓝方反舰来袭目标中找出满足 RCS < 0.4 的高速突防型号；要求返回速度最高者，并补充它与“红旗-19反导拦截弹”在 guidance 字段上的差异。"}
+{"question_content": "按 threat_class 分组查询：'ballistic_missile'、'air_to_surface_missile'、'guided_bomb' 各自低可探测性最强的蓝方装备是哪一型？"}
+{"question_content": "请查询“海红旗-9B防空导弹”可优先拦截的目标类型列表，并说明其拦截层级。"}
+{"question_content": "蓝方来袭目标中 speed_band='transonic' 的装备共有多少型？请列出型号和 threat_class。"}
+{"question_content": "请查询“SPEAR 3”的基础性能字段：所属方、类别、最大射程、速度、RCS、制导方式和飞行/弹道特征。"}
+{"question_content": "“海红旗-9B防空导弹”和“Storm Shadow”的速度相差多少马赫？最大射程相差多少 km？"}
+{"question_content": "请计算“APKWS II”相对“AGM-158B JASSM-ER”的 speed_mach 差值和 max_range_km 差值，并指出哪一型更快、哪一型射程更远。"}
+{"question_content": "请筛选制导方式包含“红外”的相关装备，并按 max_range_km 降序返回第一名，同时说明类别和速度。"}
+{"question_content": "红方拦截资源中，哪些型号速度达到 4.0 马赫以上？请返回其中最大射程的一型，并列出射程、速度和制导方式。"}
+{"question_content": "请查询“48N6DM (S-400)”可优先拦截的目标类型列表，并说明其拦截层级。"}
+{"question_content": "“SPEAR 3”的 threat_class、launch_domain、flight_profile 和 speed_band 分别是什么？"}
+{"question_content": "请分别找出蓝方 'mortar_round'、'rocket_artillery'、'cruise_missile' 这几类来袭目标中 RCS 最小的型号。"}
+{"question_content": "蓝方来袭目标中 speed_band='subsonic' 的装备共有多少型？请列出型号和 threat_class。"}
+{"question_content": "在蓝方 loitering_munition 类目标中，哪些型号满足 RCS 不高于 0.01？请返回型号与关键参数。"}
+{"question_content": "红方拦截资源“红旗-17A近程防空导弹”的 interceptor_class 和 preferred_targets 是什么？同时给出射程与速度。"}
+{"question_content": "请分别找出蓝方 'anti_radiation_missile'、'cruise_missile'、'mortar_round' 这几类来袭目标中 RCS 最小的型号。"}
+{"question_content": "“M31A1 GMLRS制导火箭弹”是否同时满足最大射程不低于 104 km 且速度不低于 2.5 马赫？请给出字段依据。"}
+{"question_content": "请判断装备“海红旗-9B防空导弹”能否通过 max_range_km >= 220、speed_mach >= 5.2 这两个静态门槛。"}
+{"question_content": "请对装备“120mm制导迫击炮弹”做一次单条属性检索，列出 faction、category、threat_class、max_range_km、speed_mach 和 RCS。"}
+{"question_content": "关系库中“海红旗-9B防空导弹”这型装备的核心参数是什么？请返回类别、射程、速度、RCS 与 guidance。"}
+{"question_content": "请查询“AGM-88G AARGM-ER”的基础性能字段：所属方、类别、最大射程、速度、RCS、制导方式和飞行/弹道特征。"}
+{"question_content": "请筛选蓝方 max_range_km BETWEEN 150 AND 600 的来袭装备，返回型号、射程和 threat_class。"}
+{"question_content": "对“Brimstone 2”与“AGM-65G Maverick”做静态参数对比：谁更快、谁射程更远、谁更隐蔽？"}
+{"question_content": "请查询关系库中的红方防空反导装备，按“速度达标 2.5 马赫、射程最大”这一规则返回最优型号。"}
+{"question_content": "若只考虑速度达到 2.0 马赫及以上的红方拦截器，哪一个覆盖距离最远？请给出型号、射程、速度和 guidance。"}
+{"question_content": "若筛选条件是射程至少 420 km、速度至少 1.9 马赫，“AGM-158C LRASM”是否合格？"}
+{"question_content": "请列出蓝方 threat_class='cruise_missile' 且 RCS <= 0.06 的来袭目标，并按 RCS 从小到大排序。"}
+{"question_content": "将“毫米波”作为制导关键词时，当前数据集中射程覆盖最远的相关装备是什么？请列出类别、速度和最大射程。"}
+{"question_content": "请查询“Brimstone 2”在关系库 core_specs 中的分类标签：威胁类型、发射域、飞行剖面和速度段。"}
+{"question_content": "如果只看速度指标，蓝方反舰/巡航来袭导弹排名前二的装备是哪两型？请同时返回它们的制导方式。"}
+{"question_content": "“小型四轴攻击无人机”的 threat_class、launch_domain、flight_profile 和 speed_band 分别是什么？"}
+{"question_content": "若筛选条件是射程至少 180 km、速度至少 4.7 马赫，“海红旗-9B防空导弹”是否合格？"}
+{"question_content": "请分别找出蓝方 'mortar_round'、'rocket_artillery'、'air_to_surface_missile' 这几类来袭目标中 RCS 最小的型号。"}
+{"question_content": "“120mm制导迫击炮弹”和“反无人机电子干扰系统”的速度相差多少马赫？最大射程相差多少 km？"}
+{"question_content": "请判断装备“Switchblade 600”能否通过 max_range_km >= 40、speed_mach >= 0.7 这两个静态门槛。"}
+{"question_content": "请对蓝方空对地导弹类来袭目标执行 RCS 最小值查询，返回命中的型号、RCS、最大射程和弹道/突防描述。"}
+{"question_content": "请对指定蓝方威胁类别 'ballistic_missile'、'cruise_missile'、'rocket_artillery' 分别执行 RCS 最小值查询，并返回型号和关键参数。"}
+{"question_content": "关系库中“激光反无人机系统”的 preferred_targets 字段包含哪些 threat_class？"}
+{"question_content": "请查询“LD-2000近防炮”可优先拦截的目标类型列表，并说明其拦截层级。"}
+{"question_content": "请查询 faction='蓝方' 的巡航类来袭装备，返回速度最快者，并说明它的 trajectory 或 penetration 特征。"}
+{"question_content": "请筛选蓝方 max_range_km BETWEEN 40 AND 200 的来袭装备，返回型号、射程和 threat_class。"}
+{"question_content": "蓝方来袭目标中最大射程位于 10~200 km 区间的型号有哪些？请按射程升序列出。"}
+{"question_content": "请限定在蓝方制导炸弹类来袭目标中比较低可探测性，找出 RCS 最小的具体型号，并给出射程、速度和飞行特征。"}
+{"question_content": "若筛选条件是射程至少 250 km、速度至少 1.2 马赫，“MQ-9 Reaper察打一体无人机”是否合格？"}
+{"question_content": "将“指令修正”作为制导关键词时，当前数据集中射程覆盖最远的相关装备是什么？请列出类别、速度和最大射程。"}
+{"question_content": "请查阅所有蓝方可来袭的反舰导弹，找出速度最快且雷达截面积（RCS）小于 0.1 的具体型号，并对比它与红方典型拦截弹“红旗-19反导拦截弹”在制导方式上的差异。"}
+{"question_content": "请查询“GBU-53/B StormBreaker (SDB II)”在关系库 core_specs 中的分类标签：威胁类型、发射域、飞行剖面和速度段。"}
+{"question_content": "请对指定蓝方威胁类别 'anti_ship_missile'、'rocket_artillery'、'cruise_missile' 分别执行 RCS 最小值查询，并返回型号和关键参数。"}
+{"question_content": "请围绕“红外”制导特征做一次关系库检索：候选包括蓝方来袭武器和红方防空反导装备，返回射程最大的型号。"}
+{"question_content": "请从关系库读取“MQ-28 Ghost Bat协同无人机”“MQ-9 Reaper察打一体无人机”两型装备的 max_range_km、speed_mach、RCS 和 guidance，并做对比。"}
+{"question_content": "请计算“GBU-53/B StormBreaker (SDB II)”相对“APKWS II”的 speed_mach 差值和 max_range_km 差值，并指出哪一型更快、哪一型射程更远。"}
+{"question_content": "若筛选条件是射程至少 1 km、速度至少 0.0 马赫，“LD-2000近防炮”是否合格？"}
+{"question_content": "“1130近防炮”的 threat_class、launch_domain、flight_profile 和 speed_band 分别是什么？"}
+{"question_content": "在蓝方威胁目标与红方拦截资源中，哪一型装备的制导方式包含“主动雷达”且射程最大？请给出关键参数。"}
+{"question_content": "请对蓝方巡航类来袭目标做极值检索：目标是找出速度最快的一型，并列出其核心性能字段。"}
+{"question_content": "请对指定蓝方威胁类别 'guided_bomb'、'air_to_surface_missile'、'anti_ship_missile' 分别执行 RCS 最小值查询，并返回型号和关键参数。"}
+{"question_content": "蓝方弹道类威胁里，按“射程最远”这个判据排序，排名第一的具体型号是什么？请补充速度、射程和飞行特征。"}
+{"question_content": "请查询“海红旗-10近程舰空导弹”可优先拦截的目标类型列表，并说明其拦截层级。"}
+{"question_content": "关系库中蓝方射程在 100 km 至 1000 km 之间的威胁装备有哪些？"}
+{"question_content": "若筛选条件是射程至少 300 km、速度至少 2.2 马赫，“AGM-88G AARGM-ER”是否合格？"}
+{"question_content": "蓝方来袭导弹里，若要求 max_range_km >= 80 且 speed_mach >= 2.0，RCS 最低的是哪一型？请补充其突防或弹道描述。"}
+{"question_content": "关系库中“1130近防炮”的 preferred_targets 字段包含哪些 threat_class？"}
+{"question_content": "请检索所有红方防空/反导武器，找出在速度不低于 3.0 马赫的前提下射程最大的具体型号，并给出其射程、速度与制导方式。"}
+{"question_content": "请计算“GBU-54 Laser JDAM”相对“1130近防炮”的 speed_mach 差值和 max_range_km 差值，并指出哪一型更快、哪一型射程更远。"}
+{"question_content": "请在当前防空反导数据集中检索制导方式包含“惯导”的蓝方来袭目标或红方拦截器，找出其中射程最大的一个，并给出其类别、速度和射程。"}
+{"question_content": "请列出蓝方 threat_class='anti_ship_missile' 且 RCS <= 0.12 的来袭目标，并按 RCS 从小到大排序。"}
+{"question_content": "“GBU-53/B StormBreaker (SDB II)”的 threat_class、launch_domain、flight_profile 和 speed_band 分别是什么？"}
+{"question_content": "请统计蓝方威胁装备里速度段为“hypersonic”的型号数量，并列出名称。"}
+{"question_content": "请查询“海红旗-10近程舰空导弹”的基础性能字段：所属方、类别、最大射程、速度、RCS、制导方式和飞行/弹道特征。"}
+{"question_content": "请从关系库读取“AGM-88E AARGM”“AGM-88G AARGM-ER”两型装备的 max_range_km、speed_mach、RCS 和 guidance，并做对比。"}
+{"question_content": "“激光反无人机系统”的 threat_class、launch_domain、flight_profile 和 speed_band 分别是什么？"}
+{"question_content": "请在当前防空反导数据集中检索制导方式包含“红外”的蓝方来袭目标或红方拦截器，找出其中射程最大的一个，并给出其类别、速度和射程。"}
+{"question_content": "红方拦截资源“激光反无人机系统”的 interceptor_class 和 preferred_targets 是什么？同时给出射程与速度。"}
+{"question_content": "请分别找出蓝方 'uav'、'rocket_artillery'、'cruise_missile' 这几类来袭目标中 RCS 最小的型号。"}
+{"question_content": "请查询 faction='蓝方' 的弹道类来袭装备，返回射程最远者，并说明它的 trajectory 或 penetration 特征。"}
+{"question_content": "若只在 threat_class='uav' 的蓝方来袭目标内评估隐蔽性，RCS 最小的是哪一型？"}
+{"question_content": "请对指定蓝方威胁类别 'loitering_munition'、'uav'、'mortar_round' 分别执行 RCS 最小值查询，并返回型号和关键参数。"}
+{"question_content": "请对蓝方无人机类来袭目标执行 RCS 最小值查询，返回命中的型号、RCS、最大射程和弹道/突防描述。"}
+{"question_content": "请检索所有红方防空/反导武器，找出在速度不低于 5.0 马赫的前提下射程最大的具体型号，并给出其射程、速度与制导方式。"}
+{"question_content": "请判断装备“AGM-158C LRASM”能否通过 max_range_km >= 320、speed_mach >= 0.3 这两个静态门槛。"}
+{"question_content": "若筛选条件是射程至少 170 km、速度至少 3.0 马赫，“AGM-88E AARGM”是否合格？"}
+{"question_content": "在蓝方威胁目标与红方拦截资源中，哪一型装备的制导方式包含“惯导”且射程最大？请给出关键参数。"}
+{"question_content": "请检索所有红方防空/反导武器，找出在速度不低于 1.5 马赫的前提下射程最大的具体型号，并给出其射程、速度与制导方式。"}
+{"question_content": "请计算“MQ-9 Reaper察打一体无人机”相对“海红旗-9B防空导弹”的 speed_mach 差值和 max_range_km 差值，并指出哪一型更快、哪一型射程更远。"}
+{"question_content": "蓝方来袭目标中最大射程位于 100~600 km 区间的型号有哪些？请按射程升序列出。"}
+{"question_content": "在蓝方制导炸弹类来袭目标候选集中，哪一型最不容易被雷达发现？请以 RCS 最小为判据回答。"}
+{"question_content": "请在所有蓝方巡航类来袭目标中找出速度最快的型号，并给出其速度、射程以及弹道/突防特征。"}
+{"question_content": "请从关系库读取“MQ-28 Ghost Bat协同无人机”“小型四轴攻击无人机”两型装备的 max_range_km、speed_mach、RCS 和 guidance，并做对比。"}
+{"question_content": "请对指定蓝方威胁类别 'mortar_round'、'anti_ship_missile'、'guided_bomb' 分别执行 RCS 最小值查询，并返回型号和关键参数。"}
+{"question_content": "按 threat_class 分组查询：'air_to_surface_missile'、'rocket_artillery'、'uav' 各自低可探测性最强的蓝方装备是哪一型？"}
+{"question_content": "“LD-2000近防炮”和“GBU-53/B StormBreaker (SDB II)”的速度相差多少马赫？最大射程相差多少 km？"}
+{"question_content": "请筛选蓝方 max_range_km BETWEEN 40 AND 1000 的来袭装备，返回型号、射程和 threat_class。"}
+{"question_content": "若只在 threat_class='air_to_surface_missile' 的蓝方来袭目标内评估隐蔽性，RCS 最小的是哪一型？"}
+{"question_content": "请对装备“Switchblade 600”做一次单条属性检索，列出 faction、category、threat_class、max_range_km、speed_mach 和 RCS。"}
+{"question_content": "请筛选制导方式包含“主动雷达”的相关装备，并按 max_range_km 降序返回第一名，同时说明类别和速度。"}
+{"question_content": "对“AGM-158C LRASM”与“Joint Strike Missile (JSM)”做静态参数对比：谁更快、谁射程更远、谁更隐蔽？"}
+{"question_content": "关系库中“120mm制导迫击炮弹”这型装备的核心参数是什么？请返回类别、射程、速度、RCS 与 guidance。"}
+{"question_content": "若筛选条件是射程至少 61 km、速度至少 2.0 马赫，“APKWS II”是否合格？"}
+{"question_content": "蓝方来袭导弹里，若要求 max_range_km >= 150 且 speed_mach >= 3.0，RCS 最低的是哪一型？请补充其突防或弹道描述。"}
+{"question_content": "请统计蓝方威胁装备里速度段为“subsonic”的型号数量，并列出名称。"}
+{"question_content": "“MQ-9 Reaper察打一体无人机”和“GBU-39/B SDB I”的速度相差多少马赫？最大射程相差多少 km？"}
+{"question_content": "红方拦截资源中，哪些型号速度达到 3.0 马赫以上？请返回其中最大射程的一型，并列出射程、速度和制导方式。"}
+{"question_content": "以 speed_mach >= 4.0 为门槛，请在红方防空/反导装备里按 max_range_km 降序选出第一名，并说明关键参数。"}
+{"question_content": "请围绕“指令修正”制导特征做一次关系库检索：候选包括蓝方来袭武器和红方防空反导装备，返回射程最大的型号。"}
+{"question_content": "将“INS”作为制导关键词时，当前数据集中射程覆盖最远的相关装备是什么？请列出类别、速度和最大射程。"}
+{"question_content": "蓝方来袭目标中最大射程位于 100~120 km 区间的型号有哪些？请按射程升序列出。"}
+{"question_content": "请判断装备“M31A1 GMLRS制导火箭弹”能否通过 max_range_km >= 104、speed_mach >= 2.5 这两个静态门槛。"}
+{"question_content": "装备“Taurus KEPD 350”属于哪类目标/资源？请返回 category、threat_class、launch_domain、flight_profile、speed_band。"}
+{"question_content": "蓝方来袭目标中最大射程位于 40~200 km 区间的型号有哪些？请按射程升序列出。"}
+{"question_content": "关系库中蓝方射程在 8 km 至 2000 km 之间的威胁装备有哪些？"}
+{"question_content": "蓝方来袭目标中最大射程位于 80~400 km 区间的型号有哪些？请按射程升序列出。"}
+{"question_content": "请限定在蓝方巡航导弹类来袭目标中比较低可探测性，找出 RCS 最小的具体型号，并给出射程、速度和飞行特征。"}
+{"question_content": "“AGM-84H/K SLAM-ER”的 threat_class、launch_domain、flight_profile 和 speed_band 分别是什么？"}
+{"question_content": "红方拦截资源“反无人机电子干扰系统”的 interceptor_class 和 preferred_targets 是什么？同时给出射程与速度。"}
+{"question_content": "基于静态字段，比较“1130近防炮”与“小型四轴攻击无人机”的速度差和射程差。"}
+{"question_content": "若筛选条件是射程至少 8 km、速度至少 1.0 马赫，“GBU-54 Laser JDAM”是否合格？"}
+{"question_content": "关系库中“红旗-19反导拦截弹”这型装备的核心参数是什么？请返回类别、射程、速度、RCS 与 guidance。"}
+{"question_content": "请对装备“Naval Strike Missile (NSM)”做一次单条属性检索，列出 faction、category、threat_class、max_range_km、speed_mach 和 RCS。"}
+{"question_content": "请在当前防空反导数据集中检索制导方式包含“毫米波”的蓝方来袭目标或红方拦截器，找出其中射程最大的一个，并给出其类别、速度和射程。"}
+{"question_content": "请判断装备“红旗-19反导拦截弹”能否通过 max_range_km >= 3020、speed_mach >= 11.0 这两个静态门槛。"}
