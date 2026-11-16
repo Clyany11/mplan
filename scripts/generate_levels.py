@@ -64,7 +64,13 @@ def main():
     levels = [l.strip() for l in args.levels.split(",")]
 
     for level in levels:
-        soft_dir = os.path.join(args.soft_prompt_root, level)
+        # 统一 token 模式：soft_prompt_root 直接含 public_soft_token_embeddings.pth 时
+        # （train_all.sh 合并训练产出），所有层级共用同一份通用 soft token；
+        # 否则按分层训练目录结构取 {root}/{level}/ 子目录。
+        if os.path.exists(os.path.join(args.soft_prompt_root, "public_soft_token_embeddings.pth")):
+            soft_dir = args.soft_prompt_root
+        else:
+            soft_dir = os.path.join(args.soft_prompt_root, level)
         pth_path = os.path.join(soft_dir, "public_soft_token_embeddings.pth")
 
         if args.mode == "condition_only":
@@ -124,7 +130,9 @@ def main():
 
     print("\n✅ 全部生成完毕")
     for level in levels:
-        soft_dir = os.path.join(args.soft_prompt_root, level)
+        soft_dir = args.soft_prompt_root if os.path.exists(
+            os.path.join(args.soft_prompt_root, "public_soft_token_embeddings.pth")
+        ) else os.path.join(args.soft_prompt_root, level)
         import glob
         files = sorted(glob.glob(os.path.join(soft_dir, "constrained_generated_*.jsonl")))
         if files:

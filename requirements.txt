@@ -13,3 +13,4 @@ tree-sitter-python>=0.20.0
 pyext>=0.6.0
 tqdm>=4.65.0
 sentencepiece>=0.1.99
+modelscope

@@ -1243,8 +1243,9 @@ def generate_conditioned_questions(
             「soft token 隐式提供任务指令」与「领域知识学习」两种收益来源。
 
     Returns:
-        list[dict]: [{"sample_id", "condition", "generated_question",
-                      "reference_question", "gold_answer"}, ...]
+        list[dict]: [{"sample_id", "condition", "generated_question"}, ...]
+        只保留模型输入（condition）与模型输出（generated_question），
+        不含 reference_question / gold_answer。
     """
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -1307,8 +1308,6 @@ def generate_conditioned_questions(
         for sample in tqdm(samples, desc=f"{level} 条件式生成"):
             condition = sample.get("condition") or {}
             condition_text = json.dumps(condition, ensure_ascii=False, sort_keys=True)
-            reference = sample.get("target", "")
-            gold_answer = sample.get("gold_answer", "")
             sample_id = sample.get("sample_id", "?")
 
             generated_question = ""
@@ -1334,8 +1333,6 @@ def generate_conditioned_questions(
                 "sample_id": sample_id,
                 "condition": condition,
                 "generated_question": generated_question,
-                "reference_question": reference,
-                "gold_answer": gold_answer,
                 **({"reject_trace": reject_reasons} if (not generated_question and reject_reasons) else {}),
             })
 
