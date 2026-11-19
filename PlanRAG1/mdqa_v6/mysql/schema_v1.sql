@@ -52,3 +52,19 @@ CREATE TABLE equipment_catalog (
 --     target_category VARCHAR(50), -- 目标类型 (如 '超音速反舰导弹')
 --     base_success_rate FLOAT      -- 基线拦截率 (0.0 ~ 1.0)
 -- );
+
+-- 修复：数据文件含有 platform_loadout 的 250 条 INSERT，必须创建对应表。
+CREATE TABLE IF NOT EXISTS platform_loadout (
+    platform_id VARCHAR(20) NOT NULL,
+    equip_id VARCHAR(20) NOT NULL,
+    quantity INT NOT NULL DEFAULT 1,
+    PRIMARY KEY (platform_id, equip_id),
+    KEY idx_loadout_equip_id (equip_id),
+    CONSTRAINT fk_loadout_platform FOREIGN KEY (platform_id)
+        REFERENCES military_platforms(platform_id)
+        ON UPDATE CASCADE ON DELETE RESTRICT,
+    CONSTRAINT fk_loadout_equipment FOREIGN KEY (equip_id)
+        REFERENCES equipment_catalog(equip_id)
+        ON UPDATE CASCADE ON DELETE RESTRICT,
+    CONSTRAINT chk_loadout_positive_qty CHECK (quantity > 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
