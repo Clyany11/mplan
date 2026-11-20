@@ -1,6 +1,8 @@
 -- 创建并切换到你的独立推演数据库
-CREATE DATABASE IF NOT EXISTS mdqa;
+CREATE DATABASE IF NOT EXISTS mdqa CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE mdqa;
+-- 新连接仍应使用 mysql --default-character-set=utf8mb4 或 SET NAMES utf8mb4。
+SET NAMES utf8mb4;
 
 -- 1. 战场平台载具总表 (Platform)
 -- 记录所有“能动、能载物”的实体
@@ -11,7 +13,7 @@ CREATE TABLE military_platforms (
     domain VARCHAR(20),        -- '海基', '陆基', '空基'
     platform_type VARCHAR(50), -- '驱逐舰', '岸基营', '战斗机'等
     max_speed_kmh FLOAT        -- 平台本身的最高移动速度
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- 2. 武器装备总表 (Equipment)
 -- 记录所有武器、雷达的固定物理参数
@@ -22,7 +24,7 @@ CREATE TABLE equipment_catalog (
     category VARCHAR(50),      -- '反舰导弹', '防空导弹', '预警雷达'等
     max_range_km FLOAT,        -- 核心数值：大模型比对距离的最重要依据
     core_specs JSON            -- 【魔法列】：存放不规则的专属属性 (如速度马赫、RCS、波段)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -- 3. 平台搭载配置表 (Loadout - 关联表)
@@ -67,4 +69,4 @@ CREATE TABLE IF NOT EXISTS platform_loadout (
         REFERENCES equipment_catalog(equip_id)
         ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT chk_loadout_positive_qty CHECK (quantity > 0)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
