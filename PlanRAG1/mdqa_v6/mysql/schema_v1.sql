@@ -25,30 +25,23 @@ CREATE TABLE equipment_catalog (
 );
 
 
--- -- 3. 平台搭载配置表 (Loadout - 关联表)
--- -- 记录谁带了什么，带了多少
--- CREATE TABLE platform_loadout (
---     platform_id VARCHAR(20),
---     equip_id VARCHAR(20),
---     quantity INT DEFAULT 1,
---     PRIMARY KEY (platform_id, equip_id)
--- );
+CREATE TABLE IF NOT EXISTS platform_loadout (
+    platform_id VARCHAR(20) NOT NULL,
+    equip_id VARCHAR(20) NOT NULL,
+    quantity INT NOT NULL DEFAULT 1,
 
--- -- 4. 阵地实时环境表 (Environment)
--- -- 这里的 loc_id 必须与 Neo4j 里的阵地 ID 保持完全一致！
--- CREATE TABLE environment_data (
---     loc_id VARCHAR(20) PRIMARY KEY,
---     loc_name VARCHAR(80),
---     weather VARCHAR(50),       -- '晴朗', '暴雨', '大雾'
---     mud_index FLOAT,           -- 泥泞指数 (影响陆基机动)
---     em_interference VARCHAR(20)-- 电磁干扰 ('无', '轻度', '严重')
--- );
+    PRIMARY KEY (platform_id, equip_id),
 
--- -- 5. 战术规则拦截表 (Rules)
--- -- 提供给大模型算成功率的基线
--- CREATE TABLE interception_rules (
---     rule_id INT AUTO_INCREMENT PRIMARY KEY,
---     interceptor_id VARCHAR(20),  -- 拦截武器ID (如密集阵的ID)
---     target_category VARCHAR(50), -- 目标类型 (如 '超音速反舰导弹')
---     base_success_rate FLOAT      -- 基线拦截率 (0.0 ~ 1.0)
--- );
+    KEY idx_loadout_equip_id (equip_id),
+
+    CONSTRAINT fk_loadout_platform
+        FOREIGN KEY (platform_id)
+        REFERENCES military_platforms(platform_id),
+
+    CONSTRAINT fk_loadout_equipment
+        FOREIGN KEY (equip_id)
+        REFERENCES equipment_catalog(equip_id),
+
+    CONSTRAINT chk_loadout_positive_qty
+        CHECK (quantity > 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

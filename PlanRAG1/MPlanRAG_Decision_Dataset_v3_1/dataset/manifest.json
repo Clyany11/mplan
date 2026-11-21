@@ -1,0 +1,50 @@
+{
+  "family_count": 10,
+  "family_qa_counts": {
+    "S10_INTEGRATED_DECISION": 400,
+    "S1_PLATFORM_EQUIPMENT": 400,
+    "S2_DEPLOYMENT": 400,
+    "S3_SIMULATED_LAUNCH": 400,
+    "S4_DETECTION_FUSION": 400,
+    "S5_DYNAMIC_STATUS": 400,
+    "S6_RESPONSE_NEED": 400,
+    "S7_VIRTUAL_RESOURCES": 400,
+    "S8_CONCURRENT_INCIDENTS": 400,
+    "S9_FEEDBACK_REPLAN": 400
+  },
+  "gold_is_hidden": true,
+  "independent_structural_checks": 400,
+  "knowledge_base_summary": {
+    "deployments": 48,
+    "equipment_records": 13,
+    "locations": 23,
+    "mount_records": 15,
+    "platforms": 52
+  },
+  "level_counts": {
+    "L1": 400,
+    "L2": 800,
+    "L3": 1200,
+    "L4": 1600
+  },
+  "limitations": [
+    "只验证虚构信息源的形式规则与数据完整性，不模拟真实传感器或真实战术效能。",
+    "没有执行 MPlanRAG 实际规划或重规划；工具轨迹为确定性参考执行器。",
+    "初版多条 QA 共享同一基础场景；必须按 scenario_id/group 分割训练测试。",
+    "来源必要性为任务契约标注，尚未通过模型消融实验实证。",
+    "严格校验问题文本去重不等于语义多样性充分。"
+  ],
+  "passed": true,
+  "qa_count": 4000,
+  "question_exact_unique_count": 2091,
+  "questions_reused_across_scenarios": 1909,
+  "reference_executor_is_agent": false,
+  "scenario_instances": 400,
+  "seed": 20261121,
+  "snapshot_mode": "CURATED_REPO_SUBSET",
+  "source_rule_document": "PlanRAG1/mdqa_v6/output/RULES_V2.md",
+  "source_rules_implemented_as_operational_selector": false,
+  "source_snapshot_sha256": "ae4cf44a9de542d8181d53172b95495dce349b8444d6c1cb3f020c250156e2b4",
+  "validation_errors": [],
+  "version": "3.1.0"
+}

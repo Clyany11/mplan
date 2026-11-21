@@ -164,6 +164,10 @@ CREATE (p1:Platform:Red {id: 'RP25', name: '反无人机电子对抗分队', typ
 MATCH (l:Location {id: 'LOC-R7'})
 CREATE (p1:Platform:Red {id: 'RP03', name: '红方导弹驱逐舰 (A)', type: '海基'})-[:DEPLOYED_AT]->(l),
        (p2:Platform:Red {id: 'RP09', name: '红方导弹驱逐舰 (C)', type: '海基'})-[:DEPLOYED_AT]->(l);
+MERGE (p:Platform:Red {id: 'RP28'}) SET p.name = '红方中远程防空营 (A)', p.faction = '红方', p.domain = '陆基', p.platform_type = '远程防空营';
+MERGE (p:Platform:Red {id: 'RP29'}) SET p.name = '红方反导阵地 (B)', p.faction = '红方', p.domain = '陆基', p.platform_type = '反导阵地';
+MERGE (p:Platform:Red {id: 'RP30'}) SET p.name = '红方中程防空营 (A)', p.faction = '红方', p.domain = '陆基', p.platform_type = '中程防空营';
+MERGE (p:Platform:Red {id: 'RP31'}) SET p.name = '红方远程防空阵地 (A)', p.faction = '红方', p.domain = '陆基', p.platform_type = '远程防空营';
 
 // LOC-R8：前沿导弹艇伏击区
 
@@ -1208,16 +1212,4 @@ MATCH (p:Platform {id: 'RP18'}), (e:Equipment {id: 'LRAD-R01'})
 MERGE (p)-[r:MOUNTS]->(e)
 SET r.quantity = 1;
 
-// === END GENERATED PLATFORM_LOADOUT_TO_NEO4J ===
 
-// ========================================================
-
-// ===================================
-// 数据扩充 — 新增红方平台节点 (MERGE)
-// ===================================
-
-
-MERGE (p:Platform:Red {id: 'RP28'}) SET p.name = '红方中远程防空营 (A)', p.faction = '红方', p.domain = '陆基', p.platform_type = '远程防空营';
-MERGE (p:Platform:Red {id: 'RP29'}) SET p.name = '红方反导阵地 (B)', p.faction = '红方', p.domain = '陆基', p.platform_type = '反导阵地';
-MERGE (p:Platform:Red {id: 'RP30'}) SET p.name = '红方中程防空营 (A)', p.faction = '红方', p.domain = '陆基', p.platform_type = '中程防空营';
-MERGE (p:Platform:Red {id: 'RP31'}) SET p.name = '红方远程防空阵地 (A)', p.faction = '红方', p.domain = '陆基', p.platform_type = '远程防空营';

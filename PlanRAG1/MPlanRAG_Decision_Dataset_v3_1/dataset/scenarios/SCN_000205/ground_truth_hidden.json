@@ -1,0 +1,25 @@
+{
+  "agent_visible": false,
+  "created_by": "DETERMINISTIC_GROUND_TRUTH_GENERATOR",
+  "fault_injections": [],
+  "incident_truth_provenance": "SYNTHETIC_EVENT_INDEPENDENT_OF_ACTUAL_WEAPON_ACTIVITY",
+  "scenario_family": "S6_RESPONSE_NEED",
+  "scenario_id": "SCN_000205",
+  "seed": 22273606,
+  "track_states": [
+    {
+      "epoch_id": "ROUND1",
+      "track_id": "TRK-01",
+      "true_region": "AREA-03",
+      "valid_from_s": 0,
+      "valid_to_s": 5999
+    },
+    {
+      "epoch_id": "ROUND2",
+      "track_id": "TRK-01",
+      "true_region": "AREA-03",
+      "valid_from_s": 6000,
+      "valid_to_s": 9000
+    }
+  ]
+}

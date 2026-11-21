@@ -1,0 +1,921 @@
+{
+  "deployments": {
+    "BP01": "LOC-B7",
+    "BP02": "LOC-B2",
+    "BP03": "LOC-B8",
+    "BP04": "LOC-B8",
+    "BP05": "LOC-B9",
+    "BP06": "LOC-B6",
+    "BP08": "LOC-B2",
+    "BP09": "LOC-B6",
+    "BP12": "LOC-B1",
+    "BP13": "LOC-B1",
+    "BP14": "LOC-B4",
+    "BP17": "LOC-B10",
+    "BP18": "LOC-B11",
+    "BP19": "LOC-B1",
+    "BP20": "LOC-B1",
+    "BP21": "LOC-B1",
+    "BP22": "LOC-B4",
+    "BP23": "LOC-B6",
+    "BP24": "LOC-B3",
+    "BP25": "LOC-B3",
+    "BP26": "LOC-B3",
+    "BP27": "LOC-B11",
+    "BP28": "LOC-B11",
+    "BP29": "LOC-B4",
+    "BP30": "LOC-B9",
+    "BP31": "LOC-B3",
+    "BP32": "LOC-B2",
+    "BP33": "LOC-B3",
+    "BP34": "LOC-B11",
+    "BP35": "LOC-B4",
+    "RP03": "LOC-R7",
+    "RP04": "LOC-R4",
+    "RP07": "LOC-R5",
+    "RP08": "LOC-R4",
+    "RP09": "LOC-R7",
+    "RP11": "LOC-R4",
+    "RP12": "LOC-R5",
+    "RP15": "LOC-R1",
+    "RP16": "LOC-R1",
+    "RP17": "LOC-R2",
+    "RP18": "LOC-R5",
+    "RP21": "LOC-R2",
+    "RP22": "LOC-R2",
+    "RP23": "LOC-R2",
+    "RP24": "LOC-R1",
+    "RP25": "LOC-R6",
+    "RP26": "LOC-R6",
+    "RP27": "LOC-R2"
+  },
+  "equipment": {
+    "BM23": {
+      "category": "防空导弹",
+      "core_specs": {
+        "engagement_domain": "air_breathing",
+        "engagement_layer": "terminal",
+        "guidance": "主动雷达末制导",
+        "interceptor_class": "area_air_defense",
+        "kill_mechanism": "fragmentation",
+        "max_altitude_m": 33000.0,
+        "min_altitude_m": 15.0,
+        "min_range_km": 15.0,
+        "preferred_targets": [
+          "manned_aircraft",
+          "cruise_missile",
+          "anti_ship_missile",
+          "air_to_surface_missile",
+          "anti_radiation_missile"
+        ],
+        "reaction_time_sec": 8.0,
+        "speed_mach": 3.5
+      },
+      "id": "BM23",
+      "max_range_km": 240.0,
+      "name": "SM-6 Block I"
+    },
+    "BM24": {
+      "category": "反导拦截弹",
+      "core_specs": {
+        "engagement_domain": "ballistic",
+        "engagement_layer": "midcourse",
+        "guidance": "红外动能杀伤",
+        "interceptor_class": "midcourse_missile_defense",
+        "kill_mechanism": "hit_to_kill",
+        "max_altitude_m": 500000.0,
+        "min_altitude_m": 70000.0,
+        "min_range_km": 50.0,
+        "preferred_targets": [
+          "ballistic_missile",
+          "hypersonic_glide"
+        ],
+        "reaction_time_sec": 15.0,
+        "speed_mach": 13.2
+      },
+      "id": "BM24",
+      "max_range_km": 900.0,
+      "name": "SM-3 Block IIA"
+    },
+    "BM25": {
+      "category": "防空导弹",
+      "core_specs": {
+        "engagement_domain": "air_breathing",
+        "engagement_layer": "terminal",
+        "guidance": "主动雷达末制导",
+        "interceptor_class": "area_air_defense",
+        "kill_mechanism": "fragmentation",
+        "max_altitude_m": 15000.0,
+        "min_altitude_m": 5.0,
+        "min_range_km": 1.5,
+        "preferred_targets": [
+          "manned_aircraft",
+          "cruise_missile",
+          "anti_ship_missile",
+          "air_to_surface_missile",
+          "anti_radiation_missile"
+        ],
+        "reaction_time_sec": 6.0,
+        "speed_mach": 4.0
+      },
+      "id": "BM25",
+      "max_range_km": 50.0,
+      "name": "ESSM Block II"
+    },
+    "BM26": {
+      "category": "防空导弹",
+      "core_specs": {
+        "engagement_domain": "anti_ship_missile",
+        "engagement_layer": "point_defense",
+        "guidance": "被动射频加红外双模",
+        "interceptor_class": "point_defense_missile",
+        "kill_mechanism": "fragmentation",
+        "max_altitude_m": 5000.0,
+        "min_altitude_m": 2.0,
+        "min_range_km": 0.5,
+        "preferred_targets": [
+          "manned_aircraft",
+          "cruise_missile",
+          "anti_ship_missile",
+          "air_to_surface_missile",
+          "anti_radiation_missile",
+          "guided_bomb",
+          "uav",
+          "loitering_munition"
+        ],
+        "reaction_time_sec": 3.0,
+        "speed_mach": 2.8
+      },
+      "id": "BM26",
+      "max_range_km": 10.0,
+      "name": "RIM-116海拉姆Block2"
+    },
+    "BM27": {
+      "category": "近防炮",
+      "core_specs": {
+        "engagement_domain": "anti_ship_missile",
+        "engagement_layer": "close_in",
+        "guidance": "自主雷达跟踪",
+        "interceptor_class": "ciws_gun",
+        "kill_mechanism": "gun",
+        "max_altitude_m": 1500.0,
+        "min_altitude_m": 0.0,
+        "min_range_km": 0.1,
+        "preferred_targets": [
+          "manned_aircraft",
+          "cruise_missile",
+          "anti_ship_missile",
+          "air_to_surface_missile",
+          "anti_radiation_missile",
+          "guided_bomb",
+          "uav",
+          "loitering_munition",
+          "rocket_artillery",
+          "mortar_round"
+        ],
+        "reaction_time_sec": 2.0,
+        "speed_mach": 0.0
+      },
+      "id": "BM27",
+      "max_range_km": 5.0,
+      "name": "密集阵Block 1B"
+    },
+    "RE02": {
+      "category": "机载雷达",
+      "core_specs": {
+        "features": "数字阵列雷达, 消除地平线与低山盲区",
+        "mobility": "空中机动"
+      },
+      "id": "RE02",
+      "max_range_km": 470.0,
+      "name": "红方机载预警雷达 (A)"
+    },
+    "RE03": {
+      "category": "舰载多功能相控阵雷达",
+      "core_specs": {
+        "band": "S波段/双波段体系",
+        "features": "大型驱逐舰主雷达，四面阵，区域防空与多目标跟踪",
+        "mobility": "舰载固定"
+      },
+      "id": "RE03",
+      "max_range_km": 550.0,
+      "name": "红方舰载双波段雷达 (A)"
+    },
+    "RE04": {
+      "category": "舰载多功能相控阵雷达",
+      "core_specs": {
+        "band": "S波段",
+        "features": "主力驱逐舰主雷达，四面阵，多目标搜索与火控支援",
+        "mobility": "舰载固定"
+      },
+      "id": "RE04",
+      "max_range_km": 450.0,
+      "name": "红方舰载相控阵雷达 (A)"
+    },
+    "RM09": {
+      "category": "弹道导弹",
+      "core_specs": {
+        "flight_profile": "ballistic",
+        "guidance": "惯导加卫星",
+        "launch_domain": "land",
+        "penetration": "机动飞行",
+        "rcs": 0.5,
+        "speed_band": "hypersonic",
+        "speed_mach": 5.0,
+        "threat_band": "high_altitude",
+        "threat_class": "ballistic_missile",
+        "trajectory": "弹道"
+      },
+      "id": "RM09",
+      "max_range_km": 280.0,
+      "name": "红方短程弹道导弹 (A)"
+    },
+    "RM10": {
+      "category": "高超音速导弹",
+      "core_specs": {
+        "flight_profile": "glide",
+        "guidance": "惯导加卫星",
+        "launch_domain": "land",
+        "penetration": "高超音速滑翔",
+        "rcs": 0.3,
+        "speed_band": "hypersonic",
+        "speed_mach": 10.0,
+        "threat_band": "high_altitude",
+        "threat_class": "hypersonic_glide",
+        "trajectory": "弹道+高超滑翔"
+      },
+      "id": "RM10",
+      "max_range_km": 2000.0,
+      "name": "红方高超音速滑翔导弹 (A)"
+    },
+    "RM23": {
+      "category": "空对空导弹",
+      "core_specs": {
+        "flight_profile": "direct_attack",
+        "guidance": "双向数据链加主动雷达",
+        "launch_domain": "air",
+        "speed_band": "supersonic",
+        "speed_mach": 5.0,
+        "target_domain": "空中",
+        "threat_band": "low_altitude",
+        "threat_class": "air_to_air_missile",
+        "trajectory": "高抛弹道"
+      },
+      "id": "RM23",
+      "max_range_km": 200.0,
+      "name": "红方远距空对空导弹 (A)"
+    },
+    "RM24": {
+      "category": "空对空导弹",
+      "core_specs": {
+        "flight_profile": "direct_attack",
+        "guidance": "红外成像(离轴发射)",
+        "launch_domain": "air",
+        "speed_band": "supersonic",
+        "speed_mach": 3.0,
+        "target_domain": "空中",
+        "threat_band": "low_altitude",
+        "threat_class": "air_to_air_missile",
+        "trajectory": "直接拦截"
+      },
+      "id": "RM24",
+      "max_range_km": 20.0,
+      "name": "红方近距空对空导弹 (A)"
+    },
+    "RM25": {
+      "category": "地对空/舰对空导弹",
+      "core_specs": {
+        "engagement_domain": "air_breathing",
+        "engagement_layer": "terminal",
+        "guidance": "主动/半主动雷达复合",
+        "interceptor_class": "area_air_defense",
+        "kill_mechanism": "fragmentation",
+        "preferred_targets": [
+          "manned_aircraft",
+          "cruise_missile",
+          "anti_ship_missile",
+          "air_to_surface_missile",
+          "anti_radiation_missile"
+        ],
+        "speed_mach": 4.2,
+        "target_domain": "中远程拦截",
+        "trajectory": "高空拦截"
+      },
+      "id": "RM25",
+      "max_range_km": 250.0,
+      "name": "红方舰载远程防空导弹 (A)"
+    }
+  },
+  "kb_note": "Derived from repository snapshot; do not interpret as real/current military deployments.",
+  "locations": {
+    "LOC-B1": {
+      "id": "LOC-B1",
+      "latitude": 26.2,
+      "location_type": "岛屿",
+      "longitude": 127.6,
+      "name": "蓝方-第一岛链核心枢纽"
+    },
+    "LOC-B10": {
+      "id": "LOC-B10",
+      "latitude": 24.3,
+      "location_type": "海域",
+      "longitude": 122.0,
+      "name": "蓝方-前沿水面截击区"
+    },
+    "LOC-B11": {
+      "id": "LOC-B11",
+      "latitude": 24.65,
+      "location_type": "近岸海域",
+      "longitude": 121.85,
+      "name": "蓝方-近岸末端防御区"
+    },
+    "LOC-B2": {
+      "id": "LOC-B2",
+      "latitude": 19.5,
+      "location_type": "深海",
+      "longitude": 130.0,
+      "name": "蓝方-菲律宾海航母打击群"
+    },
+    "LOC-B3": {
+      "id": "LOC-B3",
+      "latitude": 14.5,
+      "location_type": "岛屿",
+      "longitude": 120.9,
+      "name": "蓝方-南部海峡前哨基地"
+    },
+    "LOC-B4": {
+      "id": "LOC-B4",
+      "latitude": 13.5,
+      "location_type": "岛屿",
+      "longitude": 144.8,
+      "name": "蓝方-关岛战略基地"
+    },
+    "LOC-B5": {
+      "id": "LOC-B5",
+      "latitude": 21.0,
+      "location_type": "深海",
+      "longitude": 125.0,
+      "name": "蓝方-深海攻击核潜艇伏击区"
+    },
+    "LOC-B6": {
+      "id": "LOC-B6",
+      "latitude": 23.5,
+      "location_type": "海域",
+      "longitude": 122.5,
+      "name": "蓝方-宙斯盾前沿游猎区"
+    },
+    "LOC-B7": {
+      "id": "LOC-B7",
+      "latitude": 25.8,
+      "location_type": "海域",
+      "longitude": 128.4,
+      "name": "蓝方-第一岛链近海水面巡逻区"
+    },
+    "LOC-B8": {
+      "id": "LOC-B8",
+      "latitude": 15.2,
+      "location_type": "海域",
+      "longitude": 121.8,
+      "name": "蓝方-南部海峡外海防空巡逻区"
+    },
+    "LOC-B9": {
+      "id": "LOC-B9",
+      "latitude": 13.8,
+      "location_type": "海域",
+      "longitude": 144.2,
+      "name": "蓝方-关岛外海护航巡逻区"
+    },
+    "LOC-N1": {
+      "id": "LOC-N1",
+      "latitude": 23.8,
+      "location_type": "高山",
+      "longitude": 121.0,
+      "name": "中央高海拔连绵山脉"
+    },
+    "LOC-N2": {
+      "id": "LOC-N2",
+      "latitude": 18.8,
+      "location_type": "浅水",
+      "longitude": 116.8,
+      "name": "北部南海复杂浅滩与暗礁海域"
+    },
+    "LOC-N3": {
+      "id": "LOC-N3",
+      "latitude": 21.3,
+      "location_type": "关键海峡",
+      "longitude": 121.5,
+      "name": "巴士海峡强电磁对峙区"
+    },
+    "LOC-R1": {
+      "id": "LOC-R1",
+      "latitude": 28.5,
+      "location_type": "内陆",
+      "longitude": 115.0,
+      "name": "红方-火箭军内陆纵深阵地"
+    },
+    "LOC-R2": {
+      "id": "LOC-R2",
+      "latitude": 25.5,
+      "location_type": "沿海",
+      "longitude": 119.5,
+      "name": "红方-东部沿海导弹基地"
+    },
+    "LOC-R3": {
+      "id": "LOC-R3",
+      "latitude": 18.2,
+      "location_type": "港口",
+      "longitude": 109.5,
+      "name": "红方-南部地下核潜艇洞库"
+    },
+    "LOC-R4": {
+      "id": "LOC-R4",
+      "latitude": 24.8,
+      "location_type": "海域",
+      "longitude": 120.2,
+      "name": "红方-近海舰队防空巡逻区"
+    },
+    "LOC-R5": {
+      "id": "LOC-R5",
+      "latitude": 27.0,
+      "location_type": "空域",
+      "longitude": 118.0,
+      "name": "红方-轰炸机高空待机空域"
+    },
+    "LOC-R6": {
+      "id": "LOC-R6",
+      "latitude": 16.8,
+      "location_type": "岛礁",
+      "longitude": 112.3,
+      "name": "红方-前哨岛礁监听站"
+    },
+    "LOC-R7": {
+      "id": "LOC-R7",
+      "latitude": 16.5,
+      "location_type": "海域",
+      "longitude": 112.9,
+      "name": "红方-前哨岛礁外海巡逻区"
+    },
+    "LOC-R8": {
+      "id": "LOC-R8",
+      "latitude": 24.9,
+      "location_type": "海域",
+      "longitude": 122.0,
+      "name": "红方-前沿导弹艇伏击区"
+    },
+    "LOC-R9": {
+      "id": "LOC-R9",
+      "latitude": 24.645,
+      "location_type": "近岸海域",
+      "longitude": 121.645,
+      "name": "红方-近岸突防发射区"
+    }
+  },
+  "mounts": [
+    {
+      "equip_id": "RM25",
+      "platform_id": "RP04",
+      "quantity": 48
+    },
+    {
+      "equip_id": "RE03",
+      "platform_id": "RP04",
+      "quantity": 1
+    },
+    {
+      "equip_id": "RE04",
+      "platform_id": "RP03",
+      "quantity": 1
+    },
+    {
+      "equip_id": "RM25",
+      "platform_id": "RP03",
+      "quantity": 32
+    },
+    {
+      "equip_id": "RM23",
+      "platform_id": "RP07",
+      "quantity": 4
+    },
+    {
+      "equip_id": "RM24",
+      "platform_id": "RP07",
+      "quantity": 2
+    },
+    {
+      "equip_id": "RE02",
+      "platform_id": "RP12",
+      "quantity": 1
+    },
+    {
+      "equip_id": "RM10",
+      "platform_id": "RP15",
+      "quantity": 12
+    },
+    {
+      "equip_id": "RM09",
+      "platform_id": "RP17",
+      "quantity": 24
+    },
+    {
+      "equip_id": "RM10",
+      "platform_id": "RP16",
+      "quantity": 18
+    },
+    {
+      "equip_id": "RM25",
+      "platform_id": "RP08",
+      "quantity": 32
+    },
+    {
+      "equip_id": "RE04",
+      "platform_id": "RP08",
+      "quantity": 1
+    },
+    {
+      "equip_id": "RM25",
+      "platform_id": "RP11",
+      "quantity": 32
+    },
+    {
+      "equip_id": "RE02",
+      "platform_id": "RP18",
+      "quantity": 1
+    },
+    {
+      "equip_id": "BM23",
+      "platform_id": "BP01",
+      "quantity": 24
+    }
+  ],
+  "platforms": {
+    "BP01": {
+      "domain": "海基",
+      "faction": "蓝方",
+      "id": "BP01",
+      "name": "伯克级驱逐舰",
+      "platform_type": "驱逐舰"
+    },
+    "BP02": {
+      "domain": "海基",
+      "faction": "蓝方",
+      "id": "BP02",
+      "name": "提康德罗加级巡洋舰",
+      "platform_type": "巡洋舰"
+    },
+    "BP03": {
+      "domain": "海基",
+      "faction": "蓝方",
+      "id": "BP03",
+      "name": "伯克III级(阿利伯克级)",
+      "platform_type": "驱逐舰"
+    },
+    "BP04": {
+      "domain": "海基",
+      "faction": "蓝方",
+      "id": "BP04",
+      "name": "DDG-51~90(阿利伯克级)",
+      "platform_type": "驱逐舰"
+    },
+    "BP05": {
+      "domain": "海基",
+      "faction": "蓝方",
+      "id": "BP05",
+      "name": "DDG-91~124(阿利伯克级)",
+      "platform_type": "驱逐舰"
+    },
+    "BP06": {
+      "domain": "海基",
+      "faction": "蓝方",
+      "id": "BP06",
+      "name": "DDG-125起(阿利伯克级)",
+      "platform_type": "驱逐舰"
+    },
+    "BP08": {
+      "domain": "空基",
+      "faction": "蓝方",
+      "id": "BP08",
+      "name": "F-35C 闪电II隐身战斗机",
+      "platform_type": "舰载战斗机"
+    },
+    "BP09": {
+      "domain": "空基",
+      "faction": "蓝方",
+      "id": "BP09",
+      "name": "E-2D 高级鹰眼预警机",
+      "platform_type": "预警机"
+    },
+    "BP12": {
+      "domain": "陆基",
+      "faction": "蓝方",
+      "id": "BP12",
+      "name": "爱国者PAC-3防空导弹营",
+      "platform_type": "陆基防空营"
+    },
+    "BP13": {
+      "domain": "陆基",
+      "faction": "蓝方",
+      "id": "BP13",
+      "name": "萨德(THAAD)反导阵地",
+      "platform_type": "反导阵地"
+    },
+    "BP14": {
+      "domain": "空基",
+      "faction": "蓝方",
+      "id": "BP14",
+      "name": "E-3G 哨兵预警机",
+      "platform_type": "预警机"
+    },
+    "BP17": {
+      "domain": "海基",
+      "faction": "蓝方",
+      "id": "BP17",
+      "name": "星座级护卫舰",
+      "platform_type": "护卫舰"
+    },
+    "BP18": {
+      "domain": "海基",
+      "faction": "蓝方",
+      "id": "BP18",
+      "name": "蓝方-近岸护航舰",
+      "platform_type": "护卫舰"
+    },
+    "BP19": {
+      "domain": "陆基",
+      "faction": "蓝方",
+      "id": "BP19",
+      "name": "Enduring Shield防空排",
+      "platform_type": "基地防空排"
+    },
+    "BP20": {
+      "domain": "陆基",
+      "faction": "蓝方",
+      "id": "BP20",
+      "name": "Avenger近程防空分队",
+      "platform_type": "近程防空分队"
+    },
+    "BP21": {
+      "domain": "陆基",
+      "faction": "蓝方",
+      "id": "BP21",
+      "name": "NASAMS防空连",
+      "platform_type": "防空连"
+    },
+    "BP22": {
+      "domain": "空基",
+      "faction": "蓝方",
+      "id": "BP22",
+      "name": "F-35A隐身战斗机",
+      "platform_type": "多用途战斗机"
+    },
+    "BP23": {
+      "domain": "空基",
+      "faction": "蓝方",
+      "id": "BP23",
+      "name": "EA-18G电子战压制机",
+      "platform_type": "电子战机"
+    },
+    "BP24": {
+      "domain": "空基",
+      "faction": "蓝方",
+      "id": "BP24",
+      "name": "B-1B远程轰炸机",
+      "platform_type": "轰炸机"
+    },
+    "BP25": {
+      "domain": "空基",
+      "faction": "蓝方",
+      "id": "BP25",
+      "name": "MQ-9“死神”无人机分队",
+      "platform_type": "无人机中队"
+    },
+    "BP26": {
+      "domain": "陆基",
+      "faction": "蓝方",
+      "id": "BP26",
+      "name": "HIMARS远程火箭连",
+      "platform_type": "远程火箭炮连"
+    },
+    "BP27": {
+      "domain": "陆基",
+      "faction": "蓝方",
+      "id": "BP27",
+      "name": "120mm迫击炮排",
+      "platform_type": "迫击炮排"
+    },
+    "BP28": {
+      "domain": "陆基",
+      "faction": "蓝方",
+      "id": "BP28",
+      "name": "无人机蜂群分队",
+      "platform_type": "无人机分队"
+    },
+    "BP29": {
+      "domain": "陆基",
+      "faction": "蓝方",
+      "id": "BP29",
+      "name": "GMD中段反导基地",
+      "platform_type": "反导基地"
+    },
+    "BP30": {
+      "domain": "海基",
+      "faction": "蓝方",
+      "id": "BP30",
+      "name": "宙斯盾GPI试验舰",
+      "platform_type": "驱逐舰"
+    },
+    "BP31": {
+      "domain": "空基",
+      "faction": "蓝方",
+      "id": "BP31",
+      "name": "P-8A海神反潜巡逻机",
+      "platform_type": "反潜机"
+    },
+    "BP32": {
+      "domain": "空基",
+      "faction": "蓝方",
+      "id": "BP32",
+      "name": "F/A-18E/F超级大黄蜂打击机",
+      "platform_type": "舰载战斗机"
+    },
+    "BP33": {
+      "domain": "空基",
+      "faction": "蓝方",
+      "id": "BP33",
+      "name": "MQ-28 Ghost Bat协同无人机分队",
+      "platform_type": "无人机中队"
+    },
+    "BP34": {
+      "domain": "陆基",
+      "faction": "蓝方",
+      "id": "BP34",
+      "name": "陆基巡飞弹发射分队",
+      "platform_type": "巡飞弹分队"
+    },
+    "BP35": {
+      "domain": "空基",
+      "faction": "蓝方",
+      "id": "BP35",
+      "name": "阵风多用途战斗机",
+      "platform_type": "多用途战斗机"
+    },
+    "RP03": {
+      "domain": "海基",
+      "faction": "红方",
+      "id": "RP03",
+      "name": "红方导弹驱逐舰 (A)",
+      "platform_type": "驱逐舰"
+    },
+    "RP04": {
+      "domain": "海基",
+      "faction": "红方",
+      "id": "RP04",
+      "name": "红方大型驱逐舰 (A)",
+      "platform_type": "驱逐舰"
+    },
+    "RP07": {
+      "domain": "空基",
+      "faction": "红方",
+      "id": "RP07",
+      "name": "红方多用途战斗机 (A)",
+      "platform_type": "歼击轰炸机"
+    },
+    "RP08": {
+      "domain": "海基",
+      "faction": "红方",
+      "id": "RP08",
+      "name": "红方导弹驱逐舰 (B)",
+      "platform_type": "导弹驱逐舰"
+    },
+    "RP09": {
+      "domain": "海基",
+      "faction": "红方",
+      "id": "RP09",
+      "name": "红方导弹驱逐舰 (C)",
+      "platform_type": "导弹驱逐舰"
+    },
+    "RP11": {
+      "domain": "海基",
+      "faction": "红方",
+      "id": "RP11",
+      "name": "红方驱逐舰 (D)",
+      "platform_type": "驱逐舰"
+    },
+    "RP12": {
+      "domain": "空基",
+      "faction": "红方",
+      "id": "RP12",
+      "name": "红方预警机 (A)",
+      "platform_type": "预警机"
+    },
+    "RP15": {
+      "domain": "陆基",
+      "faction": "红方",
+      "id": "RP15",
+      "name": "红方弹道导弹旅 (A)",
+      "platform_type": "弹道导弹旅"
+    },
+    "RP16": {
+      "domain": "陆基",
+      "faction": "红方",
+      "id": "RP16",
+      "name": "红方高超导弹营 (A)",
+      "platform_type": "高超导弹营"
+    },
+    "RP17": {
+      "domain": "陆基",
+      "faction": "红方",
+      "id": "RP17",
+      "name": "红方弹道导弹营 (A)",
+      "platform_type": "弹道导弹营"
+    },
+    "RP18": {
+      "domain": "空基",
+      "faction": "红方",
+      "id": "RP18",
+      "name": "红方预警机 (B)",
+      "platform_type": "预警机"
+    },
+    "RP21": {
+      "domain": "陆基",
+      "faction": "红方",
+      "id": "RP21",
+      "name": "红方远程防空营 (A)",
+      "platform_type": "陆基防空营"
+    },
+    "RP22": {
+      "domain": "陆基",
+      "faction": "红方",
+      "id": "RP22",
+      "name": "红方近程防空连 (A)",
+      "platform_type": "近程防空连"
+    },
+    "RP23": {
+      "domain": "陆基",
+      "faction": "红方",
+      "id": "RP23",
+      "name": "红方末端防空分队 (A)",
+      "platform_type": "末端防空分队"
+    },
+    "RP24": {
+      "domain": "陆基",
+      "faction": "红方",
+      "id": "RP24",
+      "name": "红方反导阵地 (A)",
+      "platform_type": "反导阵地"
+    },
+    "RP25": {
+      "domain": "陆基",
+      "faction": "红方",
+      "id": "RP25",
+      "name": "反无人机电子对抗分队",
+      "platform_type": "电子防空分队"
+    },
+    "RP26": {
+      "domain": "陆基",
+      "faction": "红方",
+      "id": "RP26",
+      "name": "激光反无人机分队",
+      "platform_type": "末端防空分队"
+    },
+    "RP27": {
+      "domain": "陆基",
+      "faction": "红方",
+      "id": "RP27",
+      "name": "红方远程防空营 (B)",
+      "platform_type": "陆基防空营"
+    },
+    "RP28": {
+      "domain": "陆基",
+      "faction": "红方",
+      "id": "RP28",
+      "name": "红方中远程防空营 (A)",
+      "platform_type": "远程防空营"
+    },
+    "RP29": {
+      "domain": "陆基",
+      "faction": "红方",
+      "id": "RP29",
+      "name": "红方反导阵地 (B)",
+      "platform_type": "反导阵地"
+    },
+    "RP30": {
+      "domain": "陆基",
+      "faction": "红方",
+      "id": "RP30",
+      "name": "红方中程防空营 (A)",
+      "platform_type": "中程防空营"
+    },
+    "RP31": {
+      "domain": "陆基",
+      "faction": "红方",
+      "id": "RP31",
+      "name": "红方远程防空阵地 (A)",
+      "platform_type": "远程防空营"
+    }
+  },
+  "snapshot_mode": "CURATED_REPO_SUBSET",
+  "sources": {
+    "cypher": "PlanRAG1/mdqa_v6/output/1.cypher",
+    "sql": "PlanRAG1/mdqa_v6/output/mysql_data_v1.sql"
+  }
+}

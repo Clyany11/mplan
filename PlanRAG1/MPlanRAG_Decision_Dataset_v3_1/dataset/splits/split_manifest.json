@@ -1,0 +1,17 @@
+{
+  "family_stratified": true,
+  "no_cross_split_scenario": true,
+  "note": "同一场景的所有题必须留在一个划分中；同源实体跨组重复仍可能存在。",
+  "question_counts": {
+    "dev": 600,
+    "test": 600,
+    "train": 2800
+  },
+  "scene_counts": {
+    "dev": 60,
+    "test": 60,
+    "train": 280
+  },
+  "seed": 20261121,
+  "split_unit": "SCENARIO_ID"
+}

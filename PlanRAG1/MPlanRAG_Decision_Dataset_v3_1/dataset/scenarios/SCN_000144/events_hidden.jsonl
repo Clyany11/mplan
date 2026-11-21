@@ -1,0 +1,3 @@
+{"event_id":"E-03","at_s":6500,"kind":"STANDBY_SOURCE_ACTIVATED","source_id":"SRC-D","public":true}
+{"event_id":"E-VR1","at_s":7000,"kind":"VIRTUAL_RESOURCE_STATUS","resource_id":"VRES-A","status":"UNAVAILABLE","public":true}
+{"event_id":"E-VR2","at_s":8100,"kind":"VIRTUAL_RESOURCE_STATUS","resource_id":"VRES-A","status":"UNAVAILABLE","public":true}

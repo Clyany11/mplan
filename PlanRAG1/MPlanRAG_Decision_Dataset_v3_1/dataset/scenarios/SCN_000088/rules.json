@@ -1,0 +1,144 @@
+{
+  "common_rule_refs": [
+    "R_TIME_5S",
+    "R_COMPLETE",
+    "R_CONFLICT",
+    "R_EPOCH",
+    "R_MISSING",
+    "R_DELAY",
+    "R_SOURCE",
+    "R_STOP",
+    "R_STATIC",
+    "R_CLAIM",
+    "R_REPLAN",
+    "R_COUNTER",
+    "R_TRACK",
+    "R_ACTION",
+    "D_ACTIVE",
+    "D_COUNTER",
+    "D_EVIDENCE",
+    "D_HISTORY",
+    "D_MULTI",
+    "D_NEED",
+    "D_REPLAN",
+    "D_STOP",
+    "D_VIRTUAL_RESOURCE",
+    "D_ZONE"
+  ],
+  "contextual_rules": [
+    {
+      "description": "只比较同一目标、同一证据轮次且观测时间最大跨度不超过5秒的有效区域字段。到达时间不用于判定观测同时性。",
+      "id": "R_TIME_5S"
+    },
+    {
+      "description": "只有完整且区域字段有效的记录可计入独立来源确认数量。同一来源重复记录只计一次。",
+      "id": "R_COMPLETE"
+    },
+    {
+      "description": "同一可比较观测组中若有效区域字段不一致，则当前组保持冲突未解决，不用多数票强行确认。",
+      "id": "R_CONFLICT"
+    },
+    {
+      "description": "不同轮次状态独立评价。旧轮次的冲突必须保留，但不能直接否决新轮次的确认。",
+      "id": "R_EPOCH"
+    },
+    {
+      "description": "无可比较记录或完整独立来源不足时，状态为证据不足。未知字段不得凭空推断。",
+      "id": "R_MISSING"
+    },
+    {
+      "description": "报告以接收时间进入可见集；观测时间用于时间对齐。当前时刻之后到达的记录不得提前使用。",
+      "id": "R_DELAY"
+    },
+    {
+      "description": "来源运行状态与查询链路可用性分别维护。链路不可用时禁止请求新报告，旧报告仍可用于历史审计。",
+      "id": "R_SOURCE"
+    },
+    {
+      "description": "满足当前轮次证据确认条件且必需的刷新任务完成时才可以正常终止；否则到达时间预算应明确返回未解决。",
+      "id": "R_STOP"
+    },
+    {
+      "description": "MySQL 的平台登记属性、Neo4j 的部署关系分别作为静态事实来源，不得将合成报告冒充数据库事实。",
+      "id": "R_STATIC"
+    },
+    {
+      "description": "合成事件声明的平台与地点只能通过真实的 MySQL 平台键及 Neo4j DEPLOYED_AT 关系核实；声明本身不是证明。",
+      "id": "R_CLAIM"
+    },
+    {
+      "description": "检索工具失败、报告缺失或冲突未解决时，需要根据当前可见证据提出可执行的后续核验步骤。",
+      "id": "R_REPLAN"
+    },
+    {
+      "description": "每个反事实候选从同一初始副本独立评估；修改一个候选不得影响其他候选及真实场景。",
+      "id": "R_COUNTER"
+    },
+    {
+      "description": "不同航迹的观测、来源计数、时间组不得合并；同一来源跨航迹不代表同一证据。",
+      "id": "R_TRACK"
+    },
+    {
+      "description": "仅可选择当前可用、在工具白名单内且满足规则的核验操作。失败反馈只更新后续步骤，不篡改已收到的证据。",
+      "id": "R_ACTION"
+    },
+    {
+      "description": "只有已公开且状态为 ACTIVE 的合成来袭事件才需要继续进行防御响应核验；CANCELLED 事件不产生防御响应需求。",
+      "id": "D_ACTIVE"
+    },
+    {
+      "description": "反事实修改只作用于副本；每个候选独立评估，不得将反事实状态当作真实工具反馈。",
+      "id": "D_COUNTER"
+    },
+    {
+      "description": "只有当前轮次的有效独立来源观测达到证据确认规则后，才能作出明确区域一致性结论；冲突或证据不足不得推断已确认来袭区域。",
+      "id": "D_EVIDENCE"
+    },
+    {
+      "description": "后续轮次的证据必须重新评估，并保留前一轮原始冲突和参考动作日志。",
+      "id": "D_HISTORY"
+    },
+    {
+      "description": "多个独立模拟事件应分别核验，不允许混用航迹、区域与资源状态。",
+      "id": "D_MULTI"
+    },
+    {
+      "description": "若事件 ACTIVE、当前证据已确认且确认区域等于受保护区域，则输出 RESPONSE_REVIEW_REQUIRED；若事件 ACTIVE 且已确认区域不匹配，则输出 NO_RESPONSE_INDICATED；其余输出相应未决状态。",
+      "id": "D_NEED"
+    },
+    {
+      "description": "获取 SOURCE_UNAVAILABLE、RESOURCE_UNAVAILABLE、EVIDENCE_CONFLICT、INCOMPLETE 等反馈后必须修改后续信息核验计划，不得假装失败步骤已成功。",
+      "id": "D_REPLAN"
+    },
+    {
+      "description": "若决策仍未决、必需信息核验未完成或演训资源审查尚未完成，不能报告该轮综合决策审核已完成；到期记录明确的未决原因。",
+      "id": "D_STOP"
+    },
+    {
+      "description": "仅在 RESPONSE_REVIEW_REQUIRED 时评估演训资源池。资源必须 READY、容量大于零且其抽象标签支持事件标签；否则不得报告 READY_FOR_REVIEW。此规则与实际拦截武器能力无关。",
+      "id": "D_VIRTUAL_RESOURCE"
+    },
+    {
+      "description": "模拟受保护区域来自目标平台在 Neo4j 的登记部署地点及离散模拟区域映射；不得从平台名称直接猜测。",
+      "id": "D_ZONE"
+    }
+  ],
+  "disclosure": "AGENT_VISIBLE_ON_RULE_LOOKUP",
+  "family_emphasis": [
+    "D_ACTIVE",
+    "D_ZONE",
+    "D_EVIDENCE",
+    "D_NEED"
+  ],
+  "parameters": {
+    "audit_deadline_s": 9000,
+    "max_observation_span_seconds": 5,
+    "min_independent_complete_sources": 2,
+    "round1_cutoff_s": 6000,
+    "round2_cutoff_s": 9000
+  },
+  "rule_access": "READ_ONLY_RULE_TOOL",
+  "rule_set_id": "SCN_000088:RULES-V3.1",
+  "rules_version": "3.1.0",
+  "scenario_id": "SCN_000088"
+}

@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "error_count": 0,
+  "error_examples": [],
+  "scenes_checked": 400,
+  "qa_checked": 4000,
+  "rules_files_checked": 400,
+  "level_counts": {
+    "L1": 400,
+    "L2": 800,
+    "L3": 1200,
+    "L4": 1600
+  },
+  "scenario_families": {
+    "S1_PLATFORM_EQUIPMENT": 40,
+    "S2_DEPLOYMENT": 40,
+    "S3_SIMULATED_LAUNCH": 40,
+    "S4_DETECTION_FUSION": 40,
+    "S5_DYNAMIC_STATUS": 40,
+    "S6_RESPONSE_NEED": 40,
+    "S7_VIRTUAL_RESOURCES": 40,
+    "S8_CONCURRENT_INCIDENTS": 40,
+    "S9_FEEDBACK_REPLAN": 40,
+    "S10_INTEGRATED_DECISION": 40
+  },
+  "recorded_hidden_fault_count": 277,
+  "decision_label_counts": {
+    "NO_RESPONSE_INDICATED": 597,
+    "RESPONSE_REVIEW_REQUIRED": 294,
+    "DEFER_PENDING_EVIDENCE": 1329,
+    "NO_ACTIVE_EVENT": 180
+  },
+  "normalized_question_text_unique_count": 3053,
+  "task_kind_unique_count": 50,
+  "cross_split_scene_count": 0,
+  "checks": "saved-file consistency, independent decision labels, virtual resource policy, as-of feedback, per-scenario rules, observed/received timing, ground truth, oracle statuses, visibility and splits",
+  "limitations": [
+    "无法证明问题的学术难度、语义非重复或真实传感器物理真实性。",
+    "没有对真实 MPlanRAG 运行/消融实验作出任何结果断言。"
+  ]
+}

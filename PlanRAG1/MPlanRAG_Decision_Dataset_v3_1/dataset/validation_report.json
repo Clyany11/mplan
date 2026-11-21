@@ -1,0 +1,27 @@
+{
+  "failures": [],
+  "family_counts": {
+    "S10_INTEGRATED_DECISION": 400,
+    "S1_PLATFORM_EQUIPMENT": 400,
+    "S2_DEPLOYMENT": 400,
+    "S3_SIMULATED_LAUNCH": 400,
+    "S4_DETECTION_FUSION": 400,
+    "S5_DYNAMIC_STATUS": 400,
+    "S6_RESPONSE_NEED": 400,
+    "S7_VIRTUAL_RESOURCES": 400,
+    "S8_CONCURRENT_INCIDENTS": 400,
+    "S9_FEEDBACK_REPLAN": 400
+  },
+  "leakage_policy": "RULES_OUTSIDE_QUESTION_GOLD_AND_TRUTH_PRIVATE",
+  "level_counts": {
+    "L1": 400,
+    "L2": 800,
+    "L3": 1200,
+    "L4": 1600
+  },
+  "note": "结构和规则内审通过并不等于最终学术 Benchmark 的人工质量验收。",
+  "passed": true,
+  "questions_checked": 4000,
+  "scenarios_checked": 400,
+  "time_tolerance_s": 5
+}

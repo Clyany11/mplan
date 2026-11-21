@@ -1,0 +1,17 @@
+{
+  "seed": 20261121,
+  "split_unit": "SCENARIO_ID",
+  "scene_counts": {
+    "train": 280,
+    "dev": 60,
+    "test": 60
+  },
+  "question_counts": {
+    "train": 2800,
+    "dev": 600,
+    "test": 600
+  },
+  "no_cross_split_scenario": true,
+  "family_stratified": true,
+  "note": "同一场景的所有题必须留在一个划分中；同源实体跨组重复仍可能存在。"
+}
