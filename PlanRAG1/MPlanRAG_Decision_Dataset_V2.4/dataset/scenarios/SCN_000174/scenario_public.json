@@ -209,5 +209,5 @@
       "engagement_range_km": 82.5
     }
   ],
-  "kb_fingerprint": "mysql_data_v2.sql@21d9f9f4fd26+neo4j_data_v2.cypher@d32113a38cf4"
+  "kb_fingerprint": "mysql_data_v2.sql@21d9f9f4fd26+neo4j_data_v2.cypher@f9a6054ea400"
 }

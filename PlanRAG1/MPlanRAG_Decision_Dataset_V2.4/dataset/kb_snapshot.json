@@ -5553,8 +5553,8 @@
     }
   ],
   "kb_fingerprint": {
-    "digest": "628f0d737c4a341e53f76c00da79c3690d6bf45f61bfaa5311ae86df06dc50bd",
-    "fingerprint": "mysql_data_v2.sql@21d9f9f4fd26+neo4j_data_v2.cypher@d32113a38cf4"
+    "digest": "5da7cdf41d8835c473f9e9d284a81289ceb4d0354f0d902342c70208a1bf4e26",
+    "fingerprint": "mysql_data_v2.sql@21d9f9f4fd26+neo4j_data_v2.cypher@f9a6054ea400"
   },
   "loadouts": [
     {
@@ -12170,7 +12170,7 @@
   ],
   "source_hashes": {
     "mysql_data_v2.sql": "21d9f9f4fd26bfe350ec11a94c2be81542ca07299211e34bf7450f21dddfaa93",
-    "neo4j_data_v2.cypher": "d32113a38cf4cbee819d615422eb181535faaa1d84ccaa0a8d4a24faca9267b3",
+    "neo4j_data_v2.cypher": "f9a6054ea400924acf26610fd557b29688b7c447295b150c9c3af9a25c339c54",
     "rules_v24.json": "3fb9c24ea1be8fd18d9a99ad0550e456be43e6678071f41ff12d7100fdfa92ce"
   },
   "world_version": "统一故事世界-v2.4"

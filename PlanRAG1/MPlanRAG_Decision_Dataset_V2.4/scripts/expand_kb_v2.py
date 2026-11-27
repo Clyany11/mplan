@@ -861,7 +861,12 @@ def expand_cypher():
         )
     extra.append("")
 
-    out = head + "\n".join(extra) + "\n" + mark + tail
+    footer = (
+        f"{mark} ===\n"
+        "// 已清空 Neo4j 冗余装备与 MOUNTS 挂载块：挂载关系以 MySQL platform_loadout 为唯一权威数据源。\n"
+        "// === END GENERATED PLATFORM_LOADOUT_TO_NEO4J ===\n"
+    )
+    out = head + "\n".join(extra) + "\n" + footer
     (DATA / "neo4j_data_v2.cypher").write_text(out, encoding="utf-8")
     return len(new_locs), len(new_plats), len(env_pairs) * 2
 

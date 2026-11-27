@@ -2,7 +2,7 @@
   "calc_version": "RB-L4-2.0",
   "dataset_version": "2.4.0",
   "generator_version": "build_v24.py+upgrade_semantics_v24.py",
-  "kb_fingerprint": "mysql_data_v2.sql@21d9f9f4fd26+neo4j_data_v2.cypher@d32113a38cf4",
+  "kb_fingerprint": "mysql_data_v2.sql@21d9f9f4fd26+neo4j_data_v2.cypher@f9a6054ea400",
   "l4_status_distribution": {
     "唯一最优候选": 960,
     "并列无法唯一": 160,
@@ -22,7 +22,7 @@
   "seed": 20261125,
   "source_hashes": {
     "mysql_data_v2.sql": "21d9f9f4fd26bfe350ec11a94c2be81542ca07299211e34bf7450f21dddfaa93",
-    "neo4j_data_v2.cypher": "d32113a38cf4cbee819d615422eb181535faaa1d84ccaa0a8d4a24faca9267b3",
+    "neo4j_data_v2.cypher": "f9a6054ea400924acf26610fd557b29688b7c447295b150c9c3af9a25c339c54",
     "rules_v24.json": "3fb9c24ea1be8fd18d9a99ad0550e456be43e6678071f41ff12d7100fdfa92ce"
   },
   "split_counts": {
