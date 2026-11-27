@@ -1,0 +1,115 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "证据不足",
+      "engagement_condition": {
+        "attacker_location": "蓝方-第一岛链近海水面巡逻区",
+        "attacker_platform": {
+          "id": "BP01",
+          "name": "蓝方导弹驱逐舰 (A)"
+        },
+        "defender_location": "红方-东部沿海导弹基地",
+        "defender_platform": {
+          "id": "RP21",
+          "name": "红方远程防空营 (A)"
+        },
+        "engagement_distance_km": 240.0,
+        "main_threat_equipment": {
+          "name": "蓝方火箭助飞反潜导弹 (A)",
+          "threat_class": "asw_weapon"
+        }
+      },
+      "fault_injection": [
+        {
+          "from_s": 3300,
+          "reason": "演训数据源故障注入",
+          "source": "mysql",
+          "until_s": 3900
+        }
+      ],
+      "question_id": "SCN_000103_L4_01",
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "威胁不可拦截",
+      "engagement_condition": {
+        "attacker_location": "蓝方-南部海峡外海防空巡逻区",
+        "attacker_platform": {
+          "id": "BP03",
+          "name": "蓝方导弹驱逐舰 (B)"
+        },
+        "defender_location": "红方-东部沿海导弹基地",
+        "defender_platform": {
+          "id": "RP21",
+          "name": "红方远程防空营 (A)"
+        },
+        "engagement_distance_km": 4.5,
+        "main_threat_equipment": {
+          "name": "蓝方火箭助飞反潜导弹 (A)",
+          "threat_class": "asw_weapon"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000103_L4_02",
+      "status": "THREAT_NOT_INTERCEPTABLE"
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "威胁不可拦截",
+      "engagement_condition": {
+        "attacker_location": "蓝方-南部海峡外海防空巡逻区",
+        "attacker_platform": {
+          "id": "BP03",
+          "name": "蓝方导弹驱逐舰 (B)"
+        },
+        "defender_location": "红方-东部沿海导弹基地",
+        "defender_platform": {
+          "id": "RP21",
+          "name": "红方远程防空营 (A)"
+        },
+        "engagement_distance_km": 20.5,
+        "main_threat_equipment": {
+          "name": "蓝方火箭助飞反潜导弹 (A)",
+          "threat_class": "asw_weapon"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000103_L4_03",
+      "status": "THREAT_NOT_INTERCEPTABLE"
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "证据不足",
+      "engagement_condition": {
+        "attacker_location": "蓝方-第一岛链近海水面巡逻区",
+        "attacker_platform": {
+          "id": "BP01",
+          "name": "蓝方导弹驱逐舰 (A)"
+        },
+        "defender_location": "红方-东部沿海导弹基地",
+        "defender_platform": {
+          "id": "RP23",
+          "name": "红方末端防空分队 (A)"
+        },
+        "engagement_distance_km": 240.0,
+        "main_threat_equipment": {
+          "name": "蓝方火箭助飞反潜导弹 (A)",
+          "threat_class": "asw_weapon"
+        }
+      },
+      "fault_injection": [
+        {
+          "from_s": 8100,
+          "reason": "演训数据源故障注入",
+          "source": "rules",
+          "until_s": 8700
+        }
+      ],
+      "question_id": "SCN_000103_L4_04",
+      "status": "INSUFFICIENT_EVIDENCE"
+    }
+  ],
+  "scenario_id": "SCN_000103"
+}

@@ -1,0 +1,300 @@
+[
+  {
+    "event_id": "INC-SCN_000107",
+    "event_time_s": 0,
+    "event_type": "场景启动/背景触发",
+    "related_track_id": "TRK-SCN_000107-INIT",
+    "related_platform_id": "BP54",
+    "target_platform_id": "RP42",
+    "true_equipment_id": "BM112",
+    "note": "建立统一场景背景；后续每个判定波次均使用独立track_id"
+  },
+  {
+    "event_id": "EVT-SCN_000107-W01",
+    "event_time_s": 3000,
+    "event_type": "模拟打击波次建立",
+    "wave_id": "WAVE-01",
+    "track_id": "TRK-SCN_000107-W01",
+    "launcher_platform_id": "BP54",
+    "defense_platform_id": "RP42",
+    "true_equipment_id": "BM111"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-01-S-B-OBS",
+    "event_time_s": 3240,
+    "event_type": "观测形成",
+    "wave_id": "WAVE-01",
+    "track_id": "TRK-SCN_000107-W01",
+    "observation_id": "OBS-SCN_000107-WAVE-01-S-B",
+    "source_id": "S-B"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-01-S-B-RCV",
+    "event_time_s": 3300,
+    "event_type": "观测报告接收",
+    "wave_id": "WAVE-01",
+    "track_id": "TRK-SCN_000107-W01",
+    "observation_id": "OBS-SCN_000107-WAVE-01-S-B",
+    "source_id": "S-B"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-01-S-A-OBS",
+    "event_time_s": 3450,
+    "event_type": "观测形成",
+    "wave_id": "WAVE-01",
+    "track_id": "TRK-SCN_000107-W01",
+    "observation_id": "OBS-SCN_000107-WAVE-01-S-A",
+    "source_id": "S-A"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-01-S-A-RCV",
+    "event_time_s": 3510,
+    "event_type": "观测报告接收",
+    "wave_id": "WAVE-01",
+    "track_id": "TRK-SCN_000107-W01",
+    "observation_id": "OBS-SCN_000107-WAVE-01-S-A",
+    "source_id": "S-A"
+  },
+  {
+    "event_id": "EV-SCN_000107-W01-CHECKPOINT",
+    "event_time_s": 3600,
+    "event_type": "L4决策判定时点",
+    "wave_id": "WAVE-01",
+    "track_id": "TRK-SCN_000107-W01",
+    "question_id": "SCN_000107_L4_01"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-01-S-C-OBS",
+    "event_time_s": 3780,
+    "event_type": "观测形成",
+    "wave_id": "WAVE-01",
+    "track_id": "TRK-SCN_000107-W01",
+    "observation_id": "OBS-SCN_000107-WAVE-01-S-C",
+    "source_id": "S-C"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-01-S-C-RCV",
+    "event_time_s": 3840,
+    "event_type": "观测报告接收",
+    "wave_id": "WAVE-01",
+    "track_id": "TRK-SCN_000107-W01",
+    "observation_id": "OBS-SCN_000107-WAVE-01-S-C",
+    "source_id": "S-C"
+  },
+  {
+    "event_id": "EVT-SCN_000107-W02",
+    "event_time_s": 4200,
+    "event_type": "模拟打击波次建立",
+    "wave_id": "WAVE-02",
+    "track_id": "TRK-SCN_000107-W02",
+    "launcher_platform_id": "BP56",
+    "defense_platform_id": "RP42",
+    "true_equipment_id": "BM109"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-02-S-C-OBS",
+    "event_time_s": 4320,
+    "event_type": "观测形成",
+    "wave_id": "WAVE-02",
+    "track_id": "TRK-SCN_000107-W02",
+    "observation_id": "OBS-SCN_000107-WAVE-02-S-C",
+    "source_id": "S-C"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-02-S-C-RCV",
+    "event_time_s": 4380,
+    "event_type": "观测报告接收",
+    "wave_id": "WAVE-02",
+    "track_id": "TRK-SCN_000107-W02",
+    "observation_id": "OBS-SCN_000107-WAVE-02-S-C",
+    "source_id": "S-C"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-02-S-B-OBS",
+    "event_time_s": 4650,
+    "event_type": "观测形成",
+    "wave_id": "WAVE-02",
+    "track_id": "TRK-SCN_000107-W02",
+    "observation_id": "OBS-SCN_000107-WAVE-02-S-B",
+    "source_id": "S-B"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-02-S-B-RCV",
+    "event_time_s": 4710,
+    "event_type": "观测报告接收",
+    "wave_id": "WAVE-02",
+    "track_id": "TRK-SCN_000107-W02",
+    "observation_id": "OBS-SCN_000107-WAVE-02-S-B",
+    "source_id": "S-B"
+  },
+  {
+    "event_id": "EV-SCN_000107-W02-CHECKPOINT",
+    "event_time_s": 4800,
+    "event_type": "L4决策判定时点",
+    "wave_id": "WAVE-02",
+    "track_id": "TRK-SCN_000107-W02",
+    "question_id": "SCN_000107_L4_02"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-02-S-A-OBS",
+    "event_time_s": 4980,
+    "event_type": "观测形成",
+    "wave_id": "WAVE-02",
+    "track_id": "TRK-SCN_000107-W02",
+    "observation_id": "OBS-SCN_000107-WAVE-02-S-A",
+    "source_id": "S-A"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-02-S-A-RCV",
+    "event_time_s": 5040,
+    "event_type": "观测报告接收",
+    "wave_id": "WAVE-02",
+    "track_id": "TRK-SCN_000107-W02",
+    "observation_id": "OBS-SCN_000107-WAVE-02-S-A",
+    "source_id": "S-A"
+  },
+  {
+    "event_id": "EVT-SCN_000107-W03",
+    "event_time_s": 6000,
+    "event_type": "模拟打击波次建立",
+    "wave_id": "WAVE-03",
+    "track_id": "TRK-SCN_000107-W03",
+    "launcher_platform_id": "BP54",
+    "defense_platform_id": "RP42",
+    "true_equipment_id": "BM110"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-03-S-B-OBS",
+    "event_time_s": 6120,
+    "event_type": "观测形成",
+    "wave_id": "WAVE-03",
+    "track_id": "TRK-SCN_000107-W03",
+    "observation_id": "OBS-SCN_000107-WAVE-03-S-B",
+    "source_id": "S-B"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-03-S-B-RCV",
+    "event_time_s": 6180,
+    "event_type": "观测报告接收",
+    "wave_id": "WAVE-03",
+    "track_id": "TRK-SCN_000107-W03",
+    "observation_id": "OBS-SCN_000107-WAVE-03-S-B",
+    "source_id": "S-B"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-03-S-A-OBS",
+    "event_time_s": 6450,
+    "event_type": "观测形成",
+    "wave_id": "WAVE-03",
+    "track_id": "TRK-SCN_000107-W03",
+    "observation_id": "OBS-SCN_000107-WAVE-03-S-A",
+    "source_id": "S-A"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-03-S-A-RCV",
+    "event_time_s": 6510,
+    "event_type": "观测报告接收",
+    "wave_id": "WAVE-03",
+    "track_id": "TRK-SCN_000107-W03",
+    "observation_id": "OBS-SCN_000107-WAVE-03-S-A",
+    "source_id": "S-A"
+  },
+  {
+    "event_id": "EV-SCN_000107-W03-CHECKPOINT",
+    "event_time_s": 6600,
+    "event_type": "L4决策判定时点",
+    "wave_id": "WAVE-03",
+    "track_id": "TRK-SCN_000107-W03",
+    "question_id": "SCN_000107_L4_03"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-03-S-C-OBS",
+    "event_time_s": 6780,
+    "event_type": "观测形成",
+    "wave_id": "WAVE-03",
+    "track_id": "TRK-SCN_000107-W03",
+    "observation_id": "OBS-SCN_000107-WAVE-03-S-C",
+    "source_id": "S-C"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-03-S-C-RCV",
+    "event_time_s": 6840,
+    "event_type": "观测报告接收",
+    "wave_id": "WAVE-03",
+    "track_id": "TRK-SCN_000107-W03",
+    "observation_id": "OBS-SCN_000107-WAVE-03-S-C",
+    "source_id": "S-C"
+  },
+  {
+    "event_id": "EVT-SCN_000107-W04",
+    "event_time_s": 7800,
+    "event_type": "模拟打击波次建立",
+    "wave_id": "WAVE-04",
+    "track_id": "TRK-SCN_000107-W04",
+    "launcher_platform_id": "BP54",
+    "defense_platform_id": "RP41",
+    "true_equipment_id": "BM112"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-04-S-B-OBS",
+    "event_time_s": 8040,
+    "event_type": "观测形成",
+    "wave_id": "WAVE-04",
+    "track_id": "TRK-SCN_000107-W04",
+    "observation_id": "OBS-SCN_000107-WAVE-04-S-B",
+    "source_id": "S-B"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-04-S-B-RCV",
+    "event_time_s": 8100,
+    "event_type": "观测报告接收",
+    "wave_id": "WAVE-04",
+    "track_id": "TRK-SCN_000107-W04",
+    "observation_id": "OBS-SCN_000107-WAVE-04-S-B",
+    "source_id": "S-B"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-04-S-C-OBS",
+    "event_time_s": 8160,
+    "event_type": "观测形成",
+    "wave_id": "WAVE-04",
+    "track_id": "TRK-SCN_000107-W04",
+    "observation_id": "OBS-SCN_000107-WAVE-04-S-C",
+    "source_id": "S-C"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-04-S-C-RCV",
+    "event_time_s": 8220,
+    "event_type": "观测报告接收",
+    "wave_id": "WAVE-04",
+    "track_id": "TRK-SCN_000107-W04",
+    "observation_id": "OBS-SCN_000107-WAVE-04-S-C",
+    "source_id": "S-C"
+  },
+  {
+    "event_id": "EV-SCN_000107-W04-CHECKPOINT",
+    "event_time_s": 8400,
+    "event_type": "L4决策判定时点",
+    "wave_id": "WAVE-04",
+    "track_id": "TRK-SCN_000107-W04",
+    "question_id": "SCN_000107_L4_04"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-04-S-A-OBS",
+    "event_time_s": 8520,
+    "event_type": "观测形成",
+    "wave_id": "WAVE-04",
+    "track_id": "TRK-SCN_000107-W04",
+    "observation_id": "OBS-SCN_000107-WAVE-04-S-A",
+    "source_id": "S-A"
+  },
+  {
+    "event_id": "EV-OBS-SCN_000107-WAVE-04-S-A-RCV",
+    "event_time_s": 8580,
+    "event_type": "观测报告接收",
+    "wave_id": "WAVE-04",
+    "track_id": "TRK-SCN_000107-W04",
+    "observation_id": "OBS-SCN_000107-WAVE-04-S-A",
+    "source_id": "S-A"
+  }
+]

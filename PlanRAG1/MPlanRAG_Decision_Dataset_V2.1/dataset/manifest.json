@@ -1,0 +1,43 @@
+{
+  "calc_version": "RB-L4-1.0",
+  "dataset_version": "2.2.0",
+  "generator_version": "build.py@v2.2",
+  "kb_fingerprint": "mysql_data_v1.sql@d3096eba6550+1.cypher@1e3307737b54",
+  "l4_status_distribution": {
+    "唯一最优候选": 580,
+    "威胁不可拦截": 55,
+    "并列无法唯一": 55,
+    "无合格资源": 55,
+    "证据不足": 55
+  },
+  "level_counts": {
+    "L1": 200,
+    "L2": 400,
+    "L3": 600,
+    "L4": 800
+  },
+  "question_count": 2000,
+  "rule_set_id": "DOMINO-Benchmark-v2.0",
+  "scenario_count": 200,
+  "seed": 20261125,
+  "source_hashes": {
+    "mysql_data_v1.sql": "d3096eba65502ad86bb6c14d673aff07da8a0e036287127debd176ced2877c3b",
+    "neo4j_data_v1.cypher": "1e3307737b542e0514e3e2ad9c5f150151ce34919138e85562263eb98b90815e",
+    "rules_v2.json": "7227df5d2189bc680e157e31f23705aa25907788a6e28248c4f0ead7443c86aa"
+  },
+  "split_counts": {
+    "测试": 300,
+    "训练": 1400,
+    "验证": 300
+  },
+  "tools": [
+    "mysql.platform_lookup",
+    "mysql.loadout_lookup",
+    "mysql.equipment_lookup",
+    "neo4j.deployment_lookup",
+    "neo4j.zone_link_lookup",
+    "rules.lookup"
+  ],
+  "validated": true,
+  "world_version": "统一故事世界-v2"
+}

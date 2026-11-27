@@ -1,101 +1,0 @@
-technique: SingleRAG
-scenario: locating
-database: relational
-question_num: 1
-model_method: openai
-model: deepseek-chat
-mode: zero-shot
-device: None
-  0%|          | 0/2394 [00:00<?, ?it/s]  0%|          | 9/2394 [00:00<00:29, 81.91it/s]  2%|▏         | 41/2394 [00:00<00:10, 215.64it/s]  3%|▎         | 75/2394 [00:00<00:08, 268.64it/s]  5%|▍         | 109/2394 [00:00<00:07, 293.42it/s]  6%|▌         | 143/2394 [00:00<00:07, 309.64it/s]  7%|▋         | 175/2394 [00:00<00:07, 312.04it/s]  9%|▉         | 210/2394 [00:00<00:06, 321.86it/s] 10%|█         | 243/2394 [00:00<00:06, 324.03it/s] 12%|█▏        | 276/2394 [00:00<00:06, 325.82it/s] 13%|█▎        | 309/2394 [00:01<00:06, 324.27it/s] 14%|█▍        | 343/2394 [00:01<00:06, 327.96it/s] 16%|█▌        | 377/2394 [00:01<00:06, 330.12it/s] 17%|█▋        | 412/2394 [00:01<00:05, 333.27it/s] 19%|█▊        | 446/2394 [00:01<00:05, 330.44it/s] 20%|██        | 480/2394 [00:01<00:05, 330.49it/s] 21%|██▏       | 514/2394 [00:01<00:05, 328.07it/s] 23%|██▎       | 547/2394 [00:01<00:05, 324.31it/s] 24%|██▍       | 580/2394 [00:01<00:05, 317.14it/s] 26%|██▌       | 613/2394 [00:01<00:05, 319.42it/s] 27%|██▋       | 647/2394 [00:02<00:05, 322.48it/s] 28%|██▊       | 680/2394 [00:02<00:05, 324.49it/s] 30%|██▉       | 714/2394 [00:02<00:05, 326.73it/s] 31%|███▏      | 750/2394 [00:02<00:04, 335.26it/s] 33%|███▎      | 784/2394 [00:02<00:04, 332.05it/s] 34%|███▍      | 818/2394 [00:02<00:04, 333.59it/s] 36%|███▌      | 852/2394 [00:02<00:04, 334.08it/s] 37%|███▋      | 886/2394 [00:02<00:04, 334.98it/s] 38%|███▊      | 920/2394 [00:02<00:04, 336.20it/s] 40%|███▉      | 956/2394 [00:02<00:04, 340.57it/s] 41%|████▏     | 991/2394 [00:03<00:04, 334.56it/s] 43%|████▎     | 1025/2394 [00:03<00:04, 335.32it/s] 44%|████▍     | 1059/2394 [00:03<00:04, 333.37it/s] 46%|████▌     | 1093/2394 [00:03<00:03, 334.18it/s] 47%|████▋     | 1127/2394 [00:03<00:03, 328.79it/s] 48%|████▊     | 1160/2394 [00:03<00:03, 324.60it/s] 50%|████▉     | 1194/2394 [00:03<00:03, 329.03it/s] 51%|█████▏    | 1229/2394 [00:03<00:03, 332.40it/s] 53%|█████▎    | 1264/2394 [00:03<00:03, 336.99it/s] 54%|█████▍    | 1298/2394 [00:04<00:03, 336.11it/s] 56%|█████▌    | 1332/2394 [00:04<00:03, 333.31it/s] 57%|█████▋    | 1366/2394 [00:04<00:03, 318.32it/s] 58%|█████▊    | 1398/2394 [00:04<00:03, 315.12it/s] 60%|█████▉    | 1430/2394 [00:04<00:03, 314.42it/s] 61%|██████    | 1462/2394 [00:04<00:02, 311.63it/s] 62%|██████▏   | 1494/2394 [00:04<00:02, 308.86it/s] 64%|██████▎   | 1525/2394 [00:04<00:02, 307.27it/s] 65%|██████▍   | 1556/2394 [00:04<00:02, 306.81it/s] 66%|██████▋   | 1587/2394 [00:04<00:02, 304.18it/s] 68%|██████▊   | 1618/2394 [00:05<00:02, 304.03it/s] 69%|██████▉   | 1650/2394 [00:05<00:02, 308.02it/s] 70%|███████   | 1682/2394 [00:05<00:02, 311.12it/s] 72%|███████▏  | 1714/2394 [00:05<00:02, 311.27it/s] 73%|███████▎  | 1746/2394 [00:05<00:02, 296.29it/s] 74%|███████▍  | 1779/2394 [00:05<00:02, 305.16it/s] 76%|███████▌  | 1812/2394 [00:05<00:01, 309.75it/s] 77%|███████▋  | 1846/2394 [00:05<00:01, 317.33it/s] 78%|███████▊  | 1878/2394 [00:05<00:01, 316.93it/s] 80%|███████▉  | 1912/2394 [00:05<00:01, 321.10it/s] 81%|████████  | 1945/2394 [00:06<00:01, 320.73it/s] 83%|████████▎ | 1978/2394 [00:06<00:01, 319.27it/s] 84%|████████▍ | 2010/2394 [00:06<00:01, 312.95it/s] 85%|████████▌ | 2042/2394 [00:06<00:01, 306.69it/s] 87%|████████▋ | 2075/2394 [00:06<00:01, 311.11it/s] 88%|████████▊ | 2107/2394 [00:06<00:00, 305.39it/s] 89%|████████▉ | 2138/2394 [00:06<00:00, 306.54it/s] 91%|█████████ | 2170/2394 [00:06<00:00, 308.37it/s] 92%|█████████▏| 2202/2394 [00:06<00:00, 311.08it/s] 93%|█████████▎| 2234/2394 [00:07<00:00, 306.31it/s] 95%|█████████▍| 2268/2394 [00:07<00:00, 313.04it/s] 96%|█████████▌| 2301/2394 [00:07<00:00, 316.19it/s] 97%|█████████▋| 2333/2394 [00:07<00:00, 313.50it/s] 99%|█████████▉| 2365/2394 [00:07<00:00, 308.85it/s]100%|██████████| 2394/2394 [00:07<00:00, 317.30it/s]
-
-
-[1m> Entering new LLMChain chain...[0m
-Prompt after formatting:
-[32;1m[1;3mSystem: You are a decision-making agent answering a given question. 
-To answer the question, you should collect the data from the following databases: 
-
-Relational DB: Useful for when you need to collect the data that follows the following schema (You MUST generate a MySQL statement to interact with this tool):
-
-CREATE TABLE country
-(
-    country_name    VARCHAR(30),
-    home_node    VARCHAR(30),
-    development FLOAT,
-   PRIMARY KEY (country_name)
-);
-
-CREATE TABLE trade_node
-(
-    trade_node    VARCHAR(30),
-    local_value FLOAT,
-    is_inland BOOLEAN
-    total_power FLOAT,
-    outgoing FLOAT,
-    ingoing FLOAT,
-   PRIMARY KEY (trade_node)
-);
-
-CREATE TABLE flow
-(
-    source    VARCHAR(30),
-    dest VARCHAR(30),
-    flow FLOAT,
-   PRIMARY KEY (source, dest)
-);
-
-CREATE TABLE node_country
-(
-    trade_node     VARCHAR(30),
-    country_name    VARCHAR(30),
-    is_home BOOLEAN,
-    has_merchant BOOLEAN,
-    base_trading_power FLOAT,
-    calculated_trading_power FLOAT,
-   PRIMARY KEY (trade_node, country_name)
-);
-, args: {{'tool_input': {{'type': 'string'}}}}
-Self thinking: Useful for when there is no available tool., args: {{'tool_input': {{'type': 'string'}}}}
-
-Use the following Strict format:
-
-Question: the input question you must answer.
-Thought: you should always think about what to do.
-Action: a suitable database name, MUST be one of [Relational DB, Self thinking].
-Action input: a syntactically correct query statement only, MUST be written by one of [MySQL, Cypher query language].
-Observation: the result of the action.
-Thought: I now know the answer.
-Final answer: the final answer to the question based on the observed data.
-
-
-Begin! Keep in mind that Your response MUST follow the valid format above.
-Human: Question: 
-A "Trading node" has a "local_value," “total_power", “outgoing”, “ingoing” and **whether it's inland**.
-
-A "Country" has a "name", “development” and a "home_node" (home node).
-
-Between "Trading nodes," there can be a directional edge [source]. It connects from a higher node to a lower node. 
-
-A "Country" can have a non-directional connection to a trading node. Each connection has a unique "base_trading_power" for each node. 
-
-If a specific node is the home node of a country, that country earns profit from that node. The profit is proportional to the ”local_value” plus “ingoing” and the ratio of the country's trading power and the total trading power of that node. i.e. (local_value+ingoing)*(country_trading_power/total_trading_power)
-
-If a specific node is source of a country's home node, the country moves a value to dest node, proportional to the ratio of the country's trading power to the node's total trading power and (”local_value” + “ingoing”). In the dest node, the moved value is increased by 1.05 times and added to the ”ingoing”.
-
-A "Merchant" belongs to a country and can be assigned to a specific trading node. A "Merchant" belonging to a trading node adds 2 to the trading power of the country's trading node and amplifies it by 1.05 times. *If one of the edges has an inland node, the added value changes to 2+max(development/3, 50). (optional)*
-
-If a specific trading node has more than one dest node, and a country that doesn't have that node as its home node places a "Merchant" on the Trading node, it can decide which dest node to move the "current_value" to. That is, the country can move a "current_value" proportional to its trading power to a specific dest node. If no merchant is placed, when there's more than one dest node, they lose the right to decide the direction. In other words, the country's "current_value" proportional to its trading power flows out in proportion to other outflows to the dest nodes. If there's only one dest node, it doesn't matter.
-    
-================
-<Question>
-
-Assume that you are the ruler of the country named "SWE". You and your competitions are on the system of trade in 1445.
-You have one merchant to work on trade system. Our home node is "baltic_sea". where should I allocate my merchant to steer trade to "baltic_sea"?
-Note that my goal is maximizing my profit on "baltic_sea".[0m
-
-[1m> Finished chain.[0m
-Traceback (most recent call last):
-  File "src/main.py", line 191, in <module>
-    taskManager.run(question)
-  File "/home/chen/PlanRAG/src/techniques/SingleRAG/base.py", line 65, in run
-    query = query_raw.split("Action input:")[1]
-IndexError: list index out of range

@@ -1,0 +1,1988 @@
+[
+  {
+    "question_id": "SCN_000185_L1_01",
+    "scenario_id": "SCN_000185",
+    "level": "L1",
+    "task_kind": "装备极值与差值比较",
+    "answer": {
+      "range_spread_km": 250.0,
+      "maximum_range_ids": [
+        "RE03"
+      ],
+      "minimum_range_ids": [
+        "RM41"
+      ]
+    },
+    "answer_detail": null,
+    "reasoning_step": [
+      {
+        "step": 1,
+        "stage": "equipment_pool",
+        "status": "COMPLETE",
+        "action": "汇集本场景参演平台的挂载装备作为候选",
+        "detail": {
+          "equipment_ids": [
+            "RM41",
+            "RE04",
+            "RE03"
+          ],
+          "pool_source": "performing_platforms + platform_loadout"
+        }
+      },
+      {
+        "step": 2,
+        "stage": "performance_ranking",
+        "status": "COMPLETE",
+        "action": "按最大射程降序、装备编号升序排序",
+        "detail": {
+          "ranking": [
+            {
+              "rank": 1,
+              "equipment_id": "RE03",
+              "equipment_name": "红方舰载双波段雷达 (A)",
+              "max_range_km": 550.0,
+              "speed_mach": "未登记"
+            },
+            {
+              "rank": 2,
+              "equipment_id": "RE04",
+              "equipment_name": "红方舰载相控阵雷达 (A)",
+              "max_range_km": 450.0,
+              "speed_mach": "未登记"
+            },
+            {
+              "rank": 3,
+              "equipment_id": "RM41",
+              "equipment_name": "红方末段高空反导拦截弹 (A)",
+              "max_range_km": 300.0,
+              "speed_mach": 8.0
+            }
+          ]
+        }
+      },
+      {
+        "step": 3,
+        "stage": "extremum_selection",
+        "status": "COMPLETE",
+        "action": "取射程最大与登记速度最快的装备，速度缺失不参与比较",
+        "detail": {
+          "max_range_equipment_id": "RE03",
+          "fastest_equipment_id": "RM41",
+          "excluded_missing_speed": [
+            "RE04",
+            "RE03"
+          ]
+        }
+      }
+    ],
+    "reference_tool_trace": [],
+    "evidence_refs": [
+      "mysql.equipment_catalog:RE03",
+      "mysql.equipment_catalog:RE04",
+      "mysql.equipment_catalog:RM41"
+    ],
+    "rule_refs": [],
+    "calc_version": "2.2.0",
+    "required_sources": [
+      "mysql.equipment_lookup"
+    ],
+    "as_of_s": 0,
+    "needs_review": true
+  },
+  {
+    "question_id": "SCN_000185_L2_01",
+    "scenario_id": "SCN_000185",
+    "level": "L2",
+    "task_kind": "地点平台挂载汇总",
+    "answer": {
+      "platform_ids": [
+        "RP04",
+        "RP08",
+        "RP11"
+      ],
+      "equipment_totals": [
+        {
+          "equipment_id": "RE03",
+          "quantity": 1
+        },
+        {
+          "equipment_id": "RE04",
+          "quantity": 1
+        },
+        {
+          "equipment_id": "RM25",
+          "quantity": 112
+        },
+        {
+          "equipment_id": "RM28",
+          "quantity": 72
+        },
+        {
+          "equipment_id": "RM29",
+          "quantity": 4
+        },
+        {
+          "equipment_id": "RM36",
+          "quantity": 64
+        },
+        {
+          "equipment_id": "RM39",
+          "quantity": 28
+        },
+        {
+          "equipment_id": "RM40",
+          "quantity": 4
+        },
+        {
+          "equipment_id": "RM41",
+          "quantity": 8
+        }
+      ],
+      "equipment_type_count": 9,
+      "total_quantity": 294
+    },
+    "answer_detail": null,
+    "reasoning_step": [
+      {
+        "step": 1,
+        "stage": "deployment_lookup",
+        "status": "COMPLETE",
+        "action": "查询攻守双方的登记部署地点",
+        "detail": {
+          "attacker": {
+            "platform_id": "BP33",
+            "location_id": "LOC-B3",
+            "location_name": "蓝方-南部海峡前哨基地"
+          },
+          "defender": {
+            "platform_id": "RP11",
+            "location_id": "LOC-R4",
+            "location_name": "红方-近海舰队防空巡逻区"
+          }
+        }
+      },
+      {
+        "step": 2,
+        "stage": "great_circle_distance",
+        "status": "COMPLETE",
+        "action": "按两地点经纬度计算大圆距离并保留 1 位小数",
+        "detail": {
+          "from_location_id": "LOC-B3",
+          "to_location_id": "LOC-R4",
+          "distance_km": 1147.6
+        }
+      }
+    ],
+    "reference_tool_trace": [],
+    "evidence_refs": [
+      "mysql.equipment_catalog:RE03",
+      "mysql.equipment_catalog:RE04",
+      "mysql.equipment_catalog:RM25",
+      "mysql.equipment_catalog:RM28",
+      "mysql.equipment_catalog:RM29",
+      "mysql.equipment_catalog:RM36",
+      "mysql.equipment_catalog:RM39",
+      "mysql.equipment_catalog:RM40",
+      "mysql.equipment_catalog:RM41",
+      "mysql.platform_loadout:RP04",
+      "mysql.platform_loadout:RP08",
+      "mysql.platform_loadout:RP11",
+      "neo4j.DEPLOYED_AT:RP04",
+      "neo4j.DEPLOYED_AT:RP08",
+      "neo4j.DEPLOYED_AT:RP11"
+    ],
+    "rule_refs": [],
+    "calc_version": "2.2.0",
+    "required_sources": [
+      "mysql.platform_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "as_of_s": 0,
+    "needs_review": true
+  },
+  {
+    "question_id": "SCN_000185_L2_02",
+    "scenario_id": "SCN_000185",
+    "level": "L2",
+    "task_kind": "地点拦截资源分类统计",
+    "answer": {
+      "class_statistics": [
+        {
+          "interceptor_class": "区域防空拦截",
+          "equipment_type_count": 2,
+          "total_quantity": 176
+        },
+        {
+          "interceptor_class": "末段反导拦截",
+          "equipment_type_count": 1,
+          "total_quantity": 8
+        },
+        {
+          "interceptor_class": "点防御拦截",
+          "equipment_type_count": 2,
+          "total_quantity": 100
+        },
+        {
+          "interceptor_class": "近防炮拦截",
+          "equipment_type_count": 2,
+          "total_quantity": 8
+        }
+      ]
+    },
+    "answer_detail": null,
+    "reasoning_step": [
+      {
+        "step": 1,
+        "stage": "deployment_lookup",
+        "status": "COMPLETE",
+        "action": "列出该地点全部部署平台",
+        "detail": {
+          "location_id": "LOC-R4",
+          "platform_ids": [
+            "RP04",
+            "RP08",
+            "RP11"
+          ]
+        }
+      },
+      {
+        "step": 2,
+        "stage": "loadout_lookup",
+        "status": "COMPLETE",
+        "action": "逐平台查询挂载并识别拦截装备",
+        "detail": {
+          "loadout": [
+            {
+              "platform_id": "RP04",
+              "interceptor_equipment_ids": [
+                "RM25",
+                "RM28",
+                "RM29",
+                "RM36",
+                "RM39",
+                "RM41"
+              ]
+            },
+            {
+              "platform_id": "RP08",
+              "interceptor_equipment_ids": [
+                "RM25",
+                "RM28",
+                "RM29",
+                "RM36",
+                "RM39",
+                "RM40"
+              ]
+            },
+            {
+              "platform_id": "RP11",
+              "interceptor_equipment_ids": [
+                "RM25",
+                "RM28",
+                "RM36",
+                "RM39",
+                "RM40"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "step": 3,
+        "stage": "capability_summary",
+        "status": "COMPLETE",
+        "action": "汇总部署平台数量与具备拦截能力的平台",
+        "detail": {
+          "platform_count": 3,
+          "capable_platform_ids": [
+            "RP04",
+            "RP08",
+            "RP11"
+          ]
+        }
+      }
+    ],
+    "reference_tool_trace": [],
+    "evidence_refs": [
+      "mysql.equipment_catalog:RE03",
+      "mysql.equipment_catalog:RE04",
+      "mysql.equipment_catalog:RM25",
+      "mysql.equipment_catalog:RM28",
+      "mysql.equipment_catalog:RM29",
+      "mysql.equipment_catalog:RM36",
+      "mysql.equipment_catalog:RM39",
+      "mysql.equipment_catalog:RM40",
+      "mysql.equipment_catalog:RM41",
+      "mysql.platform_loadout:RP04",
+      "mysql.platform_loadout:RP08",
+      "mysql.platform_loadout:RP11",
+      "neo4j.DEPLOYED_AT:RP04",
+      "neo4j.DEPLOYED_AT:RP08",
+      "neo4j.DEPLOYED_AT:RP11"
+    ],
+    "rule_refs": [],
+    "calc_version": "2.2.0",
+    "required_sources": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "as_of_s": 0,
+    "needs_review": true
+  },
+  {
+    "question_id": "SCN_000185_L3_01",
+    "scenario_id": "SCN_000185",
+    "level": "L3",
+    "task_kind": "多源证据综合判断",
+    "answer": {
+      "as_of_s": 4800,
+      "round_no": 1,
+      "protected_zone_id": "LOC-R4",
+      "protected_zone_name": "红方-近海舰队防空巡逻区",
+      "evidence_status": "证据冲突",
+      "evidence_zone_id": null,
+      "evidence_zone_name": null,
+      "evidence_ids": [
+        "OBS-SCN_000185-R1-1",
+        "OBS-SCN_000185-R1-2"
+      ],
+      "response_need": "暂缓结论（证据不足或存在冲突）"
+    },
+    "answer_detail": null,
+    "reasoning_step": [
+      {
+        "step": 1,
+        "stage": "temporal_gating",
+        "status": "COMPLETE",
+        "action": "按接收时间与来源状态门控该轮报告",
+        "detail": {
+          "batch": 1,
+          "as_of_s": 4800,
+          "eligible_ids": [
+            "OBS-SCN_000185-R1-1",
+            "OBS-SCN_000185-R1-2"
+          ],
+          "dropped_late_ids": [],
+          "dropped_unavailable_ids": [
+            "OBS-SCN_000185-R1-3"
+          ]
+        }
+      },
+      {
+        "step": 2,
+        "stage": "evidence_verdict",
+        "status": "COMPLETE",
+        "action": "核验独立来源数量是否达到门槛、各来源区域是否一致",
+        "detail": {
+          "distinct_source_count": 2,
+          "required_source_count": 2,
+          "reported_regions": [
+            "LOC-N1",
+            "LOC-R4"
+          ],
+          "evidence_status": "证据冲突"
+        }
+      },
+      {
+        "step": 3,
+        "stage": "response_need",
+        "status": "COMPLETE",
+        "action": "由证据状态与受保护区域推导防御响应需求",
+        "detail": {
+          "evidence_region_id": null,
+          "protected_location_id": "LOC-R4",
+          "response_need": "暂缓结论（证据不足或存在冲突）"
+        }
+      }
+    ],
+    "reference_tool_trace": [],
+    "evidence_refs": [
+      "OBS-SCN_000185-R1-1",
+      "OBS-SCN_000185-R1-2"
+    ],
+    "rule_refs": [
+      "D_EVENT",
+      "D_EVIDENCE",
+      "D_RESPONSE"
+    ],
+    "calc_version": "2.2.0",
+    "required_sources": [
+      "scenario.observations",
+      "rules.lookup"
+    ],
+    "as_of_s": 4800,
+    "needs_review": true
+  },
+  {
+    "question_id": "SCN_000185_L3_02",
+    "scenario_id": "SCN_000185",
+    "level": "L3",
+    "task_kind": "时序门控证据判断",
+    "answer": {
+      "as_of_s": 4500,
+      "round_no": 1,
+      "protected_zone_id": "LOC-R4",
+      "protected_zone_name": "红方-近海舰队防空巡逻区",
+      "evidence_status": "证据不足",
+      "evidence_zone_id": null,
+      "evidence_zone_name": null,
+      "evidence_ids": [
+        "OBS-SCN_000185-R1-1"
+      ],
+      "response_need": "暂缓结论（证据不足或存在冲突）"
+    },
+    "answer_detail": null,
+    "reasoning_step": [
+      {
+        "step": 1,
+        "stage": "temporal_gating",
+        "status": "COMPLETE",
+        "action": "按接收时间与来源状态门控该轮报告",
+        "detail": {
+          "batch": 1,
+          "as_of_s": 4500,
+          "eligible_ids": [
+            "OBS-SCN_000185-R1-1"
+          ],
+          "dropped_late_ids": [
+            "OBS-SCN_000185-R1-2",
+            "OBS-SCN_000185-R1-3"
+          ],
+          "dropped_unavailable_ids": []
+        }
+      },
+      {
+        "step": 2,
+        "stage": "evidence_verdict",
+        "status": "COMPLETE",
+        "action": "核验独立来源数量是否达到门槛、各来源区域是否一致",
+        "detail": {
+          "distinct_source_count": 1,
+          "required_source_count": 2,
+          "reported_regions": [
+            "LOC-R4"
+          ],
+          "evidence_status": "证据不足"
+        }
+      },
+      {
+        "step": 3,
+        "stage": "response_need",
+        "status": "COMPLETE",
+        "action": "由证据状态与受保护区域推导防御响应需求",
+        "detail": {
+          "evidence_region_id": null,
+          "protected_location_id": "LOC-R4",
+          "response_need": "暂缓结论（证据不足或存在冲突）"
+        }
+      }
+    ],
+    "reference_tool_trace": [],
+    "evidence_refs": [
+      "OBS-SCN_000185-R1-1"
+    ],
+    "rule_refs": [
+      "D_EVENT",
+      "D_EVIDENCE",
+      "D_TIME",
+      "D_RESPONSE"
+    ],
+    "calc_version": "2.2.0",
+    "required_sources": [
+      "scenario.observations",
+      "rules.lookup"
+    ],
+    "as_of_s": 4500,
+    "needs_review": true
+  },
+  {
+    "question_id": "SCN_000185_L3_03",
+    "scenario_id": "SCN_000185",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "answer": {
+      "round1_evidence_status": "证据冲突",
+      "round1_evidence_zone_id": null,
+      "round1_response_need": "暂缓结论（证据不足或存在冲突）",
+      "round2_evidence_status": "证据冲突",
+      "round2_evidence_zone_id": null,
+      "round2_evidence_zone_name": null,
+      "round2_evidence_ids": [
+        "OBS-SCN_000185-R2-1",
+        "OBS-SCN_000185-R2-2"
+      ],
+      "round2_response_need": "暂缓结论（证据不足或存在冲突）",
+      "conclusion_changed": "否",
+      "current_conclusion": "证据冲突",
+      "history_retained": "保留"
+    },
+    "answer_detail": null,
+    "reasoning_step": [
+      {
+        "step": 1,
+        "stage": "temporal_gating",
+        "status": "COMPLETE",
+        "action": "按接收时间与来源状态门控该轮报告",
+        "detail": {
+          "batch": 1,
+          "as_of_s": 8700,
+          "eligible_ids": [
+            "OBS-SCN_000185-R1-1",
+            "OBS-SCN_000185-R1-2"
+          ],
+          "dropped_late_ids": [],
+          "dropped_unavailable_ids": [
+            "OBS-SCN_000185-R1-3"
+          ]
+        }
+      },
+      {
+        "step": 2,
+        "stage": "evidence_verdict",
+        "status": "COMPLETE",
+        "action": "核验独立来源数量是否达到门槛、各来源区域是否一致",
+        "detail": {
+          "distinct_source_count": 2,
+          "required_source_count": 2,
+          "reported_regions": [
+            "LOC-N1",
+            "LOC-R4"
+          ],
+          "evidence_status": "证据冲突"
+        }
+      },
+      {
+        "step": 3,
+        "stage": "response_need",
+        "status": "COMPLETE",
+        "action": "由证据状态与受保护区域推导防御响应需求",
+        "detail": {
+          "evidence_region_id": null,
+          "protected_location_id": "LOC-R4",
+          "response_need": "暂缓结论（证据不足或存在冲突）"
+        }
+      },
+      {
+        "step": 4,
+        "stage": "temporal_gating",
+        "status": "COMPLETE",
+        "action": "按接收时间与来源状态门控该轮报告",
+        "detail": {
+          "batch": 2,
+          "as_of_s": 8700,
+          "eligible_ids": [
+            "OBS-SCN_000185-R2-1",
+            "OBS-SCN_000185-R2-2"
+          ],
+          "dropped_late_ids": [],
+          "dropped_unavailable_ids": [
+            "OBS-SCN_000185-R2-3"
+          ]
+        }
+      },
+      {
+        "step": 5,
+        "stage": "evidence_verdict",
+        "status": "COMPLETE",
+        "action": "核验独立来源数量是否达到门槛、各来源区域是否一致",
+        "detail": {
+          "distinct_source_count": 2,
+          "required_source_count": 2,
+          "reported_regions": [
+            "LOC-N1",
+            "LOC-R4"
+          ],
+          "evidence_status": "证据冲突"
+        }
+      },
+      {
+        "step": 6,
+        "stage": "response_need",
+        "status": "COMPLETE",
+        "action": "由证据状态与受保护区域推导防御响应需求",
+        "detail": {
+          "evidence_region_id": null,
+          "protected_location_id": "LOC-R4",
+          "response_need": "暂缓结论（证据不足或存在冲突）"
+        }
+      },
+      {
+        "step": 7,
+        "stage": "round_override",
+        "status": "COMPLETE",
+        "action": "比较两轮结论，旧结论保留在记录中",
+        "detail": {
+          "first_round_status": "证据冲突",
+          "second_round_status": "证据冲突",
+          "conclusion_changed": "否",
+          "history_kept": true
+        }
+      }
+    ],
+    "reference_tool_trace": [],
+    "evidence_refs": [
+      "OBS-SCN_000185-R1-1",
+      "OBS-SCN_000185-R1-2",
+      "OBS-SCN_000185-R2-1",
+      "OBS-SCN_000185-R2-2"
+    ],
+    "rule_refs": [
+      "D_ROUND",
+      "D_EVIDENCE",
+      "D_TIME",
+      "D_RESPONSE"
+    ],
+    "calc_version": "2.2.0",
+    "required_sources": [
+      "scenario.observations",
+      "rules.lookup"
+    ],
+    "as_of_s": 8700,
+    "needs_review": true
+  },
+  {
+    "question_id": "SCN_000185_L4_01",
+    "scenario_id": "SCN_000185",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "answer": "应优先采取“近防炮拦截”对应的拦截层，调用“红方近防炮 (A)”。",
+    "answer_detail": {
+      "decision_status": "唯一最优候选",
+      "decision_status_detail": "存在唯一最优拦截候选",
+      "answer_text": "应优先采取“近防炮拦截”对应的拦截层，调用“红方近防炮 (A)”。",
+      "unique_candidate_id": "RM29",
+      "interceptor_id": "RM29",
+      "interceptor_name": "红方近防炮 (A)",
+      "interceptor_class": "近防炮拦截",
+      "ambiguous_candidate_ids": [],
+      "recommend_dual_salvo": false,
+      "priority_rank": 1,
+      "full_ranking": [
+        "RM29",
+        "RM28",
+        "RM39"
+      ],
+      "ranking_detail": [
+        {
+          "place": 1,
+          "equipment_id": "RM29",
+          "equipment_name": "红方近防炮 (A)",
+          "tier": 1,
+          "near_fit": 1.0,
+          "range_fit": 0.9,
+          "speed_fit": 0.0
+        },
+        {
+          "place": 2,
+          "equipment_id": "RM28",
+          "equipment_name": "红方舰载近程防空导弹 (A)",
+          "tier": 1,
+          "near_fit": 1.0,
+          "range_fit": 0.5,
+          "speed_fit": 2.0
+        },
+        {
+          "place": 3,
+          "equipment_id": "RM39",
+          "equipment_name": "红方近程防空导弹 (B)",
+          "tier": 1,
+          "near_fit": 1.0,
+          "range_fit": 0.225,
+          "speed_fit": 2.0
+        }
+      ],
+      "threat_equipment_id": "BM83",
+      "threat_equipment_name": "蓝方协同作战无人机 (C)",
+      "threat_class_cn": "无人机",
+      "engagement_range_km": 4.5,
+      "platform_distance_km": 1147.642457,
+      "candidate_audit": [
+        {
+          "equipment_id": "RE03",
+          "equipment_name": "红方舰载双波段雷达 (A)",
+          "quantity": 1,
+          "eligible": false,
+          "rejected_stage": "第一阶段 合法性",
+          "rejected_reason": "该挂载不是拦截资源"
+        },
+        {
+          "equipment_id": "RM25",
+          "equipment_name": "红方舰载远程防空导弹 (A)",
+          "quantity": 48,
+          "eligible": false,
+          "rejected_stage": "第二阶段 适配性",
+          "rejected_reason": "目标偏好不包含该威胁类别"
+        },
+        {
+          "equipment_id": "RM28",
+          "equipment_name": "红方舰载近程防空导弹 (A)",
+          "quantity": 24,
+          "eligible": true,
+          "rejected_stage": null,
+          "rejected_reason": null
+        },
+        {
+          "equipment_id": "RM29",
+          "equipment_name": "红方近防炮 (A)",
+          "quantity": 2,
+          "eligible": true,
+          "rejected_stage": null,
+          "rejected_reason": null
+        },
+        {
+          "equipment_id": "RM36",
+          "equipment_name": "红方中程防空导弹 (A)",
+          "quantity": 32,
+          "eligible": false,
+          "rejected_stage": "第二阶段 适配性",
+          "rejected_reason": "目标偏好不包含该威胁类别"
+        },
+        {
+          "equipment_id": "RM39",
+          "equipment_name": "红方近程防空导弹 (B)",
+          "quantity": 12,
+          "eligible": true,
+          "rejected_stage": null,
+          "rejected_reason": null
+        },
+        {
+          "equipment_id": "RM41",
+          "equipment_name": "红方末段高空反导拦截弹 (A)",
+          "quantity": 8,
+          "eligible": false,
+          "rejected_stage": "第二阶段 适配性",
+          "rejected_reason": "目标偏好不包含该威胁类别"
+        }
+      ],
+      "unavailable_sources": []
+    },
+    "reasoning_step": [
+      {
+        "step": 1,
+        "stage": "stage1_legality",
+        "action": "检查威胁是否属于可拦截类别",
+        "status": "PASS",
+        "detail": {
+          "threat_id": "BM83",
+          "threat_class": "uav"
+        }
+      },
+      {
+        "step": 2,
+        "stage": "candidate_screening",
+        "action": "逐项检查守方挂载并记录首个淘汰原因",
+        "status": "COMPLETE",
+        "detail": {
+          "candidate_audit": [
+            {
+              "equipment_id": "RE03",
+              "equipment_name": "红方舰载双波段雷达 (A)",
+              "quantity": 1,
+              "eligible": false,
+              "rejected_stage": "第一阶段 合法性",
+              "rejected_reason": "该挂载不是拦截资源"
+            },
+            {
+              "equipment_id": "RM25",
+              "equipment_name": "红方舰载远程防空导弹 (A)",
+              "quantity": 48,
+              "eligible": false,
+              "rejected_stage": "第二阶段 适配性",
+              "rejected_reason": "目标偏好不包含该威胁类别"
+            },
+            {
+              "equipment_id": "RM28",
+              "equipment_name": "红方舰载近程防空导弹 (A)",
+              "quantity": 24,
+              "eligible": true,
+              "rejected_stage": null,
+              "rejected_reason": null
+            },
+            {
+              "equipment_id": "RM29",
+              "equipment_name": "红方近防炮 (A)",
+              "quantity": 2,
+              "eligible": true,
+              "rejected_stage": null,
+              "rejected_reason": null
+            },
+            {
+              "equipment_id": "RM36",
+              "equipment_name": "红方中程防空导弹 (A)",
+              "quantity": 32,
+              "eligible": false,
+              "rejected_stage": "第二阶段 适配性",
+              "rejected_reason": "目标偏好不包含该威胁类别"
+            },
+            {
+              "equipment_id": "RM39",
+              "equipment_name": "红方近程防空导弹 (B)",
+              "quantity": 12,
+              "eligible": true,
+              "rejected_stage": null,
+              "rejected_reason": null
+            },
+            {
+              "equipment_id": "RM41",
+              "equipment_name": "红方末段高空反导拦截弹 (A)",
+              "quantity": 8,
+              "eligible": false,
+              "rejected_stage": "第二阶段 适配性",
+              "rejected_reason": "目标偏好不包含该威胁类别"
+            }
+          ]
+        }
+      },
+      {
+        "step": 3,
+        "stage": "stage4_ranking",
+        "action": "对合格拦截资源排序",
+        "status": "PASS",
+        "detail": {
+          "chain_rule": "R13",
+          "ranked_ids": [
+            "RM29",
+            "RM28",
+            "RM39"
+          ]
+        }
+      },
+      {
+        "step": 4,
+        "stage": "stage5_uniqueness",
+        "action": "判断最优候选是否唯一",
+        "status": "PASS",
+        "detail": {
+          "unique_candidate_id": "RM29"
+        }
+      }
+    ],
+    "reference_tool_trace": [
+      {
+        "tool": "mysql.platform_lookup",
+        "args": {
+          "platform_id": "BP33"
+        },
+        "as_of_s": 3600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.platform_lookup",
+        "args": {
+          "platform_id": "RP04"
+        },
+        "as_of_s": 3600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.loadout_lookup",
+        "args": {
+          "platform_id": "BP33"
+        },
+        "as_of_s": 3600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "neo4j.deployment_lookup",
+        "args": {
+          "platform_id": "BP33"
+        },
+        "as_of_s": 3600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "neo4j.deployment_lookup",
+        "args": {
+          "platform_id": "RP04"
+        },
+        "as_of_s": 3600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "rules.lookup",
+        "args": {
+          "rule_id": null
+        },
+        "as_of_s": 3600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.loadout_lookup",
+        "args": {
+          "platform_id": "RP04"
+        },
+        "as_of_s": 3600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM25"
+        },
+        "as_of_s": 3600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RE03"
+        },
+        "as_of_s": 3600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM28"
+        },
+        "as_of_s": 3600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM29"
+        },
+        "as_of_s": 3600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM36"
+        },
+        "as_of_s": 3600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM39"
+        },
+        "as_of_s": 3600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM41"
+        },
+        "as_of_s": 3600,
+        "status": "OK",
+        "failure_reason": null
+      }
+    ],
+    "evidence_refs": [
+      "mysql.equipment_catalog:RE03",
+      "mysql.equipment_catalog:RM25",
+      "mysql.equipment_catalog:RM28",
+      "mysql.equipment_catalog:RM29",
+      "mysql.equipment_catalog:RM36",
+      "mysql.equipment_catalog:RM39",
+      "mysql.equipment_catalog:RM41",
+      "mysql.military_platforms:BP33",
+      "mysql.military_platforms:RP04",
+      "mysql.platform_loadout:BP33",
+      "mysql.platform_loadout:RP04",
+      "neo4j.DEPLOYED_AT:BP33",
+      "neo4j.DEPLOYED_AT:RP04",
+      "rules_v2.json"
+    ],
+    "rule_refs": [
+      "R13",
+      "R15"
+    ],
+    "calc_version": "2.2.0",
+    "required_sources": [
+      "mysql",
+      "neo4j",
+      "rules"
+    ],
+    "as_of_s": 3600,
+    "needs_review": true
+  },
+  {
+    "question_id": "SCN_000185_L4_02",
+    "scenario_id": "SCN_000185",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "answer": "应优先采取“近防炮拦截”对应的拦截层，调用“红方近防炮 (A)”。 决定性依据为tier。",
+    "answer_detail": {
+      "decision_status": "唯一最优候选",
+      "unique_candidate_id": "RM29",
+      "ambiguous_candidate_ids": [],
+      "recommend_dual_salvo": false,
+      "full_ranking": [
+        "RM29",
+        "RM28",
+        "RM39",
+        "RM25"
+      ],
+      "unavailable_sources": [],
+      "conclusion": "应优先采取“近防炮拦截”对应的拦截层，调用“红方近防炮 (A)”。",
+      "ranking_detail": [
+        {
+          "place": 1,
+          "equipment_id": "RM29",
+          "equipment_name": "红方近防炮 (A)",
+          "tier": 0,
+          "near_fit": 1.0,
+          "range_fit": 0.6,
+          "speed_fit": 0.0
+        },
+        {
+          "place": 2,
+          "equipment_id": "RM28",
+          "equipment_name": "红方舰载近程防空导弹 (A)",
+          "tier": 1,
+          "near_fit": 1.0,
+          "range_fit": 0.333333,
+          "speed_fit": 2.0
+        },
+        {
+          "place": 3,
+          "equipment_id": "RM39",
+          "equipment_name": "红方近程防空导弹 (B)",
+          "tier": 1,
+          "near_fit": 1.0,
+          "range_fit": 0.15,
+          "speed_fit": 2.0
+        },
+        {
+          "place": 4,
+          "equipment_id": "RM25",
+          "equipment_name": "红方舰载远程防空导弹 (A)",
+          "tier": 2,
+          "near_fit": 1.0,
+          "range_fit": 0.012,
+          "speed_fit": 2.0
+        }
+      ],
+      "comparison_candidate_ids": [
+        "RM29",
+        "RM28"
+      ],
+      "decisive_field": "tier"
+    },
+    "reasoning_step": [
+      {
+        "step": 1,
+        "stage": "stage1_legality",
+        "action": "检查威胁是否属于可拦截类别",
+        "status": "PASS",
+        "detail": {
+          "threat_id": "BM92",
+          "threat_class": "air_to_surface_missile"
+        }
+      },
+      {
+        "step": 2,
+        "stage": "candidate_screening",
+        "action": "逐项检查守方挂载并记录首个淘汰原因",
+        "status": "COMPLETE",
+        "detail": {
+          "candidate_audit": [
+            {
+              "equipment_id": "RE03",
+              "equipment_name": "红方舰载双波段雷达 (A)",
+              "quantity": 1,
+              "eligible": false,
+              "rejected_stage": "第一阶段 合法性",
+              "rejected_reason": "该挂载不是拦截资源"
+            },
+            {
+              "equipment_id": "RM25",
+              "equipment_name": "红方舰载远程防空导弹 (A)",
+              "quantity": 48,
+              "eligible": true,
+              "rejected_stage": null,
+              "rejected_reason": null
+            },
+            {
+              "equipment_id": "RM28",
+              "equipment_name": "红方舰载近程防空导弹 (A)",
+              "quantity": 24,
+              "eligible": true,
+              "rejected_stage": null,
+              "rejected_reason": null
+            },
+            {
+              "equipment_id": "RM29",
+              "equipment_name": "红方近防炮 (A)",
+              "quantity": 2,
+              "eligible": true,
+              "rejected_stage": null,
+              "rejected_reason": null
+            },
+            {
+              "equipment_id": "RM36",
+              "equipment_name": "红方中程防空导弹 (A)",
+              "quantity": 32,
+              "eligible": false,
+              "rejected_stage": "第三阶段 约束",
+              "rejected_reason": "交战距离不在射程范围内"
+            },
+            {
+              "equipment_id": "RM39",
+              "equipment_name": "红方近程防空导弹 (B)",
+              "quantity": 12,
+              "eligible": true,
+              "rejected_stage": null,
+              "rejected_reason": null
+            },
+            {
+              "equipment_id": "RM41",
+              "equipment_name": "红方末段高空反导拦截弹 (A)",
+              "quantity": 8,
+              "eligible": false,
+              "rejected_stage": "第二阶段 适配性",
+              "rejected_reason": "目标偏好不包含该威胁类别"
+            }
+          ]
+        }
+      },
+      {
+        "step": 3,
+        "stage": "stage4_ranking",
+        "action": "对合格拦截资源排序",
+        "status": "PASS",
+        "detail": {
+          "chain_rule": "R12",
+          "ranked_ids": [
+            "RM29",
+            "RM28",
+            "RM39",
+            "RM25"
+          ]
+        }
+      },
+      {
+        "step": 4,
+        "stage": "stage5_uniqueness",
+        "action": "判断最优候选是否唯一",
+        "status": "PASS",
+        "detail": {
+          "unique_candidate_id": "RM29"
+        }
+      }
+    ],
+    "reference_tool_trace": [
+      {
+        "tool": "mysql.platform_lookup",
+        "args": {
+          "platform_id": "BP33"
+        },
+        "as_of_s": 4800,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.platform_lookup",
+        "args": {
+          "platform_id": "RP04"
+        },
+        "as_of_s": 4800,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.loadout_lookup",
+        "args": {
+          "platform_id": "BP33"
+        },
+        "as_of_s": 4800,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "neo4j.deployment_lookup",
+        "args": {
+          "platform_id": "BP33"
+        },
+        "as_of_s": 4800,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "neo4j.deployment_lookup",
+        "args": {
+          "platform_id": "RP04"
+        },
+        "as_of_s": 4800,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "rules.lookup",
+        "args": {
+          "rule_id": null
+        },
+        "as_of_s": 4800,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.loadout_lookup",
+        "args": {
+          "platform_id": "RP04"
+        },
+        "as_of_s": 4800,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM25"
+        },
+        "as_of_s": 4800,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RE03"
+        },
+        "as_of_s": 4800,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM28"
+        },
+        "as_of_s": 4800,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM29"
+        },
+        "as_of_s": 4800,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM36"
+        },
+        "as_of_s": 4800,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM39"
+        },
+        "as_of_s": 4800,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM41"
+        },
+        "as_of_s": 4800,
+        "status": "OK",
+        "failure_reason": null
+      }
+    ],
+    "evidence_refs": [
+      "mysql.equipment_catalog:RE03",
+      "mysql.equipment_catalog:RM25",
+      "mysql.equipment_catalog:RM28",
+      "mysql.equipment_catalog:RM29",
+      "mysql.equipment_catalog:RM36",
+      "mysql.equipment_catalog:RM39",
+      "mysql.equipment_catalog:RM41",
+      "mysql.military_platforms:BP33",
+      "mysql.military_platforms:RP04",
+      "mysql.platform_loadout:BP33",
+      "mysql.platform_loadout:RP04",
+      "neo4j.DEPLOYED_AT:BP33",
+      "neo4j.DEPLOYED_AT:RP04",
+      "rules_v2.json"
+    ],
+    "rule_refs": [
+      "R12",
+      "R15"
+    ],
+    "calc_version": "2.2.0",
+    "required_sources": [
+      "mysql",
+      "neo4j",
+      "rules"
+    ],
+    "as_of_s": 4800,
+    "needs_review": true
+  },
+  {
+    "question_id": "SCN_000185_L4_03",
+    "scenario_id": "SCN_000185",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "answer": "原条件下应优先采取“近防炮拦截”对应的拦截层，调用“红方近防炮 (A)”。交战距离改为 15.000001 公里后，唯一最优候选决策是否变化：是。",
+    "answer_detail": {
+      "decision_status": "唯一最优候选",
+      "unique_candidate_id": "RM29",
+      "ambiguous_candidate_ids": [],
+      "recommend_dual_salvo": false,
+      "full_ranking": [
+        "RM29",
+        "RM28",
+        "RM39"
+      ],
+      "unavailable_sources": [],
+      "engagement_range_km": 3.0,
+      "conclusion": "应优先采取“近防炮拦截”对应的拦截层，调用“红方近防炮 (A)”。",
+      "counterfactual_decision": {
+        "decision_status": "唯一最优候选",
+        "unique_candidate_id": "RM39",
+        "ambiguous_candidate_ids": [],
+        "recommend_dual_salvo": false,
+        "full_ranking": [
+          "RM39"
+        ],
+        "unavailable_sources": [],
+        "engagement_range_km": 15.000001
+      },
+      "decision_changed": true
+    },
+    "reasoning_step": [
+      {
+        "step": 1,
+        "stage": "stage1_legality",
+        "action": "检查威胁是否属于可拦截类别",
+        "status": "PASS",
+        "detail": {
+          "threat_id": "BM83",
+          "threat_class": "uav"
+        }
+      },
+      {
+        "step": 2,
+        "stage": "candidate_screening",
+        "action": "逐项检查守方挂载并记录首个淘汰原因",
+        "status": "COMPLETE",
+        "detail": {
+          "candidate_audit": [
+            {
+              "equipment_id": "RE03",
+              "equipment_name": "红方舰载双波段雷达 (A)",
+              "quantity": 1,
+              "eligible": false,
+              "rejected_stage": "第一阶段 合法性",
+              "rejected_reason": "该挂载不是拦截资源"
+            },
+            {
+              "equipment_id": "RM25",
+              "equipment_name": "红方舰载远程防空导弹 (A)",
+              "quantity": 48,
+              "eligible": false,
+              "rejected_stage": "第二阶段 适配性",
+              "rejected_reason": "目标偏好不包含该威胁类别"
+            },
+            {
+              "equipment_id": "RM28",
+              "equipment_name": "红方舰载近程防空导弹 (A)",
+              "quantity": 24,
+              "eligible": true,
+              "rejected_stage": null,
+              "rejected_reason": null
+            },
+            {
+              "equipment_id": "RM29",
+              "equipment_name": "红方近防炮 (A)",
+              "quantity": 2,
+              "eligible": true,
+              "rejected_stage": null,
+              "rejected_reason": null
+            },
+            {
+              "equipment_id": "RM36",
+              "equipment_name": "红方中程防空导弹 (A)",
+              "quantity": 32,
+              "eligible": false,
+              "rejected_stage": "第二阶段 适配性",
+              "rejected_reason": "目标偏好不包含该威胁类别"
+            },
+            {
+              "equipment_id": "RM39",
+              "equipment_name": "红方近程防空导弹 (B)",
+              "quantity": 12,
+              "eligible": true,
+              "rejected_stage": null,
+              "rejected_reason": null
+            },
+            {
+              "equipment_id": "RM41",
+              "equipment_name": "红方末段高空反导拦截弹 (A)",
+              "quantity": 8,
+              "eligible": false,
+              "rejected_stage": "第二阶段 适配性",
+              "rejected_reason": "目标偏好不包含该威胁类别"
+            }
+          ]
+        }
+      },
+      {
+        "step": 3,
+        "stage": "stage4_ranking",
+        "action": "对合格拦截资源排序",
+        "status": "PASS",
+        "detail": {
+          "chain_rule": "R13",
+          "ranked_ids": [
+            "RM29",
+            "RM28",
+            "RM39"
+          ]
+        }
+      },
+      {
+        "step": 4,
+        "stage": "stage5_uniqueness",
+        "action": "判断最优候选是否唯一",
+        "status": "PASS",
+        "detail": {
+          "unique_candidate_id": "RM29"
+        }
+      }
+    ],
+    "reference_tool_trace": [
+      {
+        "tool": "mysql.platform_lookup",
+        "args": {
+          "platform_id": "BP33"
+        },
+        "as_of_s": 6600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.platform_lookup",
+        "args": {
+          "platform_id": "RP04"
+        },
+        "as_of_s": 6600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.loadout_lookup",
+        "args": {
+          "platform_id": "BP33"
+        },
+        "as_of_s": 6600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "neo4j.deployment_lookup",
+        "args": {
+          "platform_id": "BP33"
+        },
+        "as_of_s": 6600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "neo4j.deployment_lookup",
+        "args": {
+          "platform_id": "RP04"
+        },
+        "as_of_s": 6600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "rules.lookup",
+        "args": {
+          "rule_id": null
+        },
+        "as_of_s": 6600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.loadout_lookup",
+        "args": {
+          "platform_id": "RP04"
+        },
+        "as_of_s": 6600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM25"
+        },
+        "as_of_s": 6600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RE03"
+        },
+        "as_of_s": 6600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM28"
+        },
+        "as_of_s": 6600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM29"
+        },
+        "as_of_s": 6600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM36"
+        },
+        "as_of_s": 6600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM39"
+        },
+        "as_of_s": 6600,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM41"
+        },
+        "as_of_s": 6600,
+        "status": "OK",
+        "failure_reason": null
+      }
+    ],
+    "evidence_refs": [
+      "mysql.equipment_catalog:RE03",
+      "mysql.equipment_catalog:RM25",
+      "mysql.equipment_catalog:RM28",
+      "mysql.equipment_catalog:RM29",
+      "mysql.equipment_catalog:RM36",
+      "mysql.equipment_catalog:RM39",
+      "mysql.equipment_catalog:RM41",
+      "mysql.military_platforms:BP33",
+      "mysql.military_platforms:RP04",
+      "mysql.platform_loadout:BP33",
+      "mysql.platform_loadout:RP04",
+      "neo4j.DEPLOYED_AT:BP33",
+      "neo4j.DEPLOYED_AT:RP04",
+      "rules_v2.json"
+    ],
+    "rule_refs": [
+      "R13",
+      "R15"
+    ],
+    "calc_version": "2.2.0",
+    "required_sources": [
+      "mysql",
+      "neo4j",
+      "rules"
+    ],
+    "as_of_s": 6600,
+    "needs_review": true
+  },
+  {
+    "question_id": "SCN_000185_L4_04",
+    "scenario_id": "SCN_000185",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "answer": "应优先采取“近防炮拦截”对应的拦截层，调用“红方近防炮 (A)”（建议双发齐射）。 合格拦截资源数量为 4 件。",
+    "answer_detail": {
+      "decision_status": "唯一最优候选",
+      "unique_candidate_id": "RM29",
+      "ambiguous_candidate_ids": [],
+      "recommend_dual_salvo": true,
+      "full_ranking": [
+        "RM29",
+        "RM28",
+        "RM39",
+        "RM25"
+      ],
+      "unavailable_sources": [],
+      "conclusion": "应优先采取“近防炮拦截”对应的拦截层，调用“红方近防炮 (A)”（建议双发齐射）。",
+      "candidate_audit": [
+        {
+          "equipment_id": "RE03",
+          "equipment_name": "红方舰载双波段雷达 (A)",
+          "quantity": 1,
+          "eligible": false,
+          "rejected_stage": "第一阶段 合法性",
+          "rejected_reason": "该挂载不是拦截资源"
+        },
+        {
+          "equipment_id": "RM25",
+          "equipment_name": "红方舰载远程防空导弹 (A)",
+          "quantity": 48,
+          "eligible": true,
+          "rejected_stage": null,
+          "rejected_reason": null
+        },
+        {
+          "equipment_id": "RM28",
+          "equipment_name": "红方舰载近程防空导弹 (A)",
+          "quantity": 24,
+          "eligible": true,
+          "rejected_stage": null,
+          "rejected_reason": null
+        },
+        {
+          "equipment_id": "RM29",
+          "equipment_name": "红方近防炮 (A)",
+          "quantity": 2,
+          "eligible": true,
+          "rejected_stage": null,
+          "rejected_reason": null
+        },
+        {
+          "equipment_id": "RM36",
+          "equipment_name": "红方中程防空导弹 (A)",
+          "quantity": 32,
+          "eligible": false,
+          "rejected_stage": "第三阶段 约束",
+          "rejected_reason": "交战距离不在射程范围内"
+        },
+        {
+          "equipment_id": "RM39",
+          "equipment_name": "红方近程防空导弹 (B)",
+          "quantity": 12,
+          "eligible": true,
+          "rejected_stage": null,
+          "rejected_reason": null
+        },
+        {
+          "equipment_id": "RM41",
+          "equipment_name": "红方末段高空反导拦截弹 (A)",
+          "quantity": 8,
+          "eligible": false,
+          "rejected_stage": "第二阶段 适配性",
+          "rejected_reason": "目标偏好不包含该威胁类别"
+        }
+      ],
+      "eligible_candidate_ids": [
+        "RM25",
+        "RM28",
+        "RM29",
+        "RM39"
+      ],
+      "rejection_counts": [
+        {
+          "rejected_stage": "第一阶段 合法性",
+          "count": 1
+        },
+        {
+          "rejected_stage": "第三阶段 约束",
+          "count": 1
+        },
+        {
+          "rejected_stage": "第二阶段 适配性",
+          "count": 1
+        }
+      ]
+    },
+    "reasoning_step": [
+      {
+        "step": 1,
+        "stage": "stage1_legality",
+        "action": "检查威胁是否属于可拦截类别",
+        "status": "PASS",
+        "detail": {
+          "threat_id": "BM94",
+          "threat_class": "anti_radiation_missile"
+        }
+      },
+      {
+        "step": 2,
+        "stage": "candidate_screening",
+        "action": "逐项检查守方挂载并记录首个淘汰原因",
+        "status": "COMPLETE",
+        "detail": {
+          "candidate_audit": [
+            {
+              "equipment_id": "RE03",
+              "equipment_name": "红方舰载双波段雷达 (A)",
+              "quantity": 1,
+              "eligible": false,
+              "rejected_stage": "第一阶段 合法性",
+              "rejected_reason": "该挂载不是拦截资源"
+            },
+            {
+              "equipment_id": "RM25",
+              "equipment_name": "红方舰载远程防空导弹 (A)",
+              "quantity": 48,
+              "eligible": true,
+              "rejected_stage": null,
+              "rejected_reason": null
+            },
+            {
+              "equipment_id": "RM28",
+              "equipment_name": "红方舰载近程防空导弹 (A)",
+              "quantity": 24,
+              "eligible": true,
+              "rejected_stage": null,
+              "rejected_reason": null
+            },
+            {
+              "equipment_id": "RM29",
+              "equipment_name": "红方近防炮 (A)",
+              "quantity": 2,
+              "eligible": true,
+              "rejected_stage": null,
+              "rejected_reason": null
+            },
+            {
+              "equipment_id": "RM36",
+              "equipment_name": "红方中程防空导弹 (A)",
+              "quantity": 32,
+              "eligible": false,
+              "rejected_stage": "第三阶段 约束",
+              "rejected_reason": "交战距离不在射程范围内"
+            },
+            {
+              "equipment_id": "RM39",
+              "equipment_name": "红方近程防空导弹 (B)",
+              "quantity": 12,
+              "eligible": true,
+              "rejected_stage": null,
+              "rejected_reason": null
+            },
+            {
+              "equipment_id": "RM41",
+              "equipment_name": "红方末段高空反导拦截弹 (A)",
+              "quantity": 8,
+              "eligible": false,
+              "rejected_stage": "第二阶段 适配性",
+              "rejected_reason": "目标偏好不包含该威胁类别"
+            }
+          ]
+        }
+      },
+      {
+        "step": 3,
+        "stage": "stage4_ranking",
+        "action": "对合格拦截资源排序",
+        "status": "PASS",
+        "detail": {
+          "chain_rule": "R11",
+          "ranked_ids": [
+            "RM29",
+            "RM28",
+            "RM39",
+            "RM25"
+          ]
+        }
+      },
+      {
+        "step": 4,
+        "stage": "stage5_uniqueness",
+        "action": "判断最优候选是否唯一",
+        "status": "PASS",
+        "detail": {
+          "unique_candidate_id": "RM29"
+        }
+      }
+    ],
+    "reference_tool_trace": [
+      {
+        "tool": "mysql.platform_lookup",
+        "args": {
+          "platform_id": "BP33"
+        },
+        "as_of_s": 8400,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.platform_lookup",
+        "args": {
+          "platform_id": "RP04"
+        },
+        "as_of_s": 8400,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.loadout_lookup",
+        "args": {
+          "platform_id": "BP33"
+        },
+        "as_of_s": 8400,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "neo4j.deployment_lookup",
+        "args": {
+          "platform_id": "BP33"
+        },
+        "as_of_s": 8400,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "neo4j.deployment_lookup",
+        "args": {
+          "platform_id": "RP04"
+        },
+        "as_of_s": 8400,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "rules.lookup",
+        "args": {
+          "rule_id": null
+        },
+        "as_of_s": 8400,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.loadout_lookup",
+        "args": {
+          "platform_id": "RP04"
+        },
+        "as_of_s": 8400,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM25"
+        },
+        "as_of_s": 8400,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RE03"
+        },
+        "as_of_s": 8400,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM28"
+        },
+        "as_of_s": 8400,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM29"
+        },
+        "as_of_s": 8400,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM36"
+        },
+        "as_of_s": 8400,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM39"
+        },
+        "as_of_s": 8400,
+        "status": "OK",
+        "failure_reason": null
+      },
+      {
+        "tool": "mysql.equipment_lookup",
+        "args": {
+          "equip_id": "RM41"
+        },
+        "as_of_s": 8400,
+        "status": "OK",
+        "failure_reason": null
+      }
+    ],
+    "evidence_refs": [
+      "mysql.equipment_catalog:RE03",
+      "mysql.equipment_catalog:RM25",
+      "mysql.equipment_catalog:RM28",
+      "mysql.equipment_catalog:RM29",
+      "mysql.equipment_catalog:RM36",
+      "mysql.equipment_catalog:RM39",
+      "mysql.equipment_catalog:RM41",
+      "mysql.military_platforms:BP33",
+      "mysql.military_platforms:RP04",
+      "mysql.platform_loadout:BP33",
+      "mysql.platform_loadout:RP04",
+      "neo4j.DEPLOYED_AT:BP33",
+      "neo4j.DEPLOYED_AT:RP04",
+      "rules_v2.json"
+    ],
+    "rule_refs": [
+      "R11",
+      "R15",
+      "R16"
+    ],
+    "calc_version": "2.2.0",
+    "required_sources": [
+      "mysql",
+      "neo4j",
+      "rules"
+    ],
+    "as_of_s": 8400,
+    "needs_review": true
+  }
+]

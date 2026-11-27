@@ -1,0 +1,19 @@
+{
+  "all_passed": true,
+  "checked_by_level": {
+    "L1": 400,
+    "L2": 800,
+    "L3": 1200,
+    "L4": 1600
+  },
+  "failed_count": 0,
+  "failures": [],
+  "question_count": 4000,
+  "scope": "从公开题目、MySQL/Neo4j知识快照、runtime_state动态状态与多源观测报告独立复算L1-L4（含R17/R18/R19、overlays与L3->L4传导）。",
+  "source_hashes": {
+    "mysql_data_v2.sql": "21d9f9f4fd26bfe350ec11a94c2be81542ca07299211e34bf7450f21dddfaa93",
+    "neo4j_data_v2.cypher": "d32113a38cf4cbee819d615422eb181535faaa1d84ccaa0a8d4a24faca9267b3",
+    "rules_v24.json": "3fb9c24ea1be8fd18d9a99ad0550e456be43e6678071f41ff12d7100fdfa92ce"
+  },
+  "verifier_version": "independent-sqlite-rules-observation-aware-2.4"
+}

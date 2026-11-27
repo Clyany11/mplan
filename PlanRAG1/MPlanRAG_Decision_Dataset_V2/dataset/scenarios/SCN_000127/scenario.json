@@ -1,0 +1,244 @@
+{
+  "scenario_id": "SCN_000127",
+  "dataset_version": "2.0.0",
+  "sides": {
+    "defense_faction": "红方",
+    "attack_faction": "蓝方",
+    "side_rule": "主防御地点上拥有拦截资源的一方为防守方，另一方为攻击方"
+  },
+  "story": {
+    "title": "蓝方对红方-前哨岛礁监听站的两栖登陆想定",
+    "background": "蓝方以蓝方-第一岛链近海水面巡逻区与蓝方-南部海峡前哨基地为出发基地，组织伯克级驱逐舰、B-1B远程轰炸机实施两栖登陆，作战目标指向红方控制的红方-前哨岛礁监听站；守方在该地部署反无人机电子对抗分队、激光反无人机分队组织防御。该地点是双方在该方向上的关键支撑点，得失直接影响后续行动。",
+    "force_roles": "打击波次由伯克级驱逐舰、B-1B远程轰炸机执行；拦截方案判定由反无人机电子对抗分队、激光反无人机分队承担。",
+    "force_composition": "攻方投入伯克级驱逐舰、B-1B远程轰炸机，主攻装备为RUM-139C VL-ASROC（反潜武器）；守方在红方-前哨岛礁监听站部署反无人机电子对抗分队、激光反无人机分队，共登记 4 型拦截资源，由观测哨位红方-南部地下核潜艇洞库提供目标指示。",
+    "event_narrative": "T0 主攻平台发射RUM-139C VL-ASROC，事件编号 INC-SCN_000127，目标为守方主平台；此后攻方按计划组织后续打击波次，各波次的发射平台、来袭装备与交战距离在第四层各判定时点的题面条件中逐条给出。双方在四个判定时点依次完成装备查证、部署核对、证据判断与拦截决策。",
+    "intelligence_support": "观测哨位红方-南部地下核潜艇洞库在两个批次内提交多条观测报告，报告方为 S-A、S-B、S-C 三个独立来源；报告接收时间、来源可用状态与所属批次均记录在观测公开数据中。",
+    "timeline": [
+      {
+        "timepoint": "T0",
+        "offset_s": 0,
+        "note": "演训想定开始，双方进入既定部署位置"
+      },
+      {
+        "timepoint": "第一判定时点",
+        "offset_s": 3600,
+        "note": "首次拦截决策审核"
+      },
+      {
+        "timepoint": "第二判定时点",
+        "offset_s": 4800,
+        "note": "多源情报汇总后复核"
+      },
+      {
+        "timepoint": "第三判定时点",
+        "offset_s": 6600,
+        "note": "威胁逼近后再次复核"
+      },
+      {
+        "timepoint": "第四判定时点",
+        "offset_s": 8400,
+        "note": "末段决策审核"
+      }
+    ]
+  },
+  "performing_platforms": [
+    {
+      "platform_id": "BP01",
+      "platform_name": "伯克级驱逐舰",
+      "faction": "蓝方",
+      "domain": "海上平台",
+      "platform_type": "驱逐舰",
+      "deployment_location_id": "LOC-B7",
+      "deployment_location_name": "蓝方-第一岛链近海水面巡逻区"
+    },
+    {
+      "platform_id": "BP24",
+      "platform_name": "B-1B远程轰炸机",
+      "faction": "蓝方",
+      "domain": "空中平台",
+      "platform_type": "轰炸机",
+      "deployment_location_id": "LOC-B3",
+      "deployment_location_name": "蓝方-南部海峡前哨基地"
+    },
+    {
+      "platform_id": "RP25",
+      "platform_name": "反无人机电子对抗分队",
+      "faction": "红方",
+      "domain": "陆上阵地",
+      "platform_type": "电子防空分队",
+      "deployment_location_id": "LOC-R6",
+      "deployment_location_name": "红方-前哨岛礁监听站"
+    },
+    {
+      "platform_id": "RP26",
+      "platform_name": "激光反无人机分队",
+      "faction": "红方",
+      "domain": "陆上阵地",
+      "platform_type": "末端防空分队",
+      "deployment_location_id": "LOC-R6",
+      "deployment_location_name": "红方-前哨岛礁监听站"
+    }
+  ],
+  "involved_locations": [
+    {
+      "location_id": "LOC-B3",
+      "location_name": "蓝方-南部海峡前哨基地",
+      "latitude": 14.5,
+      "longitude": 120.9,
+      "location_type": "岛屿"
+    },
+    {
+      "location_id": "LOC-B7",
+      "location_name": "蓝方-第一岛链近海水面巡逻区",
+      "latitude": 25.8,
+      "longitude": 128.4,
+      "location_type": "海域"
+    },
+    {
+      "location_id": "LOC-N2",
+      "location_name": "北部南海复杂浅滩与暗礁海域",
+      "latitude": 18.8,
+      "longitude": 116.8,
+      "location_type": "浅水"
+    },
+    {
+      "location_id": "LOC-R3",
+      "location_name": "红方-南部地下核潜艇洞库",
+      "latitude": 18.2,
+      "longitude": 109.5,
+      "location_type": "港口"
+    },
+    {
+      "location_id": "LOC-R6",
+      "location_name": "红方-前哨岛礁监听站",
+      "latitude": 16.8,
+      "longitude": 112.3,
+      "location_type": "岛礁"
+    }
+  ],
+  "incident": {
+    "event_id": "INC-SCN_000127",
+    "launcher_platform_id": "BP01",
+    "launcher_platform_name": "伯克级驱逐舰",
+    "incoming_equipment_id": "BM76",
+    "incoming_equipment_name": "RUM-139C VL-ASROC",
+    "target_platform_id": "RP26",
+    "target_platform_name": "激光反无人机分队",
+    "time_s": 0
+  },
+  "strike_waves": [
+    {
+      "question_id": "SCN_000127_L4_01",
+      "beat_time_s": 3600,
+      "launcher_platform_id": "BP24",
+      "launcher_platform_name": "B-1B远程轰炸机",
+      "incoming_equipment_name": "GBU-31 JDAM",
+      "threat_class_cn": "制导炸弹",
+      "engagement_range_km": 1.5,
+      "defense_platform_id": "RP25",
+      "defense_platform_name": "反无人机电子对抗分队"
+    },
+    {
+      "question_id": "SCN_000127_L4_02",
+      "beat_time_s": 4800,
+      "launcher_platform_id": "BP24",
+      "launcher_platform_name": "B-1B远程轰炸机",
+      "incoming_equipment_name": "BGM-109E Tomahawk Block IV",
+      "threat_class_cn": "巡航导弹",
+      "engagement_range_km": 1.5,
+      "defense_platform_id": "RP25",
+      "defense_platform_name": "反无人机电子对抗分队"
+    },
+    {
+      "question_id": "SCN_000127_L4_03",
+      "beat_time_s": 6600,
+      "launcher_platform_id": "BP24",
+      "launcher_platform_name": "B-1B远程轰炸机",
+      "incoming_equipment_name": "Storm Shadow",
+      "threat_class_cn": "巡航导弹",
+      "engagement_range_km": 1.5,
+      "defense_platform_id": "RP25",
+      "defense_platform_name": "反无人机电子对抗分队"
+    },
+    {
+      "question_id": "SCN_000127_L4_04",
+      "beat_time_s": 8400,
+      "launcher_platform_id": "BP24",
+      "launcher_platform_name": "B-1B远程轰炸机",
+      "incoming_equipment_name": "AGM-158C LRASM",
+      "threat_class_cn": "反舰导弹",
+      "engagement_range_km": 1.5,
+      "defense_platform_id": "RP25",
+      "defense_platform_name": "反无人机电子对抗分队"
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "OBS-SCN_000127-R1-1",
+      "round_no": 1,
+      "track_id": "TRK-01",
+      "source_id": "S-A",
+      "reported_zone_id": "LOC-R6",
+      "reported_zone_name": "红方-前哨岛礁监听站",
+      "reported_at_s": 4080,
+      "received_at_s": 4200,
+      "source_status": "可用"
+    },
+    {
+      "observation_id": "OBS-SCN_000127-R1-2",
+      "round_no": 1,
+      "track_id": "TRK-01",
+      "source_id": "S-B",
+      "reported_zone_id": "LOC-R3",
+      "reported_zone_name": "红方-南部地下核潜艇洞库",
+      "reported_at_s": 4280,
+      "received_at_s": 4400,
+      "source_status": "可用"
+    },
+    {
+      "observation_id": "OBS-SCN_000127-R1-3",
+      "round_no": 1,
+      "track_id": "TRK-01",
+      "source_id": "S-C",
+      "reported_zone_id": "LOC-R3",
+      "reported_zone_name": "红方-南部地下核潜艇洞库",
+      "reported_at_s": 4480,
+      "received_at_s": 4600,
+      "source_status": "不可用"
+    },
+    {
+      "observation_id": "OBS-SCN_000127-R2-1",
+      "round_no": 2,
+      "track_id": "TRK-01",
+      "source_id": "S-A",
+      "reported_zone_id": "LOC-R6",
+      "reported_zone_name": "红方-前哨岛礁监听站",
+      "reported_at_s": 7980,
+      "received_at_s": 8100,
+      "source_status": "可用"
+    },
+    {
+      "observation_id": "OBS-SCN_000127-R2-2",
+      "round_no": 2,
+      "track_id": "TRK-01",
+      "source_id": "S-B",
+      "reported_zone_id": "LOC-R6",
+      "reported_zone_name": "红方-前哨岛礁监听站",
+      "reported_at_s": 8180,
+      "received_at_s": 8300,
+      "source_status": "可用"
+    },
+    {
+      "observation_id": "OBS-SCN_000127-R2-3",
+      "round_no": 2,
+      "track_id": "TRK-01",
+      "source_id": "S-C",
+      "reported_zone_id": "LOC-R6",
+      "reported_zone_name": "红方-前哨岛礁监听站",
+      "reported_at_s": 8380,
+      "received_at_s": 8500,
+      "source_status": "可用"
+    }
+  ],
+  "kb_fingerprint": "mysql_data_v1.sql@7ff46a629a14+1.cypher@b2735d77239c"
+}

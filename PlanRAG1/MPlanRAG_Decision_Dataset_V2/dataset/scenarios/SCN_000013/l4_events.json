@@ -1,0 +1,101 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-菲律宾海航母打击群",
+        "attacker_platform": {
+          "id": "BP08",
+          "name": "F-35C 闪电II隐身战斗机"
+        },
+        "defender_location": "红方-东部沿海导弹基地",
+        "defender_platform": {
+          "id": "RP21",
+          "name": "红方远程防空营 (A)"
+        },
+        "engagement_distance_km": 1.2,
+        "main_threat_equipment": {
+          "name": "AGM-154C JSOW",
+          "threat_class": "air_to_surface_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000013_L4_01",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-菲律宾海航母打击群",
+        "attacker_platform": {
+          "id": "BP08",
+          "name": "F-35C 闪电II隐身战斗机"
+        },
+        "defender_location": "红方-东部沿海导弹基地",
+        "defender_platform": {
+          "id": "RP21",
+          "name": "红方远程防空营 (A)"
+        },
+        "engagement_distance_km": 1.2,
+        "main_threat_equipment": {
+          "name": "CBU-105传感器引爆集束弹",
+          "threat_class": "guided_bomb"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000013_L4_02",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-菲律宾海航母打击群",
+        "attacker_platform": {
+          "id": "BP08",
+          "name": "F-35C 闪电II隐身战斗机"
+        },
+        "defender_location": "红方-东部沿海导弹基地",
+        "defender_platform": {
+          "id": "RP21",
+          "name": "红方远程防空营 (A)"
+        },
+        "engagement_distance_km": 1.2,
+        "main_threat_equipment": {
+          "name": "HARM反辐射导弹",
+          "threat_class": "anti_radiation_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000013_L4_03",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "并列无法唯一",
+      "engagement_condition": {
+        "attacker_location": "蓝方-菲律宾海航母打击群",
+        "attacker_platform": {
+          "id": "BP08",
+          "name": "F-35C 闪电II隐身战斗机"
+        },
+        "defender_location": "红方-东部沿海导弹基地",
+        "defender_platform": {
+          "id": "RP23",
+          "name": "红方末端防空分队 (A)"
+        },
+        "engagement_distance_km": 2.5,
+        "main_threat_equipment": {
+          "name": "HARM反辐射导弹",
+          "threat_class": "anti_radiation_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000013_L4_04",
+      "status": "AMBIGUOUS"
+    }
+  ],
+  "scenario_id": "SCN_000013"
+}

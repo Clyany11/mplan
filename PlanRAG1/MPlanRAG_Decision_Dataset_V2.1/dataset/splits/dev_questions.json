@@ -1,0 +1,5819 @@
+[
+  {
+    "question_id": "SCN_000015_L1_01",
+    "scenario_id": "SCN_000015",
+    "level": "L1",
+    "task_kind": "装备性能查询",
+    "as_of_s": 0,
+    "question": "请核对本场景涉及的三型装备登记性能：蓝方巡飞弹 (A)、红方中程防空导弹 (A)、蓝方长航时巡飞弹 (B)。按最大射程从大到小排序（最大射程相同则按装备编号升序），并分别给出它们的最大射程（公里）与登记速度（马赫）。同时指出射程最大与登记速度最快的装备；速度缺失不参与比较，极值并列按装备编号升序取首项。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "BM81",
+        "RM36",
+        "BM82"
+      ]
+    }
+  },
+  {
+    "question_id": "SCN_000015_L2_01",
+    "scenario_id": "SCN_000015",
+    "level": "L2",
+    "task_kind": "部署位置与距离核查",
+    "as_of_s": 0,
+    "question": "请核对攻方平台蓝方导弹驱逐舰 (A)（BP01）与守方平台红方大型驱逐舰 (A)（RP04）的登记部署地点，并给出两地之间的直线距离（大圆距离，保留 1 位小数，单位：公里）。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "attacker_id": "BP01",
+      "defender_id": "RP04"
+    }
+  },
+  {
+    "question_id": "SCN_000015_L2_02",
+    "scenario_id": "SCN_000015",
+    "level": "L2",
+    "task_kind": "地点拦截资源跨平台极值",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查防御地点，查询该地点全部平台挂载的拦截资源，找最大射程最高者；返回所有并列的平台—装备编号对，按平台、装备编号升序，无结果则射程为null。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000015_L3_01",
+    "scenario_id": "SCN_000015",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000015_L3_02",
+    "scenario_id": "SCN_000015",
+    "level": "L3",
+    "task_kind": "证据排除与来源计数审计",
+    "as_of_s": 4500,
+    "question": "在 T0+4500 秒审核第一轮证据。逐条审计两轮全部报告，返回纳入编号和排除报告；排除原因按“其他轮次→尚未接收→来源不可用”的顺序取第一个满足项，两个列表按观测编号升序。统计纳入报告的独立来源数。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000015_L3_03",
+    "scenario_id": "SCN_000015",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000015_L4_01",
+    "scenario_id": "SCN_000015",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方巡飞弹发射分队 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方长航时巡飞弹 (B)，交战距离为 1.000000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000015_L4_02",
+    "scenario_id": "SCN_000015",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方巡飞弹发射分队 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方巡飞弹 (A)，交战距离为 1.000000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 79.999999 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 79.999999
+    }
+  },
+  {
+    "question_id": "SCN_000015_L4_03",
+    "scenario_id": "SCN_000015",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方巡飞弹发射分队 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方激光制导火箭弹 (A)，交战距离为 1.000000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000015_L4_04",
+    "scenario_id": "SCN_000015",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方导弹驱逐舰 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方火箭助飞反潜导弹 (A)，交战距离为 39.500000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000016_L1_01",
+    "scenario_id": "SCN_000016",
+    "level": "L1",
+    "task_kind": "装备多属性条件比较",
+    "as_of_s": 0,
+    "question": "从装备“红方远距空对空导弹 (A)、蓝方舰载远程防空导弹 (A)、蓝方舰载相控阵雷达 (C)”中先筛选最大射程大于等于 240 公里者，再找登记速度最快的全部装备；速度缺失者排除，无结果时编号列表为空、速度为null。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM23",
+        "BM23",
+        "BR06"
+      ],
+      "range_threshold_km": 240.0
+    }
+  },
+  {
+    "question_id": "SCN_000016_L2_01",
+    "scenario_id": "SCN_000016",
+    "level": "L2",
+    "task_kind": "地点平台挂载汇总",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查其登记部署地点，枚举该地点全部平台，跨平台合并全部挂载：同装备编号数量相加；平台和装备编号均升序，型号数去重。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000016_L2_02",
+    "scenario_id": "SCN_000016",
+    "level": "L2",
+    "task_kind": "地点拦截资源跨平台极值",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查防御地点，查询该地点全部平台挂载的拦截资源，找最大射程最高者；返回所有并列的平台—装备编号对，按平台、装备编号升序，无结果则射程为null。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000016_L3_01",
+    "scenario_id": "SCN_000016",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000016_L3_02",
+    "scenario_id": "SCN_000016",
+    "level": "L3",
+    "task_kind": "证据排除与来源计数审计",
+    "as_of_s": 4500,
+    "question": "在 T0+4500 秒审核第一轮证据。逐条审计两轮全部报告，返回纳入编号和排除报告；排除原因按“其他轮次→尚未接收→来源不可用”的顺序取第一个满足项，两个列表按观测编号升序。统计纳入报告的独立来源数。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000016_L3_03",
+    "scenario_id": "SCN_000016",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000016_L4_01",
+    "scenario_id": "SCN_000016",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (D)，来袭装备为红方空射反舰导弹 (A)，交战距离为 1.200000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 80.000000 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 80.0
+    }
+  },
+  {
+    "question_id": "SCN_000016_L4_02",
+    "scenario_id": "SCN_000016",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (D)，来袭装备为红方空射反舰导弹 (B)，交战距离为 1.200000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000016_L4_03",
+    "scenario_id": "SCN_000016",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (D)，来袭装备为红方空对地导弹 (A)，交战距离为 1.200000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000016_L4_04",
+    "scenario_id": "SCN_000016",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (D)，来袭装备为红方空射反舰导弹 (B)，交战距离为 240.500000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000017_L1_01",
+    "scenario_id": "SCN_000017",
+    "level": "L1",
+    "task_kind": "装备极值与差值比较",
+    "as_of_s": 0,
+    "question": "比较装备“激光反无人机系统、反无人机电子干扰系统、蓝方四轴攻击无人机 (B)”的登记最大射程，求最大值与最小值之差（公里，保留6位小数），并列出两端的全部装备编号。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM34",
+        "RM33",
+        "BM54"
+      ]
+    }
+  },
+  {
+    "question_id": "SCN_000017_L2_01",
+    "scenario_id": "SCN_000017",
+    "level": "L2",
+    "task_kind": "部署位置与距离核查",
+    "as_of_s": 0,
+    "question": "请核对攻方平台蓝方协同作战无人机分队 (A)（BP33）与守方平台激光反无人机分队（RP26）的登记部署地点，并给出两地之间的直线距离（大圆距离，保留 1 位小数，单位：公里）。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "attacker_id": "BP33",
+      "defender_id": "RP26"
+    }
+  },
+  {
+    "question_id": "SCN_000017_L2_02",
+    "scenario_id": "SCN_000017",
+    "level": "L2",
+    "task_kind": "地点拦截资源跨平台极值",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查防御地点，查询该地点全部平台挂载的拦截资源，找最大射程最高者；返回所有并列的平台—装备编号对，按平台、装备编号升序，无结果则射程为null。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000017_L3_01",
+    "scenario_id": "SCN_000017",
+    "level": "L3",
+    "task_kind": "多源证据综合判断",
+    "as_of_s": 4800,
+    "question": "请查询本场景第一轮观测报告与事件记录，综合多个独立来源判断来袭区域是否与受保护区域一致，并给出截至 T0+4800 秒的防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000017_L3_02",
+    "scenario_id": "SCN_000017",
+    "level": "L3",
+    "task_kind": "证据排除与来源计数审计",
+    "as_of_s": 4500,
+    "question": "在 T0+4500 秒审核第一轮证据。逐条审计两轮全部报告，返回纳入编号和排除报告；排除原因按“其他轮次→尚未接收→来源不可用”的顺序取第一个满足项，两个列表按观测编号升序。统计纳入报告的独立来源数。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000017_L3_03",
+    "scenario_id": "SCN_000017",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000017_L4_01",
+    "scenario_id": "SCN_000017",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方无人机蜂群分队 (A)要打击反无人机电子对抗分队，来袭装备为蓝方四轴攻击无人机 (B)，交战距离为 5.500000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000017_L4_02",
+    "scenario_id": "SCN_000017",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方无人机蜂群分队 (A)要打击反无人机电子对抗分队，来袭装备为蓝方巡飞弹 (A)，交战距离为 5.500000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 80.000001 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 80.000001
+    }
+  },
+  {
+    "question_id": "SCN_000017_L4_03",
+    "scenario_id": "SCN_000017",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方协同作战无人机分队 (A)要打击反无人机电子对抗分队，来袭装备为蓝方协同作战无人机 (C)，交战距离为 5.500000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000017_L4_04",
+    "scenario_id": "SCN_000017",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方协同作战无人机分队 (A)要打击激光反无人机分队，来袭装备为蓝方滑翔空地导弹 (A)，交战距离为 240.000000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000035_L1_01",
+    "scenario_id": "SCN_000035",
+    "level": "L1",
+    "task_kind": "装备多属性条件比较",
+    "as_of_s": 0,
+    "question": "从装备“红方末段高空反导拦截弹 (A)、红方舰载相控阵雷达 (A)、红方舰载双波段雷达 (A)”中先筛选最大射程大于等于 450 公里者，再找登记速度最快的全部装备；速度缺失者排除，无结果时编号列表为空、速度为null。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM41",
+        "RE04",
+        "RE03"
+      ],
+      "range_threshold_km": 450.0
+    }
+  },
+  {
+    "question_id": "SCN_000035_L2_01",
+    "scenario_id": "SCN_000035",
+    "level": "L2",
+    "task_kind": "地点平台挂载汇总",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查其登记部署地点，枚举该地点全部平台，跨平台合并全部挂载：同装备编号数量相加；平台和装备编号均升序，型号数去重。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000035_L2_02",
+    "scenario_id": "SCN_000035",
+    "level": "L2",
+    "task_kind": "地点拦截资源跨平台极值",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查防御地点，查询该地点全部平台挂载的拦截资源，找最大射程最高者；返回所有并列的平台—装备编号对，按平台、装备编号升序，无结果则射程为null。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000035_L3_01",
+    "scenario_id": "SCN_000035",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000035_L3_02",
+    "scenario_id": "SCN_000035",
+    "level": "L3",
+    "task_kind": "证据排除与来源计数审计",
+    "as_of_s": 4500,
+    "question": "在 T0+4500 秒审核第一轮证据。逐条审计两轮全部报告，返回纳入编号和排除报告；排除原因按“其他轮次→尚未接收→来源不可用”的顺序取第一个满足项，两个列表按观测编号升序。统计纳入报告的独立来源数。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000035_L3_03",
+    "scenario_id": "SCN_000035",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000035_L4_01",
+    "scenario_id": "SCN_000035",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方导弹驱逐舰 (A)要打击红方导弹驱逐舰 (B)，来袭装备为蓝方火箭助飞反潜导弹 (A)，交战距离为 2.000000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 80.000001 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 80.000001
+    }
+  },
+  {
+    "question_id": "SCN_000035_L4_02",
+    "scenario_id": "SCN_000035",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方无人机蜂群分队 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方四轴攻击无人机 (B)，交战距离为 4.500000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000035_L4_03",
+    "scenario_id": "SCN_000035",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方无人机蜂群分队 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方巡飞弹 (A)，交战距离为 3.000000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000035_L4_04",
+    "scenario_id": "SCN_000035",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方无人机蜂群分队 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方四轴攻击无人机 (B)，交战距离为 3.000000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000036_L1_01",
+    "scenario_id": "SCN_000036",
+    "level": "L1",
+    "task_kind": "装备极值与差值比较",
+    "as_of_s": 0,
+    "question": "比较装备“蓝方中程防空导弹 (A)、蓝方末段低层反导拦截弹 (A)、蓝方低空搜索雷达 (A)”的登记最大射程，求最大值与最小值之差（公里，保留6位小数），并列出两端的全部装备编号。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "BM44",
+        "BM40",
+        "BE05"
+      ]
+    }
+  },
+  {
+    "question_id": "SCN_000036_L2_01",
+    "scenario_id": "SCN_000036",
+    "level": "L2",
+    "task_kind": "双平台挂载交集与共址核查",
+    "as_of_s": 0,
+    "question": "对本场景攻方平台 RP07 与 RP15，求两者挂载装备编号的交集（去重、升序），给出共有型号数，并核查登记部署地点是否相同。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "platform_a_id": "RP07",
+      "platform_b_id": "RP15"
+    }
+  },
+  {
+    "question_id": "SCN_000036_L2_02",
+    "scenario_id": "SCN_000036",
+    "level": "L2",
+    "task_kind": "地点拦截资源跨平台极值",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查防御地点，查询该地点全部平台挂载的拦截资源，找最大射程最高者；返回所有并列的平台—装备编号对，按平台、装备编号升序，无结果则射程为null。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000036_L3_01",
+    "scenario_id": "SCN_000036",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000036_L3_02",
+    "scenario_id": "SCN_000036",
+    "level": "L3",
+    "task_kind": "时序门控证据判断",
+    "as_of_s": 4500,
+    "question": "截至 T0+4500 秒，第一轮观测报告仅部分送达。请仅依据该时点之前已接收且来源可用的报告，判断第一轮证据状态（报告数量是否达到确认门槛、各来源给出的区域是否一致），并给出防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000036_L3_03",
+    "scenario_id": "SCN_000036",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000036_L4_01",
+    "scenario_id": "SCN_000036",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，红方多用途战斗机 (A)要打击蓝方末段高层反导阵地 (A)，来袭装备为红方空射反舰导弹 (B)，交战距离为 2.500000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000036_L4_02",
+    "scenario_id": "SCN_000036",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，红方多用途战斗机 (A)要打击蓝方陆基防空营 (A)，来袭装备为红方空射反舰导弹 (A)，交战距离为 1.000000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000036_L4_03",
+    "scenario_id": "SCN_000036",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，红方多用途战斗机 (A)要打击蓝方陆基防空营 (A)，来袭装备为红方空对地导弹 (A)，交战距离为 1.000000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000036_L4_04",
+    "scenario_id": "SCN_000036",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，红方多用途战斗机 (A)要打击蓝方陆基防空营 (A)，来袭装备为红方空射反舰导弹 (B)，交战距离为 1.000000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 4.999999 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 4.999999
+    }
+  },
+  {
+    "question_id": "SCN_000037_L1_01",
+    "scenario_id": "SCN_000037",
+    "level": "L1",
+    "task_kind": "装备多属性条件比较",
+    "as_of_s": 0,
+    "question": "从装备“红方近程防空导弹 (B)、蓝方卫星制导炸弹 (A)、蓝方红外格斗空对空导弹 (A)”中先筛选最大射程大于等于 28 公里者，再找登记速度最快的全部装备；速度缺失者排除，无结果时编号列表为空、速度为null。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM39",
+        "BM49",
+        "BM37"
+      ],
+      "range_threshold_km": 28.0
+    }
+  },
+  {
+    "question_id": "SCN_000037_L2_01",
+    "scenario_id": "SCN_000037",
+    "level": "L2",
+    "task_kind": "部署位置与距离核查",
+    "as_of_s": 0,
+    "question": "请核对攻方平台蓝方隐身舰载战斗机 (A)（BP08）与守方平台激光反无人机分队（RP26）的登记部署地点，并给出两地之间的直线距离（大圆距离，保留 1 位小数，单位：公里）。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "attacker_id": "BP08",
+      "defender_id": "RP26"
+    }
+  },
+  {
+    "question_id": "SCN_000037_L2_02",
+    "scenario_id": "SCN_000037",
+    "level": "L2",
+    "task_kind": "地点拦截资源跨平台极值",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查防御地点，查询该地点全部平台挂载的拦截资源，找最大射程最高者；返回所有并列的平台—装备编号对，按平台、装备编号升序，无结果则射程为null。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000037_L3_01",
+    "scenario_id": "SCN_000037",
+    "level": "L3",
+    "task_kind": "多源证据综合判断",
+    "as_of_s": 4800,
+    "question": "请查询本场景第一轮观测报告与事件记录，综合多个独立来源判断来袭区域是否与受保护区域一致，并给出截至 T0+4800 秒的防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000037_L3_02",
+    "scenario_id": "SCN_000037",
+    "level": "L3",
+    "task_kind": "时序门控证据判断",
+    "as_of_s": 4500,
+    "question": "截至 T0+4500 秒，第一轮观测报告仅部分送达。请仅依据该时点之前已接收且来源可用的报告，判断第一轮证据状态（报告数量是否达到确认门槛、各来源给出的区域是否一致），并给出防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000037_L3_03",
+    "scenario_id": "SCN_000037",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000037_L4_01",
+    "scenario_id": "SCN_000037",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方隐身舰载战斗机 (A)要打击反无人机电子对抗分队，来袭装备为蓝方滑翔空地导弹 (A)，交战距离为 1.500000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 5.000000 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 5.0
+    }
+  },
+  {
+    "question_id": "SCN_000037_L4_02",
+    "scenario_id": "SCN_000037",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方隐身舰载战斗机 (A)要打击反无人机电子对抗分队，来袭装备为蓝方反辐射导弹 (C)，交战距离为 1.500000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000037_L4_03",
+    "scenario_id": "SCN_000037",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方远程轰炸机 (A)要打击激光反无人机分队，来袭装备为蓝方隐身空射反舰导弹 (B)，交战距离为 240.000000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000037_L4_04",
+    "scenario_id": "SCN_000037",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方隐身舰载战斗机 (A)要打击反无人机电子对抗分队，来袭装备为蓝方传感器引爆集束弹 (A)，交战距离为 1.500000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000055_L1_01",
+    "scenario_id": "SCN_000055",
+    "level": "L1",
+    "task_kind": "装备极值与差值比较",
+    "as_of_s": 0,
+    "question": "比较装备“蓝方隐身空射巡航导弹 (B)、蓝方诱饵弹 (A)、蓝方隐身空射巡航导弹 (C)”的登记最大射程，求最大值与最小值之差（公里，保留6位小数），并列出两端的全部装备编号。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "BM52",
+        "BM71",
+        "BM65"
+      ]
+    }
+  },
+  {
+    "question_id": "SCN_000055_L2_01",
+    "scenario_id": "SCN_000055",
+    "level": "L2",
+    "task_kind": "地点平台挂载汇总",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查其登记部署地点，枚举该地点全部平台，跨平台合并全部挂载：同装备编号数量相加；平台和装备编号均升序，型号数去重。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000055_L2_02",
+    "scenario_id": "SCN_000055",
+    "level": "L2",
+    "task_kind": "地点拦截资源跨平台极值",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查防御地点，查询该地点全部平台挂载的拦截资源，找最大射程最高者；返回所有并列的平台—装备编号对，按平台、装备编号升序，无结果则射程为null。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000055_L3_01",
+    "scenario_id": "SCN_000055",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000055_L3_02",
+    "scenario_id": "SCN_000055",
+    "level": "L3",
+    "task_kind": "时序门控证据判断",
+    "as_of_s": 4500,
+    "question": "截至 T0+4500 秒，第一轮观测报告仅部分送达。请仅依据该时点之前已接收且来源可用的报告，判断第一轮证据状态（报告数量是否达到确认门槛、各来源给出的区域是否一致），并给出防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000055_L3_03",
+    "scenario_id": "SCN_000055",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000055_L4_01",
+    "scenario_id": "SCN_000055",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方导弹驱逐舰 (A)要打击红方导弹驱逐舰 (B)，来袭装备为蓝方火箭助飞反潜导弹 (A)，交战距离为 160.000000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000055_L4_02",
+    "scenario_id": "SCN_000055",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方远程轰炸机 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方卫星制导炸弹 (A)，交战距离为 1.500000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000055_L4_03",
+    "scenario_id": "SCN_000055",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方远程轰炸机 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方隐身空射巡航导弹 (B)，交战距离为 1.500000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000055_L4_04",
+    "scenario_id": "SCN_000055",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方远程轰炸机 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方舰射对地巡航导弹 (A)，交战距离为 1.500000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 5.000000 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 5.0
+    }
+  },
+  {
+    "question_id": "SCN_000056_L1_01",
+    "scenario_id": "SCN_000056",
+    "level": "L1",
+    "task_kind": "装备多属性条件比较",
+    "as_of_s": 0,
+    "question": "从装备“红方超音速巡航导弹 (A)、红方反舰弹道导弹 (B)、蓝方近防炮 (B)”中先筛选最大射程大于等于 2500 公里者，再找登记速度最快的全部装备；速度缺失者排除，无结果时编号列表为空、速度为null。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM44",
+        "RM46",
+        "BM89"
+      ],
+      "range_threshold_km": 2500.0
+    }
+  },
+  {
+    "question_id": "SCN_000056_L2_01",
+    "scenario_id": "SCN_000056",
+    "level": "L2",
+    "task_kind": "地点平台挂载汇总",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查其登记部署地点，枚举该地点全部平台，跨平台合并全部挂载：同装备编号数量相加；平台和装备编号均升序，型号数去重。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000056_L2_02",
+    "scenario_id": "SCN_000056",
+    "level": "L2",
+    "task_kind": "地点拦截资源分类统计",
+    "as_of_s": 0,
+    "question": "回查事件目标平台所在地点的全部平台挂载，按拦截资源类别统计去重型号数和跨平台数量总和；排除非拦截资源，类别名称使用中文并按名称升序。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000056_L3_01",
+    "scenario_id": "SCN_000056",
+    "level": "L3",
+    "task_kind": "多源证据综合判断",
+    "as_of_s": 4800,
+    "question": "请查询本场景第一轮观测报告与事件记录，综合多个独立来源判断来袭区域是否与受保护区域一致，并给出截至 T0+4800 秒的防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000056_L3_02",
+    "scenario_id": "SCN_000056",
+    "level": "L3",
+    "task_kind": "证据排除与来源计数审计",
+    "as_of_s": 4500,
+    "question": "在 T0+4500 秒审核第一轮证据。逐条审计两轮全部报告，返回纳入编号和排除报告；排除原因按“其他轮次→尚未接收→来源不可用”的顺序取第一个满足项，两个列表按观测编号升序。统计纳入报告的独立来源数。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000056_L3_03",
+    "scenario_id": "SCN_000056",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000056_L4_01",
+    "scenario_id": "SCN_000056",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，红方多用途战斗机 (A)要打击蓝方导弹护卫舰 (A)，来袭装备为红方空射反舰导弹 (A)，交战距离为 1.500000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000056_L4_02",
+    "scenario_id": "SCN_000056",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，红方多用途战斗机 (A)要打击蓝方导弹护卫舰 (A)，来袭装备为红方空射反舰导弹 (B)，交战距离为 1.500000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 5.000001 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 5.000001
+    }
+  },
+  {
+    "question_id": "SCN_000056_L4_03",
+    "scenario_id": "SCN_000056",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，红方弹道导弹旅 (A)要打击蓝方导弹护卫舰 (A)，来袭装备为红方反舰弹道导弹 (A)，交战距离为 49.500000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000056_L4_04",
+    "scenario_id": "SCN_000056",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，红方多用途战斗机 (A)要打击蓝方导弹护卫舰 (A)，来袭装备为红方空对地导弹 (A)，交战距离为 1.500000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000057_L1_01",
+    "scenario_id": "SCN_000057",
+    "level": "L1",
+    "task_kind": "装备射程条件筛选",
+    "as_of_s": 0,
+    "question": "核对装备“红方近防炮 (C)、激光反无人机系统、反无人机电子干扰系统”，列出最大射程大于等于 4 公里的装备编号并计数；编号升序。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM40",
+        "RM34",
+        "RM33"
+      ],
+      "range_threshold_km": 4.0
+    }
+  },
+  {
+    "question_id": "SCN_000057_L2_01",
+    "scenario_id": "SCN_000057",
+    "level": "L2",
+    "task_kind": "地点平台挂载汇总",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查其登记部署地点，枚举该地点全部平台，跨平台合并全部挂载：同装备编号数量相加；平台和装备编号均升序，型号数去重。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000057_L2_02",
+    "scenario_id": "SCN_000057",
+    "level": "L2",
+    "task_kind": "地点平台与拦截装备清单",
+    "as_of_s": 0,
+    "question": "请核对主防御地点红方-前哨岛礁监听站（LOC-R6）的部署情况：列出该地点全部部署平台（编号、名称、阵营、域），并指出其中具备拦截能力的平台各自携带的拦截装备编号与名称；平台与装备均按编号升序。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "location_id": "LOC-R6"
+    }
+  },
+  {
+    "question_id": "SCN_000057_L3_01",
+    "scenario_id": "SCN_000057",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000057_L3_02",
+    "scenario_id": "SCN_000057",
+    "level": "L3",
+    "task_kind": "证据排除与来源计数审计",
+    "as_of_s": 4500,
+    "question": "在 T0+4500 秒审核第一轮证据。逐条审计两轮全部报告，返回纳入编号和排除报告；排除原因按“其他轮次→尚未接收→来源不可用”的顺序取第一个满足项，两个列表按观测编号升序。统计纳入报告的独立来源数。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000057_L3_03",
+    "scenario_id": "SCN_000057",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000057_L4_01",
+    "scenario_id": "SCN_000057",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方导弹护卫舰 (A)要打击反无人机电子对抗分队，来袭装备为蓝方舰射反舰导弹 (A)，交战距离为 1.000000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000057_L4_02",
+    "scenario_id": "SCN_000057",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方导弹护卫舰 (A)要打击激光反无人机分队，来袭装备为蓝方舰射反舰导弹 (A)，交战距离为 240.000000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000057_L4_03",
+    "scenario_id": "SCN_000057",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方察打一体无人机中队 (A)要打击反无人机电子对抗分队，来袭装备为蓝方察打一体无人机 (A)，交战距离为 1.000000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 14.999999 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 14.999999
+    }
+  },
+  {
+    "question_id": "SCN_000057_L4_04",
+    "scenario_id": "SCN_000057",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方导弹护卫舰 (A)要打击反无人机电子对抗分队，来袭装备为蓝方舰射隐身反舰导弹 (C)，交战距离为 1.000000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000075_L1_01",
+    "scenario_id": "SCN_000075",
+    "level": "L1",
+    "task_kind": "装备极值与差值比较",
+    "as_of_s": 0,
+    "question": "比较装备“红方末段高空反导拦截弹 (A)、红方舰载相控阵雷达 (A)、红方舰载双波段雷达 (A)”的登记最大射程，求最大值与最小值之差（公里，保留6位小数），并列出两端的全部装备编号。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM41",
+        "RE04",
+        "RE03"
+      ]
+    }
+  },
+  {
+    "question_id": "SCN_000075_L2_01",
+    "scenario_id": "SCN_000075",
+    "level": "L2",
+    "task_kind": "双平台挂载交集与共址核查",
+    "as_of_s": 0,
+    "question": "对本场景攻方平台 BP01 与 BP17，求两者挂载装备编号的交集（去重、升序），给出共有型号数，并核查登记部署地点是否相同。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "platform_a_id": "BP01",
+      "platform_b_id": "BP17"
+    }
+  },
+  {
+    "question_id": "SCN_000075_L2_02",
+    "scenario_id": "SCN_000075",
+    "level": "L2",
+    "task_kind": "地点拦截资源分类统计",
+    "as_of_s": 0,
+    "question": "回查事件目标平台所在地点的全部平台挂载，按拦截资源类别统计去重型号数和跨平台数量总和；排除非拦截资源，类别名称使用中文并按名称升序。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000075_L3_01",
+    "scenario_id": "SCN_000075",
+    "level": "L3",
+    "task_kind": "多源证据综合判断",
+    "as_of_s": 4800,
+    "question": "请查询本场景第一轮观测报告与事件记录，综合多个独立来源判断来袭区域是否与受保护区域一致，并给出截至 T0+4800 秒的防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000075_L3_02",
+    "scenario_id": "SCN_000075",
+    "level": "L3",
+    "task_kind": "证据排除与来源计数审计",
+    "as_of_s": 4500,
+    "question": "在 T0+4500 秒审核第一轮证据。逐条审计两轮全部报告，返回纳入编号和排除报告；排除原因按“其他轮次→尚未接收→来源不可用”的顺序取第一个满足项，两个列表按观测编号升序。统计纳入报告的独立来源数。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000075_L3_03",
+    "scenario_id": "SCN_000075",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000075_L4_01",
+    "scenario_id": "SCN_000075",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方导弹驱逐舰 (A)要打击红方驱逐舰 (D)，来袭装备为蓝方火箭助飞反潜导弹 (A)，交战距离为 9.500000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000075_L4_02",
+    "scenario_id": "SCN_000075",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方导弹护卫舰 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方舰射反舰导弹 (A)，交战距离为 1.500000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 14.999999 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 14.999999
+    }
+  },
+  {
+    "question_id": "SCN_000075_L4_03",
+    "scenario_id": "SCN_000075",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方导弹护卫舰 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方舰射反舰导弹 (A)，交战距离为 1.000000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000075_L4_04",
+    "scenario_id": "SCN_000075",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方导弹护卫舰 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方舰射隐身反舰导弹 (C)，交战距离为 1.000000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000076_L1_01",
+    "scenario_id": "SCN_000076",
+    "level": "L1",
+    "task_kind": "装备性能查询",
+    "as_of_s": 0,
+    "question": "请核对本场景涉及的三型装备登记性能：蓝方近防炮 (A)、蓝方舰载点防御导弹 (A)、红方近距空对空导弹 (A)。按最大射程从大到小排序（最大射程相同则按装备编号升序），并分别给出它们的最大射程（公里）与登记速度（马赫）。同时指出射程最大与登记速度最快的装备；速度缺失不参与比较，极值并列按装备编号升序取首项。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "BM27",
+        "BM26",
+        "RM24"
+      ]
+    }
+  },
+  {
+    "question_id": "SCN_000076_L2_01",
+    "scenario_id": "SCN_000076",
+    "level": "L2",
+    "task_kind": "地点平台挂载汇总",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查其登记部署地点，枚举该地点全部平台，跨平台合并全部挂载：同装备编号数量相加；平台和装备编号均升序，型号数去重。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000076_L2_02",
+    "scenario_id": "SCN_000076",
+    "level": "L2",
+    "task_kind": "平台挂载清单核查",
+    "as_of_s": 0,
+    "question": "请核对守方主平台蓝方近岸护航舰 (A)（BP18）的挂载清单：列出全部挂载装备的编号、名称、数量与装备类别，并标注每一件装备是否为拦截资源；挂载清单按装备编号升序。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "platform_id": "BP18"
+    }
+  },
+  {
+    "question_id": "SCN_000076_L3_01",
+    "scenario_id": "SCN_000076",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000076_L3_02",
+    "scenario_id": "SCN_000076",
+    "level": "L3",
+    "task_kind": "时序门控证据判断",
+    "as_of_s": 4500,
+    "question": "截至 T0+4500 秒，第一轮观测报告仅部分送达。请仅依据该时点之前已接收且来源可用的报告，判断第一轮证据状态（报告数量是否达到确认门槛、各来源给出的区域是否一致），并给出防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000076_L3_03",
+    "scenario_id": "SCN_000076",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000076_L4_01",
+    "scenario_id": "SCN_000076",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，红方多用途战斗机 (A)要打击蓝方近岸护航舰 (A)，来袭装备为红方空对地导弹 (A)，交战距离为 30.000000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000076_L4_02",
+    "scenario_id": "SCN_000076",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，红方多用途战斗机 (A)要打击蓝方近岸护航舰 (A)，来袭装备为红方空射反舰导弹 (B)，交战距离为 30.000000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000076_L4_03",
+    "scenario_id": "SCN_000076",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，红方多用途战斗机 (A)要打击蓝方近岸护航舰 (A)，来袭装备为红方空射反舰导弹 (A)，交战距离为 30.000000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000076_L4_04",
+    "scenario_id": "SCN_000076",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，红方多用途战斗机 (A)要打击蓝方近岸护航舰 (A)，来袭装备为红方空射反舰导弹 (B)，交战距离为 10.000000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 15.000000 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 15.0
+    }
+  },
+  {
+    "question_id": "SCN_000077_L1_01",
+    "scenario_id": "SCN_000077",
+    "level": "L1",
+    "task_kind": "装备性能查询",
+    "as_of_s": 0,
+    "question": "请核对本场景涉及的三型装备登记性能：蓝方滑翔空地导弹 (A)、蓝方诱饵弹 (A)、蓝方协同作战无人机 (C)。按最大射程从大到小排序（最大射程相同则按装备编号升序），并分别给出它们的最大射程（公里）与登记速度（马赫）。同时指出射程最大与登记速度最快的装备；速度缺失不参与比较，极值并列按装备编号升序取首项。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "BM92",
+        "BM71",
+        "BM83"
+      ]
+    }
+  },
+  {
+    "question_id": "SCN_000077_L2_01",
+    "scenario_id": "SCN_000077",
+    "level": "L2",
+    "task_kind": "地点平台挂载汇总",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查其登记部署地点，枚举该地点全部平台，跨平台合并全部挂载：同装备编号数量相加；平台和装备编号均升序，型号数去重。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000077_L2_02",
+    "scenario_id": "SCN_000077",
+    "level": "L2",
+    "task_kind": "地点拦截资源分类统计",
+    "as_of_s": 0,
+    "question": "回查事件目标平台所在地点的全部平台挂载，按拦截资源类别统计去重型号数和跨平台数量总和；排除非拦截资源，类别名称使用中文并按名称升序。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000077_L3_01",
+    "scenario_id": "SCN_000077",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000077_L3_02",
+    "scenario_id": "SCN_000077",
+    "level": "L3",
+    "task_kind": "时序门控证据判断",
+    "as_of_s": 4500,
+    "question": "截至 T0+4500 秒，第一轮观测报告仅部分送达。请仅依据该时点之前已接收且来源可用的报告，判断第一轮证据状态（报告数量是否达到确认门槛、各来源给出的区域是否一致），并给出防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000077_L3_03",
+    "scenario_id": "SCN_000077",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000077_L4_01",
+    "scenario_id": "SCN_000077",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方协同作战无人机分队 (A)要打击激光反无人机分队，来袭装备为蓝方诱饵弹 (A)，交战距离为 12.000000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000077_L4_02",
+    "scenario_id": "SCN_000077",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方协同作战无人机分队 (A)要打击反无人机电子对抗分队，来袭装备为蓝方协同作战无人机 (C)，交战距离为 5.500000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000077_L4_03",
+    "scenario_id": "SCN_000077",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方协同作战无人机分队 (A)要打击反无人机电子对抗分队，来袭装备为蓝方滑翔空地导弹 (A)，交战距离为 5.500000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 15.000001 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 15.000001
+    }
+  },
+  {
+    "question_id": "SCN_000077_L4_04",
+    "scenario_id": "SCN_000077",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方协同作战无人机分队 (A)要打击反无人机电子对抗分队，来袭装备为蓝方反辐射导弹 (C)，交战距离为 5.500000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000095_L1_01",
+    "scenario_id": "SCN_000095",
+    "level": "L1",
+    "task_kind": "装备极值与差值比较",
+    "as_of_s": 0,
+    "question": "比较装备“红方中程防空导弹 (A)、红方舰载远程防空导弹 (A)、红方末段高空反导拦截弹 (A)”的登记最大射程，求最大值与最小值之差（公里，保留6位小数），并列出两端的全部装备编号。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM36",
+        "RM25",
+        "RM41"
+      ]
+    }
+  },
+  {
+    "question_id": "SCN_000095_L2_01",
+    "scenario_id": "SCN_000095",
+    "level": "L2",
+    "task_kind": "地点平台挂载汇总",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查其登记部署地点，枚举该地点全部平台，跨平台合并全部挂载：同装备编号数量相加；平台和装备编号均升序，型号数去重。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000095_L2_02",
+    "scenario_id": "SCN_000095",
+    "level": "L2",
+    "task_kind": "地点拦截资源分类统计",
+    "as_of_s": 0,
+    "question": "回查事件目标平台所在地点的全部平台挂载，按拦截资源类别统计去重型号数和跨平台数量总和；排除非拦截资源，类别名称使用中文并按名称升序。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000095_L3_01",
+    "scenario_id": "SCN_000095",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000095_L3_02",
+    "scenario_id": "SCN_000095",
+    "level": "L3",
+    "task_kind": "证据排除与来源计数审计",
+    "as_of_s": 4500,
+    "question": "在 T0+4500 秒审核第一轮证据。逐条审计两轮全部报告，返回纳入编号和排除报告；排除原因按“其他轮次→尚未接收→来源不可用”的顺序取第一个满足项，两个列表按观测编号升序。统计纳入报告的独立来源数。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000095_L3_03",
+    "scenario_id": "SCN_000095",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000095_L4_01",
+    "scenario_id": "SCN_000095",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方导弹驱逐舰 (A)要打击红方驱逐舰 (D)，来袭装备为蓝方火箭助飞反潜导弹 (A)，交战距离为 240.000000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000095_L4_02",
+    "scenario_id": "SCN_000095",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方导弹巡洋舰 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方火箭助飞反潜导弹 (A)，交战距离为 5.000000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000095_L4_03",
+    "scenario_id": "SCN_000095",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方导弹驱逐舰 (A)要打击红方驱逐舰 (D)，来袭装备为蓝方火箭助飞反潜导弹 (A)，交战距离为 240.000000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000095_L4_04",
+    "scenario_id": "SCN_000095",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方导弹巡洋舰 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方火箭助飞反潜导弹 (A)，交战距离为 14.500000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 15.000001 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 15.000001
+    }
+  },
+  {
+    "question_id": "SCN_000096_L1_01",
+    "scenario_id": "SCN_000096",
+    "level": "L1",
+    "task_kind": "装备极值与差值比较",
+    "as_of_s": 0,
+    "question": "比较装备“蓝方火箭助飞反潜导弹 (A)、蓝方舰载中近程防空导弹 (A)、红方反辐射导弹 (A)”的登记最大射程，求最大值与最小值之差（公里，保留6位小数），并列出两端的全部装备编号。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "BM76",
+        "BM25",
+        "RM51"
+      ]
+    }
+  },
+  {
+    "question_id": "SCN_000096_L2_01",
+    "scenario_id": "SCN_000096",
+    "level": "L2",
+    "task_kind": "双平台挂载交集与共址核查",
+    "as_of_s": 0,
+    "question": "对本场景攻方平台 RP07 与 RP15，求两者挂载装备编号的交集（去重、升序），给出共有型号数，并核查登记部署地点是否相同。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "platform_a_id": "RP07",
+      "platform_b_id": "RP15"
+    }
+  },
+  {
+    "question_id": "SCN_000096_L2_02",
+    "scenario_id": "SCN_000096",
+    "level": "L2",
+    "task_kind": "地点拦截资源分类统计",
+    "as_of_s": 0,
+    "question": "回查事件目标平台所在地点的全部平台挂载，按拦截资源类别统计去重型号数和跨平台数量总和；排除非拦截资源，类别名称使用中文并按名称升序。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000096_L3_01",
+    "scenario_id": "SCN_000096",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000096_L3_02",
+    "scenario_id": "SCN_000096",
+    "level": "L3",
+    "task_kind": "时序门控证据判断",
+    "as_of_s": 4500,
+    "question": "截至 T0+4500 秒，第一轮观测报告仅部分送达。请仅依据该时点之前已接收且来源可用的报告，判断第一轮证据状态（报告数量是否达到确认门槛、各来源给出的区域是否一致），并给出防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000096_L3_03",
+    "scenario_id": "SCN_000096",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000096_L4_01",
+    "scenario_id": "SCN_000096",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，红方多用途战斗机 (A)要打击蓝方导弹巡洋舰 (A)，来袭装备为红方空射反舰导弹 (A)，交战距离为 1.000000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000096_L4_02",
+    "scenario_id": "SCN_000096",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，红方多用途战斗机 (A)要打击蓝方导弹巡洋舰 (A)，来袭装备为红方空对地导弹 (A)，交战距离为 1.000000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 79.999999 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 79.999999
+    }
+  },
+  {
+    "question_id": "SCN_000096_L4_03",
+    "scenario_id": "SCN_000096",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，红方多用途战斗机 (A)要打击蓝方导弹巡洋舰 (A)，来袭装备为红方空射反舰导弹 (A)，交战距离为 240.000000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000096_L4_04",
+    "scenario_id": "SCN_000096",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，红方多用途战斗机 (A)要打击蓝方导弹巡洋舰 (A)，来袭装备为红方空射反舰导弹 (B)，交战距离为 1.000000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000097_L1_01",
+    "scenario_id": "SCN_000097",
+    "level": "L1",
+    "task_kind": "装备性能查询",
+    "as_of_s": 0,
+    "question": "请核对本场景涉及的三型装备登记性能：红方近程防空导弹 (B)、蓝方激光制导炸弹 (E)、蓝方红外格斗空对空导弹 (A)。按最大射程从大到小排序（最大射程相同则按装备编号升序），并分别给出它们的最大射程（公里）与登记速度（马赫）。同时指出射程最大与登记速度最快的装备；速度缺失不参与比较，极值并列按装备编号升序取首项。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM39",
+        "BM84",
+        "BM37"
+      ]
+    }
+  },
+  {
+    "question_id": "SCN_000097_L2_01",
+    "scenario_id": "SCN_000097",
+    "level": "L2",
+    "task_kind": "双平台挂载交集与共址核查",
+    "as_of_s": 0,
+    "question": "对本场景攻方平台 BP08 与 BP32，求两者挂载装备编号的交集（去重、升序），给出共有型号数，并核查登记部署地点是否相同。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "platform_a_id": "BP08",
+      "platform_b_id": "BP32"
+    }
+  },
+  {
+    "question_id": "SCN_000097_L2_02",
+    "scenario_id": "SCN_000097",
+    "level": "L2",
+    "task_kind": "地点平台与拦截装备清单",
+    "as_of_s": 0,
+    "question": "请核对主防御地点红方-前哨岛礁监听站（LOC-R6）的部署情况：列出该地点全部部署平台（编号、名称、阵营、域），并指出其中具备拦截能力的平台各自携带的拦截装备编号与名称；平台与装备均按编号升序。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "location_id": "LOC-R6"
+    }
+  },
+  {
+    "question_id": "SCN_000097_L3_01",
+    "scenario_id": "SCN_000097",
+    "level": "L3",
+    "task_kind": "多源证据综合判断",
+    "as_of_s": 4800,
+    "question": "请查询本场景第一轮观测报告与事件记录，综合多个独立来源判断来袭区域是否与受保护区域一致，并给出截至 T0+4800 秒的防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000097_L3_02",
+    "scenario_id": "SCN_000097",
+    "level": "L3",
+    "task_kind": "证据排除与来源计数审计",
+    "as_of_s": 4500,
+    "question": "在 T0+4500 秒审核第一轮证据。逐条审计两轮全部报告，返回纳入编号和排除报告；排除原因按“其他轮次→尚未接收→来源不可用”的顺序取第一个满足项，两个列表按观测编号升序。统计纳入报告的独立来源数。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000097_L3_03",
+    "scenario_id": "SCN_000097",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000097_L4_01",
+    "scenario_id": "SCN_000097",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方隐身舰载战斗机 (A)要打击反无人机电子对抗分队，来袭装备为蓝方反辐射导弹 (C)，交战距离为 1.500000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 80.000000 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 80.0
+    }
+  },
+  {
+    "question_id": "SCN_000097_L4_02",
+    "scenario_id": "SCN_000097",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方隐身舰载战斗机 (A)要打击反无人机电子对抗分队，来袭装备为蓝方滑翔空地导弹 (A)，交战距离为 1.500000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000097_L4_03",
+    "scenario_id": "SCN_000097",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方舰载战斗攻击机 (A)要打击反无人机电子对抗分队，来袭装备为蓝方激光制导炸弹 (E)，交战距离为 956.600000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000097_L4_04",
+    "scenario_id": "SCN_000097",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方隐身舰载战斗机 (A)要打击反无人机电子对抗分队，来袭装备为蓝方传感器引爆集束弹 (A)，交战距离为 1.500000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000115_L1_01",
+    "scenario_id": "SCN_000115",
+    "level": "L1",
+    "task_kind": "装备多属性条件比较",
+    "as_of_s": 0,
+    "question": "从装备“红方近程防空导弹 (B)、蓝方火箭助飞反潜导弹 (A)、蓝方红外格斗空对空导弹 (A)”中先筛选最大射程大于等于 28 公里者，再找登记速度最快的全部装备；速度缺失者排除，无结果时编号列表为空、速度为null。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM39",
+        "BM76",
+        "BM37"
+      ],
+      "range_threshold_km": 28.0
+    }
+  },
+  {
+    "question_id": "SCN_000115_L2_01",
+    "scenario_id": "SCN_000115",
+    "level": "L2",
+    "task_kind": "双平台挂载交集与共址核查",
+    "as_of_s": 0,
+    "question": "对本场景攻方平台 BP01 与 BP32，求两者挂载装备编号的交集（去重、升序），给出共有型号数，并核查登记部署地点是否相同。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "platform_a_id": "BP01",
+      "platform_b_id": "BP32"
+    }
+  },
+  {
+    "question_id": "SCN_000115_L2_02",
+    "scenario_id": "SCN_000115",
+    "level": "L2",
+    "task_kind": "地点平台与拦截装备清单",
+    "as_of_s": 0,
+    "question": "请核对主防御地点红方-近海舰队防空巡逻区（LOC-R4）的部署情况：列出该地点全部部署平台（编号、名称、阵营、域），并指出其中具备拦截能力的平台各自携带的拦截装备编号与名称；平台与装备均按编号升序。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "location_id": "LOC-R4"
+    }
+  },
+  {
+    "question_id": "SCN_000115_L3_01",
+    "scenario_id": "SCN_000115",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000115_L3_02",
+    "scenario_id": "SCN_000115",
+    "level": "L3",
+    "task_kind": "证据排除与来源计数审计",
+    "as_of_s": 4500,
+    "question": "在 T0+4500 秒审核第一轮证据。逐条审计两轮全部报告，返回纳入编号和排除报告；排除原因按“其他轮次→尚未接收→来源不可用”的顺序取第一个满足项，两个列表按观测编号升序。统计纳入报告的独立来源数。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000115_L3_03",
+    "scenario_id": "SCN_000115",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000115_L4_01",
+    "scenario_id": "SCN_000115",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方舰载战斗攻击机 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方滑翔空地导弹 (A)，交战距离为 1.500000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000115_L4_02",
+    "scenario_id": "SCN_000115",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方舰载战斗攻击机 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方激光制导炸弹 (E)，交战距离为 1.500000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000115_L4_03",
+    "scenario_id": "SCN_000115",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方导弹驱逐舰 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方火箭助飞反潜导弹 (A)，交战距离为 250.000000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000115_L4_04",
+    "scenario_id": "SCN_000115",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方舰载战斗攻击机 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方防区外巡航弹 (B)，交战距离为 1.500000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 80.000000 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 80.0
+    }
+  },
+  {
+    "question_id": "SCN_000116_L1_01",
+    "scenario_id": "SCN_000116",
+    "level": "L1",
+    "task_kind": "装备多属性条件比较",
+    "as_of_s": 0,
+    "question": "从装备“红方高超音速滑翔导弹 (A)、红方超音速巡航导弹 (A)、红方反舰弹道导弹 (B)”中先筛选最大射程大于等于 2500 公里者，再找登记速度最快的全部装备；速度缺失者排除，无结果时编号列表为空、速度为null。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM10",
+        "RM44",
+        "RM46"
+      ],
+      "range_threshold_km": 2500.0
+    }
+  },
+  {
+    "question_id": "SCN_000116_L2_01",
+    "scenario_id": "SCN_000116",
+    "level": "L2",
+    "task_kind": "双平台挂载交集与共址核查",
+    "as_of_s": 0,
+    "question": "对本场景攻方平台 RP07 与 RP15，求两者挂载装备编号的交集（去重、升序），给出共有型号数，并核查登记部署地点是否相同。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "platform_a_id": "RP07",
+      "platform_b_id": "RP15"
+    }
+  },
+  {
+    "question_id": "SCN_000116_L2_02",
+    "scenario_id": "SCN_000116",
+    "level": "L2",
+    "task_kind": "平台挂载清单核查",
+    "as_of_s": 0,
+    "question": "请核对守方主平台蓝方中段反导基地 (A)（BP29）的挂载清单：列出全部挂载装备的编号、名称、数量与装备类别，并标注每一件装备是否为拦截资源；挂载清单按装备编号升序。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "platform_id": "BP29"
+    }
+  },
+  {
+    "question_id": "SCN_000116_L3_01",
+    "scenario_id": "SCN_000116",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000116_L3_02",
+    "scenario_id": "SCN_000116",
+    "level": "L3",
+    "task_kind": "证据排除与来源计数审计",
+    "as_of_s": 4500,
+    "question": "在 T0+4500 秒审核第一轮证据。逐条审计两轮全部报告，返回纳入编号和排除报告；排除原因按“其他轮次→尚未接收→来源不可用”的顺序取第一个满足项，两个列表按观测编号升序。统计纳入报告的独立来源数。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000116_L3_03",
+    "scenario_id": "SCN_000116",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000116_L4_01",
+    "scenario_id": "SCN_000116",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，红方弹道导弹旅 (A)要打击蓝方中段反导基地 (A)，来袭装备为红方高超音速滑翔导弹 (A)，交战距离为 1999.500000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 80.000001 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 80.000001
+    }
+  },
+  {
+    "question_id": "SCN_000116_L4_02",
+    "scenario_id": "SCN_000116",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，红方弹道导弹旅 (A)要打击蓝方中段反导基地 (A)，来袭装备为红方反舰弹道导弹 (B)，交战距离为 1999.500000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000116_L4_03",
+    "scenario_id": "SCN_000116",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，红方弹道导弹旅 (A)要打击蓝方中段反导基地 (A)，来袭装备为红方反舰弹道导弹 (A)，交战距离为 1999.500000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000116_L4_04",
+    "scenario_id": "SCN_000116",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，红方弹道导弹旅 (A)要打击蓝方中段反导基地 (A)，来袭装备为红方高超音速滑翔导弹 (A)，交战距离为 3498.600000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000117_L1_01",
+    "scenario_id": "SCN_000117",
+    "level": "L1",
+    "task_kind": "装备极值与差值比较",
+    "as_of_s": 0,
+    "question": "比较装备“激光反无人机系统、反无人机电子干扰系统、蓝方激光制导火箭弹 (A)”的登记最大射程，求最大值与最小值之差（公里，保留6位小数），并列出两端的全部装备编号。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM34",
+        "RM33",
+        "BM74"
+      ]
+    }
+  },
+  {
+    "question_id": "SCN_000117_L2_01",
+    "scenario_id": "SCN_000117",
+    "level": "L2",
+    "task_kind": "地点平台挂载汇总",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查其登记部署地点，枚举该地点全部平台，跨平台合并全部挂载：同装备编号数量相加；平台和装备编号均升序，型号数去重。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000117_L2_02",
+    "scenario_id": "SCN_000117",
+    "level": "L2",
+    "task_kind": "地点平台与拦截装备清单",
+    "as_of_s": 0,
+    "question": "请核对主防御地点红方-前哨岛礁监听站（LOC-R6）的部署情况：列出该地点全部部署平台（编号、名称、阵营、域），并指出其中具备拦截能力的平台各自携带的拦截装备编号与名称；平台与装备均按编号升序。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "location_id": "LOC-R6"
+    }
+  },
+  {
+    "question_id": "SCN_000117_L3_01",
+    "scenario_id": "SCN_000117",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000117_L3_02",
+    "scenario_id": "SCN_000117",
+    "level": "L3",
+    "task_kind": "证据排除与来源计数审计",
+    "as_of_s": 4500,
+    "question": "在 T0+4500 秒审核第一轮证据。逐条审计两轮全部报告，返回纳入编号和排除报告；排除原因按“其他轮次→尚未接收→来源不可用”的顺序取第一个满足项，两个列表按观测编号升序。统计纳入报告的独立来源数。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000117_L3_03",
+    "scenario_id": "SCN_000117",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000117_L4_01",
+    "scenario_id": "SCN_000117",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方察打一体无人机中队 (A)要打击反无人机电子对抗分队，来袭装备为蓝方察打一体无人机 (A)，交战距离为 1.000000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000117_L4_02",
+    "scenario_id": "SCN_000117",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方察打一体无人机中队 (A)要打击反无人机电子对抗分队，来袭装备为蓝方轻型多用途空地导弹 (C)，交战距离为 1.000000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000117_L4_03",
+    "scenario_id": "SCN_000117",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方远程火箭炮连 (A)要打击激光反无人机分队，来袭装备为蓝方制导火箭弹 (A)，交战距离为 1.000000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 4.999999 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 4.999999
+    }
+  },
+  {
+    "question_id": "SCN_000117_L4_04",
+    "scenario_id": "SCN_000117",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方察打一体无人机中队 (A)要打击反无人机电子对抗分队，来袭装备为蓝方激光制导火箭弹 (A)，交战距离为 1.000000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000135_L1_01",
+    "scenario_id": "SCN_000135",
+    "level": "L1",
+    "task_kind": "装备多属性条件比较",
+    "as_of_s": 0,
+    "question": "从装备“蓝方隐身空射巡航导弹 (C)、红方近防炮 (C)、红方近防炮 (A)”中先筛选最大射程大于等于 5 公里者，再找登记速度最快的全部装备；速度缺失者排除，无结果时编号列表为空、速度为null。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "BM65",
+        "RM40",
+        "RM29"
+      ],
+      "range_threshold_km": 5.0
+    }
+  },
+  {
+    "question_id": "SCN_000135_L2_01",
+    "scenario_id": "SCN_000135",
+    "level": "L2",
+    "task_kind": "部署位置与距离核查",
+    "as_of_s": 0,
+    "question": "请核对攻方平台蓝方导弹驱逐舰 (A)（BP01）与守方平台红方大型驱逐舰 (A)（RP04）的登记部署地点，并给出两地之间的直线距离（大圆距离，保留 1 位小数，单位：公里）。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "attacker_id": "BP01",
+      "defender_id": "RP04"
+    }
+  },
+  {
+    "question_id": "SCN_000135_L2_02",
+    "scenario_id": "SCN_000135",
+    "level": "L2",
+    "task_kind": "地点拦截资源跨平台极值",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查防御地点，查询该地点全部平台挂载的拦截资源，找最大射程最高者；返回所有并列的平台—装备编号对，按平台、装备编号升序，无结果则射程为null。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000135_L3_01",
+    "scenario_id": "SCN_000135",
+    "level": "L3",
+    "task_kind": "多源证据综合判断",
+    "as_of_s": 4800,
+    "question": "请查询本场景第一轮观测报告与事件记录，综合多个独立来源判断来袭区域是否与受保护区域一致，并给出截至 T0+4800 秒的防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000135_L3_02",
+    "scenario_id": "SCN_000135",
+    "level": "L3",
+    "task_kind": "证据排除与来源计数审计",
+    "as_of_s": 4500,
+    "question": "在 T0+4500 秒审核第一轮证据。逐条审计两轮全部报告，返回纳入编号和排除报告；排除原因按“其他轮次→尚未接收→来源不可用”的顺序取第一个满足项，两个列表按观测编号升序。统计纳入报告的独立来源数。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000135_L3_03",
+    "scenario_id": "SCN_000135",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000135_L4_01",
+    "scenario_id": "SCN_000135",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方远程火箭炮连 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方隐身空射巡航导弹 (C)，交战距离为 1.000000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 4.999999 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 4.999999
+    }
+  },
+  {
+    "question_id": "SCN_000135_L4_02",
+    "scenario_id": "SCN_000135",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方远程火箭炮连 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方制导火箭弹 (A)，交战距离为 1.000000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000135_L4_03",
+    "scenario_id": "SCN_000135",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方远程火箭炮连 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方战术弹道导弹 (A)，交战距离为 40.000000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000135_L4_04",
+    "scenario_id": "SCN_000135",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方远程火箭炮连 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方激光制导火箭弹 (A)，交战距离为 1.000000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000136_L1_01",
+    "scenario_id": "SCN_000136",
+    "level": "L1",
+    "task_kind": "装备射程条件筛选",
+    "as_of_s": 0,
+    "question": "核对装备“蓝方舰载双波段相控阵雷达 (A)、蓝方海基中段反导拦截弹 (A)、红方反舰弹道导弹 (A)”，列出最大射程大于等于 900 公里的装备编号并计数；编号升序。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "BR13",
+        "BM24",
+        "RM45"
+      ],
+      "range_threshold_km": 900.0
+    }
+  },
+  {
+    "question_id": "SCN_000136_L2_01",
+    "scenario_id": "SCN_000136",
+    "level": "L2",
+    "task_kind": "双平台挂载交集与共址核查",
+    "as_of_s": 0,
+    "question": "对本场景攻方平台 RP07 与 RP15，求两者挂载装备编号的交集（去重、升序），给出共有型号数，并核查登记部署地点是否相同。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "platform_a_id": "RP07",
+      "platform_b_id": "RP15"
+    }
+  },
+  {
+    "question_id": "SCN_000136_L2_02",
+    "scenario_id": "SCN_000136",
+    "level": "L2",
+    "task_kind": "地点拦截资源跨平台极值",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查防御地点，查询该地点全部平台挂载的拦截资源，找最大射程最高者；返回所有并列的平台—装备编号对，按平台、装备编号升序，无结果则射程为null。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000136_L3_01",
+    "scenario_id": "SCN_000136",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000136_L3_02",
+    "scenario_id": "SCN_000136",
+    "level": "L3",
+    "task_kind": "时序门控证据判断",
+    "as_of_s": 4500,
+    "question": "截至 T0+4500 秒，第一轮观测报告仅部分送达。请仅依据该时点之前已接收且来源可用的报告，判断第一轮证据状态（报告数量是否达到确认门槛、各来源给出的区域是否一致），并给出防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000136_L3_03",
+    "scenario_id": "SCN_000136",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000136_L4_01",
+    "scenario_id": "SCN_000136",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (E)，来袭装备为红方空射反舰导弹 (B)，交战距离为 7.500000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000136_L4_02",
+    "scenario_id": "SCN_000136",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (E)，来袭装备为红方空对地导弹 (A)，交战距离为 7.500000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000136_L4_03",
+    "scenario_id": "SCN_000136",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，红方弹道导弹旅 (A)要打击蓝方导弹驱逐舰 (E)，来袭装备为红方超音速巡航导弹 (A)，交战距离为 2.000000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000136_L4_04",
+    "scenario_id": "SCN_000136",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (E)，来袭装备为红方空射反舰导弹 (A)，交战距离为 7.500000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 5.000000 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 5.0
+    }
+  },
+  {
+    "question_id": "SCN_000137_L1_01",
+    "scenario_id": "SCN_000137",
+    "level": "L1",
+    "task_kind": "装备性能查询",
+    "as_of_s": 0,
+    "question": "请核对本场景涉及的三型装备登记性能：蓝方主动雷达空对空导弹 (A)、蓝方远程空对空导弹 (A)、蓝方远程反辐射导弹 (B)。按最大射程从大到小排序（最大射程相同则按装备编号升序），并分别给出它们的最大射程（公里）与登记速度（马赫）。同时指出射程最大与登记速度最快的装备；速度缺失不参与比较，极值并列按装备编号升序取首项。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "BM36",
+        "BM75",
+        "BM67"
+      ]
+    }
+  },
+  {
+    "question_id": "SCN_000137_L2_01",
+    "scenario_id": "SCN_000137",
+    "level": "L2",
+    "task_kind": "双平台挂载交集与共址核查",
+    "as_of_s": 0,
+    "question": "对本场景攻方平台 BP33 与 BP22，求两者挂载装备编号的交集（去重、升序），给出共有型号数，并核查登记部署地点是否相同。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "platform_a_id": "BP33",
+      "platform_b_id": "BP22"
+    }
+  },
+  {
+    "question_id": "SCN_000137_L2_02",
+    "scenario_id": "SCN_000137",
+    "level": "L2",
+    "task_kind": "地点拦截资源分类统计",
+    "as_of_s": 0,
+    "question": "回查事件目标平台所在地点的全部平台挂载，按拦截资源类别统计去重型号数和跨平台数量总和；排除非拦截资源，类别名称使用中文并按名称升序。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000137_L3_01",
+    "scenario_id": "SCN_000137",
+    "level": "L3",
+    "task_kind": "多源证据综合判断",
+    "as_of_s": 4800,
+    "question": "请查询本场景第一轮观测报告与事件记录，综合多个独立来源判断来袭区域是否与受保护区域一致，并给出截至 T0+4800 秒的防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000137_L3_02",
+    "scenario_id": "SCN_000137",
+    "level": "L3",
+    "task_kind": "时序门控证据判断",
+    "as_of_s": 4500,
+    "question": "截至 T0+4500 秒，第一轮观测报告仅部分送达。请仅依据该时点之前已接收且来源可用的报告，判断第一轮证据状态（报告数量是否达到确认门槛、各来源给出的区域是否一致），并给出防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000137_L3_03",
+    "scenario_id": "SCN_000137",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000137_L4_01",
+    "scenario_id": "SCN_000137",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方隐身多用途战斗机 (A)要打击反无人机电子对抗分队，来袭装备为蓝方小直径滑翔炸弹 (B)，交战距离为 5.500000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000137_L4_02",
+    "scenario_id": "SCN_000137",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方隐身多用途战斗机 (A)要打击反无人机电子对抗分队，来袭装备为蓝方卫星制导炸弹 (A)，交战距离为 5.500000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 5.000001 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 5.000001
+    }
+  },
+  {
+    "question_id": "SCN_000137_L4_03",
+    "scenario_id": "SCN_000137",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方隐身多用途战斗机 (A)要打击反无人机电子对抗分队，来袭装备为蓝方空对地导弹 (A)，交战距离为 5.500000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000137_L4_04",
+    "scenario_id": "SCN_000137",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方隐身多用途战斗机 (A)要打击反无人机电子对抗分队，来袭装备为蓝方反辐射导弹 (A)，交战距离为 5.500000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000155_L1_01",
+    "scenario_id": "SCN_000155",
+    "level": "L1",
+    "task_kind": "装备射程条件筛选",
+    "as_of_s": 0,
+    "question": "核对装备“红方近程防空导弹 (B)、蓝方空对地导弹 (A)、蓝方红外格斗空对空导弹 (A)”，列出最大射程大于等于 28 公里的装备编号并计数；编号升序。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM39",
+        "BM47",
+        "BM37"
+      ],
+      "range_threshold_km": 28.0
+    }
+  },
+  {
+    "question_id": "SCN_000155_L2_01",
+    "scenario_id": "SCN_000155",
+    "level": "L2",
+    "task_kind": "地点平台挂载汇总",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查其登记部署地点，枚举该地点全部平台，跨平台合并全部挂载：同装备编号数量相加；平台和装备编号均升序，型号数去重。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000155_L2_02",
+    "scenario_id": "SCN_000155",
+    "level": "L2",
+    "task_kind": "地点拦截资源分类统计",
+    "as_of_s": 0,
+    "question": "回查事件目标平台所在地点的全部平台挂载，按拦截资源类别统计去重型号数和跨平台数量总和；排除非拦截资源，类别名称使用中文并按名称升序。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000155_L3_01",
+    "scenario_id": "SCN_000155",
+    "level": "L3",
+    "task_kind": "多源证据综合判断",
+    "as_of_s": 4800,
+    "question": "请查询本场景第一轮观测报告与事件记录，综合多个独立来源判断来袭区域是否与受保护区域一致，并给出截至 T0+4800 秒的防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000155_L3_02",
+    "scenario_id": "SCN_000155",
+    "level": "L3",
+    "task_kind": "时序门控证据判断",
+    "as_of_s": 4500,
+    "question": "截至 T0+4500 秒，第一轮观测报告仅部分送达。请仅依据该时点之前已接收且来源可用的报告，判断第一轮证据状态（报告数量是否达到确认门槛、各来源给出的区域是否一致），并给出防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000155_L3_03",
+    "scenario_id": "SCN_000155",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000155_L4_01",
+    "scenario_id": "SCN_000155",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方隐身多用途战斗机 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方反辐射导弹 (A)，交战距离为 3.000000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000155_L4_02",
+    "scenario_id": "SCN_000155",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方隐身多用途战斗机 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方小直径滑翔炸弹 (B)，交战距离为 3.000000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 5.000001 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 5.000001
+    }
+  },
+  {
+    "question_id": "SCN_000155_L4_03",
+    "scenario_id": "SCN_000155",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方隐身多用途战斗机 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方卫星制导炸弹 (A)，交战距离为 3.000000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000155_L4_04",
+    "scenario_id": "SCN_000155",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方隐身多用途战斗机 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方空对地导弹 (A)，交战距离为 3.000000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000156_L1_01",
+    "scenario_id": "SCN_000156",
+    "level": "L1",
+    "task_kind": "装备多属性条件比较",
+    "as_of_s": 0,
+    "question": "从装备“蓝方近防炮 (A)、蓝方近程点防御导弹 (B)、红方近距空对空导弹 (A)”中先筛选最大射程大于等于 10 公里者，再找登记速度最快的全部装备；速度缺失者排除，无结果时编号列表为空、速度为null。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "BM27",
+        "BM91",
+        "RM24"
+      ],
+      "range_threshold_km": 10.0
+    }
+  },
+  {
+    "question_id": "SCN_000156_L2_01",
+    "scenario_id": "SCN_000156",
+    "level": "L2",
+    "task_kind": "部署位置与距离核查",
+    "as_of_s": 0,
+    "question": "请核对攻方平台红方多用途战斗机 (A)（RP07）与守方平台蓝方导弹驱逐舰 (A)（BP01）的登记部署地点，并给出两地之间的直线距离（大圆距离，保留 1 位小数，单位：公里）。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "attacker_id": "RP07",
+      "defender_id": "BP01"
+    }
+  },
+  {
+    "question_id": "SCN_000156_L2_02",
+    "scenario_id": "SCN_000156",
+    "level": "L2",
+    "task_kind": "地点拦截资源跨平台极值",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查防御地点，查询该地点全部平台挂载的拦截资源，找最大射程最高者；返回所有并列的平台—装备编号对，按平台、装备编号升序，无结果则射程为null。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000156_L3_01",
+    "scenario_id": "SCN_000156",
+    "level": "L3",
+    "task_kind": "多源证据综合判断",
+    "as_of_s": 4800,
+    "question": "请查询本场景第一轮观测报告与事件记录，综合多个独立来源判断来袭区域是否与受保护区域一致，并给出截至 T0+4800 秒的防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000156_L3_02",
+    "scenario_id": "SCN_000156",
+    "level": "L3",
+    "task_kind": "证据排除与来源计数审计",
+    "as_of_s": 4500,
+    "question": "在 T0+4500 秒审核第一轮证据。逐条审计两轮全部报告，返回纳入编号和排除报告；排除原因按“其他轮次→尚未接收→来源不可用”的顺序取第一个满足项，两个列表按观测编号升序。统计纳入报告的独立来源数。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000156_L3_03",
+    "scenario_id": "SCN_000156",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000156_L4_01",
+    "scenario_id": "SCN_000156",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (A)，来袭装备为红方空对地导弹 (A)，交战距离为 1.500000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000156_L4_02",
+    "scenario_id": "SCN_000156",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (A)，来袭装备为红方空对地导弹 (A)，交战距离为 5.500000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000156_L4_03",
+    "scenario_id": "SCN_000156",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (A)，来袭装备为红方空射反舰导弹 (B)，交战距离为 5.500000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000156_L4_04",
+    "scenario_id": "SCN_000156",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (A)，来袭装备为红方空射反舰导弹 (A)，交战距离为 5.500000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 14.999999 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 14.999999
+    }
+  },
+  {
+    "question_id": "SCN_000157_L1_01",
+    "scenario_id": "SCN_000157",
+    "level": "L1",
+    "task_kind": "装备性能查询",
+    "as_of_s": 0,
+    "question": "请核对本场景涉及的三型装备登记性能：激光反无人机系统、反无人机电子干扰系统、红方近程防空导弹 (B)。按最大射程从大到小排序（最大射程相同则按装备编号升序），并分别给出它们的最大射程（公里）与登记速度（马赫）。同时指出射程最大与登记速度最快的装备；速度缺失不参与比较，极值并列按装备编号升序取首项。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM34",
+        "RM33",
+        "RM39"
+      ]
+    }
+  },
+  {
+    "question_id": "SCN_000157_L2_01",
+    "scenario_id": "SCN_000157",
+    "level": "L2",
+    "task_kind": "地点平台挂载汇总",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查其登记部署地点，枚举该地点全部平台，跨平台合并全部挂载：同装备编号数量相加；平台和装备编号均升序，型号数去重。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000157_L2_02",
+    "scenario_id": "SCN_000157",
+    "level": "L2",
+    "task_kind": "地点平台与拦截装备清单",
+    "as_of_s": 0,
+    "question": "请核对主防御地点红方-前哨岛礁监听站（LOC-R6）的部署情况：列出该地点全部部署平台（编号、名称、阵营、域），并指出其中具备拦截能力的平台各自携带的拦截装备编号与名称；平台与装备均按编号升序。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "location_id": "LOC-R6"
+    }
+  },
+  {
+    "question_id": "SCN_000157_L3_01",
+    "scenario_id": "SCN_000157",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000157_L3_02",
+    "scenario_id": "SCN_000157",
+    "level": "L3",
+    "task_kind": "时序门控证据判断",
+    "as_of_s": 4500,
+    "question": "截至 T0+4500 秒，第一轮观测报告仅部分送达。请仅依据该时点之前已接收且来源可用的报告，判断第一轮证据状态（报告数量是否达到确认门槛、各来源给出的区域是否一致），并给出防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000157_L3_03",
+    "scenario_id": "SCN_000157",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000157_L4_01",
+    "scenario_id": "SCN_000157",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方隐身舰载战斗机 (A)要打击反无人机电子对抗分队，来袭装备为蓝方滑翔空地导弹 (A)，交战距离为 5.500000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000157_L4_02",
+    "scenario_id": "SCN_000157",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方隐身舰载战斗机 (A)要打击反无人机电子对抗分队，来袭装备为蓝方反辐射导弹 (C)，交战距离为 1.500000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000157_L4_03",
+    "scenario_id": "SCN_000157",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方隐身舰载战斗机 (A)要打击反无人机电子对抗分队，来袭装备为蓝方传感器引爆集束弹 (A)，交战距离为 1.500000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 15.000000 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 15.0
+    }
+  },
+  {
+    "question_id": "SCN_000157_L4_04",
+    "scenario_id": "SCN_000157",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方隐身舰载战斗机 (A)要打击反无人机电子对抗分队，来袭装备为蓝方滑翔空地导弹 (A)，交战距离为 1.500000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000175_L1_01",
+    "scenario_id": "SCN_000175",
+    "level": "L1",
+    "task_kind": "装备极值与差值比较",
+    "as_of_s": 0,
+    "question": "比较装备“红方中程防空导弹 (A)、红方舰载远程防空导弹 (A)、红方末段高空反导拦截弹 (A)”的登记最大射程，求最大值与最小值之差（公里，保留6位小数），并列出两端的全部装备编号。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM36",
+        "RM25",
+        "RM41"
+      ]
+    }
+  },
+  {
+    "question_id": "SCN_000175_L2_01",
+    "scenario_id": "SCN_000175",
+    "level": "L2",
+    "task_kind": "部署位置与距离核查",
+    "as_of_s": 0,
+    "question": "请核对攻方平台蓝方导弹驱逐舰 (A)（BP01）与守方平台红方导弹驱逐舰 (B)（RP08）的登记部署地点，并给出两地之间的直线距离（大圆距离，保留 1 位小数，单位：公里）。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "attacker_id": "BP01",
+      "defender_id": "RP08"
+    }
+  },
+  {
+    "question_id": "SCN_000175_L2_02",
+    "scenario_id": "SCN_000175",
+    "level": "L2",
+    "task_kind": "地点平台与拦截装备清单",
+    "as_of_s": 0,
+    "question": "请核对主防御地点红方-近海舰队防空巡逻区（LOC-R4）的部署情况：列出该地点全部部署平台（编号、名称、阵营、域），并指出其中具备拦截能力的平台各自携带的拦截装备编号与名称；平台与装备均按编号升序。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "location_id": "LOC-R4"
+    }
+  },
+  {
+    "question_id": "SCN_000175_L3_01",
+    "scenario_id": "SCN_000175",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000175_L3_02",
+    "scenario_id": "SCN_000175",
+    "level": "L3",
+    "task_kind": "时序门控证据判断",
+    "as_of_s": 4500,
+    "question": "截至 T0+4500 秒，第一轮观测报告仅部分送达。请仅依据该时点之前已接收且来源可用的报告，判断第一轮证据状态（报告数量是否达到确认门槛、各来源给出的区域是否一致），并给出防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000175_L3_03",
+    "scenario_id": "SCN_000175",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000175_L4_01",
+    "scenario_id": "SCN_000175",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方导弹驱逐舰 (B)要打击红方导弹驱逐舰 (B)，来袭装备为蓝方火箭助飞反潜导弹 (A)，交战距离为 240.000000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000175_L4_02",
+    "scenario_id": "SCN_000175",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方导弹驱逐舰 (B)要打击红方导弹驱逐舰 (B)，来袭装备为蓝方火箭助飞反潜导弹 (A)，交战距离为 240.000000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000175_L4_03",
+    "scenario_id": "SCN_000175",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方导弹驱逐舰 (B)要打击红方驱逐舰 (D)，来袭装备为蓝方火箭助飞反潜导弹 (A)，交战距离为 160.000000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 15.000000 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 15.0
+    }
+  },
+  {
+    "question_id": "SCN_000175_L4_04",
+    "scenario_id": "SCN_000175",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方导弹驱逐舰 (B)要打击红方驱逐舰 (D)，来袭装备为蓝方火箭助飞反潜导弹 (A)，交战距离为 1080.400000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000176_L1_01",
+    "scenario_id": "SCN_000176",
+    "level": "L1",
+    "task_kind": "装备多属性条件比较",
+    "as_of_s": 0,
+    "question": "从装备“蓝方舰载远程防空导弹 (C)、红方远距空对空导弹 (A)、蓝方舰载远程防空导弹 (A)”中先筛选最大射程大于等于 200 公里者，再找登记速度最快的全部装备；速度缺失者排除，无结果时编号列表为空、速度为null。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "BM87",
+        "RM23",
+        "BM23"
+      ],
+      "range_threshold_km": 200.0
+    }
+  },
+  {
+    "question_id": "SCN_000176_L2_01",
+    "scenario_id": "SCN_000176",
+    "level": "L2",
+    "task_kind": "地点平台挂载汇总",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查其登记部署地点，枚举该地点全部平台，跨平台合并全部挂载：同装备编号数量相加；平台和装备编号均升序，型号数去重。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000176_L2_02",
+    "scenario_id": "SCN_000176",
+    "level": "L2",
+    "task_kind": "地点拦截资源跨平台极值",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查防御地点，查询该地点全部平台挂载的拦截资源，找最大射程最高者；返回所有并列的平台—装备编号对，按平台、装备编号升序，无结果则射程为null。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000176_L3_01",
+    "scenario_id": "SCN_000176",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000176_L3_02",
+    "scenario_id": "SCN_000176",
+    "level": "L3",
+    "task_kind": "时序门控证据判断",
+    "as_of_s": 4500,
+    "question": "截至 T0+4500 秒，第一轮观测报告仅部分送达。请仅依据该时点之前已接收且来源可用的报告，判断第一轮证据状态（报告数量是否达到确认门槛、各来源给出的区域是否一致），并给出防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000176_L3_03",
+    "scenario_id": "SCN_000176",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000176_L4_01",
+    "scenario_id": "SCN_000176",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (B)，来袭装备为红方空射反舰导弹 (A)，交战距离为 9.500000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000176_L4_02",
+    "scenario_id": "SCN_000176",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (B)，来袭装备为红方空射反舰导弹 (B)，交战距离为 9.500000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 15.000001 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 15.000001
+    }
+  },
+  {
+    "question_id": "SCN_000176_L4_03",
+    "scenario_id": "SCN_000176",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (B)，来袭装备为红方反辐射导弹 (A)，交战距离为 9.500000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000176_L4_04",
+    "scenario_id": "SCN_000176",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (B)，来袭装备为红方空对地导弹 (A)，交战距离为 9.500000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000177_L1_01",
+    "scenario_id": "SCN_000177",
+    "level": "L1",
+    "task_kind": "装备性能查询",
+    "as_of_s": 0,
+    "question": "请核对本场景涉及的三型装备登记性能：红方近防炮 (C)、激光反无人机系统、反无人机电子干扰系统。按最大射程从大到小排序（最大射程相同则按装备编号升序），并分别给出它们的最大射程（公里）与登记速度（马赫）。同时指出射程最大与登记速度最快的装备；速度缺失不参与比较，极值并列按装备编号升序取首项。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM40",
+        "RM34",
+        "RM33"
+      ]
+    }
+  },
+  {
+    "question_id": "SCN_000177_L2_01",
+    "scenario_id": "SCN_000177",
+    "level": "L2",
+    "task_kind": "地点平台挂载汇总",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查其登记部署地点，枚举该地点全部平台，跨平台合并全部挂载：同装备编号数量相加；平台和装备编号均升序，型号数去重。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000177_L2_02",
+    "scenario_id": "SCN_000177",
+    "level": "L2",
+    "task_kind": "地点平台与拦截装备清单",
+    "as_of_s": 0,
+    "question": "请核对主防御地点红方-前哨岛礁监听站（LOC-R6）的部署情况：列出该地点全部部署平台（编号、名称、阵营、域），并指出其中具备拦截能力的平台各自携带的拦截装备编号与名称；平台与装备均按编号升序。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "location_id": "LOC-R6"
+    }
+  },
+  {
+    "question_id": "SCN_000177_L3_01",
+    "scenario_id": "SCN_000177",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000177_L3_02",
+    "scenario_id": "SCN_000177",
+    "level": "L3",
+    "task_kind": "证据排除与来源计数审计",
+    "as_of_s": 4500,
+    "question": "在 T0+4500 秒审核第一轮证据。逐条审计两轮全部报告，返回纳入编号和排除报告；排除原因按“其他轮次→尚未接收→来源不可用”的顺序取第一个满足项，两个列表按观测编号升序。统计纳入报告的独立来源数。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000177_L3_03",
+    "scenario_id": "SCN_000177",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000177_L4_01",
+    "scenario_id": "SCN_000177",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方察打一体无人机中队 (A)要打击反无人机电子对抗分队，来袭装备为蓝方察打一体无人机 (A)，交战距离为 1.000000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000177_L4_02",
+    "scenario_id": "SCN_000177",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方察打一体无人机中队 (A)要打击反无人机电子对抗分队，来袭装备为蓝方轻型多用途空地导弹 (C)，交战距离为 1.000000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000177_L4_03",
+    "scenario_id": "SCN_000177",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方巡飞弹发射分队 (A)要打击反无人机电子对抗分队，来袭装备为蓝方激光制导火箭弹 (A)，交战距离为 1.000000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000177_L4_04",
+    "scenario_id": "SCN_000177",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方察打一体无人机中队 (A)要打击反无人机电子对抗分队，来袭装备为蓝方激光制导火箭弹 (A)，交战距离为 1.000000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 79.999999 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 79.999999
+    }
+  },
+  {
+    "question_id": "SCN_000195_L1_01",
+    "scenario_id": "SCN_000195",
+    "level": "L1",
+    "task_kind": "装备射程条件筛选",
+    "as_of_s": 0,
+    "question": "核对装备“红方近防炮 (C)、红方近防炮 (A)、红方舰载近程防空导弹 (A)”，列出最大射程大于等于 5 公里的装备编号并计数；编号升序。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM40",
+        "RM29",
+        "RM28"
+      ],
+      "range_threshold_km": 5.0
+    }
+  },
+  {
+    "question_id": "SCN_000195_L2_01",
+    "scenario_id": "SCN_000195",
+    "level": "L2",
+    "task_kind": "双平台挂载交集与共址核查",
+    "as_of_s": 0,
+    "question": "对本场景攻方平台 BP01 与 BP34，求两者挂载装备编号的交集（去重、升序），给出共有型号数，并核查登记部署地点是否相同。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "platform_a_id": "BP01",
+      "platform_b_id": "BP34"
+    }
+  },
+  {
+    "question_id": "SCN_000195_L2_02",
+    "scenario_id": "SCN_000195",
+    "level": "L2",
+    "task_kind": "地点平台与拦截装备清单",
+    "as_of_s": 0,
+    "question": "请核对主防御地点红方-近海舰队防空巡逻区（LOC-R4）的部署情况：列出该地点全部部署平台（编号、名称、阵营、域），并指出其中具备拦截能力的平台各自携带的拦截装备编号与名称；平台与装备均按编号升序。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "location_id": "LOC-R4"
+    }
+  },
+  {
+    "question_id": "SCN_000195_L3_01",
+    "scenario_id": "SCN_000195",
+    "level": "L3",
+    "task_kind": "多源证据综合判断",
+    "as_of_s": 4800,
+    "question": "请查询本场景第一轮观测报告与事件记录，综合多个独立来源判断来袭区域是否与受保护区域一致，并给出截至 T0+4800 秒的防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000195_L3_02",
+    "scenario_id": "SCN_000195",
+    "level": "L3",
+    "task_kind": "证据排除与来源计数审计",
+    "as_of_s": 4500,
+    "question": "在 T0+4500 秒审核第一轮证据。逐条审计两轮全部报告，返回纳入编号和排除报告；排除原因按“其他轮次→尚未接收→来源不可用”的顺序取第一个满足项，两个列表按观测编号升序。统计纳入报告的独立来源数。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000195_L3_03",
+    "scenario_id": "SCN_000195",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000195_L4_01",
+    "scenario_id": "SCN_000195",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方巡飞弹发射分队 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方巡飞弹 (A)，交战距离为 1.000000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000195_L4_02",
+    "scenario_id": "SCN_000195",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方巡飞弹发射分队 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方长航时巡飞弹 (B)，交战距离为 1.000000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 79.999999 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 79.999999
+    }
+  },
+  {
+    "question_id": "SCN_000195_L4_03",
+    "scenario_id": "SCN_000195",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方巡飞弹发射分队 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方激光制导火箭弹 (A)，交战距离为 1.000000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000195_L4_04",
+    "scenario_id": "SCN_000195",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方巡飞弹发射分队 (A)要打击红方大型驱逐舰 (A)，来袭装备为蓝方激光制导火箭弹 (A)，交战距离为 1.500000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000196_L1_01",
+    "scenario_id": "SCN_000196",
+    "level": "L1",
+    "task_kind": "装备多属性条件比较",
+    "as_of_s": 0,
+    "question": "从装备“红方远距空对空导弹 (A)、蓝方舰载远程防空导弹 (A)、蓝方舰载相控阵雷达 (C)”中先筛选最大射程大于等于 240 公里者，再找登记速度最快的全部装备；速度缺失者排除，无结果时编号列表为空、速度为null。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM23",
+        "BM23",
+        "BR06"
+      ],
+      "range_threshold_km": 240.0
+    }
+  },
+  {
+    "question_id": "SCN_000196_L2_01",
+    "scenario_id": "SCN_000196",
+    "level": "L2",
+    "task_kind": "部署位置与距离核查",
+    "as_of_s": 0,
+    "question": "请核对攻方平台红方多用途战斗机 (A)（RP07）与守方平台蓝方导弹驱逐舰 (D)（BP05）的登记部署地点，并给出两地之间的直线距离（大圆距离，保留 1 位小数，单位：公里）。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "attacker_id": "RP07",
+      "defender_id": "BP05"
+    }
+  },
+  {
+    "question_id": "SCN_000196_L2_02",
+    "scenario_id": "SCN_000196",
+    "level": "L2",
+    "task_kind": "平台挂载清单核查",
+    "as_of_s": 0,
+    "question": "请核对守方主平台蓝方导弹驱逐舰 (D)（BP05）的挂载清单：列出全部挂载装备的编号、名称、数量与装备类别，并标注每一件装备是否为拦截资源；挂载清单按装备编号升序。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "platform_id": "BP05"
+    }
+  },
+  {
+    "question_id": "SCN_000196_L3_01",
+    "scenario_id": "SCN_000196",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000196_L3_02",
+    "scenario_id": "SCN_000196",
+    "level": "L3",
+    "task_kind": "时序门控证据判断",
+    "as_of_s": 4500,
+    "question": "截至 T0+4500 秒，第一轮观测报告仅部分送达。请仅依据该时点之前已接收且来源可用的报告，判断第一轮证据状态（报告数量是否达到确认门槛、各来源给出的区域是否一致），并给出防御响应需求。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000196_L3_03",
+    "scenario_id": "SCN_000196",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000196_L4_01",
+    "scenario_id": "SCN_000196",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (D)，来袭装备为红方空射反舰导弹 (A)，交战距离为 1.200000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000196_L4_02",
+    "scenario_id": "SCN_000196",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (D)，来袭装备为红方空射反舰导弹 (B)，交战距离为 1.200000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000196_L4_03",
+    "scenario_id": "SCN_000196",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (D)，来袭装备为红方反辐射导弹 (A)，交战距离为 1.200000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000196_L4_04",
+    "scenario_id": "SCN_000196",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，红方多用途战斗机 (A)要打击蓝方导弹驱逐舰 (D)，来袭装备为红方空对地导弹 (A)，交战距离为 1.200000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 80.000000 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 80.0
+    }
+  },
+  {
+    "question_id": "SCN_000197_L1_01",
+    "scenario_id": "SCN_000197",
+    "level": "L1",
+    "task_kind": "装备性能查询",
+    "as_of_s": 0,
+    "question": "请核对本场景涉及的三型装备登记性能：激光反无人机系统、反无人机电子干扰系统、蓝方四轴攻击无人机 (B)。按最大射程从大到小排序（最大射程相同则按装备编号升序），并分别给出它们的最大射程（公里）与登记速度（马赫）。同时指出射程最大与登记速度最快的装备；速度缺失不参与比较，极值并列按装备编号升序取首项。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM34",
+        "RM33",
+        "BM54"
+      ]
+    }
+  },
+  {
+    "question_id": "SCN_000197_L2_01",
+    "scenario_id": "SCN_000197",
+    "level": "L2",
+    "task_kind": "部署位置与距离核查",
+    "as_of_s": 0,
+    "question": "请核对攻方平台蓝方协同作战无人机分队 (A)（BP33）与守方平台激光反无人机分队（RP26）的登记部署地点，并给出两地之间的直线距离（大圆距离，保留 1 位小数，单位：公里）。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "attacker_id": "BP33",
+      "defender_id": "RP26"
+    }
+  },
+  {
+    "question_id": "SCN_000197_L2_02",
+    "scenario_id": "SCN_000197",
+    "level": "L2",
+    "task_kind": "地点拦截资源跨平台极值",
+    "as_of_s": 0,
+    "question": "从事件目标平台回查防御地点，查询该地点全部平台挂载的拦截资源，找最大射程最高者；返回所有并列的平台—装备编号对，按平台、装备编号升序，无结果则射程为null。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000197_L3_01",
+    "scenario_id": "SCN_000197",
+    "level": "L3",
+    "task_kind": "首个确认时刻回溯",
+    "as_of_s": 4800,
+    "question": "截至 T0+4800 秒，第一轮是否曾达到多源确认条件？逐个接收时刻回溯，返回最早达到条件的时刻、当时的证据编号（升序）及区域；未曾达到则时刻与区域为null、列表为空。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000197_L3_02",
+    "scenario_id": "SCN_000197",
+    "level": "L3",
+    "task_kind": "证据排除与来源计数审计",
+    "as_of_s": 4500,
+    "question": "在 T0+4500 秒审核第一轮证据。逐条审计两轮全部报告，返回纳入编号和排除报告；排除原因按“其他轮次→尚未接收→来源不可用”的顺序取第一个满足项，两个列表按观测编号升序。统计纳入报告的独立来源数。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 1
+    }
+  },
+  {
+    "question_id": "SCN_000197_L3_03",
+    "scenario_id": "SCN_000197",
+    "level": "L3",
+    "task_kind": "轮次复核与态势变化",
+    "as_of_s": 8700,
+    "question": "请查询本场景第二轮观测报告，给出截至 T0+8700 秒的第二轮证据判断与防御响应需求，并与同一查询时点重新计算的第一轮结论对比：说明结论是否发生变化、当前有效结论是什么、第一轮结论是否需要保留在记录中。",
+    "allowed_tools": [
+      "scenario.observations",
+      "scenario.incident",
+      "neo4j.deployment_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "round_no": 2
+    }
+  },
+  {
+    "question_id": "SCN_000197_L4_01",
+    "scenario_id": "SCN_000197",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 3600,
+    "question": "T0+3600 秒，蓝方无人机蜂群分队 (A)要打击反无人机电子对抗分队，来袭装备为蓝方巡飞弹 (A)，交战距离为 5.500000 公里。请先判断原条件下有没有合适的拦截武器，再将交战距离改为 80.000001 公里重新判断。说明结论是否变化以及变化后的建议。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 80.000001
+    }
+  },
+  {
+    "question_id": "SCN_000197_L4_02",
+    "scenario_id": "SCN_000197",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 4800,
+    "question": "T0+4800 秒，蓝方协同作战无人机分队 (A)要打击反无人机电子对抗分队，来袭装备为蓝方协同作战无人机 (C)，交战距离为 5.500000 公里。请按拦截规则判断应优先使用哪件武器；如果无法唯一确定或没有合格武器，请说明结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000197_L4_03",
+    "scenario_id": "SCN_000197",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 6600,
+    "question": "T0+6600 秒，蓝方无人机蜂群分队 (A)要打击反无人机电子对抗分队，来袭装备为蓝方四轴攻击无人机 (B)，交战距离为 5.500000 公里。请查询守方挂载和相关拦截规则，判断有没有合适的拦截武器；如果有，说明建议如何拦截；如果没有，请简要说明原因。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  },
+  {
+    "question_id": "SCN_000197_L4_04",
+    "scenario_id": "SCN_000197",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 8400,
+    "question": "T0+8400 秒，蓝方协同作战无人机分队 (A)要打击反无人机电子对抗分队，来袭装备为蓝方滑翔空地导弹 (A)，交战距离为 5.500000 公里。请检查守方挂载，判断有多少件武器符合拦截条件，并简要说明主要筛选结果。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {}
+  }
+]

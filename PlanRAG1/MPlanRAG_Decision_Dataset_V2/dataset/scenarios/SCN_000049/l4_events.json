@@ -1,0 +1,101 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-菲律宾海航母打击群",
+        "attacker_platform": {
+          "id": "BP08",
+          "name": "F-35C 闪电II隐身战斗机"
+        },
+        "defender_location": "红方-前哨岛礁外海巡逻区",
+        "defender_platform": {
+          "id": "RP03",
+          "name": "红方导弹驱逐舰 (A)"
+        },
+        "engagement_distance_km": 1.5,
+        "main_threat_equipment": {
+          "name": "AGM-154C JSOW",
+          "threat_class": "air_to_surface_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000049_L4_01",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-菲律宾海航母打击群",
+        "attacker_platform": {
+          "id": "BP08",
+          "name": "F-35C 闪电II隐身战斗机"
+        },
+        "defender_location": "红方-前哨岛礁外海巡逻区",
+        "defender_platform": {
+          "id": "RP03",
+          "name": "红方导弹驱逐舰 (A)"
+        },
+        "engagement_distance_km": 1.5,
+        "main_threat_equipment": {
+          "name": "CBU-105传感器引爆集束弹",
+          "threat_class": "guided_bomb"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000049_L4_02",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-菲律宾海航母打击群",
+        "attacker_platform": {
+          "id": "BP08",
+          "name": "F-35C 闪电II隐身战斗机"
+        },
+        "defender_location": "红方-前哨岛礁外海巡逻区",
+        "defender_platform": {
+          "id": "RP03",
+          "name": "红方导弹驱逐舰 (A)"
+        },
+        "engagement_distance_km": 1.5,
+        "main_threat_equipment": {
+          "name": "HARM反辐射导弹",
+          "threat_class": "anti_radiation_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000049_L4_03",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "威胁不可拦截",
+      "engagement_condition": {
+        "attacker_location": "蓝方-南部海峡外海防空巡逻区",
+        "attacker_platform": {
+          "id": "BP03",
+          "name": "伯克III级(阿利伯克级)"
+        },
+        "defender_location": "红方-前哨岛礁外海巡逻区",
+        "defender_platform": {
+          "id": "RP09",
+          "name": "红方导弹驱逐舰 (C)"
+        },
+        "engagement_distance_km": 70.0,
+        "main_threat_equipment": {
+          "name": "RUM-139C VL-ASROC",
+          "threat_class": "asw_weapon"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000049_L4_04",
+      "status": "THREAT_NOT_INTERCEPTABLE"
+    }
+  ],
+  "scenario_id": "SCN_000049"
+}

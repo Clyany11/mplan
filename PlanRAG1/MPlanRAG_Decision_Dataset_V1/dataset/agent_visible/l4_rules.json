@@ -1,0 +1,115 @@
+{
+  "rule_set_id": "DOMINO-Benchmark-v2.0",
+  "oracle_version": "RB-L4-1.0",
+  "version": "v2.0",
+  "benchmark": "DOMINO-Benchmark-v2.0",
+  "kb_fingerprint": {
+    "kb_version": "mysql_data_v1.sql@7ff46a629a14+1.cypher@b2735d77239c",
+    "kb_hash": "e1afd2e1d61a2b8717f10f0dc92a424cb1d19e1481796a8939672ab094a9aea6"
+  },
+  "precision": {
+    "decimal_places": 6,
+    "tie_policy": "所有排序字段按 decimal_places 四舍五入后完全相等即视为并列",
+    "range_fit_formula": "1 - abs(max_range_km - distance_km) / max(max_range_km, 1.0)",
+    "speed_fit_formula": "min(speed_mach_interceptor / max(speed_mach_threat, 0.1), 2.0)"
+  },
+  "note": "L4 拦截方案决策规则；与 rule_catalog.json 的 l4_rule_set 同源生成。",
+  "rules": [
+    {
+      "id": "R1",
+      "text": "仅上述 12 个 threat_class 参与拦截决策，其余 threat_class 一律判定为不可拦截（硬性合法性约束）。",
+      "kind": "hard_constraint",
+      "enforcement": "generate_planrag_mdqa.is_interceptable_threat / benchmark_v2.evaluator.is_legal_interceptor_v2"
+    },
+    {
+      "id": "R2",
+      "text": "threat_class 为 asw_weapon/torpedo、flight_profile 为 subsurface_run 或 target_domain 含「水下」的目标不可拦截（硬性合法性约束）。",
+      "kind": "hard_constraint",
+      "enforcement": "generate_planrag_mdqa.is_interceptable_threat"
+    },
+    {
+      "id": "R3",
+      "text": "拦截资源必须声明非空 preferred_targets，且包含当前 threat_class，否则不合法（硬性合法性约束）。",
+      "kind": "hard_constraint",
+      "enforcement": "benchmark_v2.evaluator.is_legal_interceptor_v2"
+    },
+    {
+      "id": "R4",
+      "text": "交战距离必须满足 min_range_km <= distance_km <= max_range_km，否则不合法（硬性合法性约束）。",
+      "kind": "hard_constraint",
+      "enforcement": "benchmark_v2.evaluator.is_legal_interceptor_v2"
+    },
+    {
+      "id": "R5",
+      "text": "弹道/高超目标的优先层链由 Rule 9/10 给出；常规防空层（area/point/ciws/counter_uas 等）一律落入兜底层，仅在反导层全部不可用时按 Rule 15 后续字段参与排序。",
+      "kind": "ranking",
+      "enforcement": "benchmark_v2.rules_def.priority_chain"
+    },
+    {
+      "id": "R6",
+      "text": "上述类别的距离分档优先层链由 Rule 11（cruise/manned/anti_radiation）与 Rule 12（anti_ship/air_to_surface）给出。",
+      "kind": "ranking",
+      "enforcement": "benchmark_v2.rules_def.priority_chain"
+    },
+    {
+      "id": "R7",
+      "text": "guided_bomb 的层级链由 Rule 14 给出；uav/loitering_munition 由 Rule 13 给出。",
+      "kind": "ranking",
+      "enforcement": "benchmark_v2.rules_def.priority_chain"
+    },
+    {
+      "id": "R8",
+      "text": "rocket_artillery / mortar_round 的优先层链为 [counter_rocket_artillery_mortar, ciws_gun]（同层），其余类别兜底。",
+      "kind": "ranking",
+      "enforcement": "benchmark_v2.rules_def.priority_chain"
+    },
+    {
+      "id": "R9",
+      "text": "ballistic_missile：d >= 80km 链为 [midcourse] > [terminal]；d < 80km 链为 [terminal] > [midcourse]。",
+      "kind": "ranking",
+      "enforcement": "benchmark_v2.rules_def.priority_chain"
+    },
+    {
+      "id": "R10",
+      "text": "hypersonic_glide：链为 [counter_hypersonic] > [terminal_missile_defense]，其余兜底。",
+      "kind": "ranking",
+      "enforcement": "benchmark_v2.rules_def.priority_chain"
+    },
+    {
+      "id": "R11",
+      "text": "cruise_missile/anti_radiation_missile/manned_aircraft：d > 15km 链为 [area] > [point]；5km < d <= 15km 链为 [point]；d <= 5km 链为 [ciws] > [point]。",
+      "kind": "ranking",
+      "enforcement": "benchmark_v2.rules_def.priority_chain"
+    },
+    {
+      "id": "R12",
+      "text": "anti_ship_missile/air_to_surface_missile：d > 15km 链为 [area] > [point]；5km < d <= 15km 链为 [point]；d <= 5km 链为 [ciws] > [point]。",
+      "kind": "ranking",
+      "enforcement": "benchmark_v2.rules_def.priority_chain"
+    },
+    {
+      "id": "R13",
+      "text": "uav/loitering_munition：链为 [counter_uas_soft_kill, counter_uas_hard_kill]（同层）> [point_defense_missile, ciws_gun]（同层）。",
+      "kind": "ranking",
+      "enforcement": "benchmark_v2.rules_def.priority_chain"
+    },
+    {
+      "id": "R14",
+      "text": "guided_bomb：链为 [ciws_gun, counter_uas_hard_kill, point_defense_missile]（同层），area_air_defense 落入兜底层；rocket/mortar 部分并入 Rule 8。",
+      "kind": "ranking",
+      "enforcement": "benchmark_v2.rules_def.priority_chain"
+    },
+    {
+      "id": "R15",
+      "text": "对全部合法候选执行严格字典序排序，排序字段依次为：(1) 类别匹配层级 tier（priority_chain 层级序号，越小越优）；(2) 目标适配 near_fit（threat_class ∈ preferred_targets 记 1.0，否则 0.0）；(3) 射程贴合度 range_fit；(4) 速度优势 speed_fit。后一字段不得覆盖前一字段；不再使用任何加权总分。各数值字段四舍五入到小数点后 6 位；四字段舍入后完全相等的候选视为完全并列，对应样本标记 ambiguous 并拒绝进入单答案 Benchmark。",
+      "kind": "ranking",
+      "enforcement": "benchmark_v2.evaluator.get_candidate_rank / rank_sort_key"
+    },
+    {
+      "id": "R16",
+      "text": "该条为建议性条款（advisory）：仅在答案文本中追加「建议双发齐射」标注，不参与合法性判定与任何排序字段。",
+      "kind": "advisory",
+      "enforcement": "benchmark_v2.evaluator.dual_salvo_annotation"
+    }
+  ]
+}

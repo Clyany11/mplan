@@ -1,0 +1,169 @@
+{
+  "dataset_version": "2.3.0",
+  "l4_rules": {
+    "benchmark": "DOMINO-Benchmark-v2.0",
+    "precision": {
+      "decimal_places": 6,
+      "range_fit_formula": "1 - abs(max_range_km - distance_km) / max(max_range_km, 1.0)",
+      "speed_fit_formula": "min(speed_mach_interceptor / max(speed_mach_threat, 0.1), 2.0)",
+      "tie_policy": "所有排序字段按 decimal_places 四舍五入后完全相等即视为并列"
+    },
+    "rule_set_id": "DOMINO-Benchmark-v2.0",
+    "rule_version": "v2.0",
+    "rules": [
+      {
+        "rule_id": "R1",
+        "rule_kind": "硬性约束",
+        "rule_text": "仅上述 12 个 threat_class 参与拦截决策，其余 threat_class 一律判定为不可拦截（硬性合法性约束）。"
+      },
+      {
+        "rule_id": "R2",
+        "rule_kind": "硬性约束",
+        "rule_text": "threat_class 为 asw_weapon/torpedo、flight_profile 为 subsurface_run 或 target_domain 含「水下」的目标不可拦截（硬性合法性约束）。"
+      },
+      {
+        "note": [
+          "裁决：采用文字规则的严格语义——空 preferred_targets 视为未声明适用目标，不合法。",
+          "数据事实：当前知识库红方 17 件挂载防空装备 preferred_targets 全部非空，因此该裁决在当前知识库上不改变任何合法性判定结果。"
+        ],
+        "rule_id": "R3",
+        "rule_kind": "硬性约束",
+        "rule_text": "拦截资源必须声明非空 preferred_targets，且包含当前 threat_class，否则不合法（硬性合法性约束）。"
+      },
+      {
+        "rule_id": "R4",
+        "rule_kind": "硬性约束",
+        "rule_text": "交战距离必须满足 min_range_km <= distance_km <= max_range_km，否则不合法（硬性合法性约束）。"
+      },
+      {
+        "note": [
+          "『不与常规防空同层比较』正式化为：反导相关层构成链前部，常规层统一兜底。"
+        ],
+        "rule_id": "R5",
+        "rule_kind": "排序规则",
+        "rule_text": "弹道/高超目标的优先层链由 Rule 9/10 给出；常规防空层（area/point/ciws/counter_uas 等）一律落入兜底层，仅在反导层全部不可用时按 Rule 15 后续字段参与排序。"
+      },
+      {
+        "note": [
+          "Rule 6 是 Rule 11/12 的总述，实际层级顺序以分档规则为准。"
+        ],
+        "rule_id": "R6",
+        "rule_kind": "排序规则",
+        "rule_text": "上述类别的距离分档优先层链由 Rule 11（cruise/manned/anti_radiation）与 Rule 12（anti_ship/air_to_surface）给出。"
+      },
+      {
+        "note": [
+          "Rule 7 为总述，具体顺序以 Rule 13/14 的分档细则为准。"
+        ],
+        "rule_id": "R7",
+        "rule_kind": "排序规则",
+        "rule_text": "guided_bomb 的层级链由 Rule 14 给出；uav/loitering_munition 由 Rule 13 给出。"
+      },
+      {
+        "note": [
+          "文字规则以顿号并列两者且未排序，本规则定为同层，名次交由 Rule 15 后续字段。"
+        ],
+        "rule_id": "R8",
+        "rule_kind": "排序规则",
+        "rule_text": "rocket_artillery / mortar_round 的优先层链为 [counter_rocket_artillery_mortar, ciws_gun]（同层），其余类别兜底。"
+      },
+      {
+        "note": [
+          "『距离较近』正式化为 d < 80 km。"
+        ],
+        "rule_id": "R9",
+        "rule_kind": "排序规则",
+        "rule_text": "ballistic_missile：d >= 80km 链为 [midcourse] > [terminal]；d < 80km 链为 [terminal] > [midcourse]。"
+      },
+      {
+        "rule_id": "R10",
+        "rule_kind": "排序规则",
+        "rule_text": "hypersonic_glide：链为 [counter_hypersonic] > [terminal_missile_defense]，其余兜底。"
+      },
+      {
+        "note": [
+          "『可退回 point_defense_missile』（d<=15）正式化为强制次级层级（第二层）。"
+        ],
+        "rule_id": "R11",
+        "rule_kind": "排序规则",
+        "rule_text": "cruise_missile/anti_radiation_missile/manned_aircraft：d > 15km 链为 [area] > [point]；5km < d <= 15km 链为 [point]；d <= 5km 链为 [ciws] > [point]。"
+      },
+      {
+        "note": [
+          "『再考虑 point_defense_missile』正式化为第二层级。"
+        ],
+        "rule_id": "R12",
+        "rule_kind": "排序规则",
+        "rule_text": "anti_ship_missile/air_to_surface_missile：d > 15km 链为 [area] > [point]；5km < d <= 15km 链为 [point]；d <= 5km 链为 [ciws] > [point]。"
+      },
+      {
+        "note": [
+          "文字规则用『或』并列软/硬杀伤且未排序，本规则定为同层，名次交由 Rule 15 后续字段；同理退回层的 point/ciws 同层。"
+        ],
+        "rule_id": "R13",
+        "rule_kind": "排序规则",
+        "rule_text": "uav/loitering_munition：链为 [counter_uas_soft_kill, counter_uas_hard_kill]（同层）> [point_defense_missile, ciws_gun]（同层）。"
+      },
+      {
+        "note": [
+          "『近程 point_defense_missile』正式化为整个 point_defense_missile 类别（点防御即近程层，不引入额外的射程数值门槛）。",
+          "『不应优先消耗远程区域防空导弹』正式化为 area_air_defense 落入兜底层（仍可合法参与，但层级最低）。",
+          "三种优先资源以顿号并列且未排序，本规则定为同层，名次交由 Rule 15 后续字段。"
+        ],
+        "rule_id": "R14",
+        "rule_kind": "排序规则",
+        "rule_text": "guided_bomb：链为 [ciws_gun, counter_uas_hard_kill, point_defense_missile]（同层），area_air_defense 落入兜底层；rocket/mortar 部分并入 Rule 8。"
+      },
+      {
+        "note": [
+          "near_fit 的区分作用如实说明：由于 Rule 3 为硬性合法性约束（要求 threat_class ∈ preferred_targets），所有合法候选的 near_fit 恒为 1.0，该字段在当前知识库上不产生任何区分作用，仅在未来出现『部分合法候选不含显式目标适配』的知识库版本时才会生效；不得假装它提供了有效排序。",
+          "排序与候选枚举顺序无关：完全并列时按 ambiguous 拒绝，绝不依据加载顺序或 equip_id 字典序取第一名。"
+        ],
+        "rule_id": "R15",
+        "rule_kind": "排序规则",
+        "rule_text": "对全部合法候选执行严格字典序排序，排序字段依次为：(1) 类别匹配层级 tier（priority_chain 层级序号，越小越优）；(2) 目标适配 near_fit（threat_class ∈ preferred_targets 记 1.0，否则 0.0）；(3) 射程贴合度 range_fit；(4) 速度优势 speed_fit。后一字段不得覆盖前一字段；不再使用任何加权总分。各数值字段四舍五入到小数点后 6 位；四字段舍入后完全相等的候选视为完全并列，对应样本标记 ambiguous 并拒绝进入单答案 Benchmark。"
+      },
+      {
+        "note": [
+          "『建议』正式化为非评分条件，不影响标准答案实体。"
+        ],
+        "rule_id": "R16",
+        "rule_kind": "建议性规则",
+        "rule_text": "该条为建议性条款（advisory）：仅在答案文本中追加「建议双发齐射」标注，不参与合法性判定与任何排序字段。"
+      }
+    ]
+  },
+  "layer_rules": [
+    {
+      "content": "T0 主攻平台发射主攻威胁装备即建立事件，事件状态为“进行中”；事件编号、发射平台、来袭装备与目标平台在事件记录中唯一确定。",
+      "rule_id": "D_EVENT",
+      "title": "事件建立规则"
+    },
+    {
+      "content": "同一轮内至少两个独立来源（S-A/S-B/S-C）报告同一区域才判定为“已确认”；两个及以上来源给出不同区域判定为“证据冲突”；不足两个可用来源判定为“证据不足”。",
+      "rule_id": "D_EVIDENCE",
+      "title": "多源证据确认规则"
+    },
+    {
+      "content": "只有“接收时间秒”不晚于查询时点、且“来源状态”为“可用”的观测报告才能参与判断；晚到报告与不可用来源一律不得使用。",
+      "rule_id": "D_TIME",
+      "title": "时序门控规则"
+    },
+    {
+      "content": "证据结论只依据该轮报告，禁止跨轮混算；新一轮结论覆盖旧结论，但旧结论必须保留在记录中，便于追溯态势变化。",
+      "rule_id": "D_ROUND",
+      "title": "轮次隔离与覆盖规则"
+    },
+    {
+      "content": "事件进行中且证据已确认且确认区域等于受保护区域 → “需要防御响应审核”；证据已确认但区域不等于受保护区域 → “无需防御响应”；证据冲突或证据不足 → “暂缓结论”。",
+      "rule_id": "D_RESPONSE",
+      "title": "防御响应需求规则"
+    },
+    {
+      "content": "题目声明的必需数据源在判定时点处于故障窗口时，只能回答证据不足，不得给出任何拦截结论；数据源恢复后按原规则重新计算。",
+      "rule_id": "D_SOURCE",
+      "title": "数据源可用性规则"
+    }
+  ],
+  "rule_set_id": "DOMINO-Benchmark-v2.0"
+}

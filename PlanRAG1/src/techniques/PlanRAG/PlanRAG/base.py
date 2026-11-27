@@ -21,11 +21,18 @@ from techniques.PlanRAG.PlanRAG.prompt import (
 )
 from techniques.PlanRAG.PlanRAG.output_parser import TaskManagerOutputParserWithRetries
 
+SCENARIO_TOOL_NAMES = {
+    "scenario.observations",
+    "scenario.incident",
+    "scenario.protected_zone",
+    "rules.lookup",
+}
+
 LEVEL_TOOL_NAMES = {
     "L1": {"Relational DB"},
     "L2": {"Graph DB"},
-    "L3": {"Graph DB", "Relational DB", "Self thinking"},
-    "L4": {"Graph DB", "Relational DB", "Self thinking"},
+    "L3": {"Graph DB", "Relational DB", "Self thinking"} | SCENARIO_TOOL_NAMES,
+    "L4": {"Graph DB", "Relational DB", "Self thinking"} | SCENARIO_TOOL_NAMES,
 }
 
 
@@ -178,4 +185,5 @@ class TaskManagerChain(AgentExecutor):
         agent = TaskManagerAgent.from_llm_and_tools(
             llm, selected_tools, level=level
         )
+        kwargs.setdefault("max_iterations", 30)
         return cls(agent=agent, tools=selected_tools, **kwargs)

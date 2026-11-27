@@ -29,9 +29,16 @@ from app_runner import (  # noqa: E402
     build_task_manager,
     build_tools,
     read_config,
+    run_task_manager,
     setup_runtime,
+    should_use_scenario_tools,
     _inject_historical_cases,
     _save_episode,
+)
+from scenario_tools import (  # noqa: E402
+    build_scenario_tools,
+    reset_scenario_context,
+    set_scenario_context,
 )
 from data_loaders.airdefense import GDB_INFO, RDB_INFO  # noqa: E402
 
@@ -45,8 +52,11 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--dataset",
-        default="mdqa_v6/output/four_level_qa.json",
-        help="Input QA JSON file.",
+        default="mdqa_v6/output",
+        help=(
+            "Input QA JSON file, or a directory containing mplanrag_L*.json "
+            "(default: mdqa_v6/output)."
+        ),
     )
     parser.add_argument(
         "--out",
@@ -174,6 +184,42 @@ def load_json(path: Path) -> Any:
         return json.load(file)
 
 
+def load_dataset(dataset_path: Path) -> List[Dict[str, Any]]:
+    """支持单个 JSON 文件，或包含 mplanrag_L*.json 的目录。"""
+    if not dataset_path.is_dir():
+        payload = load_json(dataset_path)
+        if not isinstance(payload, list):
+            raise ValueError(f"Dataset must be a JSON list: {dataset_path}")
+        return payload
+
+    files = sorted(dataset_path.glob("mplanrag_L*.json"))
+    if not files:
+        raise ValueError(f"No mplanrag_L*.json found in directory: {dataset_path}")
+    dataset: List[Dict[str, Any]] = []
+    for path in files:
+        payload = load_json(path)
+        if not isinstance(payload, list):
+            raise ValueError(f"Dataset must be a JSON list: {path}")
+        dataset.extend(payload)
+    return dataset
+
+
+def item_key(item: Dict[str, Any]) -> str:
+    task_id = str(item.get("task_id", "") or "")
+    if task_id:
+        return task_id
+    level = str(item.get("level", "") or "")
+    return f"{level}:{item.get('question_num', '')}" if level else str(item.get("question_num", ""))
+
+
+def _record_key(record: Dict[str, Any]) -> str:
+    task_id = str(record.get("task_id", "") or "")
+    if task_id:
+        return task_id
+    level = str(record.get("level", "") or "")
+    return f"{level}:{record.get('question_num', '')}" if level else str(record.get("question_num", ""))
+
+
 def write_json_atomic(path: Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_suffix(path.suffix + ".tmp")
@@ -206,11 +252,12 @@ def initial_records(
     existing_records: Optional[List[Dict[str, Any]]] = None,
 ) -> List[Dict[str, Any]]:
     existing_by_key = {
-        str(record.get("question_num")): record for record in existing_records or []
+        _record_key(record): record
+        for record in existing_records or []
     }
     records = []
     for item in items:
-        key = str(item.get("question_num"))
+        key = item_key(item)
         existing = existing_by_key.get(key, {})
         final_answer = str(existing.get("final_answer", "") or "")
         if not final_answer and isinstance(existing.get("runs"), dict):
@@ -220,22 +267,16 @@ def initial_records(
             )
             if isinstance(run_payload, dict):
                 final_answer = str(run_payload.get("answer", "") or "")
-        if key in existing_by_key:
-            records.append(
-                {
-                    "question_num": item.get("question_num"),
-                    "final_answer": final_answer,
-                    "original_answer": item.get("answer", ""),
-                }
-            )
-        else:
-            records.append(
-                {
-                    "question_num": item.get("question_num"),
-                    "final_answer": "",
-                    "original_answer": item.get("answer", ""),
-                }
-            )
+        records.append(
+            {
+                "question_num": item.get("question_num"),
+                "level": item.get("level", ""),
+                "task_id": item.get("task_id", ""),
+                "scenario_id": item.get("scenario_id", ""),
+                "final_answer": final_answer,
+                "original_answer": item.get("answer", ""),
+            }
+        )
     return records
 
 
@@ -251,6 +292,15 @@ def build_model_input(item: Dict[str, Any], include_rules: bool) -> str:
         f"level: {level}\n"
         f"question: {question}"
     )
+    output_fields = item.get("output_fields") or []
+    if str(level).upper() in {"L3", "L4"} and output_fields:
+        fields = [str(f) for f in output_fields]
+        template = "；".join(f"{f}=<值>" for f in fields)
+        header += (
+            f"\n输出字段：{'、'.join(fields)}"
+            f"\n最终答案最后一行必须严格为：关键字段：{template}"
+            "（布尔值统一写 是/否）"
+        )
     if include_rules and rules:
         return (
             "本题业务规则如下，请先严格依据这些规则决策：\n"
@@ -287,7 +337,7 @@ def run_one(
         try:
             from memory.reasoning_callback import ReasoningCaptureCallback
             capture = ReasoningCaptureCallback()
-            answer = task_manager.run(model_input, callbacks=[capture])
+            answer = run_task_manager(task_manager, model_input, [capture])
             reasoning_steps = capture.steps
             plan_summary = capture.plan_text
             extracted_facts = capture.extract_key_facts()
@@ -336,7 +386,8 @@ def resolve_out_path(args: argparse.Namespace, dataset_path: Path) -> Path:
     level_part = "all"
     if args.levels:
         level_part = "-".join(level.upper() for level in args.levels)
-    filename = f"{dataset_path.stem}_{args.technique}_{level_part}_results.json"
+    dataset_part = "mplanrag_all" if dataset_path.is_dir() else dataset_path.stem
+    filename = f"{dataset_part}_{args.technique}_{level_part}_results.json"
     return Path("mdqa_v6/output") / filename
 
 
@@ -346,9 +397,7 @@ def main() -> None:
 
     dataset_path = Path(args.dataset)
     out_path = resolve_out_path(args, dataset_path)
-    dataset = load_json(dataset_path)
-    if not isinstance(dataset, list):
-        raise ValueError(f"Dataset must be a JSON list: {dataset_path}")
+    dataset = load_dataset(dataset_path)
 
     items = selected_items(dataset, args.levels, args.start, args.limit)
     existing_records = None
@@ -371,6 +420,7 @@ def main() -> None:
     os.environ["HUGGINGFACEHUB_API_TOKEN"] = config.get("HUGGINGFACEHUB_API_TOKEN", "")
 
     tools = build_tools(config, GDB_INFO, RDB_INFO)
+    scenario_tools = build_scenario_tools()
 
     technique = args.technique
     print(f"\n=== Technique: {technique} ===")
@@ -382,6 +432,7 @@ def main() -> None:
         openai_api_key=config["OPENAI_API_KEY"],
     )
     task_managers: Dict[str, Any] = {}
+    level_tools: Dict[str, List[Any]] = {}
 
     for index, record in enumerate(records, start=1):
         if args.resume and record.get("final_answer"):
@@ -389,8 +440,16 @@ def main() -> None:
 
         item = items[index - 1]
         level = str(item.get("level", "") or "").strip().upper() or "DEFAULT"
+        if level not in level_tools:
+            level_tools[level] = (
+                tools + scenario_tools
+                if should_use_scenario_tools(item, level)
+                else tools
+            )
         if level not in task_managers:
-            task_managers[level] = make_task_manager(technique, llm, tools, level=level)
+            task_managers[level] = make_task_manager(
+                technique, llm, level_tools[level], level=level
+            )
         task_manager = task_managers[level]
         print(f"[{technique}] {index}/{len(records)} question_num={item.get('question_num')}")
         print(f"question: {item.get('question', '')}")
@@ -404,13 +463,24 @@ def main() -> None:
         )
 
         golden_answer = str(item.get("answer", ""))
-        run_result = run_one(
-            technique=technique,
-            task_manager=task_manager,
-            model_input=model_input,
-            golden_answer=golden_answer,
-            max_retries=args.max_retries,
-        )
+        scenario_token = None
+        if should_use_scenario_tools(item, level):
+            scenario_token = set_scenario_context(
+                scenario_id=str(item.get("scenario_id", "")),
+                as_of_s=int(item.get("as_of_s", 0) or 0),
+                level=level,
+            )
+        try:
+            run_result = run_one(
+                technique=technique,
+                task_manager=task_manager,
+                model_input=model_input,
+                golden_answer=golden_answer,
+                max_retries=args.max_retries,
+            )
+        finally:
+            if scenario_token is not None:
+                reset_scenario_context(scenario_token)
         if run_result["status"] == "error":
             record["final_answer"] = f"[ERROR] {run_result.get('error', '')}"
         else:

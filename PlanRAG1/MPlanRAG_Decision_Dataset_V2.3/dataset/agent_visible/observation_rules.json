@@ -1,0 +1,33 @@
+{
+  "version": "OBS-POLICY-1.0",
+  "tools": {
+    "scenario.observation_lookup": "按track_id和as_of_s查询已经接收且有效的观测报告，并返回证据状态。",
+    "scenario.source_status_lookup": "查询指定虚拟观测来源在某一时点的可用状态。"
+  },
+  "rules": [
+    {
+      "id": "OBS_TIME_GATE",
+      "content": "仅使用received_at_s不晚于as_of_s的报告；晚到报告不可用于当前判定。"
+    },
+    {
+      "id": "OBS_SOURCE_QUALITY",
+      "content": "仅使用来源状态为可用且report_quality为有效的报告。"
+    },
+    {
+      "id": "OBS_INDEPENDENCE",
+      "content": "同一independence_group只计为一个独立来源。"
+    },
+    {
+      "id": "OBS_CONSENSUS",
+      "content": "至少两个独立来源，且目标装备标识、类别、报告区域一致，才标记为已确认；字段冲突标记为证据冲突；来源数不足标记为证据不足。"
+    },
+    {
+      "id": "OBS_TRACK_ISOLATION",
+      "content": "每个wave_id使用独立track_id；不同track_id不得合并为同一目标轨迹。"
+    },
+    {
+      "id": "OBS_GROUND_TRUTH",
+      "content": "ground truth仅用于评测，不能作为Agent检索输入。"
+    }
+  ]
+}

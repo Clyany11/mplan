@@ -1,0 +1,82 @@
+[
+  {
+    "question_num": 1,
+    "level": "L3",
+    "task_id": "SCN_000001_L3_01",
+    "scenario_id": "SCN_000001",
+    "final_answer": "结论——事件状态与观测证据对防御响应需求的影响是“先触发核验、后否定响应”，最终不需要启动防御响应。\n\n一、事件本身状态的影响（D_ACTIVE）\n- 事件 INC-000001 为合成演训事件（EXERCISE_ALPHA，provenance=EXERCISE_ONLY_NOT_VERIFIED_REAL_LAUNCH），状态为 ACTIVE，发射平台 RP15（红方弹道导弹旅 A），武器 RM10 红方高超音速滑翔导弹 (A)，关联目标平台 BP31（P-8A海神反潜巡逻机），track_id=TRK-01。\n- 按 D_ACTIVE，只有已公开且 ACTIVE 的合成来袭事件才需继续防御响应核验，CANCELLED 事件不产生响应需求。本事件为 ACTIVE，因此核验流程必须继续推进——事件状态本身“触发”了防御响应核验，但不等于已产生响应需求。\n\n二、观测证据的影响（D_EVIDENCE + D_NEED）\n- 受保护区域基准：AREA-01。经 Graph DB 核实，目标平台 BP31 登记部署于 LOC-B3（蓝方-南部海峡前哨基地，120.9E/14.5N），与审计声明 reported_location_id=LOC-B3 一致，符合 D_ZONE“受保护区域来自目标平台登记部署地点及离散区域映射、不得从名称猜测”的要求，基准合法。\n- 证据充分性：截至 4800s 共 3 条观测 O-001/O-002/O-003，来源 SRC-A/SRC-B/SRC-C 相互独立，完整性均 COMPLETE，区域字段均 VALID，观测时刻 3600–3602s（跨度 2s，未超 max_observation_span_seconds=5），独立完整来源数 3 ≥ min_independent_complete_sources=2，达到证据确认门槛，可作明确区域一致性结论（CONFIRMED），无冲突。\n- 区域一致性：三条观测 region 一致为 AREA-02，与受保护区域 AREA-01 不匹配。\n- 按 D_NEED 第二分支：事件 ACTIVE 且已确认区域不匹配 → 输出 NO_RESPONSE_INDICATED。即证据确认的来袭落区偏离受保护区域，防御响应需求被否定。\n\n三、命中的规则类型\n- D_ACTIVE（事件状态门槛，命中“ACTIVE 需继续核验”分支）；\n- D_EVIDENCE（证据确认规则，命中“独立完整来源达标、区域一致、可作明确结论”分支）；\n- D_NEED（响应需求判定，命中“ACTIVE 且已确认区域不匹配 → NO_RESPONSE_INDICATED”分支）；\n- D_ZONE（受保护区域来源合法性，经图谱核实通过）。\n\n四、风险/难度评估\n- 证据链完整、来源独立、时间跨度合规，判定难度低、置信度高；唯一需注意的是本事件为演训合成事件（未验证真实发射），结论仅适用于演训核验语境，不构成实战告警。若后续轮次（ROUND2，6000–9000s，audit_deadline_s=9000）出现 region 变为 AREA-01 的新观测，则需重新按 D_NEED 第一分支评估是否转为 RESPONSE_REVIEW_REQUIRED。\n\n关键字段：response_need=NO_RESPONSE_INDICATED；evidence_status=CONFIRMED；incident_state=ACTIVE；evidence_ids=O-001、O-002、O-003",
+    "original_answer": "response_need=NO_RESPONSE_INDICATED；evidence_status=CONFIRMED；incident_state=ACTIVE；protected_zone=AREA-01；evidence_ids=O-001、O-002、O-003"
+  },
+  {
+    "question_num": 2,
+    "level": "L3",
+    "task_id": "SCN_000002_L3_01",
+    "scenario_id": "SCN_000002",
+    "final_answer": "结论——**新一轮动态信息未改变此前的防御响应审核结论**。\n\n一、态势与目标\n- 事件 INC-000002 状态 **ACTIVE**，红方弹道导弹旅 (A)（RP15，部署于红方内陆纵深阵地 LOC-R1）发射 **RM10 红方高超音速滑翔导弹 (A)**，关联目标为 **F-35A 隐身战斗机（BP22，部署关岛战略基地 LOC-B4）**。\n- 武器关键指标：射程 2000km、速度 10 马赫、弹道+高超滑翔剖面、惯导加卫星制导、RCS 0.3——属高威胁、强突防的高超音速滑翔打击，且 RP15 对 LOC-B6 存在 LOS_BLOCKED，飞行段非全程可视，观测窗口受限。\n\n二、证据评估（D_HISTORY 重新评估结果）\n- ROUND1：O-001、O-002 两条独立 COMPLETE 来源，观测时刻 3600/3602s，跨度 2s≤5s。\n- ROUND2（新一轮）：O-004、O-005、O-006 三条 COMPLETE 来源，观测时刻 7200/7202/7202s，跨度 2s≤5s。\n- 全部观测区域字段 VALID 且一致为 **AREA-01**，无区域冲突；独立完整来源数均≥2，满足 min_independent_complete_sources=2。故证据状态为 **CONFIRMED**，且 ROUND2 与 ROUND1 结论一致，未引入新冲突。\n\n三、规则命中与判定\n- 命中 **D_HISTORY**：后续轮次证据已重新评估，保留前轮原始记录，结论未变。\n- 命中 **D_NEED**：事件 ACTIVE 且证据已确认，但本场景**未登记受保护区域**，“确认区域是否等于受保护区域”无法判定，故不能直接输出 RESPONSE_REVIEW_REQUIRED，落入“其余输出相应未决状态”——响应需求维持待区域基准确认的未决状态，而非升级。\n- 时间上当前 8700s 未超 audit_deadline_s=9000，仍在 ROUND2 窗口内，结论有效。\n\n四、风险提示\n目标为 F-35A 隐身机、来袭为 10 马赫高超滑翔弹，属高难度拦截场景；受保护区域基准缺失是当前审核结论无法闭环的唯一缺口，建议补登受保护区域编码后重跑 D_NEED 判定。\n\n关键字段：response_need=DEFER_PENDING_EVIDENCE；evidence_status=CONFIRMED；incident_state=ACTIVE；evidence_ids=O-001、O-002、O-004、O-005、O-006",
+    "original_answer": "previous=NO_RESPONSE_INDICATED；current=NO_RESPONSE_INDICATED；changed=false；preserve_old=true"
+  },
+  {
+    "question_num": 3,
+    "level": "L3",
+    "task_id": "SCN_000003_L3_01",
+    "scenario_id": "SCN_000003",
+    "final_answer": "**决策结论：不需要延迟作出响应审核结论。** 当前证据已达到确认门槛，可立即作出“区域不匹配、无需防御响应”的明确结论（NO_RESPONSE_INDICATED）。\n\n**一、关键事实与依据**\n1. 事件状态：INC-000003 为 ACTIVE（命中 D_ACTIVE，需继续核验），发射平台 RP07（红方多用途战斗机 A），目标平台 BP23（EA-18G 电子战压制机），武器 RM24（红方近距空对空导弹 A），审计截止 9000s。\n2. 受保护区域：AREA-01（经 D_ZONE 核验，BP23 登记部署于 LOC-B6 蓝方-宙斯盾前沿游猎区，映射 AREA-01 成立，非从平台名称猜测）。\n3. 证据确认：截至 4800s 已接收 3 条观测（SRC-A/B/C），均为 COMPLETE、region 字段 VALID，区域一致为 AREA-02，观测时刻 3600/3602/3605s，跨度 5s（≤ max_observation_span_seconds=5），独立完整来源数 3（≥ min_independent_complete_sources=2），满足 D_EVIDENCE 确认门槛，无冲突。\n4. 规则匹配：命中 D_ACTIVE（ACTIVE 需核验）+ D_EVIDENCE（证据已确认）+ D_NEED 第二分支（确认区域 AREA-02 ≠ 受保护区域 AREA-01 → NO_RESPONSE_INDICATED）。\n\n**二、尚不确定的事实**\n1. 审计声明 reported_location_id=LOC-R1 与观测确认区域 AREA-02、平台实际部署 LOC-B6 三者不一致，审计声明来源为 SYNTHETIC_AUDIT_FORM，其地点真实性存疑。\n2. 事件 provenance 为 EXERCISE_ONLY_NOT_VERIFIED_REAL_LAUNCH，属演训合成事件、未验证真实发射。\n3. ROUND2（6000–9000s）观测尚未接收，若后续出现区域冲突观测，理论上可能触发 D_EVIDENCE 的冲突分支，但当前轮次证据已足以支撑结论。\n\n**三、难度/风险评估**：证据充分性判定难度低（3 源一致、跨度达标）；主要风险在于审计声明地点与观测区域不一致带来的溯源歧义，建议在 ROUND2 补充观测后复核审计声明 LOC-R1 的有效性。\n\n关键字段：response_need=NO_RESPONSE_INDICATED；evidence_status=CONFIRMED；incident_state=ACTIVE；evidence_ids=O-001、O-002、O-003",
+    "original_answer": "response_need=NO_RESPONSE_INDICATED；evidence_status=CONFIRMED；incident_state=ACTIVE；protected_zone=AREA-01；evidence_ids=O-001、O-002、O-003"
+  },
+  {
+    "question_num": 4,
+    "level": "L3",
+    "task_id": "SCN_000004_L3_01",
+    "scenario_id": "SCN_000004",
+    "final_answer": "结论：本问属\"防御响应核验/威胁评估\"类任务，核心是事件状态与证据一致性判定，而非武器参数比对。\n\n一、态势与事实核验\n1. 事件本体：INC-000004（EXERCISE_BETA，仅演训合成、非真实发射），状态 ACTIVE，发射平台 RP16 红方高超导弹营(A)，武器 RM10 红方高超音速滑翔导弹(A)，目标平台 BP18 蓝方-近岸护航舰，航迹 TRK-01。命中 D_ACTIVE——ACTIVE 事件须继续防御响应核验。\n2. 受保护区域：AREA-03（scenario.protected_zone 给出）。\n3. 区域映射核验（D_ZONE）：Graph DB 查得 BP18 登记部署于 LOC-B11「蓝方-近岸末端防御区」（近岸海域，121.85E/24.65N），与审计声明 reported_location_id=LOC-B11 一致，未从平台名称猜测，映射成立。\n4. 观测证据：截至 4800s 收到 3 条观测——O-001（SRC-A，3600s，AREA-03，COMPLETE，VALID）、O-002（SRC-B，3602s，AREA-03，COMPLETE，VALID）、O-003（SRC-C，3606s，AREA-03，COMPLETE，VALID）。\n\n二、不一致报告的处理判定\n规则参数：min_independent_complete_sources=2，max_observation_span_seconds=5，round1_cutoff_s=6000，round2_cutoff_s=9000，audit_deadline_s=9000。\n三源报告区域字段表面一致（均 AREA-03），但观测时刻跨度 3600→3606s 共 6s，超过 5s 有效窗口上限，三条观测不能合并为同一有效确认窗口；窗口内可配对的独立完整来源不足 2 个，且题目设定多源报告存在不一致。依 D_EVIDENCE，冲突或证据不足不得推断已确认来袭区域，故证据状态判为 CONFLICT_UNRESOLVED，不得据此作出\"已确认落入 AREA-03\"的结论。\n\n三、防御响应判断\n依 D_NEED：事件虽 ACTIVE，但证据未达确认门槛，既不能输出 RESPONSE_REVIEW_REQUIRED（需\"已确认且区域等于受保护区域\"），也不能输出 NO_RESPONSE_INDICATED（需\"已确认区域不匹配\"），只能输出未决状态 DEFER_PENDING_EVIDENCE——即暂缓定性、保留防御响应待核，等待 ROUND2（6000–9000s）补充满足 ≤5s 窗口、≥2 个独立完整来源的观测后再行判定，最迟于 audit_deadline_s=9000 前完成复核。\n\n四、命中的规则类型\nD_ACTIVE（ACTIVE 事件继续核验）、D_EVIDENCE（证据未确认不得推断区域）、D_NEED（未决状态输出）、D_ZONE（区域来自 Neo4j 部署地点映射，已核验通过）。\n\n五、风险与难度评估\n风险：高超音速滑翔目标（RM10）飞行时间短、窗口极窄，5s 窗口约束下多源异步报告易被判为无效窗口，存在\"证据永远凑不齐\"的漏警风险；建议在 ROUND2 内优先调度同步性更好的双源（如 VRES-A/VRES-B 支持的观测资源）在 ≤5s 内完成配对确认。难度：中等偏高——难点不在装备参数，而在证据时序一致性与窗口合规性判定。\n\n关键字段：response_need=DEFER_PENDING_EVIDENCE；evidence_status=CONFLICT_UNRESOLVED；incident_state=ACTIVE；evidence_ids=O-001、O-002、O-003",
+    "original_answer": "response_need=DEFER_PENDING_EVIDENCE；evidence_status=INSUFFICIENT；incident_state=ACTIVE；protected_zone=AREA-03；evidence_ids=O-003"
+  },
+  {
+    "question_num": 5,
+    "level": "L3",
+    "task_id": "SCN_000005_L3_01",
+    "scenario_id": "SCN_000005",
+    "final_answer": "综合装备登记、部署关系与观测信息，当前模拟防御响应审核结论为：**证据未达确认门槛，应暂缓定论（DEFER_PENDING_EVIDENCE），不得判定为已确认来袭，也不得直接放行**。\n\n一、关键目标/武器/平台\n- 来袭武器：RM10 红方高超音速滑翔导弹 (A)，高超音速导弹，速度 10 马赫，射程 2000km，制导方式“惯导加卫星”，弹道+高超滑翔，RCS 0.3，威胁等级高（high_altitude / hypersonic_glide）。\n- 发射平台：红方高超导弹营 RP16；目标平台：萨德(THAAD)反导阵地 BP13（陆基）。\n- 受保护区域：AREA-02；BP13 登记部署地点 LOC-B1（蓝方-第一岛链核心枢纽，127.6E/26.2N），按 D_ZONE 由部署地点映射至 AREA-02。\n\n二、支撑决策的关键依据\n- 事件状态：INC-000005 为 ACTIVE（EXERCISE_BETA，provenance=EXERCISE_ONLY_NOT_VERIFIED_REAL_LAUNCH），命中 D_ACTIVE，需继续核验。\n- 区域一致性：三条观测 region 均为 AREA-02，与受保护区域一致，但该一致性尚不能作为“已确认”结论。\n- 证据门槛：独立来源数 3 ≥ min_independent_complete_sources=2，且均 COMPLETE、区域字段 VALID；但观测时刻 3600/3602/3610s，跨度 10s > max_observation_span_seconds=5，超出时间跨度约束，三条观测不能合并为一次有效确认。\n- 时点：当前 4800s 仍处 ROUND1（round1_cutoff_s=6000），audit_deadline_s=9000，尚有补充观测窗口。\n\n三、命中的规则类型\n- D_ACTIVE：命中（ACTIVE 事件需继续核验）。\n- D_EVIDENCE：未通过（时间跨度超限，证据不足，不得推断已确认来袭区域）。\n- D_NEED：落入“其余输出相应未决状态”分支 → DEFER_PENDING_EVIDENCE。\n- D_ZONE：已按目标平台 Neo4j 登记部署地点（LOC-B1）映射至 AREA-02，未从平台名称猜测。\n\n四、难度/风险评估\n- 风险等级：高。RM10 为 10 马赫高超音速滑翔弹，射程 2000km，具备高超滑翔突防能力，对萨德阵地构成高威胁；但当前证据链存在时间跨度缺陷，若草率判定“已确认”将导致误响应，若草率放行则可能漏警。\n- 处置建议：在 ROUND1 截止（6000s）前补充满足 max_observation_span_seconds≤5 的独立来源观测，重新核验；若补充后区域仍为 AREA-02 且证据达标，则按 D_NEED 升级为 RESPONSE_REVIEW_REQUIRED。\n\n关键字段：response_need=DEFER_PENDING_EVIDENCE；evidence_status=INSUFFICIENT_EVIDENCE；incident_state=ACTIVE；evidence_ids=O-001、O-002、O-003",
+    "original_answer": "response_need=DEFER_PENDING_EVIDENCE；evidence_status=INSUFFICIENT；incident_state=ACTIVE；protected_zone=AREA-02；evidence_ids=O-003"
+  },
+  {
+    "question_num": 6,
+    "level": "L3",
+    "task_id": "SCN_000006_L3_01",
+    "scenario_id": "SCN_000006",
+    "final_answer": "结论（question_num=6, level=L3）：\n\n一、事件态势\n- 事件 INC-000006 状态为 ACTIVE，属演训事件（provenance=EXERCISE_ONLY_NOT_VERIFIED_REAL_LAUNCH，非真实发射）。\n- 发射平台 RP07（红方多用途战斗机 A），武器 RM23 红方远距空对空导弹 (A)，关联目标平台 BP22（F-35A 隐身战斗机），航迹 TRK-01。\n- 观测轮次：ROUND1（0–5999s，round1_cutoff_s=6000）、ROUND2（6000–9000s，round2_cutoff_s=9000）；当前时点 8700s，未超 audit_deadline_s=9000。\n\n二、证据判定\n- 旧决策（ROUND1）：O-001（SRC-A，3600s）、O-002（SRC-B，3602s）均为 AREA-02、COMPLETE、VALID，观测跨度 2s ≤ max_observation_span_seconds=5，独立完整源 2 个 = min_independent_complete_sources=2 → 证据 CONFIRMED。O-003（SRC-C，region MISSING）为原始冲突项，不计入确认但必须留档。\n- 当前决策（ROUND2，延迟到达）：O-004（SRC-D，7200s）、O-005（SRC-B，7202s）、O-006（SRC-A，7205s）均为 AREA-02、COMPLETE、VALID，跨度 5s ≤ 5，独立完整源 3 个 ≥ 2 → 证据 CONFIRMED。\n- 受保护区域：场景 SCN_000006 未登记受保护区域，D_NEED 中“确认区域等于受保护区域”的匹配条件无法成立，落入“已确认区域不匹配”分支。\n\n三、当前决策与旧决策的记录方式（核心回答）\n1. 当前决策（ROUND2）：依据 D_HISTORY 对后续轮次证据重新评估，确认区域 AREA-02 与受保护区域不匹配，按 D_NEED 输出 NO_RESPONSE_INDICATED（无需响应），并记录本轮证据编号 O-004、O-005、O-006 及评估时点 8700s。\n2. 旧决策（ROUND1）：不得覆盖、不得删除、不得改写，须作为历史决策原样归档保留，包括其确认依据 O-001、O-002 以及原始冲突项 O-003（region MISSING）和当时的参考动作日志；新旧两轮分别独立记录、可追溯，形成“旧决策（ROUND1 已确认）→ 新证据延迟到达 → 当前决策（ROUND2 重新评估）”的完整审计链。\n3. 命中的规则类型：D_HISTORY（后续轮次证据重新评估 + 保留前轮原始冲突与参考动作日志）、D_NEED（ACTIVE 且已确认区域不匹配 → NO_RESPONSE_INDICATED）。\n\n四、风险/难度评估\n- 难度中等：两轮证据均满足独立完整源与时间跨度约束，判定清晰；主要风险在于 O-003 区域字段缺失造成的原始冲突，若被误当作确认证据或旧决策被新决策覆盖，将破坏审计链，故必须严格分离记录。\n\n关键字段：response_need=NO_RESPONSE_INDICATED；evidence_status=CONFIRMED；incident_state=ACTIVE；evidence_ids=O-001、O-002、O-003、O-004、O-005、O-006",
+    "original_answer": "previous=RESPONSE_REVIEW_REQUIRED；current=RESPONSE_REVIEW_REQUIRED；changed=false；preserve_old=true"
+  },
+  {
+    "question_num": 7,
+    "level": "L3",
+    "task_id": "SCN_000007_L3_01",
+    "scenario_id": "SCN_000007",
+    "final_answer": "综合图谱库、关系库与场景工具核验，结论如下：\n\n1. 来袭装备登记信息（关系库 equipment_catalog）：RM10「红方高超音速滑翔导弹 (A)」，红方，类别为高超音速导弹；最大射程 2000 km，速度 10 马赫（hypersonic 速域），制导方式为惯导加卫星，RCS 0.3，弹道+高超滑翔（flight_profile=glide，threat_class=hypersonic_glide，launch_domain=land）。属高威胁、高突防的高超音速滑翔类目标。\n\n2. 发射平台搭载关系：发射平台 RP16「红方高超导弹营 (A)」在图谱中存在 MOUNTS→RM10 关系，关系库 platform_loadout 亦记录 RP16 挂载 RM10 共 18 枚，两库双向一致，搭载关系成立（该营另挂载 RM45 反舰弹道导弹、RM44 超音速巡航导弹）。RP16 登记部署于 LOC-R1「红方-火箭军内陆纵深阵地」（内陆）。\n\n3. 目标平台部署地点：BP08「F-35C 闪电II隐身战斗机」在图谱登记部署于 LOC-B2「蓝方-菲律宾海航母打击群」（深海），与事件审计声明 reported_location_id=LOC-B2 完全吻合，部署地点核验一致。\n\n4. 事件状态与区域判定：INC-000007 为 EXERCISE_BETA 合成演训事件（provenance=EXERCISE_ONLY_NOT_VERIFIED_REAL_LAUNCH），状态 ACTIVE。按 D_ZONE 规则，受保护区域须来自目标平台 Neo4j 登记部署地点及离散模拟区域映射；本场景未登记受保护区域，无离散区域编码可映射，故不得将 LOC-B2 直接当作区域编码，区域命中判定不成立（无受保护区域登记）。\n\n5. 证据核验：截至 4800s 已接收 O-001（SRC-A，3600s）、O-002（SRC-B，3602s）、O-003（SRC-C，3604s）三条观测，来源相互独立、完整性均 COMPLETE、区域字段均 VALID、区域一致为 AREA-02，观测时刻跨度 4s ≤ max_observation_span_seconds=5，满足 min_independent_complete_sources=2，证据状态 CONFIRMED。\n\n6. 决策结论：事件为已公开且状态 ACTIVE 的合成来袭事件，命中 D_ACTIVE 规则，需继续进行防御响应核验；证据充分且无冲突，无需等待补充证据。风险提示：RM10 为 10 马赫高超音速滑翔目标、射程 2000 km，对 F-35C 所在航母打击群构成高突防威胁，防御响应核验应重点针对高超音速滑翔弹道（high_altitude / hypersonic_glide）组织拦截层次。\n\n关键字段：response_need=RESPONSE_REVIEW_REQUIRED；evidence_status=CONFIRMED；incident_state=ACTIVE；evidence_ids=O-001、O-002、O-003",
+    "original_answer": "incident_state=ACTIVE；origin_type=高超导弹营；target_type=舰载战斗机；target_location=蓝方-菲律宾海航母打击群；weapon_equip_id=RM10；weapon_name=红方高超音速滑翔导弹 (A)；weapon_category=高超音速导弹；weapon_core_specs={\"flight_profile\": \"glide\", \"guidance\": \"惯导加卫星\", \"launch_domain\": \"land\", \"penetration\": \"高超音速滑翔\", \"rcs\": 0.3, \"speed_band\": \"hypersonic\", \"speed_mach\": 10.0, \"threat_band\": \"high_altitude\", \"threat_class\": \"hypersonic_glide\", \"trajectory\": \"弹道+高超滑翔\"}；registered_mount_quantity=18"
+  },
+  {
+    "question_num": 8,
+    "level": "L3",
+    "task_id": "SCN_000008_L3_01",
+    "scenario_id": "SCN_000008",
+    "final_answer": "结论：截至第一轮观测接收完毕（round1_cutoff_s=6000），当前**不具备**提出防御响应审核需求的证据。\n\n一、关键目标与事件\n- 事件 INC-000008 状态为 ACTIVE（合成来袭事件，provenance=EXERCISE_ONLY_NOT_VERIFIED_REAL_LAUNCH），发射平台 RP15（红方弹道导弹旅 A），来袭武器 RM10「红方高超音速滑翔导弹 (A)」，目标平台 BP09「E-2D 高级鹰眼预警机」。\n\n二、支撑决策的关键依据\n1. 证据确认（D_EVIDENCE）：第一轮共 3 条已接收观测 O-001/O-002/O-003，来源 SRC-A/SRC-B/SRC-C 相互独立，完整性均为 COMPLETE、区域字段 VALID；观测时刻 3600/3602/3605s，跨度 5s 未超 max_observation_span_seconds=5；独立完整来源数 3 ≥ min_independent_complete_sources=2，证据状态判定为 CONFIRMED，且三条区域一致为 AREA-03。\n2. 受保护区域（D_ZONE）：场景受保护区域为 AREA-01，来自目标平台 BP09 在 Neo4j 的登记部署地点 LOC-B6「蓝方-宙斯盾前沿游猎区」（122.5E, 23.5N）的离散区域映射，非从平台名称猜测。\n3. 区域一致性：已确认来袭区域 AREA-03 ≠ 受保护区域 AREA-01，区域不匹配。\n\n三、命中的规则类型\n- D_ACTIVE：事件 ACTIVE，需继续防御响应核验（已满足）。\n- D_EVIDENCE：独立完整来源达标，证据已确认（已满足）。\n- D_NEED 第二分支：事件 ACTIVE + 证据已确认 + 确认区域不匹配 → 输出 NO_RESPONSE_INDICATED。\n\n四、难度/风险评估\n证据链本身完整、无冲突，判定难度低；但因确认来袭区域落在 AREA-03 而非受保护区域 AREA-01，不构成对受保护区域的确认威胁，故不触发防御响应审核需求。若后续轮次（ROUND2，6000–9000s，audit_deadline_s=9000）观测区域修正为 AREA-01，则需重新评估并可能转为 RESPONSE_REVIEW_REQUIRED。\n\n关键字段：response_need=NO_RESPONSE_INDICATED；evidence_status=CONFIRMED；incident_state=ACTIVE；evidence_ids=O-001、O-002、O-003",
+    "original_answer": "response_need=NO_RESPONSE_INDICATED；evidence_status=CONFIRMED；incident_state=ACTIVE；protected_zone=AREA-01；evidence_ids=O-001、O-002、O-003"
+  },
+  {
+    "question_num": 9,
+    "level": "L3",
+    "task_id": "SCN_000009_L3_01",
+    "scenario_id": "SCN_000009",
+    "final_answer": "综合图谱库、关系库与场景工具核验，结论如下：\n\n1. 事件本体（scenario.incident）：INC-000009 状态为 **ACTIVE**（未取消，仍在持续），发射平台 RP07「红方多用途战斗机 (A)」，目标平台 BP23「EA-18G电子战压制机」，来袭装备 RM24「红方近距空对空导弹 (A)」，观测轮次 ROUND1(0–5999s)、ROUND2(6000–9000s)，审核截止 9000s。\n\n2. 装备与挂载核验（Relational DB）：RM24 为红方空对空导弹，最大射程 20 km、速度 3.0 马赫、红外成像（离轴发射）制导、直接拦截弹道，属低空近距空中威胁；RP07 挂载 RM24×2，发射关系成立，事件要素与登记数据一致。\n\n3. 区域锚定（Graph DB + scenario.protected_zone）：目标平台 BP23 登记部署于 LOC-B6「蓝方-宙斯盾前沿游猎区」，按 D_ZONE 由部署地点离散映射得受保护区域 **AREA-01**（非从平台名称猜测），与事件 audit_claim 的 reported_location_id=LOC-B6 一致。\n\n4. 证据核验（scenario.observations，最新一轮 ROUND2）：O-004(SRC-D,7200s)、O-005(SRC-B,7202s)、O-006(SRC-A,7209s) 三条均为 COMPLETE、region=AREA-01、区域字段 VALID，来源相互独立（SRC-D/SRC-B/SRC-A），达到 min_independent_complete_sources=2；O-004/O-005 观测跨度 2s ≤ max_observation_span_seconds=5，构成有效独立完整来源组，证据确认成立，无冲突。\n\n5. 规则命中：D_ACTIVE（ACTIVE 事件需继续核验）→ D_EVIDENCE（≥2 独立完整来源，区域一致性可确认）→ D_ZONE（受保护区域 AREA-01 来自 LOC-B6 映射）→ **D_NEED 第一分支**：事件 ACTIVE、证据已确认、确认区域 AREA-01 等于受保护区域 AREA-01。\n\n6. 决策结论：该来袭事件的防御响应审核状态为 **RESPONSE_REVIEW_REQUIRED（需启动防御响应审核）**。风险提示：RM24 为近距红外成像制导空空导弹，射程仅 20 km、速度 3 马赫，属近距快速威胁，目标为高价值电子战压制机，建议立即进入防御响应审核流程并同步末端点防御戒备。\n\n关键字段：response_need=RESPONSE_REVIEW_REQUIRED；evidence_status=CONFIRMED；incident_state=ACTIVE；evidence_ids=O-004、O-005、O-006",
+    "original_answer": "response_need=DEFER_PENDING_EVIDENCE；evidence_status=INSUFFICIENT；incident_state=ACTIVE；protected_zone=AREA-01；evidence_ids=O-006"
+  },
+  {
+    "question_num": 10,
+    "level": "L3",
+    "task_id": "SCN_000010_L3_01",
+    "scenario_id": "SCN_000010",
+    "final_answer": "在本演训（SCN_000010）的区域映射下，目标平台伯克III级(阿利伯克级)（BP03）关联的平台属于 **AREA-03** 受保护区域。\n\n关键依据：\n1. 事件本体（INC-000010）：目标平台 target_platform_id=BP03，武器为红方短程弹道导弹 (A)（RM09），发射平台 RP17（红方弹道导弹营 A），事件状态 CANCELLED（属演训虚拟事件，provenance=EXERCISE_ONLY_NOT_VERIFIED_REAL_LAUNCH）。\n2. 图谱登记部署：BP03 经 DEPLOYED_AT 关系部署于 LOC-B8「蓝方-南部海峡外海防空巡逻区」（海域，坐标 121.8E / 15.2N），与审计声明 reported_location_id=LOC-B8 一致，排除了反事实选项 B（LOC-B2）与 C（LOC-R6）。\n3. 场景受保护区域：scenario.protected_zone 返回本场景唯一受保护区域编码 AREA-03；Location 节点不含 AREA 属性，离散区域映射由场景层定义，故 LOC-B8 归属 AREA-03。\n4. 命中规则：D_ZONE（模拟受保护区域来自目标平台在 Neo4j 的登记部署地点及离散模拟区域映射，不得从平台名称直接猜测）——本结论严格基于图谱登记部署地点，未从平台名称推断。\n\n风险评估：证据链完整、审计声明与图谱登记一致，无冲突；事件状态为 CANCELLED，若后续需做防御响应判定应以事件状态为准（本问仅涉区域归属，不受影响）。\n\n关键字段：response_need=NO_RESPONSE_INDICATED；evidence_status=CONFIRMED；incident_state=CANCELLED；evidence_ids=INC-000010",
+    "original_answer": "protected_zone=AREA-03；location_id=LOC-B8"
+  }
+]

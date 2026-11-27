@@ -1,0 +1,68 @@
+{
+  "scenario_id": "SCN_000131",
+  "truth_visibility": "hidden_evaluation_only",
+  "tracks": [
+    {
+      "track_id": "TRK-SCN_000131-INIT",
+      "event_id": "INC-SCN_000131",
+      "track_role": "BACKGROUND_TRIGGER",
+      "true_equipment_id": "BM135",
+      "true_zone_id": "LOC-R27",
+      "state_time_s": 0,
+      "note": "背景触发事件轨迹，不作为四个L4判定波次的目标轨迹"
+    },
+    {
+      "track_id": "TRK-SCN_000131-W01",
+      "wave_id": "WAVE-01",
+      "event_id": "EVT-SCN_000131-W01",
+      "track_role": "L4_DECISION_TARGET",
+      "true_equipment_id": "BM124",
+      "true_equipment_name": "蓝方超音速多模反舰弹 (C)",
+      "true_threat_class": "anti_ship_missile",
+      "true_zone_id": "LOC-R27",
+      "state_time_s": 3600,
+      "state_model": "单波次独立目标；本数据不模拟连续运动轨迹",
+      "truth_note": "仅用于答案验证；不得作为Agent可见输入"
+    },
+    {
+      "track_id": "TRK-SCN_000131-W02",
+      "wave_id": "WAVE-02",
+      "event_id": "EVT-SCN_000131-W02",
+      "track_role": "L4_DECISION_TARGET",
+      "true_equipment_id": "BM74",
+      "true_equipment_name": "蓝方激光制导火箭弹 (A)",
+      "true_threat_class": "air_to_surface_missile",
+      "true_zone_id": "LOC-R27",
+      "state_time_s": 4800,
+      "state_model": "单波次独立目标；本数据不模拟连续运动轨迹",
+      "truth_note": "仅用于答案验证；不得作为Agent可见输入"
+    },
+    {
+      "track_id": "TRK-SCN_000131-W03",
+      "wave_id": "WAVE-03",
+      "event_id": "EVT-SCN_000131-W03",
+      "track_role": "L4_DECISION_TARGET",
+      "true_equipment_id": "BM55",
+      "true_equipment_name": "蓝方制导火箭弹 (A)",
+      "true_threat_class": "rocket_artillery",
+      "true_zone_id": "LOC-R27",
+      "state_time_s": 6600,
+      "state_model": "单波次独立目标；本数据不模拟连续运动轨迹",
+      "truth_note": "仅用于答案验证；不得作为Agent可见输入"
+    },
+    {
+      "track_id": "TRK-SCN_000131-W04",
+      "wave_id": "WAVE-04",
+      "event_id": "EVT-SCN_000131-W04",
+      "track_role": "L4_DECISION_TARGET",
+      "true_equipment_id": "BM124",
+      "true_equipment_name": "蓝方超音速多模反舰弹 (C)",
+      "true_threat_class": "anti_ship_missile",
+      "true_zone_id": "LOC-R27",
+      "state_time_s": 8400,
+      "state_model": "单波次独立目标；本数据不模拟连续运动轨迹",
+      "truth_note": "仅用于答案验证；不得作为Agent可见输入"
+    }
+  ],
+  "note": "所有轨迹均为虚构实验真值；每个L4波次独立编号，不模拟真实目标运动。"
+}

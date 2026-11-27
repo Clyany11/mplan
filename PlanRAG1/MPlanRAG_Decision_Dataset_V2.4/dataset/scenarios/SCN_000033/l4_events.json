@@ -1,0 +1,141 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-吕宋海峡北侧突击基地",
+        "attacker_platform": {
+          "id": "BP97",
+          "name": "蓝方吕宋海峡高速突防战机 (C)"
+        },
+        "defender_location": "红方-琼州海峡防空要塞",
+        "defender_platform": {
+          "id": "RP78",
+          "name": "红方琼州近程反迫连 (C)"
+        },
+        "engagement_distance_km": 75.0,
+        "main_threat_equipment": {
+          "name": "蓝方隐身舰载突防攻击机 (C)",
+          "threat_class": "manned_aircraft"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000033_L4_01",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-01",
+      "event_id": "EVT-SCN_000033-W01",
+      "track_id": "TRK-SCN_000033-W01",
+      "true_equipment_id": "BM127",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000033-WAVE-01-S-B",
+        "OBS-SCN_000033-WAVE-01-S-A"
+      ]
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-吕宋海峡北侧突击基地",
+        "attacker_platform": {
+          "id": "BP97",
+          "name": "蓝方吕宋海峡高速突防战机 (C)"
+        },
+        "defender_location": "红方-琼州海峡防空要塞",
+        "defender_platform": {
+          "id": "RP78",
+          "name": "红方琼州近程反迫连 (C)"
+        },
+        "engagement_distance_km": 15.5,
+        "main_threat_equipment": {
+          "name": "蓝方高速双模反辐射导弹 (C)",
+          "threat_class": "anti_radiation_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000033_L4_02",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-02",
+      "event_id": "EVT-SCN_000033-W02",
+      "track_id": "TRK-SCN_000033-W02",
+      "true_equipment_id": "BM129",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000033-WAVE-02-S-C",
+        "OBS-SCN_000033-WAVE-02-S-B"
+      ]
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "威胁不可拦截",
+      "engagement_condition": {
+        "attacker_location": "蓝方-吕宋海峡北侧突击基地",
+        "attacker_platform": {
+          "id": "BP98",
+          "name": "蓝方吕宋海峡反潜导弹编队 (C)"
+        },
+        "defender_location": "红方-琼州海峡防空要塞",
+        "defender_platform": {
+          "id": "RP76",
+          "name": "红方琼州远程反导营 (C)"
+        },
+        "engagement_distance_km": 45.0,
+        "main_threat_equipment": {
+          "name": "蓝方深潜线导声自导鱼雷 (C)",
+          "threat_class": "torpedo"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000033_L4_03",
+      "status": "THREAT_NOT_INTERCEPTABLE",
+      "wave_id": "WAVE-03",
+      "event_id": "EVT-SCN_000033-W03",
+      "track_id": "TRK-SCN_000033-W03",
+      "true_equipment_id": "BM138",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000033-WAVE-03-S-B",
+        "OBS-SCN_000033-WAVE-03-S-A"
+      ]
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "并列无法唯一",
+      "engagement_condition": {
+        "attacker_location": "蓝方-菲律宾海航母打击群",
+        "attacker_platform": {
+          "id": "BP08",
+          "name": "蓝方隐身舰载战斗机 (A)"
+        },
+        "defender_location": "红方-琼州海峡防空要塞",
+        "defender_platform": {
+          "id": "RP76",
+          "name": "红方琼州远程反导营 (C)"
+        },
+        "engagement_distance_km": 85.0,
+        "main_threat_equipment": {
+          "name": "蓝方滑翔空地导弹 (A)",
+          "threat_class": "air_to_surface_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": "OBS_CONFLICT",
+      "question_id": "SCN_000033_L4_04",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "wave_id": "WAVE-04",
+      "event_id": "EVT-SCN_000033-W04",
+      "track_id": "TRK-SCN_000033-W04",
+      "true_equipment_id": "BM92",
+      "observation_status_at_decision": "CONFLICTING",
+      "observation_evidence_refs": [
+        "OBS-SCN_000033-WAVE-04-S-B",
+        "OBS-SCN_000033-WAVE-04-S-C"
+      ]
+    }
+  ],
+  "scenario_id": "SCN_000033"
+}

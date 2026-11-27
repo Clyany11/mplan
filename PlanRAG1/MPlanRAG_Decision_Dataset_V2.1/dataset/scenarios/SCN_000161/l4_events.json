@@ -1,0 +1,108 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "威胁不可拦截",
+      "engagement_condition": {
+        "attacker_location": "蓝方-南部海峡前哨基地",
+        "attacker_platform": {
+          "id": "BP33",
+          "name": "蓝方协同作战无人机分队 (A)"
+        },
+        "defender_location": "红方-火箭军内陆纵深阵地",
+        "defender_platform": {
+          "id": "RP24",
+          "name": "红方反导阵地 (A)"
+        },
+        "engagement_distance_km": 300.5,
+        "main_threat_equipment": {
+          "name": "蓝方诱饵弹 (A)",
+          "threat_class": "decoy_jammer"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000161_L4_01",
+      "status": "THREAT_NOT_INTERCEPTABLE"
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "证据不足",
+      "engagement_condition": {
+        "attacker_location": "蓝方-南部海峡前哨基地",
+        "attacker_platform": {
+          "id": "BP33",
+          "name": "蓝方协同作战无人机分队 (A)"
+        },
+        "defender_location": "红方-火箭军内陆纵深阵地",
+        "defender_platform": {
+          "id": "RP24",
+          "name": "红方反导阵地 (A)"
+        },
+        "engagement_distance_km": 240.0,
+        "main_threat_equipment": {
+          "name": "蓝方滑翔空地导弹 (A)",
+          "threat_class": "air_to_surface_missile"
+        }
+      },
+      "fault_injection": [
+        {
+          "from_s": 4500,
+          "reason": "演训数据源故障注入",
+          "source": "rules",
+          "until_s": 5100
+        }
+      ],
+      "question_id": "SCN_000161_L4_02",
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "无合格资源",
+      "engagement_condition": {
+        "attacker_location": "蓝方-南部海峡前哨基地",
+        "attacker_platform": {
+          "id": "BP33",
+          "name": "蓝方协同作战无人机分队 (A)"
+        },
+        "defender_location": "红方-火箭军内陆纵深阵地",
+        "defender_platform": {
+          "id": "RP24",
+          "name": "红方反导阵地 (A)"
+        },
+        "engagement_distance_km": 190.0,
+        "main_threat_equipment": {
+          "name": "蓝方滑翔空地导弹 (A)",
+          "threat_class": "air_to_surface_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000161_L4_03",
+      "status": "NO_ELIGIBLE_RESOURCE"
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "无合格资源",
+      "engagement_condition": {
+        "attacker_location": "蓝方-南部海峡前哨基地",
+        "attacker_platform": {
+          "id": "BP33",
+          "name": "蓝方协同作战无人机分队 (A)"
+        },
+        "defender_location": "红方-火箭军内陆纵深阵地",
+        "defender_platform": {
+          "id": "RP24",
+          "name": "红方反导阵地 (A)"
+        },
+        "engagement_distance_km": 79.5,
+        "main_threat_equipment": {
+          "name": "蓝方滑翔空地导弹 (A)",
+          "threat_class": "air_to_surface_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000161_L4_04",
+      "status": "NO_ELIGIBLE_RESOURCE"
+    }
+  ],
+  "scenario_id": "SCN_000161"
+}

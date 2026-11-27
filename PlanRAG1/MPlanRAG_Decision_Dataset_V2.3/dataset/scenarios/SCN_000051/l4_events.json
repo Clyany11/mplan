@@ -1,0 +1,108 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "威胁不可拦截",
+      "engagement_condition": {
+        "attacker_location": "蓝方-第一岛链近海水面巡逻区",
+        "attacker_platform": {
+          "id": "BP01",
+          "name": "蓝方导弹驱逐舰 (A)"
+        },
+        "defender_location": "红方-火箭军内陆纵深阵地",
+        "defender_platform": {
+          "id": "RP24",
+          "name": "红方反导阵地 (A)"
+        },
+        "engagement_distance_km": 39.5,
+        "main_threat_equipment": {
+          "name": "蓝方火箭助飞反潜导弹 (A)",
+          "threat_class": "asw_weapon"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000051_L4_01",
+      "status": "THREAT_NOT_INTERCEPTABLE"
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "证据不足",
+      "engagement_condition": {
+        "attacker_location": "蓝方-第一岛链近海水面巡逻区",
+        "attacker_platform": {
+          "id": "BP01",
+          "name": "蓝方导弹驱逐舰 (A)"
+        },
+        "defender_location": "红方-火箭军内陆纵深阵地",
+        "defender_platform": {
+          "id": "RP24",
+          "name": "红方反导阵地 (A)"
+        },
+        "engagement_distance_km": 240.0,
+        "main_threat_equipment": {
+          "name": "蓝方火箭助飞反潜导弹 (A)",
+          "threat_class": "asw_weapon"
+        }
+      },
+      "fault_injection": [
+        {
+          "from_s": 4500,
+          "reason": "演训数据源故障注入",
+          "source": "neo4j",
+          "until_s": 5100
+        }
+      ],
+      "question_id": "SCN_000051_L4_02",
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "无合格资源",
+      "engagement_condition": {
+        "attacker_location": "蓝方-近岸末端防御区",
+        "attacker_platform": {
+          "id": "BP34",
+          "name": "蓝方巡飞弹发射分队 (A)"
+        },
+        "defender_location": "红方-火箭军内陆纵深阵地",
+        "defender_platform": {
+          "id": "RP24",
+          "name": "红方反导阵地 (A)"
+        },
+        "engagement_distance_km": 1.5,
+        "main_threat_equipment": {
+          "name": "蓝方长航时巡飞弹 (B)",
+          "threat_class": "loitering_munition"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000051_L4_03",
+      "status": "NO_ELIGIBLE_RESOURCE"
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "无合格资源",
+      "engagement_condition": {
+        "attacker_location": "蓝方-近岸末端防御区",
+        "attacker_platform": {
+          "id": "BP34",
+          "name": "蓝方巡飞弹发射分队 (A)"
+        },
+        "defender_location": "红方-火箭军内陆纵深阵地",
+        "defender_platform": {
+          "id": "RP24",
+          "name": "红方反导阵地 (A)"
+        },
+        "engagement_distance_km": 30.0,
+        "main_threat_equipment": {
+          "name": "蓝方长航时巡飞弹 (B)",
+          "threat_class": "loitering_munition"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000051_L4_04",
+      "status": "NO_ELIGIBLE_RESOURCE"
+    }
+  ],
+  "scenario_id": "SCN_000051"
+}

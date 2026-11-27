@@ -1,0 +1,6320 @@
+{
+  "build_notes": [
+    "400 场景（未切分全量模式），每场景 1/2/3/4 题，四层共享同一故事、同一防御地点与同一时间轴。",
+    "第四层配额：960 唯一 + 160×4 非唯一，覆盖 48 防御地点与 16 类故事原型。"
+  ],
+  "l4_status_distribution": {
+    "唯一最优候选": 986,
+    "并列无法唯一": 184,
+    "威胁不可拦截": 160,
+    "无合格资源": 190,
+    "证据不足": 80
+  },
+  "coverage": {
+    "equipment_count": 245,
+    "location_count": 68
+  },
+  "scenario_summary": [
+    {
+      "scenario_id": "SCN_000001",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000002",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000003",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000004",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000005",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000006",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000007",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000008",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000009",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000010",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000011",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000012",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000013",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000014",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000015",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000016",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000017",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000018",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000019",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000020",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000021",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000022",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000023",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000024",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000025",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000026",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000027",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000028",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000029",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000030",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000031",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000032",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000033",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000034",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000035",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000036",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000037",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000038",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000039",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000040",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000041",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000042",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000043",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000044",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000045",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000046",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000047",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000048",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000049",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000050",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000051",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000052",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000053",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000054",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000055",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000056",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000057",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000058",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000059",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000060",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000061",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000062",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000063",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000064",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000065",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000066",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000067",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000068",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000069",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000070",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000071",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000072",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000073",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000074",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000075",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000076",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000077",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000078",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000079",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000080",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000081",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000082",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000083",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000084",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000085",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000086",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000087",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000088",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000089",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000090",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000091",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000092",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000093",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000094",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000095",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000096",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000097",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000098",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000099",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000100",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000101",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000102",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000103",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000104",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000105",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000106",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000107",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000108",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000109",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000110",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000111",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000112",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000113",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000114",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000115",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000116",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000117",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000118",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000119",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000120",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000121",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000122",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000123",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000124",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000125",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000126",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000127",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000128",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000129",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000130",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000131",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000132",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000133",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000134",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000135",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000136",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000137",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000138",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000139",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000140",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000141",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000142",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000143",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000144",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000145",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000146",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000147",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000148",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000149",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000150",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000151",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000152",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000153",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000154",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000155",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000156",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000157",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000158",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000159",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000160",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000161",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000162",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000163",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000164",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000165",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000166",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000167",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000168",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000169",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000170",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000171",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000172",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000173",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000174",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000175",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000176",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000177",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000178",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000179",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000180",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000181",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000182",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000183",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000184",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000185",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000186",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000187",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000188",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000189",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000190",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000191",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000192",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000193",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000194",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000195",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000196",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000197",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000198",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000199",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000200",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000201",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000202",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000203",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000204",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000205",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000206",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000207",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000208",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000209",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000210",
+      "l4_statuses": [
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000211",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000212",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000213",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "INSUFFICIENT_EVIDENCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000214",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "INSUFFICIENT_EVIDENCE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000215",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000216",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000217",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000218",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000219",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000220",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000221",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000222",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000223",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000224",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000225",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000226",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000227",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000228",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000229",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000230",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000231",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000232",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000233",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000234",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000235",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000236",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000237",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000238",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000239",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000240",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000241",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000242",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000243",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000244",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000245",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000246",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000247",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000248",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000249",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000250",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000251",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000252",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000253",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000254",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000255",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000256",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000257",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000258",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000259",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000260",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000261",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000262",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000263",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000264",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000265",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000266",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000267",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000268",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000269",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000270",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000271",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000272",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000273",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000274",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000275",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000276",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000277",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000278",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000279",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000280",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000281",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000282",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000283",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000284",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000285",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000286",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000287",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000288",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000289",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000290",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000291",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000292",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000293",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000294",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000295",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000296",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000297",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000298",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000299",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000300",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000301",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000302",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000303",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000304",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000305",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000306",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000307",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000308",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000309",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000310",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000311",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000312",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000313",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000314",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000315",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000316",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000317",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000318",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000319",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000320",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000321",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000322",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000323",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000324",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000325",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000326",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000327",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000328",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000329",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000330",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000331",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000332",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000333",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000334",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000335",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000336",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000337",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000338",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000339",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000340",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000341",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000342",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000343",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000344",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000345",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000346",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000347",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000348",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000349",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000350",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000351",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000352",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000353",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000354",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000355",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000356",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000357",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000358",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000359",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000360",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000361",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000362",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000363",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000364",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000365",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000366",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000367",
+      "l4_statuses": [
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000368",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000369",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000370",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000371",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000372",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000373",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000374",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000375",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000376",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000377",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000378",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000379",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000380",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000381",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000382",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000383",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000384",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000385",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000386",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000387",
+      "l4_statuses": [
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000388",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000389",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000390",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000391",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000392",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000393",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000394",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000395",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000396",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000397",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "NO_ELIGIBLE_RESOURCE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000398",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "THREAT_NOT_INTERCEPTABLE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000399",
+      "l4_statuses": [
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    },
+    {
+      "scenario_id": "SCN_000400",
+      "l4_statuses": [
+        "AMBIGUOUS",
+        "AMBIGUOUS",
+        "UNIQUE_CANDIDATE",
+        "UNIQUE_CANDIDATE"
+      ],
+      "l4_times": [
+        3600,
+        4800,
+        6600,
+        8400
+      ]
+    }
+  ],
+  "task_kind_counts": [
+    {
+      "level": "L1",
+      "task_kind": "装备多属性条件比较",
+      "count": 96
+    },
+    {
+      "level": "L1",
+      "task_kind": "装备射程条件筛选",
+      "count": 96
+    },
+    {
+      "level": "L1",
+      "task_kind": "装备性能查询",
+      "count": 112
+    },
+    {
+      "level": "L1",
+      "task_kind": "装备极值与差值比较",
+      "count": 96
+    },
+    {
+      "level": "L2",
+      "task_kind": "区域环境约束与部署核查",
+      "count": 50
+    },
+    {
+      "level": "L2",
+      "task_kind": "双地点联合防空覆盖与距离核查",
+      "count": 152
+    },
+    {
+      "level": "L2",
+      "task_kind": "双平台挂载交集与共址核查",
+      "count": 100
+    },
+    {
+      "level": "L2",
+      "task_kind": "地点平台与拦截装备清单",
+      "count": 50
+    },
+    {
+      "level": "L2",
+      "task_kind": "地点平台挂载汇总",
+      "count": 50
+    },
+    {
+      "level": "L2",
+      "task_kind": "地点拦截资源分类统计",
+      "count": 50
+    },
+    {
+      "level": "L2",
+      "task_kind": "地点拦截资源跨平台极值",
+      "count": 50
+    },
+    {
+      "level": "L2",
+      "task_kind": "平台挂载清单核查",
+      "count": 84
+    },
+    {
+      "level": "L2",
+      "task_kind": "时点前后部署与挂载变更核查",
+      "count": 114
+    },
+    {
+      "level": "L2",
+      "task_kind": "部署位置与距离核查",
+      "count": 100
+    },
+    {
+      "level": "L3",
+      "task_kind": "单目标观测信息汇总",
+      "count": 200
+    },
+    {
+      "level": "L3",
+      "task_kind": "多源报告一致性分析",
+      "count": 200
+    },
+    {
+      "level": "L3",
+      "task_kind": "多目标动态态势汇总",
+      "count": 400
+    },
+    {
+      "level": "L3",
+      "task_kind": "目标身份确认与属性完整性分析",
+      "count": 200
+    },
+    {
+      "level": "L3",
+      "task_kind": "观测时间门控分析",
+      "count": 200
+    },
+    {
+      "level": "L4",
+      "task_kind": "候选淘汰链与数量审计",
+      "count": 400
+    },
+    {
+      "level": "L4",
+      "task_kind": "字典序排序与决胜字段分析",
+      "count": 400
+    },
+    {
+      "level": "L4",
+      "task_kind": "拦截决策与优先级判定",
+      "count": 400
+    },
+    {
+      "level": "L4",
+      "task_kind": "距离反事实与规则重算",
+      "count": 400
+    }
+  ],
+  "l4_status_by_time": [
+    {
+      "as_of_s": 3600,
+      "decision_status": "唯一最优候选",
+      "count": 244
+    },
+    {
+      "as_of_s": 3600,
+      "decision_status": "威胁不可拦截",
+      "count": 46
+    },
+    {
+      "as_of_s": 3600,
+      "decision_status": "并列无法唯一",
+      "count": 44
+    },
+    {
+      "as_of_s": 3600,
+      "decision_status": "无合格资源",
+      "count": 45
+    },
+    {
+      "as_of_s": 3600,
+      "decision_status": "证据不足",
+      "count": 21
+    },
+    {
+      "as_of_s": 4800,
+      "decision_status": "唯一最优候选",
+      "count": 259
+    },
+    {
+      "as_of_s": 4800,
+      "decision_status": "威胁不可拦截",
+      "count": 29
+    },
+    {
+      "as_of_s": 4800,
+      "decision_status": "并列无法唯一",
+      "count": 42
+    },
+    {
+      "as_of_s": 4800,
+      "decision_status": "无合格资源",
+      "count": 48
+    },
+    {
+      "as_of_s": 4800,
+      "decision_status": "证据不足",
+      "count": 22
+    },
+    {
+      "as_of_s": 6600,
+      "decision_status": "唯一最优候选",
+      "count": 251
+    },
+    {
+      "as_of_s": 6600,
+      "decision_status": "威胁不可拦截",
+      "count": 41
+    },
+    {
+      "as_of_s": 6600,
+      "decision_status": "并列无法唯一",
+      "count": 43
+    },
+    {
+      "as_of_s": 6600,
+      "decision_status": "无合格资源",
+      "count": 49
+    },
+    {
+      "as_of_s": 6600,
+      "decision_status": "证据不足",
+      "count": 16
+    },
+    {
+      "as_of_s": 8400,
+      "decision_status": "唯一最优候选",
+      "count": 232
+    },
+    {
+      "as_of_s": 8400,
+      "decision_status": "威胁不可拦截",
+      "count": 44
+    },
+    {
+      "as_of_s": 8400,
+      "decision_status": "并列无法唯一",
+      "count": 55
+    },
+    {
+      "as_of_s": 8400,
+      "decision_status": "无合格资源",
+      "count": 48
+    },
+    {
+      "as_of_s": 8400,
+      "decision_status": "证据不足",
+      "count": 21
+    }
+  ],
+  "v24_semantics": {
+    "visible_runtime_hidden_separated": true,
+    "de_spoonfed_observation_tool": true,
+    "implicit_commander_prompts_only": true,
+    "neo4j_r17_r18_r19_enabled": true,
+    "overlays_enabled": true,
+    "l4_quotas": {
+      "唯一最优候选": 960,
+      "并列无法唯一": 160,
+      "威胁不可拦截": 160,
+      "无合格资源": 160,
+      "证据不足": 160
+    }
+  },
+  "l3_task_kind_counts": [
+    {
+      "task_kind": "单目标观测信息汇总",
+      "count": 200
+    },
+    {
+      "task_kind": "多源报告一致性分析",
+      "count": 200
+    },
+    {
+      "task_kind": "多目标动态态势汇总",
+      "count": 400
+    },
+    {
+      "task_kind": "目标身份确认与属性完整性分析",
+      "count": 200
+    },
+    {
+      "task_kind": "观测时间门控分析",
+      "count": 200
+    }
+  ],
+  "l4_task_kind_counts": [
+    {
+      "task_kind": "候选淘汰链与数量审计",
+      "count": 400
+    },
+    {
+      "task_kind": "字典序排序与决胜字段分析",
+      "count": 400
+    },
+    {
+      "task_kind": "拦截决策与优先级判定",
+      "count": 400
+    },
+    {
+      "task_kind": "距离反事实与规则重算",
+      "count": 400
+    }
+  ],
+  "l3_single_evidence_status_distribution": [
+    {
+      "status": "已确认",
+      "count": 540
+    },
+    {
+      "status": "证据不足",
+      "count": 243
+    },
+    {
+      "status": "证据冲突",
+      "count": 17
+    }
+  ],
+  "l3_multi_conflict_distribution": [
+    {
+      "conflicting_track_count": 0,
+      "count": 150
+    },
+    {
+      "conflicting_track_count": 1,
+      "count": 230
+    },
+    {
+      "conflicting_track_count": 2,
+      "count": 20
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import logging
 import os
 import warnings
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import langchain
 import pandas as pd
@@ -142,16 +142,35 @@ def read_config(config_path: str) -> Dict[str, Any]:
         return json.load(file)
 
 
+def run_task_manager(
+    task_manager: Any, model_input: str, callbacks: Optional[List[Any]] = None
+) -> Any:
+    """调用各技术的 run()；SingleRAG 的 run(question) 不接受 callbacks 参数。"""
+    if callbacks:
+        import inspect
+
+        try:
+            params = inspect.signature(task_manager.run).parameters
+        except (TypeError, ValueError):
+            params = {}
+        supports_callbacks = "callbacks" in params or any(
+            param.kind == inspect.Parameter.VAR_KEYWORD for param in params.values()
+        )
+        if supports_callbacks:
+            return task_manager.run(model_input, callbacks=callbacks)
+    return task_manager.run(model_input)
+
+
 def fake_tool(query: str) -> str:
     return ""
 
 
 DATASET_DIR = Path("./mdqa_v6/output")
 SCENARIO_JSON_FILES = {
-    "L1": DATASET_DIR / "four_level_qa.json",
-    "L2": DATASET_DIR / "four_level_qa.json",
-    "L3": DATASET_DIR / "four_level_qa.json",
-    "L4": DATASET_DIR / "four_level_qa.json",
+    "L1": DATASET_DIR / "mplanrag_L1.json",
+    "L2": DATASET_DIR / "mplanrag_L2.json",
+    "L3": DATASET_DIR / "mplanrag_L3.json",
+    "L4": DATASET_DIR / "mplanrag_L4.json",
 }
 FOUR_LEVEL_SCENARIOS = set(SCENARIO_JSON_FILES)
 
@@ -168,9 +187,9 @@ def resolve_dataset_path(scenario: str) -> str:
 
 def resolve_question(
     scenario: str, question_num: int, question: Optional[str], json_path: str
-) -> Tuple[str, str, str]:
+) -> Tuple[str, str, str, Dict[str, Any]]:
     if question:
-        return question, "", ""
+        return question, "", "", {}
 
     with open(json_path, "r", encoding="utf-8") as file:
         questions = json.load(file)
@@ -185,7 +204,12 @@ def resolve_question(
                         f"提示：question_num={question_num} 属于 {actual_level}，"
                         f"当前 Level 选择为 {normalized_scenario}。"
                     )
-                return item.get("question", ""), item.get("tactical_rules", ""), item.get("answer", "")
+                return (
+                    item.get("question", ""),
+                    item.get("tactical_rules", ""),
+                    item.get("answer", ""),
+                    item,
+                )
         raise ValueError(
             f"Question not found for question_num={question_num}"
         )
@@ -196,6 +220,7 @@ def resolve_question(
                 item.get("question", ""),
                 item.get("Tactical_Rules", "") or item.get("tactical_rules", ""),
                 item.get("answer", ""),
+                item,
             )
 
     raise ValueError(
@@ -421,6 +446,14 @@ def build_llm(
     raise ValueError(f"Invalid model or model_method: model={model}, method={model_method}")
 
 
+def should_use_scenario_tools(dataset_record: Dict[str, Any], scenario: str) -> bool:
+    """L3/L4 才需要场景观测/事件/规则工具。"""
+    if not dataset_record.get("scenario_id"):
+        return False
+    level = str(dataset_record.get("level") or scenario).strip().upper()
+    return level in {"L3", "L4"}
+
+
 def run_planrag(
     *,
     technique: str = "PlanRAG",
@@ -432,6 +465,7 @@ def run_planrag(
     device: Optional[int] = None,
     question: Optional[str] = None,
     config_path: str = "./config.json",
+    on_event: Optional[Callable[[Dict[str, Any]], None]] = None,
 ) -> Dict[str, Any]:
     setup_runtime()
 
@@ -445,7 +479,7 @@ def run_planrag(
 
     json_path = resolve_dataset_path(scenario)
 
-    resolved_question, Tactical_Rules, golden_answer = resolve_question(
+    resolved_question, Tactical_Rules, golden_answer, dataset_record = resolve_question(
         scenario, question_num, question, json_path
     )
     question_header = (
@@ -455,6 +489,15 @@ def run_planrag(
         f"level: {scenario}\n"
         f"question: {resolved_question}"
     )
+    output_fields = dataset_record.get("output_fields") or []
+    if str(scenario).upper() in {"L3", "L4"} and output_fields:
+        fields = [str(f) for f in output_fields]
+        template = "；".join(f"{f}=<值>" for f in fields)
+        question_header += (
+            f"\n输出字段：{'、'.join(fields)}"
+            f"\n最终答案最后一行必须严格为：关键字段：{template}"
+            "（布尔值统一写 是/否）"
+        )
     model_input = question_header
     if Tactical_Rules:
         model_input = (
@@ -472,6 +515,23 @@ def run_planrag(
     )
 
     tools = build_tools(config, GDB_INFO, RDB_INFO)
+    scenario_token = None
+    reset_scenario = None
+    if should_use_scenario_tools(dataset_record, scenario):
+        from scenario_tools import (
+            build_scenario_tools,
+            reset_scenario_context,
+            set_scenario_context,
+        )
+
+        tools += build_scenario_tools()
+        scenario_token = set_scenario_context(
+            scenario_id=dataset_record["scenario_id"],
+            as_of_s=int(dataset_record.get("as_of_s", 0) or 0),
+            level=dataset_record.get("level", scenario),
+        )
+        reset_scenario = reset_scenario_context
+
     task_manager_class = build_task_manager(technique)
     llm = build_llm(model, model_method, technique, device, config["OPENAI_API_KEY"])
 
@@ -480,27 +540,44 @@ def run_planrag(
     plan_summary = ""
     extracted_facts: Optional[Dict[str, Any]] = None
 
-    for attempt in range(3):
-        try:
-            task_manager = task_manager_class.from_llm_and_tools(
-                llm=llm, tools=tools, verbose=True, level=scenario
-            )
-            # ── Attach reasoning capture callback ──────────────────
-            from memory.reasoning_callback import ReasoningCaptureCallback
-            capture = ReasoningCaptureCallback()
-            result = task_manager.run(model_input, callbacks=[capture])
-            reasoning_steps = capture.steps
-            plan_summary = capture.plan_text
-            extracted_facts = capture.extract_key_facts()
-            break
-        except Exception as exc:
-            message = str(exc)
-            is_retryable = (
-                "Empty LLM output" in message
-                or "Could not parse LLM output" in message
-            )
-            if not is_retryable or attempt == 2:
-                raise
+    if on_event is not None:
+        on_event({
+            "type": "start",
+            "technique": technique,
+            "scenario": scenario,
+            "question_num": question_num,
+            "question": resolved_question,
+        })
+
+    try:
+        for attempt in range(3):
+            try:
+                task_manager = task_manager_class.from_llm_and_tools(
+                    llm=llm, tools=tools, verbose=True, level=scenario
+                )
+                # ── Attach reasoning capture callback ──────────────────
+                from memory.reasoning_callback import ReasoningCaptureCallback
+                capture = ReasoningCaptureCallback()
+                callbacks = [capture]
+                if on_event is not None:
+                    from memory.streaming_callback import StreamingCallback
+                    callbacks.append(StreamingCallback(on_event))
+                result = run_task_manager(task_manager, model_input, callbacks)
+                reasoning_steps = capture.steps
+                plan_summary = capture.plan_text
+                extracted_facts = capture.extract_key_facts()
+                break
+            except Exception as exc:
+                message = str(exc)
+                is_retryable = (
+                    "Empty LLM output" in message
+                    or "Could not parse LLM output" in message
+                )
+                if not is_retryable or attempt == 2:
+                    raise
+    finally:
+        if reset_scenario is not None and scenario_token is not None:
+            reset_scenario(scenario_token)
 
     # ── Episodic Memory: store this episode ─────────────────────────
     if result:

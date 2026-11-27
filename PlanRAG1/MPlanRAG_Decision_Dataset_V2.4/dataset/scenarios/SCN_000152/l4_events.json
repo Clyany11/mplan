@@ -1,0 +1,141 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "并列无法唯一",
+      "engagement_condition": {
+        "attacker_location": "红方-轰炸机高空待机空域",
+        "attacker_platform": {
+          "id": "RP07",
+          "name": "红方多用途战斗机 (A)"
+        },
+        "defender_location": "蓝方-巴士东口防空巡逻区",
+        "defender_platform": {
+          "id": "BP43",
+          "name": "蓝方巴士东口护航驱逐舰 (A)"
+        },
+        "engagement_distance_km": 15.5,
+        "main_threat_equipment": {
+          "name": "红方空射反舰导弹 (A)",
+          "threat_class": "anti_ship_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000152_L4_01",
+      "status": "AMBIGUOUS",
+      "wave_id": "WAVE-01",
+      "event_id": "EVT-SCN_000152-W01",
+      "track_id": "TRK-SCN_000152-W01",
+      "true_equipment_id": "RM48",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000152-WAVE-01-S-C",
+        "OBS-SCN_000152-WAVE-01-S-A"
+      ]
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-轰炸机高空待机空域",
+        "attacker_platform": {
+          "id": "RP07",
+          "name": "红方多用途战斗机 (A)"
+        },
+        "defender_location": "蓝方-巴士东口防空巡逻区",
+        "defender_platform": {
+          "id": "BP44",
+          "name": "蓝方巴士东口反无人机舰 (A)"
+        },
+        "engagement_distance_km": 120.0,
+        "main_threat_equipment": {
+          "name": "红方空射反舰导弹 (A)",
+          "threat_class": "anti_ship_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000152_L4_02",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-02",
+      "event_id": "EVT-SCN_000152-W02",
+      "track_id": "TRK-SCN_000152-W02",
+      "true_equipment_id": "RM48",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000152-WAVE-02-S-A",
+        "OBS-SCN_000152-WAVE-02-S-B"
+      ]
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-轰炸机高空待机空域",
+        "attacker_platform": {
+          "id": "RP07",
+          "name": "红方多用途战斗机 (A)"
+        },
+        "defender_location": "蓝方-巴士东口防空巡逻区",
+        "defender_platform": {
+          "id": "BP42",
+          "name": "蓝方巴士东口防空巡洋舰 (A)"
+        },
+        "engagement_distance_km": 5.5,
+        "main_threat_equipment": {
+          "name": "红方空射反舰导弹 (A)",
+          "threat_class": "anti_ship_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000152_L4_03",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-03",
+      "event_id": "EVT-SCN_000152-W03",
+      "track_id": "TRK-SCN_000152-W03",
+      "true_equipment_id": "RM48",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000152-WAVE-03-S-B",
+        "OBS-SCN_000152-WAVE-03-S-A"
+      ]
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "并列无法唯一",
+      "engagement_condition": {
+        "attacker_location": "红方-轰炸机高空待机空域",
+        "attacker_platform": {
+          "id": "RP07",
+          "name": "红方多用途战斗机 (A)"
+        },
+        "defender_location": "蓝方-巴士东口防空巡逻区",
+        "defender_platform": {
+          "id": "BP42",
+          "name": "蓝方巴士东口防空巡洋舰 (A)"
+        },
+        "engagement_distance_km": 5.0,
+        "main_threat_equipment": {
+          "name": "红方空对地导弹 (A)",
+          "threat_class": "air_to_surface_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000152_L4_04",
+      "status": "AMBIGUOUS",
+      "wave_id": "WAVE-04",
+      "event_id": "EVT-SCN_000152-W04",
+      "track_id": "TRK-SCN_000152-W04",
+      "true_equipment_id": "RM50",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000152-WAVE-04-S-A",
+        "OBS-SCN_000152-WAVE-04-S-C"
+      ]
+    }
+  ],
+  "scenario_id": "SCN_000152"
+}

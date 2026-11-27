@@ -1,10 +1,16 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from backend.api.routes.documents import router as documents_router
+from backend.api.routes.domino import router as domino_router
+from backend.api.routes.experiments import router as experiments_router
 from backend.api.routes.health import router as health_router
+from backend.api.routes.knowledge import router as knowledge_router
 from backend.api.routes.qa import router as qa_router
 from backend.api.routes.questions import router as questions_router
 from backend.api.routes.root import router as root_router
+from backend.api.routes.scenarios import router as scenarios_router
+from backend.api.routes.settings import router as settings_router
 from backend.core.bootstrap import bootstrap_src_path
 
 
@@ -31,3 +37,9 @@ app.include_router(root_router)
 app.include_router(health_router)
 app.include_router(questions_router)
 app.include_router(qa_router)
+app.include_router(knowledge_router)
+app.include_router(documents_router)
+app.include_router(settings_router)
+app.include_router(domino_router)
+app.include_router(scenarios_router)
+app.include_router(experiments_router)

@@ -1,0 +1,297 @@
+{
+  "scenario_id": "SCN_000193",
+  "dataset_version": "2.2.0",
+  "sides": {
+    "defense_faction": "红方",
+    "attack_faction": "蓝方",
+    "side_rule": "主防御地点上拥有拦截资源的一方为防守方，另一方为攻击方"
+  },
+  "story": {
+    "title": "蓝方对红方-东部沿海导弹基地的体系对抗想定",
+    "background": "蓝方以蓝方-菲律宾海航母打击群与蓝方-南部海峡外海防空巡逻区为出发基地，组织蓝方隐身舰载战斗机 (A)、蓝方导弹驱逐舰 (B)实施体系对抗，作战目标指向红方控制的红方-东部沿海导弹基地；守方在该地部署红方远程防空营 (A)、红方近程防空连 (A)、红方末端防空分队 (A)、红方远程防空营 (B)组织防御。该地点是双方在该方向上的关键支撑点，得失直接影响后续行动。",
+    "force_roles": "打击波次由蓝方隐身舰载战斗机 (A)、蓝方导弹驱逐舰 (B)执行；拦截方案判定由红方远程防空营 (A)、红方近程防空连 (A)、红方末端防空分队 (A)、红方远程防空营 (B)承担；蓝方导弹巡洋舰 (A)、蓝方舰载战斗攻击机 (A)等平台为同基地待命兵力，不承担本场景打击任务；红方弹道导弹营 (A)等平台为同阵地配属兵力，不参与本场景拦截方案的选择。",
+    "force_composition": "攻方投入蓝方隐身舰载战斗机 (A)、蓝方导弹驱逐舰 (B)，主攻装备为蓝方传感器引爆集束弹 (A)（制导炸弹）；守方在红方-东部沿海导弹基地部署红方远程防空营 (A)、红方近程防空连 (A)、红方末端防空分队 (A)、红方远程防空营 (B)，共登记 9 型拦截资源，由观测哨位红方-轰炸机高空待机空域提供目标指示。",
+    "event_narrative": "T0 主攻平台发射蓝方传感器引爆集束弹 (A)，事件编号 INC-SCN_000193，目标为守方主平台；此后攻方按计划组织后续打击波次，各波次的发射平台、来袭装备与交战距离在第四层各判定时点的题面条件中逐条给出。双方在四个判定时点依次完成装备查证、部署核对、证据判断与拦截决策。",
+    "intelligence_support": "观测哨位红方-轰炸机高空待机空域在两个批次内提交多条观测报告，报告方为 S-A、S-B、S-C 三个独立来源；报告接收时间、来源可用状态与所属批次均记录在观测公开数据中。",
+    "timeline": [
+      {
+        "timepoint": "T0",
+        "offset_s": 0,
+        "note": "演训想定开始，双方进入既定部署位置"
+      },
+      {
+        "timepoint": "第一判定时点",
+        "offset_s": 3600,
+        "note": "首次拦截决策审核"
+      },
+      {
+        "timepoint": "第二判定时点",
+        "offset_s": 4800,
+        "note": "多源情报汇总后复核"
+      },
+      {
+        "timepoint": "第三判定时点",
+        "offset_s": 6600,
+        "note": "威胁逼近后再次复核"
+      },
+      {
+        "timepoint": "第四判定时点",
+        "offset_s": 8400,
+        "note": "末段决策审核"
+      }
+    ]
+  },
+  "performing_platforms": [
+    {
+      "platform_id": "BP08",
+      "platform_name": "蓝方隐身舰载战斗机 (A)",
+      "faction": "蓝方",
+      "domain": "空中平台",
+      "platform_type": "舰载战斗机",
+      "deployment_location_id": "LOC-B2",
+      "deployment_location_name": "蓝方-菲律宾海航母打击群"
+    },
+    {
+      "platform_id": "BP03",
+      "platform_name": "蓝方导弹驱逐舰 (B)",
+      "faction": "蓝方",
+      "domain": "海上平台",
+      "platform_type": "驱逐舰",
+      "deployment_location_id": "LOC-B8",
+      "deployment_location_name": "蓝方-南部海峡外海防空巡逻区"
+    },
+    {
+      "platform_id": "BP02",
+      "platform_name": "蓝方导弹巡洋舰 (A)",
+      "faction": "蓝方",
+      "domain": "海上平台",
+      "platform_type": "巡洋舰",
+      "deployment_location_id": "LOC-B2",
+      "deployment_location_name": "蓝方-菲律宾海航母打击群"
+    },
+    {
+      "platform_id": "BP32",
+      "platform_name": "蓝方舰载战斗攻击机 (A)",
+      "faction": "蓝方",
+      "domain": "空中平台",
+      "platform_type": "舰载战斗机",
+      "deployment_location_id": "LOC-B2",
+      "deployment_location_name": "蓝方-菲律宾海航母打击群"
+    },
+    {
+      "platform_id": "RP21",
+      "platform_name": "红方远程防空营 (A)",
+      "faction": "红方",
+      "domain": "陆上阵地",
+      "platform_type": "陆基防空营",
+      "deployment_location_id": "LOC-R2",
+      "deployment_location_name": "红方-东部沿海导弹基地"
+    },
+    {
+      "platform_id": "RP22",
+      "platform_name": "红方近程防空连 (A)",
+      "faction": "红方",
+      "domain": "陆上阵地",
+      "platform_type": "近程防空连",
+      "deployment_location_id": "LOC-R2",
+      "deployment_location_name": "红方-东部沿海导弹基地"
+    },
+    {
+      "platform_id": "RP23",
+      "platform_name": "红方末端防空分队 (A)",
+      "faction": "红方",
+      "domain": "陆上阵地",
+      "platform_type": "末端防空分队",
+      "deployment_location_id": "LOC-R2",
+      "deployment_location_name": "红方-东部沿海导弹基地"
+    },
+    {
+      "platform_id": "RP27",
+      "platform_name": "红方远程防空营 (B)",
+      "faction": "红方",
+      "domain": "陆上阵地",
+      "platform_type": "陆基防空营",
+      "deployment_location_id": "LOC-R2",
+      "deployment_location_name": "红方-东部沿海导弹基地"
+    },
+    {
+      "platform_id": "RP17",
+      "platform_name": "红方弹道导弹营 (A)",
+      "faction": "红方",
+      "domain": "陆上阵地",
+      "platform_type": "弹道导弹营",
+      "deployment_location_id": "LOC-R2",
+      "deployment_location_name": "红方-东部沿海导弹基地"
+    }
+  ],
+  "involved_locations": [
+    {
+      "location_id": "LOC-B2",
+      "location_name": "蓝方-菲律宾海航母打击群",
+      "latitude": 19.5,
+      "longitude": 130.0,
+      "location_type": "深海"
+    },
+    {
+      "location_id": "LOC-B8",
+      "location_name": "蓝方-南部海峡外海防空巡逻区",
+      "latitude": 15.2,
+      "longitude": 121.8,
+      "location_type": "海域"
+    },
+    {
+      "location_id": "LOC-N1",
+      "location_name": "中央高海拔连绵山脉",
+      "latitude": 23.8,
+      "longitude": 121.0,
+      "location_type": "高山"
+    },
+    {
+      "location_id": "LOC-R2",
+      "location_name": "红方-东部沿海导弹基地",
+      "latitude": 25.5,
+      "longitude": 119.5,
+      "location_type": "沿海"
+    },
+    {
+      "location_id": "LOC-R5",
+      "location_name": "红方-轰炸机高空待机空域",
+      "latitude": 27.0,
+      "longitude": 118.0,
+      "location_type": "空域"
+    },
+    {
+      "location_id": "LOC-R9",
+      "location_name": "红方-近岸突防发射区",
+      "latitude": 24.645,
+      "longitude": 121.645,
+      "location_type": "近岸海域"
+    }
+  ],
+  "incident": {
+    "event_id": "INC-SCN_000193",
+    "launcher_platform_id": "BP08",
+    "launcher_platform_name": "蓝方隐身舰载战斗机 (A)",
+    "incoming_equipment_id": "BM93",
+    "incoming_equipment_name": "蓝方传感器引爆集束弹 (A)",
+    "target_platform_id": "RP22",
+    "target_platform_name": "红方近程防空连 (A)",
+    "time_s": 0
+  },
+  "strike_waves": [
+    {
+      "question_id": "SCN_000193_L4_01",
+      "beat_time_s": 3600,
+      "launcher_platform_id": "BP08",
+      "launcher_platform_name": "蓝方隐身舰载战斗机 (A)",
+      "incoming_equipment_name": "蓝方滑翔空地导弹 (A)",
+      "threat_class_cn": "空对地导弹",
+      "engagement_range_km": 1.5,
+      "defense_platform_id": "RP21",
+      "defense_platform_name": "红方远程防空营 (A)"
+    },
+    {
+      "question_id": "SCN_000193_L4_02",
+      "beat_time_s": 4800,
+      "launcher_platform_id": "BP08",
+      "launcher_platform_name": "蓝方隐身舰载战斗机 (A)",
+      "incoming_equipment_name": "蓝方滑翔空地导弹 (A)",
+      "threat_class_cn": "空对地导弹",
+      "engagement_range_km": 1.2,
+      "defense_platform_id": "RP21",
+      "defense_platform_name": "红方远程防空营 (A)"
+    },
+    {
+      "question_id": "SCN_000193_L4_03",
+      "beat_time_s": 6600,
+      "launcher_platform_id": "BP08",
+      "launcher_platform_name": "蓝方隐身舰载战斗机 (A)",
+      "incoming_equipment_name": "蓝方传感器引爆集束弹 (A)",
+      "threat_class_cn": "制导炸弹",
+      "engagement_range_km": 1.2,
+      "defense_platform_id": "RP21",
+      "defense_platform_name": "红方远程防空营 (A)"
+    },
+    {
+      "question_id": "SCN_000193_L4_04",
+      "beat_time_s": 8400,
+      "launcher_platform_id": "BP08",
+      "launcher_platform_name": "蓝方隐身舰载战斗机 (A)",
+      "incoming_equipment_name": "蓝方反辐射导弹 (C)",
+      "threat_class_cn": "反辐射导弹",
+      "engagement_range_km": 1.2,
+      "defense_platform_id": "RP21",
+      "defense_platform_name": "红方远程防空营 (A)"
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "OBS-SCN_000193-R1-1",
+      "round_no": 1,
+      "track_id": "TRK-01",
+      "source_id": "S-A",
+      "reported_zone_id": "LOC-R2",
+      "reported_zone_name": "红方-东部沿海导弹基地",
+      "reported_at_s": 4080,
+      "received_at_s": 4200,
+      "source_status": "可用"
+    },
+    {
+      "observation_id": "OBS-SCN_000193-R1-2",
+      "round_no": 1,
+      "track_id": "TRK-01",
+      "source_id": "S-C",
+      "reported_zone_id": "LOC-R2",
+      "reported_zone_name": "红方-东部沿海导弹基地",
+      "reported_at_s": 4160,
+      "received_at_s": 4280,
+      "source_status": "可用"
+    },
+    {
+      "observation_id": "OBS-SCN_000193-R1-3",
+      "round_no": 1,
+      "track_id": "TRK-01",
+      "source_id": "S-B",
+      "reported_zone_id": "LOC-R2",
+      "reported_zone_name": "红方-东部沿海导弹基地",
+      "reported_at_s": 4420,
+      "received_at_s": 4540,
+      "source_status": "可用"
+    },
+    {
+      "observation_id": "OBS-SCN_000193-R2-1",
+      "round_no": 2,
+      "track_id": "TRK-01",
+      "source_id": "S-B",
+      "reported_zone_id": "LOC-R2",
+      "reported_zone_name": "红方-东部沿海导弹基地",
+      "reported_at_s": 8040,
+      "received_at_s": 8160,
+      "source_status": "可用"
+    },
+    {
+      "observation_id": "OBS-SCN_000193-R2-2",
+      "round_no": 2,
+      "track_id": "TRK-01",
+      "source_id": "S-A",
+      "reported_zone_id": "LOC-R2",
+      "reported_zone_name": "红方-东部沿海导弹基地",
+      "reported_at_s": 8240,
+      "received_at_s": 8360,
+      "source_status": "可用"
+    },
+    {
+      "observation_id": "OBS-SCN_000193-R2-3",
+      "round_no": 2,
+      "track_id": "TRK-01",
+      "source_id": "S-C",
+      "reported_zone_id": "LOC-R2",
+      "reported_zone_name": "红方-东部沿海导弹基地",
+      "reported_at_s": 8500,
+      "received_at_s": 8620,
+      "source_status": "可用"
+    }
+  ],
+  "source_availability": [],
+  "kb_fingerprint": "mysql_data_v1.sql@d3096eba6550+1.cypher@1e3307737b54"
+}

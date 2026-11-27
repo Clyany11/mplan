@@ -1,0 +1,76 @@
+{
+  "family_count": 10,
+  "family_qa_counts": {
+    "S10_INTEGRATED_DECISION": 400,
+    "S1_PLATFORM_EQUIPMENT": 400,
+    "S2_DEPLOYMENT": 400,
+    "S3_SIMULATED_LAUNCH": 400,
+    "S4_DETECTION_FUSION": 400,
+    "S5_DYNAMIC_STATUS": 400,
+    "S6_RESPONSE_NEED": 400,
+    "S7_VIRTUAL_RESOURCES": 400,
+    "S8_CONCURRENT_INCIDENTS": 400,
+    "S9_FEEDBACK_REPLAN": 400
+  },
+  "gold_is_hidden": true,
+  "independent_structural_checks": 400,
+  "knowledge_base_summary": {
+    "deployments": 48,
+    "equipment_records": 13,
+    "locations": 23,
+    "mount_records": 15,
+    "platforms": 52
+  },
+  "level_counts": {
+    "L1": 400,
+    "L2": 800,
+    "L3": 1200,
+    "L4": 1600
+  },
+  "limitations": [
+    "只验证虚构信息源的形式规则与数据完整性，不模拟真实传感器或真实战术效能。",
+    "没有执行 MPlanRAG 实际规划或重规划；工具轨迹为确定性参考执行器。",
+    "初版多条 QA 共享同一基础场景；必须按 scenario_id/group 分割训练测试。",
+    "来源必要性为任务契约标注，尚未通过模型消融实验实证。",
+    "严格校验问题文本去重不等于语义多样性充分。"
+  ],
+  "passed": true,
+  "qa_count": 4000,
+  "question_exact_unique_count": 2091,
+  "questions_reused_across_scenarios": 1909,
+  "reference_executor_is_agent": false,
+  "scenario_instances": 400,
+  "seed": 20261121,
+  "snapshot_mode": "CURATED_REPO_SUBSET",
+  "source_rule_document": "PlanRAG1/mdqa_v6/output/RULES_V2.md",
+  "source_rules_implemented_as_operational_selector": false,
+  "source_snapshot_sha256": "ae4cf44a9de542d8181d53172b95495dce349b8444d6c1cb3f020c250156e2b4",
+  "validation_errors": [],
+  "version": "3.2.0",
+  "base_version": "3.1.0",
+  "l4_variant": "ROUTE_B_REAL_EQUIPMENT",
+  "l4_oracle_version": "RB-L4-1.0",
+  "l4_rule_set_id": "DOMINO-Benchmark-v2.0",
+  "l4_task_count": 1600,
+  "l4_scenario_count": 320,
+  "l4_kb_fingerprint": {
+    "kb_version": "mysql_data_v1.sql@7ff46a629a14+1.cypher@b2735d77239c",
+    "kb_hash": "e1afd2e1d61a2b8717f10f0dc92a424cb1d19e1481796a8939672ab094a9aea6"
+  },
+  "l4_decision_status_counts": {
+    "UNIQUE_CANDIDATE": 1145,
+    "THREAT_NOT_INTERCEPTABLE": 120,
+    "AMBIGUOUS": 80,
+    "NO_ELIGIBLE_RESOURCE": 95,
+    "INSUFFICIENT_EVIDENCE": 160
+  },
+  "l1_l3_frozen": true,
+  "l1_l3_integrity_digest": "86a97c1d39fc8691176e04febd7bf60ff9faed201037b5f3300f83324201957c",
+  "legacy_vres_cleanup": {
+    "events_hidden.jsonl": 800,
+    "reference_tool_trace_hidden.jsonl": 400
+  },
+  "target_id_removed": true,
+  "validation_pending": false,
+  "notes": "L1-L3 除 target_id 首字段外逐字节冻结自 v3.1（target_id 已从全部 24000 行删除，task_id 为唯一主键）；L4 为路线B 真实装备拦截链（Oracle RB-L4-1.0）重建的 1600 题；已清除旧 L4 的 VRES 事件与参考轨迹残留行（L1-L3 不受影响）。"
+}

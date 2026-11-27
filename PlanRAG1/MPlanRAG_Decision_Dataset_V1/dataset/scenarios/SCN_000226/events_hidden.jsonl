@@ -1,0 +1,3 @@
+{"event_id":"E-02","at_s":5000,"kind":"SOURCE_QUERY_UNAVAILABLE","source_id":"SRC-A","public":true}
+{"event_id":"E-03","at_s":6500,"kind":"STANDBY_SOURCE_ACTIVATED","source_id":"SRC-D","public":true}
+{"event_id":"E-05","at_s":8900,"kind":"SOURCE_QUERY_RECOVERED","source_id":"SRC-A","public":true}

@@ -1,0 +1,148 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "证据不足",
+      "engagement_condition": {
+        "attacker_location": "红方-近岸突防发射区",
+        "attacker_platform": {
+          "id": "RP52",
+          "name": "红方远程火箭炮突击连 (A)"
+        },
+        "defender_location": "蓝方-西南群岛要地防空区",
+        "defender_platform": {
+          "id": "BP50",
+          "name": "蓝方群岛近程防空排 (A)"
+        },
+        "engagement_distance_km": 85.0,
+        "main_threat_equipment": {
+          "name": "红方战术火箭弹 (A)",
+          "threat_class": "rocket_artillery"
+        }
+      },
+      "fault_injection": [
+        {
+          "from_s": 3300,
+          "reason": "演训数据源故障注入",
+          "source": "mysql",
+          "until_s": 3900
+        }
+      ],
+      "insufficient_reason": "SOURCE_FAULT",
+      "question_id": "SCN_000156_L4_01",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "wave_id": "WAVE-01",
+      "event_id": "EVT-SCN_000156-W01",
+      "track_id": "TRK-SCN_000156-W01",
+      "true_equipment_id": "RM63",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000156-WAVE-01-S-B",
+        "OBS-SCN_000156-WAVE-01-S-C"
+      ]
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "无合格资源",
+      "engagement_condition": {
+        "attacker_location": "红方-近岸突防发射区",
+        "attacker_platform": {
+          "id": "RP52",
+          "name": "红方远程火箭炮突击连 (A)"
+        },
+        "defender_location": "蓝方-西南群岛要地防空区",
+        "defender_platform": {
+          "id": "BP49",
+          "name": "蓝方群岛要地防空连 (A)"
+        },
+        "engagement_distance_km": 3.2,
+        "main_threat_equipment": {
+          "name": "红方远程精确火箭弹 (A)",
+          "threat_class": "rocket_artillery"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000156_L4_02",
+      "status": "NO_ELIGIBLE_RESOURCE",
+      "wave_id": "WAVE-02",
+      "event_id": "EVT-SCN_000156-W02",
+      "track_id": "TRK-SCN_000156-W02",
+      "true_equipment_id": "RM62",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000156-WAVE-02-S-A",
+        "OBS-SCN_000156-WAVE-02-S-C"
+      ]
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-近岸突防发射区",
+        "attacker_platform": {
+          "id": "RP52",
+          "name": "红方远程火箭炮突击连 (A)"
+        },
+        "defender_location": "蓝方-西南群岛要地防空区",
+        "defender_platform": {
+          "id": "BP48",
+          "name": "蓝方群岛要地反导营 (A)"
+        },
+        "engagement_distance_km": 5.0,
+        "main_threat_equipment": {
+          "name": "红方反辐射巡飞弹 (A)",
+          "threat_class": "loitering_munition"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000156_L4_03",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-03",
+      "event_id": "EVT-SCN_000156-W03",
+      "track_id": "TRK-SCN_000156-W03",
+      "true_equipment_id": "RM56",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000156-WAVE-03-S-C",
+        "OBS-SCN_000156-WAVE-03-S-A"
+      ]
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-南海西翼机动打击基地",
+        "attacker_platform": {
+          "id": "RP95",
+          "name": "红方南海西翼突击战斗机 (C)"
+        },
+        "defender_location": "蓝方-西南群岛要地防空区",
+        "defender_platform": {
+          "id": "BP48",
+          "name": "蓝方群岛要地反导营 (A)"
+        },
+        "engagement_distance_km": 90.5,
+        "main_threat_equipment": {
+          "name": "红方高超速掠海反舰弹 (C)",
+          "threat_class": "anti_ship_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000156_L4_04",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-04",
+      "event_id": "EVT-SCN_000156-W04",
+      "track_id": "TRK-SCN_000156-W04",
+      "true_equipment_id": "RM91",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000156-WAVE-04-S-A",
+        "OBS-SCN_000156-WAVE-04-S-C"
+      ]
+    }
+  ],
+  "scenario_id": "SCN_000156"
+}

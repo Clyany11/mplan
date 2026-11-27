@@ -1,0 +1,148 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-华东纵深远程打击基地",
+        "attacker_platform": {
+          "id": "RP93",
+          "name": "红方华东纵深远程导弹连 (C)"
+        },
+        "defender_location": "蓝方-南鸟东翼反导哨戒区",
+        "defender_platform": {
+          "id": "BP92",
+          "name": "蓝方南鸟东翼低空反无人机排 (C)"
+        },
+        "engagement_distance_km": 10.0,
+        "main_threat_equipment": {
+          "name": "红方中近程机动弹道导弹 (C)",
+          "threat_class": "ballistic_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000086_L4_01",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-01",
+      "event_id": "EVT-SCN_000086-W01",
+      "track_id": "TRK-SCN_000086-W01",
+      "true_equipment_id": "RM92",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000086-WAVE-01-S-C",
+        "OBS-SCN_000086-WAVE-01-S-A"
+      ]
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-华东纵深远程打击基地",
+        "attacker_platform": {
+          "id": "RP93",
+          "name": "红方华东纵深远程导弹连 (C)"
+        },
+        "defender_location": "蓝方-南鸟东翼反导哨戒区",
+        "defender_platform": {
+          "id": "BP90",
+          "name": "蓝方南鸟东翼反导枢纽营 (C)"
+        },
+        "engagement_distance_km": 25.0,
+        "main_threat_equipment": {
+          "name": "红方中近程机动弹道导弹 (C)",
+          "threat_class": "ballistic_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000086_L4_02",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-02",
+      "event_id": "EVT-SCN_000086-W02",
+      "track_id": "TRK-SCN_000086-W02",
+      "true_equipment_id": "RM92",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000086-WAVE-02-S-C",
+        "OBS-SCN_000086-WAVE-02-S-B"
+      ]
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "证据不足",
+      "engagement_condition": {
+        "attacker_location": "红方-东部沿海导弹基地",
+        "attacker_platform": {
+          "id": "RP17",
+          "name": "红方弹道导弹营 (A)"
+        },
+        "defender_location": "蓝方-南鸟东翼反导哨戒区",
+        "defender_platform": {
+          "id": "BP90",
+          "name": "蓝方南鸟东翼反导枢纽营 (C)"
+        },
+        "engagement_distance_km": 85.0,
+        "main_threat_equipment": {
+          "name": "红方短程弹道导弹 (B)",
+          "threat_class": "ballistic_missile"
+        }
+      },
+      "fault_injection": [
+        {
+          "from_s": 6300,
+          "reason": "演训数据源故障注入",
+          "source": "neo4j",
+          "until_s": 6900
+        }
+      ],
+      "insufficient_reason": "SOURCE_FAULT",
+      "question_id": "SCN_000086_L4_03",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "wave_id": "WAVE-03",
+      "event_id": "EVT-SCN_000086-W03",
+      "track_id": "TRK-SCN_000086-W03",
+      "true_equipment_id": "RM47",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000086-WAVE-03-S-A",
+        "OBS-SCN_000086-WAVE-03-S-B"
+      ]
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "无合格资源",
+      "engagement_condition": {
+        "attacker_location": "红方-东部沿海导弹基地",
+        "attacker_platform": {
+          "id": "RP17",
+          "name": "红方弹道导弹营 (A)"
+        },
+        "defender_location": "蓝方-南鸟东翼反导哨戒区",
+        "defender_platform": {
+          "id": "BP92",
+          "name": "蓝方南鸟东翼低空反无人机排 (C)"
+        },
+        "engagement_distance_km": 1.0,
+        "main_threat_equipment": {
+          "name": "红方短程弹道导弹 (A)",
+          "threat_class": "ballistic_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000086_L4_04",
+      "status": "NO_ELIGIBLE_RESOURCE",
+      "wave_id": "WAVE-04",
+      "event_id": "EVT-SCN_000086-W04",
+      "track_id": "TRK-SCN_000086-W04",
+      "true_equipment_id": "RM09",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000086-WAVE-04-S-A",
+        "OBS-SCN_000086-WAVE-04-S-B"
+      ]
+    }
+  ],
+  "scenario_id": "SCN_000086"
+}

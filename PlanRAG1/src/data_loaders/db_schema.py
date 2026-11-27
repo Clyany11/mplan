@@ -24,6 +24,15 @@ RDB_INFO ="""
 示例数据：
   ('BP01', '伯克级驱逐舰', '蓝方', '海基', '驱逐舰', 30.0)
 
+表名：platform_loadout
+字段：
+  - platform_id (varchar(20))
+  - equip_id (varchar(20))
+  - quantity (int)
+说明：平台-装备挂载关系，platform_id 与 equip_id 分别对应 military_platforms 和 equipment_catalog。
+示例数据：
+  ('BP01', 'BM23', 24)
+
 """
 
 # ==================== 图数据库（Neo4j）结构 ====================

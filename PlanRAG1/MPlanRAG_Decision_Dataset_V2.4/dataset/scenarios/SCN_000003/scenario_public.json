@@ -1,0 +1,240 @@
+{
+  "scenario_id": "SCN_000003",
+  "dataset_version": "2.4.0",
+  "sides": {
+    "defense_faction": "红方",
+    "attack_faction": "蓝方",
+    "side_rule": "主防御地点上拥有拦截资源的一方为防守方，另一方为攻击方"
+  },
+  "story": {
+    "title": "蓝方对红方-中部山地防空枢纽的远程精确打击想定",
+    "background": "蓝方以蓝方-南部海峡前哨基地与蓝方-西太中部远征打击群与蓝方-东海东翼前沿无人基地为出发基地，组织蓝方反潜巡逻机 (A)、蓝方西太舰载突击攻击机 (C)、蓝方东海东翼无人蜂群中队 (C)实施远程精确打击，作战目标指向红方控制的红方-中部山地防空枢纽；守方在该地部署红方山地高速防空营 (A)、红方山地近程反导连 (A)组织防御。该地点是双方在该方向上的关键支撑点，得失直接影响后续行动。",
+    "force_roles": "打击波次由蓝方反潜巡逻机 (A)、蓝方西太舰载突击攻击机 (C)、蓝方东海东翼无人蜂群中队 (C)执行；拦截方案判定由红方山地高速防空营 (A)、红方山地近程反导连 (A)承担；蓝方远程轰炸机 (A)、蓝方察打一体无人机中队 (A)、蓝方远程火箭炮连 (A)、蓝方协同作战无人机分队 (A)、蓝方重型隐身轰炸机 (B)等平台为同基地待命兵力，不承担本场景打击任务。",
+    "force_composition": "攻方参演平台包括蓝方反潜巡逻机 (A)、蓝方西太舰载突击攻击机 (C)、蓝方东海东翼无人蜂群中队 (C)、蓝方远程轰炸机 (A)、蓝方察打一体无人机中队 (A)、蓝方远程火箭炮连 (A)、蓝方协同作战无人机分队 (A)、蓝方重型隐身轰炸机 (B)；守方参演平台包括红方山地高速防空营 (A)、红方山地近程反导连 (A)。本场景后续四个L4判定波次分别对应四个独立模拟目标轨迹，目标装备身份不直接出现在公开想定中。",
+    "event_narrative": "T0建立场景背景触发事件。随后在四个判定时点分别建立WAVE-01至WAVE-04四个独立模拟目标轨迹，每个波次拥有唯一event_id和track_id。不同track_id表示不同模拟目标，不代表同一个目标在多个区域之间移动。",
+    "intelligence_support": "本场景由S-A、S-B、S-C三个虚拟观测来源围绕各波次轨迹提交结构化观测报告，并可能存在晚到、冲突、报告质量无效、同组共享链路或来源不可用等情形。",
+    "timeline": [
+      {
+        "timepoint": "T0",
+        "offset_s": 0,
+        "note": "演训想定开始，双方进入既定部署位置"
+      },
+      {
+        "timepoint": "第一判定时点",
+        "offset_s": 3600,
+        "note": "首次拦截决策审核"
+      },
+      {
+        "timepoint": "第二判定时点",
+        "offset_s": 4800,
+        "note": "多源情报汇总后复核"
+      },
+      {
+        "timepoint": "第三判定时点",
+        "offset_s": 6600,
+        "note": "威胁逼近后再次复核"
+      },
+      {
+        "timepoint": "第四判定时点",
+        "offset_s": 8400,
+        "note": "末段决策审核"
+      }
+    ]
+  },
+  "performing_platforms": [
+    {
+      "platform_id": "BP31",
+      "platform_name": "蓝方反潜巡逻机 (A)",
+      "faction": "蓝方",
+      "domain": "空中平台",
+      "platform_type": "反潜机",
+      "deployment_location_id": "LOC-B3",
+      "deployment_location_name": "蓝方-南部海峡前哨基地"
+    },
+    {
+      "platform_id": "BP94",
+      "platform_name": "蓝方西太舰载突击攻击机 (C)",
+      "faction": "蓝方",
+      "domain": "空中平台",
+      "platform_type": "舰载战斗机",
+      "deployment_location_id": "LOC-B30",
+      "deployment_location_name": "蓝方-西太中部远征打击群"
+    },
+    {
+      "platform_id": "BP95",
+      "platform_name": "蓝方东海东翼无人蜂群中队 (C)",
+      "faction": "蓝方",
+      "domain": "空中平台",
+      "platform_type": "无人机中队",
+      "deployment_location_id": "LOC-B31",
+      "deployment_location_name": "蓝方-东海东翼前沿无人基地"
+    },
+    {
+      "platform_id": "BP24",
+      "platform_name": "蓝方远程轰炸机 (A)",
+      "faction": "蓝方",
+      "domain": "空中平台",
+      "platform_type": "轰炸机",
+      "deployment_location_id": "LOC-B3",
+      "deployment_location_name": "蓝方-南部海峡前哨基地"
+    },
+    {
+      "platform_id": "BP25",
+      "platform_name": "蓝方察打一体无人机中队 (A)",
+      "faction": "蓝方",
+      "domain": "空中平台",
+      "platform_type": "无人机中队",
+      "deployment_location_id": "LOC-B3",
+      "deployment_location_name": "蓝方-南部海峡前哨基地"
+    },
+    {
+      "platform_id": "BP26",
+      "platform_name": "蓝方远程火箭炮连 (A)",
+      "faction": "蓝方",
+      "domain": "陆上阵地",
+      "platform_type": "远程火箭炮连",
+      "deployment_location_id": "LOC-B3",
+      "deployment_location_name": "蓝方-南部海峡前哨基地"
+    },
+    {
+      "platform_id": "BP33",
+      "platform_name": "蓝方协同作战无人机分队 (A)",
+      "faction": "蓝方",
+      "domain": "空中平台",
+      "platform_type": "无人机中队",
+      "deployment_location_id": "LOC-B3",
+      "deployment_location_name": "蓝方-南部海峡前哨基地"
+    },
+    {
+      "platform_id": "BP52",
+      "platform_name": "蓝方重型隐身轰炸机 (B)",
+      "faction": "蓝方",
+      "domain": "空中平台",
+      "platform_type": "轰炸机",
+      "deployment_location_id": "LOC-B3",
+      "deployment_location_name": "蓝方-南部海峡前哨基地"
+    },
+    {
+      "platform_id": "RP33",
+      "platform_name": "红方山地高速防空营 (A)",
+      "faction": "红方",
+      "domain": "陆上阵地",
+      "platform_type": "远程防空营",
+      "deployment_location_id": "LOC-R10",
+      "deployment_location_name": "红方-中部山地防空枢纽"
+    },
+    {
+      "platform_id": "RP34",
+      "platform_name": "红方山地近程反导连 (A)",
+      "faction": "红方",
+      "domain": "陆上阵地",
+      "platform_type": "近程防空连",
+      "deployment_location_id": "LOC-R10",
+      "deployment_location_name": "红方-中部山地防空枢纽"
+    }
+  ],
+  "involved_locations": [
+    {
+      "location_id": "LOC-B3",
+      "location_name": "蓝方-南部海峡前哨基地",
+      "latitude": 14.5,
+      "longitude": 120.9,
+      "location_type": "岛屿"
+    },
+    {
+      "location_id": "LOC-B30",
+      "location_name": "蓝方-西太中部远征打击群",
+      "latitude": 22.0,
+      "longitude": 136.5,
+      "location_type": "深海"
+    },
+    {
+      "location_id": "LOC-B31",
+      "location_name": "蓝方-东海东翼前沿无人基地",
+      "latitude": 29.8,
+      "longitude": 131.6,
+      "location_type": "岛屿"
+    },
+    {
+      "location_id": "LOC-R10",
+      "location_name": "红方-中部山地防空枢纽",
+      "latitude": 27.5,
+      "longitude": 116.5,
+      "location_type": "内陆"
+    },
+    {
+      "location_id": "LOC-R18",
+      "location_name": "红方-东翼前沿航空基地",
+      "latitude": 26.8,
+      "longitude": 120.3,
+      "location_type": "沿海"
+    },
+    {
+      "location_id": "LOC-R5",
+      "location_name": "红方-轰炸机高空待机空域",
+      "latitude": 27.0,
+      "longitude": 118.0,
+      "location_type": "空域"
+    }
+  ],
+  "incident": {
+    "event_id": "INC-SCN_000003",
+    "launcher_platform_id": "BP31",
+    "launcher_platform_name": "蓝方反潜巡逻机 (A)",
+    "target_platform_id": "RP34",
+    "target_platform_name": "红方山地近程反导连 (A)",
+    "time_s": 0,
+    "event_role": "BACKGROUND_TRIGGER"
+  },
+  "strike_waves": [
+    {
+      "question_id": "SCN_000003_L4_01",
+      "wave_id": "WAVE-01",
+      "event_id": "EVT-SCN_000003-W01",
+      "track_id": "TRK-SCN_000003-W01",
+      "beat_time_s": 3600,
+      "launcher_platform_id": "BP31",
+      "launcher_platform_name": "蓝方反潜巡逻机 (A)",
+      "defense_platform_id": "RP33",
+      "defense_platform_name": "红方山地高速防空营 (A)",
+      "engagement_range_km": 8.0
+    },
+    {
+      "question_id": "SCN_000003_L4_02",
+      "wave_id": "WAVE-02",
+      "event_id": "EVT-SCN_000003-W02",
+      "track_id": "TRK-SCN_000003-W02",
+      "beat_time_s": 4800,
+      "launcher_platform_id": "BP94",
+      "launcher_platform_name": "蓝方西太舰载突击攻击机 (C)",
+      "defense_platform_id": "RP34",
+      "defense_platform_name": "红方山地近程反导连 (A)",
+      "engagement_range_km": 1.5
+    },
+    {
+      "question_id": "SCN_000003_L4_03",
+      "wave_id": "WAVE-03",
+      "event_id": "EVT-SCN_000003-W03",
+      "track_id": "TRK-SCN_000003-W03",
+      "beat_time_s": 6600,
+      "launcher_platform_id": "BP94",
+      "launcher_platform_name": "蓝方西太舰载突击攻击机 (C)",
+      "defense_platform_id": "RP33",
+      "defense_platform_name": "红方山地高速防空营 (A)",
+      "engagement_range_km": 2.5
+    },
+    {
+      "question_id": "SCN_000003_L4_04",
+      "wave_id": "WAVE-04",
+      "event_id": "EVT-SCN_000003-W04",
+      "track_id": "TRK-SCN_000003-W04",
+      "beat_time_s": 8400,
+      "launcher_platform_id": "BP94",
+      "launcher_platform_name": "蓝方西太舰载突击攻击机 (C)",
+      "defense_platform_id": "RP33",
+      "defense_platform_name": "红方山地高速防空营 (A)",
+      "engagement_range_km": 5.5
+    }
+  ],
+  "kb_fingerprint": "mysql_data_v2.sql@21d9f9f4fd26+neo4j_data_v2.cypher@d32113a38cf4"
+}

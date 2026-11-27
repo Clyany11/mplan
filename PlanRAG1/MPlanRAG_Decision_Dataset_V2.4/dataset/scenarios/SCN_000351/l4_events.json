@@ -1,0 +1,141 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "威胁不可拦截",
+      "engagement_condition": {
+        "attacker_location": "蓝方-南部海峡前哨基地",
+        "attacker_platform": {
+          "id": "BP33",
+          "name": "蓝方协同作战无人机分队 (A)"
+        },
+        "defender_location": "红方-西南高原战略防空区",
+        "defender_platform": {
+          "id": "RP46",
+          "name": "红方高原反导枢纽营 (A)"
+        },
+        "engagement_distance_km": 45.0,
+        "main_threat_equipment": {
+          "name": "蓝方诱饵弹 (A)",
+          "threat_class": "decoy_jammer"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000351_L4_01",
+      "status": "THREAT_NOT_INTERCEPTABLE",
+      "wave_id": "WAVE-01",
+      "event_id": "EVT-SCN_000351-W01",
+      "track_id": "TRK-SCN_000351-W01",
+      "true_equipment_id": "BM71",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000351-WAVE-01-S-B",
+        "OBS-SCN_000351-WAVE-01-S-C"
+      ]
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-西太战略轰炸基地",
+        "attacker_platform": {
+          "id": "BP53",
+          "name": "蓝方西太战略轰炸机 (A)"
+        },
+        "defender_location": "红方-西南高原战略防空区",
+        "defender_platform": {
+          "id": "RP46",
+          "name": "红方高原反导枢纽营 (A)"
+        },
+        "engagement_distance_km": 80.5,
+        "main_threat_equipment": {
+          "name": "蓝方先进反辐射导弹 (B)",
+          "threat_class": "anti_radiation_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000351_L4_02",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-02",
+      "event_id": "EVT-SCN_000351-W02",
+      "track_id": "TRK-SCN_000351-W02",
+      "true_equipment_id": "BM112",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000351-WAVE-02-S-C",
+        "OBS-SCN_000351-WAVE-02-S-B"
+      ]
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-西太战略轰炸基地",
+        "attacker_platform": {
+          "id": "BP53",
+          "name": "蓝方西太战略轰炸机 (A)"
+        },
+        "defender_location": "红方-西南高原战略防空区",
+        "defender_platform": {
+          "id": "RP46",
+          "name": "红方高原反导枢纽营 (A)"
+        },
+        "engagement_distance_km": 10.0,
+        "main_threat_equipment": {
+          "name": "蓝方战术短程弹道导弹 (B)",
+          "threat_class": "ballistic_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000351_L4_03",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-03",
+      "event_id": "EVT-SCN_000351-W03",
+      "track_id": "TRK-SCN_000351-W03",
+      "true_equipment_id": "BM108",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000351-WAVE-03-S-A",
+        "OBS-SCN_000351-WAVE-03-S-C"
+      ]
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-西太战略轰炸基地",
+        "attacker_platform": {
+          "id": "BP53",
+          "name": "蓝方西太战略轰炸机 (A)"
+        },
+        "defender_location": "红方-西南高原战略防空区",
+        "defender_platform": {
+          "id": "RP46",
+          "name": "红方高原反导枢纽营 (A)"
+        },
+        "engagement_distance_km": 6.0,
+        "main_threat_equipment": {
+          "name": "蓝方超音速反舰导弹 (B)",
+          "threat_class": "anti_ship_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000351_L4_04",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-04",
+      "event_id": "EVT-SCN_000351-W04",
+      "track_id": "TRK-SCN_000351-W04",
+      "true_equipment_id": "BM110",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000351-WAVE-04-S-A",
+        "OBS-SCN_000351-WAVE-04-S-B"
+      ]
+    }
+  ],
+  "scenario_id": "SCN_000351"
+}

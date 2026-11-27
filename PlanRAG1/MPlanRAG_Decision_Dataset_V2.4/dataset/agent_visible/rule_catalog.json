@@ -1,0 +1,183 @@
+{
+  "rule_set_id": "DOMINO-Benchmark-v2.4",
+  "dataset_version": "2.4.0",
+  "observation_rules": {
+    "version": "OBS-POLICY-1.1",
+    "tools": {
+      "scenario.observation_lookup": "按 track_id 和 as_of_s 返回已到达（received_at_s <= as_of_s）的原始合成观测列表，不预先代为判定状态或冲突。",
+      "scenario.source_status_lookup": "查询指定虚拟观测来源在某一时点的可用状态。"
+    },
+    "rules": [
+      {
+        "id": "OBS_TIME_GATE",
+        "content": "仅使用 received_at_s 不晚于 as_of_s 的报告；晚到报告不可用于当前判定。"
+      },
+      {
+        "id": "OBS_SOURCE_QUALITY",
+        "content": "仅使用来源状态为可用且 report_quality 为有效的报告。"
+      },
+      {
+        "id": "OBS_INDEPENDENCE",
+        "content": "同一 independence_group 只计为一个独立来源；同组多份报告只算 1 个独立来源。"
+      },
+      {
+        "id": "OBS_CONSENSUS",
+        "content": "至少两个独立来源，且目标装备标识、类别、报告区域一致，才标记为已确认；字段冲突标记为证据冲突；来源数不足标记为证据不足。"
+      },
+      {
+        "id": "OBS_TRACK_ISOLATION",
+        "content": "每个 wave_id 使用独立 track_id；不同 track_id 不得合并为同一目标轨迹。"
+      },
+      {
+        "id": "OBS_GROUND_TRUTH",
+        "content": "ground truth 与 runtime_state 仅用于评测端，不能直接暴露给 Agent。"
+      }
+    ]
+  },
+  "runtime_rules": [
+    {
+      "rule_id": "D_SOURCE",
+      "title": "数据源可用性规则",
+      "content": "必需数据源（mysql / neo4j / rules）在判定时点处于故障窗口时，只能回答证据不足，不得给出拦截方案。"
+    }
+  ],
+  "l4_rules": {
+    "benchmark": "DOMINO-Benchmark-v2.4",
+    "precision": {
+      "decimal_places": 6,
+      "range_fit_formula": "1 - abs(max_range_km - distance_km) / max(max_range_km, 1.0)",
+      "speed_fit_formula": "min(speed_mach_interceptor / max(speed_mach_threat, 0.1), 2.0)",
+      "tie_policy": "所有排序字段按 decimal_places 四舍五入后完全相等即视为并列"
+    },
+    "rule_set_id": "DOMINO-Benchmark-v2.4",
+    "rule_version": "v2.4",
+    "rules": [
+      {
+        "note": [
+          "硬性合法性约束。"
+        ],
+        "rule_id": "R1",
+        "rule_kind": "硬性约束",
+        "rule_text": "仅上述 12 个 threat_class 参与拦截决策，其余 threat_class 一律判定为不可拦截（硬性合法性约束）。"
+      },
+      {
+        "rule_id": "R2",
+        "rule_kind": "硬性约束",
+        "rule_text": "threat_class 为 asw_weapon/torpedo、flight_profile 为 subsurface_run 或 target_domain 含「水下」的目标不可拦截（硬性合法性约束）。"
+      },
+      {
+        "note": [
+          "空 preferred_targets 视为未声明适用目标，不合法。"
+        ],
+        "rule_id": "R3",
+        "rule_kind": "硬性约束",
+        "rule_text": "拦截资源必须声明非空 preferred_targets，且包含当前 threat_class，否则不合法（硬性合法性约束）。"
+      },
+      {
+        "rule_id": "R4",
+        "rule_kind": "硬性约束",
+        "rule_text": "交战距离必须满足 min_range_km <= distance_km <= max_range_km，否则不合法（硬性合法性约束）。"
+      },
+      {
+        "rule_id": "R5",
+        "rule_kind": "排序规则",
+        "rule_text": "弹道/高超目标的优先层链由 Rule 9/10 给出；常规防空层（area/point/ciws/counter_uas 等）一律落入兜底层，仅在反导层全部不可用时按 Rule 15 后续字段参与排序。"
+      },
+      {
+        "note": [
+          "Rule 6 是 Rule 11/12 的总述，实际层级顺序以分档规则为准。"
+        ],
+        "rule_id": "R6",
+        "rule_kind": "排序规则",
+        "rule_text": "上述类别的距离分档优先层链由 Rule 11（cruise/manned/anti_radiation）与 Rule 12（anti_ship/air_to_surface）给出。"
+      },
+      {
+        "note": [
+          "Rule 7 为总述，具体顺序以 Rule 13/14 的分档细则为准。"
+        ],
+        "rule_id": "R7",
+        "rule_kind": "排序规则",
+        "rule_text": "guided_bomb 的层级链由 Rule 14 给出；uav/loitering_munition 由 Rule 13 给出。"
+      },
+      {
+        "rule_id": "R8",
+        "rule_kind": "排序规则",
+        "rule_text": "rocket_artillery / mortar_round 的优先层链为 [counter_rocket_artillery_mortar, ciws_gun]（同层），其余类别兜底。"
+      },
+      {
+        "note": [
+          "『距离较近』正式化为 d < 80 km。"
+        ],
+        "rule_id": "R9",
+        "rule_kind": "排序规则",
+        "rule_text": "ballistic_missile：d >= 80km 链为 [midcourse] > [terminal]；d < 80km 链为 [terminal] > [midcourse]。"
+      },
+      {
+        "rule_id": "R10",
+        "rule_kind": "排序规则",
+        "rule_text": "hypersonic_glide：链为 [counter_hypersonic] > [terminal_missile_defense]，其余兜底。"
+      },
+      {
+        "note": [
+          "『可退回 point_defense_missile』（d<=15）正式化为强制次级层级（第二层）。",
+          "『可优先选择 ciws_gun』（d<=5）正式化为强制最高层级。"
+        ],
+        "rule_id": "R11",
+        "rule_kind": "排序规则",
+        "rule_text": "cruise_missile/anti_radiation_missile/manned_aircraft：d > 15km 链为 [area] > [point]；5km < d <= 15km 链为 [point]；d <= 5km 链为 [ciws] > [point]。"
+      },
+      {
+        "rule_id": "R12",
+        "rule_kind": "排序规则",
+        "rule_text": "anti_ship_missile/air_to_surface_missile：d > 15km 链为 [area] > [point]；5km < d <= 15km 链为 [point]；d <= 5km 链为 [ciws] > [point]。"
+      },
+      {
+        "rule_id": "R13",
+        "rule_kind": "排序规则",
+        "rule_text": "uav/loitering_munition：链为 [counter_uas_soft_kill, counter_uas_hard_kill]（同层）> [point_defense_missile, ciws_gun]（同层）。"
+      },
+      {
+        "rule_id": "R14",
+        "rule_kind": "排序规则",
+        "rule_text": "guided_bomb：链为 [ciws_gun, counter_uas_hard_kill, point_defense_missile]（同层），area_air_defense 落入兜底层；rocket/mortar 部分并入 Rule 8。"
+      },
+      {
+        "note": [
+          "排序与候选枚举顺序无关：完全并列时按 ambiguous 拒绝，绝不依据加载顺序或 equip_id 字典序取第一名。"
+        ],
+        "rule_id": "R15",
+        "rule_kind": "排序规则",
+        "rule_text": "对全部合法候选执行严格字典序排序，排序字段依次为：(1) 类别匹配层级 tier（priority_chain 层级序号与环境修正之和，越小越优）；(2) 目标适配 near_fit（threat_class ∈ preferred_targets 记 1.0，否则 0.0）；(3) 射程贴合度 range_fit；(4) 速度优势 speed_fit。后一字段不得覆盖前一字段；各数值字段四舍五入到小数点后 6 位；四字段舍入后完全相等的候选视为完全并列，对应样本标记 ambiguous 并拒绝进入单答案 Benchmark。"
+      },
+      {
+        "rule_id": "R16",
+        "rule_kind": "建议性规则",
+        "rule_text": "该条为建议性条款（advisory）：仅在答案文本中追加「建议双发齐射」标注，不参与合法性判定与任何排序字段。"
+      },
+      {
+        "note": [
+          "仅作用于经 neo4j.zone_link_lookup 查证攻守双方地点间存在 target=='主动雷达' 的 THREAT_ZONE 关系的交战。"
+        ],
+        "rule_id": "R17",
+        "rule_kind": "排序规则",
+        "rule_text": "若攻防双方部署地点间在 Neo4j 存在 THREAT_ZONE（target == '主动雷达'）关系，则制导方式（guidance）含「主动雷达」或属于 counter_uas_soft_kill 的拦截资源优先级下降 1 个层级（tier += 1），优先选用红外/光电/激光/被动双模抗干扰资源。"
+      },
+      {
+        "note": [
+          "仅当 distance_km > 3.0 时触发地形遮蔽淘汰；超近距 <= 3.0 km 仍可执行末端拦阻。"
+        ],
+        "rule_id": "R18",
+        "rule_kind": "硬性约束",
+        "rule_text": "若攻防双方部署地点间在 Neo4j 存在 LOS_BLOCKED 地形阻隔关系且交战距离 > 3.0 公里，则依赖直瞄视距火控的近防炮（ciws_gun）受地形遮蔽约束，判定为不满足约束（TERRAIN_LOS_BLOCKED），不可参与拦截。"
+      },
+      {
+        "note": [
+          "跨平台协同排序遵循与单平台相同的严格字典序；若多个同地点平台的最优候选四字段完全并列，同样判定为并列无法唯一（AMBIGUOUS）。"
+        ],
+        "rule_id": "R19",
+        "rule_kind": "协同重规划规则",
+        "rule_text": "当指定主防御平台对可拦截威胁无任何合格拦截资源（含动态挂载变更 overlays 导致的备弹耗尽或降级）时，应通过 Neo4j 查询同一防御地点部署的其他同阵营平台（neo4j.location_platforms_lookup），汇总其合格挂载并按 R1–R18 统一排序接替拦截；仅当同地点全部同阵营平台均无合格资源时，判定为无合格资源。"
+      }
+    ]
+  }
+}

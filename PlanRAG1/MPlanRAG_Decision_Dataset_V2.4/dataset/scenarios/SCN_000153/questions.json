@@ -1,0 +1,236 @@
+[
+  {
+    "question_id": "SCN_000153_L1_01",
+    "scenario_id": "SCN_000153",
+    "level": "L1",
+    "task_kind": "装备极值与差值比较",
+    "as_of_s": 0,
+    "question": "核对“红方标准动能末段反导弹 (A)、蓝方轻型空射诱饵弹 (B)、红方中段反导拦截弹 (A)”的最大射程分布，给出最大射程与最小射程之差（保留6位小数，公里）以及两端对应的全部装备编号。",
+    "allowed_tools": [
+      "mysql.equipment_lookup",
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.4",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM84",
+        "BM118",
+        "RM32"
+      ]
+    }
+  },
+  {
+    "question_id": "SCN_000153_L2_01",
+    "scenario_id": "SCN_000153",
+    "level": "L2",
+    "task_kind": "部署位置与距离核查",
+    "as_of_s": 0,
+    "question": "核查平台 BP25（蓝方察打一体无人机中队 (A)）与 RP39（红方南翼反导阵地 (A)）所在部署位置，求两地大圆距离（保留 1 位小数，单位公里）。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.location_platforms_lookup",
+      "neo4j.zone_link_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.4",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "attacker_id": "BP25",
+      "defender_id": "RP39"
+    }
+  },
+  {
+    "question_id": "SCN_000153_L2_02",
+    "scenario_id": "SCN_000153",
+    "level": "L2",
+    "task_kind": "平台挂载清单核查",
+    "as_of_s": 0,
+    "question": "核查平台红方南翼区域防空营 (A)（RP40）的武器挂载状态，逐项列出装备编号、名称、数量、类别与拦截属性标识，按装备编号升序输出。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.location_platforms_lookup",
+      "neo4j.zone_link_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.4",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "platform_id": "RP40"
+    }
+  },
+  {
+    "question_id": "SCN_000153_L3_01",
+    "scenario_id": "SCN_000153",
+    "level": "L3",
+    "task_kind": "观测时间门控分析",
+    "as_of_s": 3450,
+    "question": "针对 TRK-SCN_000153-W01 在T0+3450秒的态势快照，请核查多源观测是否满足确认条件，并给出各字段确认结果与排除情况。",
+    "allowed_tools": [
+      "scenario.observation_lookup",
+      "scenario.source_status_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.4",
+    "provenance": "统一场景事实 + 多源合成观测报告 + 显式时序/独立性/一致性规则",
+    "task_parameters": {
+      "track_id": "TRK-SCN_000153-W01",
+      "wave_id": "WAVE-01",
+      "scope": "single"
+    }
+  },
+  {
+    "question_id": "SCN_000153_L3_02",
+    "scenario_id": "SCN_000153",
+    "level": "L3",
+    "task_kind": "目标身份确认与属性完整性分析",
+    "as_of_s": 4750,
+    "question": "请审核截至T0+4750秒的 TRK-SCN_000153-W02 多源观测记录，判断目标装备、类别与所在区域是否达成一致确认，并列出有效与排除明细。",
+    "allowed_tools": [
+      "scenario.observation_lookup",
+      "scenario.source_status_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.4",
+    "provenance": "统一场景事实 + 多源合成观测报告 + 显式时序/独立性/一致性规则",
+    "task_parameters": {
+      "track_id": "TRK-SCN_000153-W02",
+      "wave_id": "WAVE-02",
+      "scope": "single"
+    }
+  },
+  {
+    "question_id": "SCN_000153_L3_03",
+    "scenario_id": "SCN_000153",
+    "level": "L3",
+    "task_kind": "多目标动态态势汇总",
+    "as_of_s": 8700,
+    "question": "截至T0+8700秒，请统一复核 TRK-SCN_000153-W01、TRK-SCN_000153-W02、TRK-SCN_000153-W03、TRK-SCN_000153-W04 这四条互不相连波次轨迹的最新观测证据状态，统计各类结果计数并与各自原判定时点作对照。",
+    "allowed_tools": [
+      "scenario.observation_lookup",
+      "scenario.source_status_lookup",
+      "rules.lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.4",
+    "provenance": "统一场景事实 + 多源合成观测报告 + 显式时序/独立性/一致性规则",
+    "task_parameters": {
+      "track_ids": [
+        "TRK-SCN_000153-W01",
+        "TRK-SCN_000153-W02",
+        "TRK-SCN_000153-W03",
+        "TRK-SCN_000153-W04"
+      ],
+      "scope": "multi"
+    }
+  },
+  {
+    "question_id": "SCN_000153_L4_01",
+    "scenario_id": "SCN_000153",
+    "level": "L4",
+    "task_kind": "拦截决策与优先级判定",
+    "as_of_s": 3600,
+    "question": "T0+3600秒演训态势：红方南翼反导阵地 (A)面对来自蓝方察打一体无人机中队 (A)方向的跟踪目标 TRK-SCN_000153-W01（虚拟交战距离 85.000 公里）。请立足现有兵力部署、观测结果与交战规则，研判应当采取的拦截方案或无法拦截的症结。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.location_platforms_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup",
+      "scenario.observation_lookup",
+      "scenario.source_status_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.4",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "track_id": "TRK-SCN_000153-W01",
+      "wave_id": "WAVE-01",
+      "engagement_range_km": 85.0
+    }
+  },
+  {
+    "question_id": "SCN_000153_L4_02",
+    "scenario_id": "SCN_000153",
+    "level": "L4",
+    "task_kind": "距离反事实与规则重算",
+    "as_of_s": 4800,
+    "question": "在T0+4800秒时点，跟踪目标 TRK-SCN_000153-W02 逼近红方南翼反导阵地 (A)至 13.500 公里（关联来袭平台为蓝方察打一体无人机中队 (A)）。请首先判别原距离对应的拦截方案，再推演距离变为 5.000001 公里时的方案结果，并明确结论或首选型号是否改变。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.location_platforms_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup",
+      "scenario.observation_lookup",
+      "scenario.source_status_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.4",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 5.000001,
+      "track_id": "TRK-SCN_000153-W02",
+      "wave_id": "WAVE-02",
+      "engagement_range_km": 13.5
+    }
+  },
+  {
+    "question_id": "SCN_000153_L4_03",
+    "scenario_id": "SCN_000153",
+    "level": "L4",
+    "task_kind": "候选淘汰链与数量审计",
+    "as_of_s": 6600,
+    "question": "于T0+6600秒核查红方南翼区域防空营 (A)当面空情：观测到关联蓝方察打一体无人机中队 (A)方向的跟踪目标 TRK-SCN_000153-W03，当前测算交战距离 19.000 公里。请核查目前通过全部交战检验的候选资源数量，说明未通过候选的淘汰环节并给出总体处置意见。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.location_platforms_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup",
+      "scenario.observation_lookup",
+      "scenario.source_status_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.4",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "track_id": "TRK-SCN_000153-W03",
+      "wave_id": "WAVE-03",
+      "engagement_range_km": 19.0
+    }
+  },
+  {
+    "question_id": "SCN_000153_L4_04",
+    "scenario_id": "SCN_000153",
+    "level": "L4",
+    "task_kind": "字典序排序与决胜字段分析",
+    "as_of_s": 8400,
+    "question": "截至T0+8400秒，跟踪编号 TRK-SCN_000153-W04（来自攻方平台蓝方察打一体无人机中队 (A)）已进入距红方南翼区域防空营 (A) 60.000 公里态势窗口。请对现有合格拦截选项做优先序评估，给出排序结果、决胜字段及最终是否具备唯一优选方案的结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.location_platforms_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup",
+      "scenario.observation_lookup",
+      "scenario.source_status_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v2.4",
+    "provenance": "统一故事场景事实 + 知识库权威登记（MySQL 挂载 / Neo4j 部署 / 规则集）",
+    "task_parameters": {
+      "track_id": "TRK-SCN_000153-W04",
+      "wave_id": "WAVE-04",
+      "engagement_range_km": 60.0
+    }
+  }
+]

@@ -1,0 +1,220 @@
+{
+  "scenario_id": "SCN_000237",
+  "routeB_scenario_id": "S6_37",
+  "family": "F4_CONSTRAINT_REVIEW",
+  "family_cn": "约束边界审核",
+  "world_version": "RouteB-World-v1",
+  "rule_set_id": "DOMINO-Benchmark-v2.0",
+  "oracle_version": "RB-L4-1.0",
+  "kb_fingerprint": {
+    "kb_version": "mysql_data_v1.sql@7ff46a629a14+1.cypher@b2735d77239c",
+    "kb_hash": "e1afd2e1d61a2b8717f10f0dc92a424cb1d19e1481796a8939672ab094a9aea6"
+  },
+  "events": [
+    {
+      "event_index": 1,
+      "task_id": "SCN_000237_L4_01",
+      "task_kind": "constraint_max_boundary",
+      "question_goal": "检验拦截武器射程上界边界：恰在最大射程时的拦截决策",
+      "as_of_s": 0,
+      "condition": {
+        "attacker_platform": {
+          "id": "BP18"
+        },
+        "defender_platform": {
+          "id": "RP04"
+        },
+        "main_threat_equipment": {
+          "name": "Naval Strike Missile (NSM)",
+          "threat_class": "anti_ship_missile"
+        },
+        "engagement_distance_km": 5.0
+      },
+      "narrative": {
+        "attacker_name": "蓝方-近岸护航舰",
+        "defender_name": "红方大型驱逐舰 (A)",
+        "attacker_location": "蓝方-近岸末端防御区",
+        "defender_location": "红方-近海舰队防空巡逻区"
+      },
+      "required_sources": [
+        "mysql",
+        "neo4j",
+        "rules"
+      ],
+      "allowed_tools": [
+        "mysql.platform_lookup",
+        "mysql.loadout_lookup",
+        "mysql.equipment_lookup",
+        "neo4j.deployment_lookup",
+        "neo4j.zone_link_lookup",
+        "rules.lookup"
+      ],
+      "scenario_overlays": [],
+      "scenario_faults": []
+    },
+    {
+      "event_index": 2,
+      "task_id": "SCN_000237_L4_02",
+      "task_kind": "constraint_over_boundary",
+      "question_goal": "检验拦截武器射程上界边界：略超最大射程后的拦截决策",
+      "as_of_s": 0,
+      "condition": {
+        "attacker_platform": {
+          "id": "BP18"
+        },
+        "defender_platform": {
+          "id": "RP04"
+        },
+        "main_threat_equipment": {
+          "name": "Naval Strike Missile (NSM)",
+          "threat_class": "anti_ship_missile"
+        },
+        "engagement_distance_km": 5.5
+      },
+      "narrative": {
+        "attacker_name": "蓝方-近岸护航舰",
+        "defender_name": "红方大型驱逐舰 (A)",
+        "attacker_location": "蓝方-近岸末端防御区",
+        "defender_location": "红方-近海舰队防空巡逻区"
+      },
+      "required_sources": [
+        "mysql",
+        "neo4j",
+        "rules"
+      ],
+      "allowed_tools": [
+        "mysql.platform_lookup",
+        "mysql.loadout_lookup",
+        "mysql.equipment_lookup",
+        "neo4j.deployment_lookup",
+        "neo4j.zone_link_lookup",
+        "rules.lookup"
+      ],
+      "scenario_overlays": [],
+      "scenario_faults": []
+    },
+    {
+      "event_index": 3,
+      "task_id": "SCN_000237_L4_03",
+      "task_kind": "constraint_min_boundary",
+      "question_goal": "检验拦截武器射程下界边界：防守方“红方中程防空导弹 (A)”恰在其最小射程时的拦截决策",
+      "as_of_s": 0,
+      "condition": {
+        "attacker_platform": {
+          "id": "BP18"
+        },
+        "defender_platform": {
+          "id": "RP04"
+        },
+        "main_threat_equipment": {
+          "name": "Naval Strike Missile (NSM)",
+          "threat_class": "anti_ship_missile"
+        },
+        "engagement_distance_km": 5.0
+      },
+      "narrative": {
+        "attacker_name": "蓝方-近岸护航舰",
+        "defender_name": "红方大型驱逐舰 (A)",
+        "attacker_location": "蓝方-近岸末端防御区",
+        "defender_location": "红方-近海舰队防空巡逻区"
+      },
+      "required_sources": [
+        "mysql",
+        "neo4j",
+        "rules"
+      ],
+      "allowed_tools": [
+        "mysql.platform_lookup",
+        "mysql.loadout_lookup",
+        "mysql.equipment_lookup",
+        "neo4j.deployment_lookup",
+        "neo4j.zone_link_lookup",
+        "rules.lookup"
+      ],
+      "scenario_overlays": [],
+      "scenario_faults": []
+    },
+    {
+      "event_index": 4,
+      "task_id": "SCN_000237_L4_04",
+      "task_kind": "constraint_under_boundary",
+      "question_goal": "检验拦截武器射程下界边界：防守方“红方中程防空导弹 (A)”略低于其最小射程时的拦截决策",
+      "as_of_s": 0,
+      "condition": {
+        "attacker_platform": {
+          "id": "BP18"
+        },
+        "defender_platform": {
+          "id": "RP04"
+        },
+        "main_threat_equipment": {
+          "name": "Naval Strike Missile (NSM)",
+          "threat_class": "anti_ship_missile"
+        },
+        "engagement_distance_km": 4.9
+      },
+      "narrative": {
+        "attacker_name": "蓝方-近岸护航舰",
+        "defender_name": "红方大型驱逐舰 (A)",
+        "attacker_location": "蓝方-近岸末端防御区",
+        "defender_location": "红方-近海舰队防空巡逻区"
+      },
+      "required_sources": [
+        "mysql",
+        "neo4j",
+        "rules"
+      ],
+      "allowed_tools": [
+        "mysql.platform_lookup",
+        "mysql.loadout_lookup",
+        "mysql.equipment_lookup",
+        "neo4j.deployment_lookup",
+        "neo4j.zone_link_lookup",
+        "rules.lookup"
+      ],
+      "scenario_overlays": [],
+      "scenario_faults": []
+    },
+    {
+      "event_index": 5,
+      "task_id": "SCN_000237_L4_05",
+      "task_kind": "constraint_class_legality",
+      "question_goal": "检验威胁类别合法性边界（诱饵/水下目标）下的拦截判定",
+      "as_of_s": 0,
+      "condition": {
+        "attacker_platform": {
+          "id": "BP31"
+        },
+        "defender_platform": {
+          "id": "RP04"
+        },
+        "main_threat_equipment": {
+          "name": "Mk 54 Lightweight Torpedo",
+          "threat_class": "asw_weapon"
+        },
+        "engagement_distance_km": 15.0
+      },
+      "narrative": {
+        "attacker_name": "P-8A海神反潜巡逻机",
+        "defender_name": "红方大型驱逐舰 (A)",
+        "attacker_location": "蓝方-南部海峡前哨基地",
+        "defender_location": "红方-近海舰队防空巡逻区"
+      },
+      "required_sources": [
+        "mysql",
+        "neo4j",
+        "rules"
+      ],
+      "allowed_tools": [
+        "mysql.platform_lookup",
+        "mysql.loadout_lookup",
+        "mysql.equipment_lookup",
+        "neo4j.deployment_lookup",
+        "neo4j.zone_link_lookup",
+        "rules.lookup"
+      ],
+      "scenario_overlays": [],
+      "scenario_faults": []
+    }
+  ]
+}

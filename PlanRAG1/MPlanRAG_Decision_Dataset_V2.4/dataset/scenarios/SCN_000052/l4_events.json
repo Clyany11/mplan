@@ -1,0 +1,140 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "无合格资源",
+      "engagement_condition": {
+        "attacker_location": "红方-近岸突防发射区",
+        "attacker_platform": {
+          "id": "RP52",
+          "name": "红方远程火箭炮突击连 (A)"
+        },
+        "defender_location": "蓝方-前沿水面截击区",
+        "defender_platform": {
+          "id": "BP17",
+          "name": "蓝方导弹护卫舰 (A)"
+        },
+        "engagement_distance_km": 14.0,
+        "main_threat_equipment": {
+          "name": "红方反辐射巡飞弹 (A)",
+          "threat_class": "loitering_munition"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000052_L4_01",
+      "status": "NO_ELIGIBLE_RESOURCE",
+      "wave_id": "WAVE-01",
+      "event_id": "EVT-SCN_000052-W01",
+      "track_id": "TRK-SCN_000052-W01",
+      "true_equipment_id": "RM56",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000052-WAVE-01-S-C",
+        "OBS-SCN_000052-WAVE-01-S-B"
+      ]
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-前沿导弹艇伏击区",
+        "attacker_platform": {
+          "id": "RP51",
+          "name": "红方近岸突击导弹艇 (A)"
+        },
+        "defender_location": "蓝方-前沿水面截击区",
+        "defender_platform": {
+          "id": "BP17",
+          "name": "蓝方导弹护卫舰 (A)"
+        },
+        "engagement_distance_km": 5.0,
+        "main_threat_equipment": {
+          "name": "红方超音速反舰导弹 (B)",
+          "threat_class": "anti_ship_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000052_L4_02",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-02",
+      "event_id": "EVT-SCN_000052-W02",
+      "track_id": "TRK-SCN_000052-W02",
+      "true_equipment_id": "RM72",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000052-WAVE-02-S-C",
+        "OBS-SCN_000052-WAVE-02-S-A"
+      ]
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-前沿导弹艇伏击区",
+        "attacker_platform": {
+          "id": "RP51",
+          "name": "红方近岸突击导弹艇 (A)"
+        },
+        "defender_location": "蓝方-前沿水面截击区",
+        "defender_platform": {
+          "id": "BP40",
+          "name": "蓝方前沿截击护卫舰 (A)"
+        },
+        "engagement_distance_km": 1.2,
+        "main_threat_equipment": {
+          "name": "红方超音速反舰导弹 (B)",
+          "threat_class": "anti_ship_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000052_L4_03",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-03",
+      "event_id": "EVT-SCN_000052-W03",
+      "track_id": "TRK-SCN_000052-W03",
+      "true_equipment_id": "RM72",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000052-WAVE-03-S-C",
+        "OBS-SCN_000052-WAVE-03-S-B"
+      ]
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "无合格资源",
+      "engagement_condition": {
+        "attacker_location": "红方-近岸突防发射区",
+        "attacker_platform": {
+          "id": "RP52",
+          "name": "红方远程火箭炮突击连 (A)"
+        },
+        "defender_location": "蓝方-前沿水面截击区",
+        "defender_platform": {
+          "id": "BP17",
+          "name": "蓝方导弹护卫舰 (A)"
+        },
+        "engagement_distance_km": 52.6,
+        "main_threat_equipment": {
+          "name": "红方战术火箭弹 (A)",
+          "threat_class": "rocket_artillery"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": "OBS_INSUFFICIENT",
+      "question_id": "SCN_000052_L4_04",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "wave_id": "WAVE-04",
+      "event_id": "EVT-SCN_000052-W04",
+      "track_id": "TRK-SCN_000052-W04",
+      "true_equipment_id": "RM63",
+      "observation_status_at_decision": "INSUFFICIENT",
+      "observation_evidence_refs": [
+        "OBS-SCN_000052-WAVE-04-S-C"
+      ]
+    }
+  ],
+  "scenario_id": "SCN_000052"
+}

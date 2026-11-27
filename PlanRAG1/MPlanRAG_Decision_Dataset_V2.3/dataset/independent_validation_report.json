@@ -1,0 +1,19 @@
+{
+  "verifier_version": "independent-sqlite-rules-observation-aware-2.3",
+  "all_passed": true,
+  "question_count": 2000,
+  "checked_by_level": {
+    "L1": 200,
+    "L2": 400,
+    "L3": 600,
+    "L4": 800
+  },
+  "failed_count": 0,
+  "scope": "从公开题目、MySQL/Neo4j知识快照及公开观测报告独立复算L1-L4；L4通过track_id从观测报告解析目标装备，再核验完整决策答案和观测证据绑定。",
+  "source_hashes": {
+    "mysql_data_v1.sql": "d3096eba65502ad86bb6c14d673aff07da8a0e036287127debd176ced2877c3b",
+    "neo4j_data_v1.cypher": "1e3307737b542e0514e3e2ad9c5f150151ce34919138e85562263eb98b90815e",
+    "rules_v2.json": "7227df5d2189bc680e157e31f23705aa25907788a6e28248c4f0ead7443c86aa"
+  },
+  "failures": []
+}

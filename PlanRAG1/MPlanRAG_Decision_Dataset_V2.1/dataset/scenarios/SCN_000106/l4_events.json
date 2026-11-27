@@ -1,0 +1,108 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-火箭军内陆纵深阵地",
+        "attacker_platform": {
+          "id": "RP16",
+          "name": "红方高超导弹营 (A)"
+        },
+        "defender_location": "蓝方-关岛外海护航巡逻区",
+        "defender_platform": {
+          "id": "BP05",
+          "name": "蓝方导弹驱逐舰 (D)"
+        },
+        "engagement_distance_km": 50.5,
+        "main_threat_equipment": {
+          "name": "红方反舰弹道导弹 (A)",
+          "threat_class": "ballistic_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000106_L4_01",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-火箭军内陆纵深阵地",
+        "attacker_platform": {
+          "id": "RP16",
+          "name": "红方高超导弹营 (A)"
+        },
+        "defender_location": "蓝方-关岛外海护航巡逻区",
+        "defender_platform": {
+          "id": "BP05",
+          "name": "蓝方导弹驱逐舰 (D)"
+        },
+        "engagement_distance_km": 1.2,
+        "main_threat_equipment": {
+          "name": "红方超音速巡航导弹 (A)",
+          "threat_class": "cruise_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000106_L4_02",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-火箭军内陆纵深阵地",
+        "attacker_platform": {
+          "id": "RP16",
+          "name": "红方高超导弹营 (A)"
+        },
+        "defender_location": "蓝方-关岛外海护航巡逻区",
+        "defender_platform": {
+          "id": "BP05",
+          "name": "蓝方导弹驱逐舰 (D)"
+        },
+        "engagement_distance_km": 50.5,
+        "main_threat_equipment": {
+          "name": "红方高超音速滑翔导弹 (A)",
+          "threat_class": "hypersonic_glide"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000106_L4_03",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "证据不足",
+      "engagement_condition": {
+        "attacker_location": "红方-东部沿海导弹基地",
+        "attacker_platform": {
+          "id": "RP17",
+          "name": "红方弹道导弹营 (A)"
+        },
+        "defender_location": "蓝方-关岛外海护航巡逻区",
+        "defender_platform": {
+          "id": "BP05",
+          "name": "蓝方导弹驱逐舰 (D)"
+        },
+        "engagement_distance_km": 240.0,
+        "main_threat_equipment": {
+          "name": "红方短程弹道导弹 (B)",
+          "threat_class": "ballistic_missile"
+        }
+      },
+      "fault_injection": [
+        {
+          "from_s": 8100,
+          "reason": "演训数据源故障注入",
+          "source": "mysql",
+          "until_s": 8700
+        }
+      ],
+      "question_id": "SCN_000106_L4_04",
+      "status": "INSUFFICIENT_EVIDENCE"
+    }
+  ],
+  "scenario_id": "SCN_000106"
+}

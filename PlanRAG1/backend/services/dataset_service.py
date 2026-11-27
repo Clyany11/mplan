@@ -4,7 +4,12 @@ from pathlib import Path
 
 class DatasetService:
     DATASET_DIR = Path("mdqa_v6/output")
-    FOUR_LEVEL_DATASET = "four_level_qa.json"
+    FOUR_LEVEL_DATASETS = {
+        "L1": "mplanrag_L1.json",
+        "L2": "mplanrag_L2.json",
+        "L3": "mplanrag_L3.json",
+        "L4": "mplanrag_L4.json",
+    }
     LEVEL_LABELS = {
         "L1": "静态属性检索",
         "L2": "空间拓扑推理",
@@ -16,10 +21,12 @@ class DatasetService:
         self.dataset_dir = self.DATASET_DIR
 
     def get_question(self, scenario: str, question_num: int):
+        level = self._normalize_level(scenario)
         dataset = json.loads(
-            (self.dataset_dir / self.FOUR_LEVEL_DATASET).read_text(encoding="utf-8")
+            (self.dataset_dir / self.FOUR_LEVEL_DATASETS[level]).read_text(
+                encoding="utf-8"
+            )
         )
-        self._normalize_level(scenario)
         for item in dataset:
             if item.get("question_num") == question_num:
                 return item

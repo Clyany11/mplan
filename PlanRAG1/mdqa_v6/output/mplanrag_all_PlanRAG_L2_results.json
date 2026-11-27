@@ -1,0 +1,10 @@
+[
+  {
+    "question_num": 1,
+    "level": "L2",
+    "task_id": "SCN_000001_L2_01",
+    "scenario_id": "SCN_000001",
+    "final_answer": "搭载关系登记结论：红方导弹驱逐舰 (B)（Platform 节点，ID=RP08）通过 **MOUNTS** 关系搭载红方舰载相控阵雷达 (A)（Equipment 节点，ID=RE04），关系登记数量 **quantity=1**，即该舰登记配备 1 部该型相控阵雷达。\n\n装备类别与核心规格核对：\n- 装备类别（category）：舰载多功能相控阵雷达；\n- 核心规格（core_specs_json）：S 波段；四面阵；定位为“主力驱逐舰主雷达”，承担多目标搜索与火控支援；安装方式为舰载固定；\n- 最大探测距离（max_range_km）：450 km；\n- 隶属方（faction）：红方。\n\n核对结论：搭载关系（RP08 —MOUNTS(quantity=1)→ RE04）与装备类别、核心规格登记一致，无冲突。本题为 L2 级图谱搭载关系核对任务，仅使用 Graph DB 即完成闭环，风险等级低。",
+    "original_answer": "platform_id=RP08；equip_id=RE04；quantity=1；equipment_category=舰载多功能相控阵雷达；max_range_km=450.0；core_specs={\"band\": \"S波段\", \"features\": \"主力驱逐舰主雷达，四面阵，多目标搜索与火控支援\", \"mobility\": \"舰载固定\"}"
+  }
+]

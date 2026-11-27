@@ -1,0 +1,148 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-渤海湾前出突击机场",
+        "attacker_platform": {
+          "id": "RP91",
+          "name": "红方渤海湾远程轰炸机 (C)"
+        },
+        "defender_location": "蓝方-南鸟东翼反导哨戒区",
+        "defender_platform": {
+          "id": "BP90",
+          "name": "蓝方南鸟东翼反导枢纽营 (C)"
+        },
+        "engagement_distance_km": 10.0,
+        "main_threat_equipment": {
+          "name": "红方助推滑翔高超导弹 (C)",
+          "threat_class": "hypersonic_glide"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000134_L4_01",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-01",
+      "event_id": "EVT-SCN_000134-W01",
+      "track_id": "TRK-SCN_000134-W01",
+      "true_equipment_id": "RM93",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000134-WAVE-01-S-A",
+        "OBS-SCN_000134-WAVE-01-S-B"
+      ]
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-南海西翼机动打击基地",
+        "attacker_platform": {
+          "id": "RP95",
+          "name": "红方南海西翼突击战斗机 (C)"
+        },
+        "defender_location": "蓝方-南鸟东翼反导哨戒区",
+        "defender_platform": {
+          "id": "BP90",
+          "name": "蓝方南鸟东翼反导枢纽营 (C)"
+        },
+        "engagement_distance_km": 2.5,
+        "main_threat_equipment": {
+          "name": "红方宽频被动反辐射弹 (C)",
+          "threat_class": "anti_radiation_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000134_L4_02",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-02",
+      "event_id": "EVT-SCN_000134-W02",
+      "track_id": "TRK-SCN_000134-W02",
+      "true_equipment_id": "RM96",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000134-WAVE-02-S-C",
+        "OBS-SCN_000134-WAVE-02-S-A"
+      ]
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "证据不足",
+      "engagement_condition": {
+        "attacker_location": "红方-渤海湾前出突击机场",
+        "attacker_platform": {
+          "id": "RP91",
+          "name": "红方渤海湾远程轰炸机 (C)"
+        },
+        "defender_location": "蓝方-南鸟东翼反导哨戒区",
+        "defender_platform": {
+          "id": "BP91",
+          "name": "蓝方南鸟东翼区域防空连 (C)"
+        },
+        "engagement_distance_km": 85.0,
+        "main_threat_equipment": {
+          "name": "红方助推滑翔高超导弹 (C)",
+          "threat_class": "hypersonic_glide"
+        }
+      },
+      "fault_injection": [
+        {
+          "from_s": 6300,
+          "reason": "演训数据源故障注入",
+          "source": "neo4j",
+          "until_s": 6900
+        }
+      ],
+      "insufficient_reason": "SOURCE_FAULT",
+      "question_id": "SCN_000134_L4_03",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "wave_id": "WAVE-03",
+      "event_id": "EVT-SCN_000134-W03",
+      "track_id": "TRK-SCN_000134-W03",
+      "true_equipment_id": "RM93",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000134-WAVE-03-S-B",
+        "OBS-SCN_000134-WAVE-03-S-C"
+      ]
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "并列无法唯一",
+      "engagement_condition": {
+        "attacker_location": "红方-渤海湾前出突击机场",
+        "attacker_platform": {
+          "id": "RP91",
+          "name": "红方渤海湾远程轰炸机 (C)"
+        },
+        "defender_location": "蓝方-南鸟东翼反导哨戒区",
+        "defender_platform": {
+          "id": "BP92",
+          "name": "蓝方南鸟东翼低空反无人机排 (C)"
+        },
+        "engagement_distance_km": 1.0,
+        "main_threat_equipment": {
+          "name": "红方隐身防区外空地弹 (C)",
+          "threat_class": "air_to_surface_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000134_L4_04",
+      "status": "AMBIGUOUS",
+      "wave_id": "WAVE-04",
+      "event_id": "EVT-SCN_000134-W04",
+      "track_id": "TRK-SCN_000134-W04",
+      "true_equipment_id": "RM95",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000134-WAVE-04-S-A",
+        "OBS-SCN_000134-WAVE-04-S-B"
+      ]
+    }
+  ],
+  "scenario_id": "SCN_000134"
+}

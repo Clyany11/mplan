@@ -1,0 +1,141 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-近岸末端防御区",
+        "attacker_platform": {
+          "id": "BP18",
+          "name": "蓝方近岸护航舰 (A)"
+        },
+        "defender_location": "红方-华北平原反导中心",
+        "defender_platform": {
+          "id": "RP61",
+          "name": "红方华北平原远程反导营 (C)"
+        },
+        "engagement_distance_km": 85.0,
+        "main_threat_equipment": {
+          "name": "蓝方舰射隐身反舰导弹 (C)",
+          "threat_class": "anti_ship_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": "OBS_INSUFFICIENT",
+      "question_id": "SCN_000119_L4_01",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "wave_id": "WAVE-01",
+      "event_id": "EVT-SCN_000119-W01",
+      "track_id": "TRK-SCN_000119-W01",
+      "true_equipment_id": "BM68",
+      "observation_status_at_decision": "INSUFFICIENT",
+      "observation_evidence_refs": [
+        "OBS-SCN_000119-WAVE-01-S-B",
+        "OBS-SCN_000119-WAVE-01-S-C"
+      ]
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-西太中部远征打击群",
+        "attacker_platform": {
+          "id": "BP94",
+          "name": "蓝方西太舰载突击攻击机 (C)"
+        },
+        "defender_location": "红方-华北平原反导中心",
+        "defender_platform": {
+          "id": "RP62",
+          "name": "红方华北平原协同防空旅 (C)"
+        },
+        "engagement_distance_km": 6.0,
+        "main_threat_equipment": {
+          "name": "蓝方防区外隐身巡航空地弹 (C)",
+          "threat_class": "air_to_surface_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000119_L4_02",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-02",
+      "event_id": "EVT-SCN_000119-W02",
+      "track_id": "TRK-SCN_000119-W02",
+      "true_equipment_id": "BM128",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000119-WAVE-02-S-A",
+        "OBS-SCN_000119-WAVE-02-S-C"
+      ]
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "无合格资源",
+      "engagement_condition": {
+        "attacker_location": "蓝方-近岸末端防御区",
+        "attacker_platform": {
+          "id": "BP18",
+          "name": "蓝方近岸护航舰 (A)"
+        },
+        "defender_location": "红方-华北平原反导中心",
+        "defender_platform": {
+          "id": "RP63",
+          "name": "红方华北平原近程反迫连 (C)"
+        },
+        "engagement_distance_km": 220.0,
+        "main_threat_equipment": {
+          "name": "蓝方舰射反舰导弹 (A)",
+          "threat_class": "anti_ship_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000119_L4_03",
+      "status": "NO_ELIGIBLE_RESOURCE",
+      "wave_id": "WAVE-03",
+      "event_id": "EVT-SCN_000119-W03",
+      "track_id": "TRK-SCN_000119-W03",
+      "true_equipment_id": "BM63",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000119-WAVE-03-S-C",
+        "OBS-SCN_000119-WAVE-03-S-B"
+      ]
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-西太中部远征打击群",
+        "attacker_platform": {
+          "id": "BP94",
+          "name": "蓝方西太舰载突击攻击机 (C)"
+        },
+        "defender_location": "红方-华北平原反导中心",
+        "defender_platform": {
+          "id": "RP63",
+          "name": "红方华北平原近程反迫连 (C)"
+        },
+        "engagement_distance_km": 16.0,
+        "main_threat_equipment": {
+          "name": "蓝方高速双模反辐射导弹 (C)",
+          "threat_class": "anti_radiation_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000119_L4_04",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-04",
+      "event_id": "EVT-SCN_000119-W04",
+      "track_id": "TRK-SCN_000119-W04",
+      "true_equipment_id": "BM129",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000119-WAVE-04-S-B",
+        "OBS-SCN_000119-WAVE-04-S-C"
+      ]
+    }
+  ],
+  "scenario_id": "SCN_000119"
+}

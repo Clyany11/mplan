@@ -1,0 +1,141 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-南海西翼机动打击基地",
+        "attacker_platform": {
+          "id": "RP95",
+          "name": "红方南海西翼突击战斗机 (C)"
+        },
+        "defender_location": "蓝方-南鸟东翼反导哨戒区",
+        "defender_platform": {
+          "id": "BP92",
+          "name": "蓝方南鸟东翼低空反无人机排 (C)"
+        },
+        "engagement_distance_km": 14.5,
+        "main_threat_equipment": {
+          "name": "红方隐身防区外空地弹 (C)",
+          "threat_class": "air_to_surface_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000230_L4_01",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-01",
+      "event_id": "EVT-SCN_000230-W01",
+      "track_id": "TRK-SCN_000230-W01",
+      "true_equipment_id": "RM95",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000230-WAVE-01-S-A",
+        "OBS-SCN_000230-WAVE-01-S-C"
+      ]
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-华东纵深远程打击基地",
+        "attacker_platform": {
+          "id": "RP93",
+          "name": "红方华东纵深远程导弹连 (C)"
+        },
+        "defender_location": "蓝方-南鸟东翼反导哨戒区",
+        "defender_platform": {
+          "id": "BP90",
+          "name": "蓝方南鸟东翼反导枢纽营 (C)"
+        },
+        "engagement_distance_km": 190.0,
+        "main_threat_equipment": {
+          "name": "红方中近程机动弹道导弹 (C)",
+          "threat_class": "ballistic_missile"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000230_L4_02",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-02",
+      "event_id": "EVT-SCN_000230-W02",
+      "track_id": "TRK-SCN_000230-W02",
+      "true_equipment_id": "RM92",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000230-WAVE-02-S-C",
+        "OBS-SCN_000230-WAVE-02-S-A"
+      ]
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "威胁不可拦截",
+      "engagement_condition": {
+        "attacker_location": "红方-南海西翼机动打击基地",
+        "attacker_platform": {
+          "id": "RP95",
+          "name": "红方南海西翼突击战斗机 (C)"
+        },
+        "defender_location": "蓝方-南鸟东翼反导哨戒区",
+        "defender_platform": {
+          "id": "BP92",
+          "name": "蓝方南鸟东翼低空反无人机排 (C)"
+        },
+        "engagement_distance_km": 45.0,
+        "main_threat_equipment": {
+          "name": "红方伴飞有源电子诱饵 (C)",
+          "threat_class": "decoy_jammer"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000230_L4_03",
+      "status": "THREAT_NOT_INTERCEPTABLE",
+      "wave_id": "WAVE-03",
+      "event_id": "EVT-SCN_000230-W03",
+      "track_id": "TRK-SCN_000230-W03",
+      "true_equipment_id": "RM103",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000230-WAVE-03-S-C",
+        "OBS-SCN_000230-WAVE-03-S-A"
+      ]
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-近岸突防发射区",
+        "attacker_platform": {
+          "id": "RP52",
+          "name": "红方远程火箭炮突击连 (A)"
+        },
+        "defender_location": "蓝方-南鸟东翼反导哨戒区",
+        "defender_platform": {
+          "id": "BP92",
+          "name": "蓝方南鸟东翼低空反无人机排 (C)"
+        },
+        "engagement_distance_km": 5.0,
+        "main_threat_equipment": {
+          "name": "红方战术火箭弹 (A)",
+          "threat_class": "rocket_artillery"
+        }
+      },
+      "fault_injection": [],
+      "insufficient_reason": null,
+      "question_id": "SCN_000230_L4_04",
+      "status": "UNIQUE_CANDIDATE",
+      "wave_id": "WAVE-04",
+      "event_id": "EVT-SCN_000230-W04",
+      "track_id": "TRK-SCN_000230-W04",
+      "true_equipment_id": "RM63",
+      "observation_status_at_decision": "CONFIRMED",
+      "observation_evidence_refs": [
+        "OBS-SCN_000230-WAVE-04-S-B",
+        "OBS-SCN_000230-WAVE-04-S-A"
+      ]
+    }
+  ],
+  "scenario_id": "SCN_000230"
+}

@@ -1,0 +1,101 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-近岸末端防御区",
+        "attacker_platform": {
+          "id": "BP28",
+          "name": "蓝方无人机蜂群分队 (A)"
+        },
+        "defender_location": "红方-东部沿海导弹基地",
+        "defender_platform": {
+          "id": "RP21",
+          "name": "红方远程防空营 (A)"
+        },
+        "engagement_distance_km": 2.0,
+        "main_threat_equipment": {
+          "name": "蓝方四轴攻击无人机 (B)",
+          "threat_class": "uav"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000143_L4_01",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-近岸末端防御区",
+        "attacker_platform": {
+          "id": "BP28",
+          "name": "蓝方无人机蜂群分队 (A)"
+        },
+        "defender_location": "红方-东部沿海导弹基地",
+        "defender_platform": {
+          "id": "RP21",
+          "name": "红方远程防空营 (A)"
+        },
+        "engagement_distance_km": 1.5,
+        "main_threat_equipment": {
+          "name": "蓝方巡飞弹 (A)",
+          "threat_class": "loitering_munition"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000143_L4_02",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "并列无法唯一",
+      "engagement_condition": {
+        "attacker_location": "蓝方-近岸末端防御区",
+        "attacker_platform": {
+          "id": "BP28",
+          "name": "蓝方无人机蜂群分队 (A)"
+        },
+        "defender_location": "红方-东部沿海导弹基地",
+        "defender_platform": {
+          "id": "RP23",
+          "name": "红方末端防空分队 (A)"
+        },
+        "engagement_distance_km": 2.5,
+        "main_threat_equipment": {
+          "name": "蓝方四轴攻击无人机 (B)",
+          "threat_class": "uav"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000143_L4_03",
+      "status": "AMBIGUOUS"
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-近岸末端防御区",
+        "attacker_platform": {
+          "id": "BP28",
+          "name": "蓝方无人机蜂群分队 (A)"
+        },
+        "defender_location": "红方-东部沿海导弹基地",
+        "defender_platform": {
+          "id": "RP21",
+          "name": "红方远程防空营 (A)"
+        },
+        "engagement_distance_km": 1.5,
+        "main_threat_equipment": {
+          "name": "蓝方四轴攻击无人机 (B)",
+          "threat_class": "uav"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000143_L4_04",
+      "status": "UNIQUE_CANDIDATE"
+    }
+  ],
+  "scenario_id": "SCN_000143"
+}

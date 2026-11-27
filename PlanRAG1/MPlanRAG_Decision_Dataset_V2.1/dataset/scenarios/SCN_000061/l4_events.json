@@ -1,0 +1,115 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "证据不足",
+      "engagement_condition": {
+        "attacker_location": "蓝方-菲律宾海航母打击群",
+        "attacker_platform": {
+          "id": "BP32",
+          "name": "蓝方舰载战斗攻击机 (A)"
+        },
+        "defender_location": "红方-火箭军内陆纵深阵地",
+        "defender_platform": {
+          "id": "RP24",
+          "name": "红方反导阵地 (A)"
+        },
+        "engagement_distance_km": 240.0,
+        "main_threat_equipment": {
+          "name": "蓝方防区外巡航弹 (B)",
+          "threat_class": "cruise_missile"
+        }
+      },
+      "fault_injection": [
+        {
+          "from_s": 3300,
+          "reason": "演训数据源故障注入",
+          "source": "neo4j",
+          "until_s": 3900
+        }
+      ],
+      "question_id": "SCN_000061_L4_01",
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "证据不足",
+      "engagement_condition": {
+        "attacker_location": "蓝方-菲律宾海航母打击群",
+        "attacker_platform": {
+          "id": "BP32",
+          "name": "蓝方舰载战斗攻击机 (A)"
+        },
+        "defender_location": "红方-火箭军内陆纵深阵地",
+        "defender_platform": {
+          "id": "RP24",
+          "name": "红方反导阵地 (A)"
+        },
+        "engagement_distance_km": 240.0,
+        "main_threat_equipment": {
+          "name": "蓝方传感器引爆集束弹 (A)",
+          "threat_class": "guided_bomb"
+        }
+      },
+      "fault_injection": [
+        {
+          "from_s": 4500,
+          "reason": "演训数据源故障注入",
+          "source": "mysql",
+          "until_s": 5100
+        }
+      ],
+      "question_id": "SCN_000061_L4_02",
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "无合格资源",
+      "engagement_condition": {
+        "attacker_location": "蓝方-菲律宾海航母打击群",
+        "attacker_platform": {
+          "id": "BP08",
+          "name": "蓝方隐身舰载战斗机 (A)"
+        },
+        "defender_location": "红方-火箭军内陆纵深阵地",
+        "defender_platform": {
+          "id": "RP24",
+          "name": "红方反导阵地 (A)"
+        },
+        "engagement_distance_km": 79.5,
+        "main_threat_equipment": {
+          "name": "蓝方反辐射导弹 (C)",
+          "threat_class": "anti_radiation_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000061_L4_03",
+      "status": "NO_ELIGIBLE_RESOURCE"
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "无合格资源",
+      "engagement_condition": {
+        "attacker_location": "蓝方-菲律宾海航母打击群",
+        "attacker_platform": {
+          "id": "BP08",
+          "name": "蓝方隐身舰载战斗机 (A)"
+        },
+        "defender_location": "红方-火箭军内陆纵深阵地",
+        "defender_platform": {
+          "id": "RP24",
+          "name": "红方反导阵地 (A)"
+        },
+        "engagement_distance_km": 190.0,
+        "main_threat_equipment": {
+          "name": "蓝方反辐射导弹 (C)",
+          "threat_class": "anti_radiation_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000061_L4_04",
+      "status": "NO_ELIGIBLE_RESOURCE"
+    }
+  ],
+  "scenario_id": "SCN_000061"
+}

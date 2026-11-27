@@ -75,6 +75,7 @@ LEVEL_L2_INSTRUCTIONS = """
 - 本级别只允许使用 Graph DB；Plan 中不要安排 Relational DB 步骤，也不要安排 Self thinking 步骤。
 - L2 通常是图谱拓扑、部署位置、空间距离、环境关系、路径约束或节点关系类问题。
 - Plan 应围绕 Cypher 查询节点、关系、point.distance、路径或环境标签展开；不要把平台参数误查到 MySQL。
+- 回答搭载/部署/距离类问题时，必须明确写出关联实体 ID 与登记数值（例如 数量=1、距离公里=12.3），不要只给文字描述。
 """
 
 LEVEL_L3_INSTRUCTIONS = """
@@ -82,6 +83,15 @@ LEVEL_L3_INSTRUCTIONS = """
 - 本级别允许联合使用 Graph DB 与 Relational DB，并可在必要时使用 Self thinking 综合判断。
 - Plan 必须区分拓扑/位置情报与装备/参数情报：通常先查 Graph DB 建立对象和空间关系，再查 Relational DB 补齐性能参数。
 - 如果 Observation 已经回答当前步骤，应推进下一步骤；不要重复查询同一实体的等价信息。
+- 本级别额外提供场景工具，是否需要调用由你自行判断：
+  1. `scenario.observations`：读取当前场景的观测记录（来源、接收时刻、区域、完整性等），用于判定证据是否完整/冲突。
+  2. `scenario.incident`：读取事件元信息（incident、audit_claim、observation_epochs 等）。
+  3. `scenario.protected_zone`：读取当前场景的受保护区域编码（AREA-xx），用于与观测报告区域比较。
+  4. `rules.lookup`：读取当前场景的规则原文与参数。
+- 凡是问题涉及“证据是否充分、是否冲突、事件是否仍在持续、是否需要等待补充证据”等判定，必须先调用 `scenario.observations` 和 `rules.lookup`，再下结论；不要仅凭 Graph DB / Relational DB 的结果臆断。
+- 若结论依赖“事件是否发生在受保护区域”，必须先调用 `scenario.protected_zone`，再与已确认观测的“上报区域”字段比较，禁止把地点 ID 直接当作区域编码。
+- 最终答案的最后一行必须输出机器可读汇总，字段名以输入中“输出字段：”一行为准（顺序一致，格式 `关键字段：字段1=值；字段2=值；...`）；若输入未给出，默认用 响应需求 / 证据状态 / 事件状态 / 证据编号。
+  其中 响应需求 只能取 无活跃事件（事件已取消）/ 无需响应（事件活跃、证据已确认但区域不匹配）/ 待补充证据（事件活跃但证据不足或冲突）/ 需要响应审核（事件活跃、证据已确认且区域匹配）；证据状态 只能取 已确认 / 冲突未解决 / 证据不足；事件状态 只能取 进行中 / 已取消。
 """
 
 LEVEL_L4_INSTRUCTIONS = """
@@ -89,6 +99,15 @@ LEVEL_L4_INSTRUCTIONS = """
 - 本级别允许联合使用 Graph DB 与 Relational DB，并可在必要时使用 Self thinking 综合战术规则。
 - Plan 必须包含规则决策所需信息：威胁类型、双方距离、可用资源、武器参数和规则匹配。
 - 最终答案必须给出具体型号或平台，不能只回答类别；若规则要求射程、速度、RCS、双发齐射或不可拦截，也必须写明。
+- 本级别额外提供场景工具，是否需要调用由你自行判断：
+  1. `rules.lookup`：读取 L4 规则集（rule_set_id、规则 ID 与原文）；空输入返回全部规则，也可传规则 ID 列表。
+  2. `scenario.observations`：读取当前场景观测记录。
+  3. `scenario.incident`：读取事件元信息。
+  4. `scenario.protected_zone`：读取当前场景的受保护区域编码。
+- 做规则约束决策前，必须先调用 `rules.lookup` 确认适用的规则原文，再结合 Graph DB / Relational DB 的参数给出结论。
+- 候选必须先用硬性合法性规则（威胁类别白名单、不可拦截剖面、优先目标包含当前威胁类别、最小射程公里<=交战距离<=最大射程公里）逐条筛除，射程不覆盖交战距离的候选一律不得进入排序；之后再按优先层链和字典序排序选出唯一最优。
+- 最终答案的最后一行必须输出机器可读汇总，字段名以输入中“输出字段：”一行为准（顺序一致，格式 `关键字段：字段1=值；字段2=值；...`），通常为 决策状态 / 拦截弹名称 / 拦截弹类别。
+  其中 决策状态 只能取 唯一候选 / 候选并列 / 威胁不可拦截 / 无合格资源 / 证据不足；拦截弹类别 只能取 近防炮 / 点防御导弹 / 区域防空 / 反无人机软杀伤 / 反无人机硬杀伤。
 """
 
 PREFIX_BY_LEVEL = {
@@ -109,6 +128,8 @@ Action input: 传给该工具的具体输入。
   - 如果 Action 是 Graph DB，这里必须只写 Cypher 查询语句。
   - 如果 Action 是 Relational DB，这里必须只写 MySQL 查询语句（注意使用 INSTR 代替 LIKE）。
   - 如果 Action 是 Self thinking，这里写你的推理过程。
+  - 如果 Action 是 scenario.observations / scenario.incident，这里留空即可（也可写截止时刻，如 3600）。
+  - 如果 Action 是 rules.lookup，这里写规则 ID（逗号分隔）；留空返回全部规则。
 Observation: 工具返回的情报数据。
 Re-plan: 如果发现当前的 Plan 或查询失败，回复 'Y' 并重订 Plan；否则回复 'N'。
 ... (以上过程重复执行，直到情报收集完毕)

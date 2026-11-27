@@ -1,0 +1,101 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-轰炸机高空待机空域",
+        "attacker_platform": {
+          "id": "RP07",
+          "name": "红方多用途战斗机 (A)"
+        },
+        "defender_location": "蓝方-第一岛链近海水面巡逻区",
+        "defender_platform": {
+          "id": "BP01",
+          "name": "伯克级驱逐舰"
+        },
+        "engagement_distance_km": 5.5,
+        "main_threat_equipment": {
+          "name": "红方空射反舰导弹 (A)",
+          "threat_class": "anti_ship_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000120_L4_01",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-轰炸机高空待机空域",
+        "attacker_platform": {
+          "id": "RP07",
+          "name": "红方多用途战斗机 (A)"
+        },
+        "defender_location": "蓝方-第一岛链近海水面巡逻区",
+        "defender_platform": {
+          "id": "BP01",
+          "name": "伯克级驱逐舰"
+        },
+        "engagement_distance_km": 5.5,
+        "main_threat_equipment": {
+          "name": "红方空射反舰导弹 (B)",
+          "threat_class": "anti_ship_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000120_L4_02",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "红方-轰炸机高空待机空域",
+        "attacker_platform": {
+          "id": "RP07",
+          "name": "红方多用途战斗机 (A)"
+        },
+        "defender_location": "蓝方-第一岛链近海水面巡逻区",
+        "defender_platform": {
+          "id": "BP01",
+          "name": "伯克级驱逐舰"
+        },
+        "engagement_distance_km": 5.5,
+        "main_threat_equipment": {
+          "name": "红方空对地导弹 (A)",
+          "threat_class": "air_to_surface_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000120_L4_03",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "并列无法唯一",
+      "engagement_condition": {
+        "attacker_location": "红方-轰炸机高空待机空域",
+        "attacker_platform": {
+          "id": "RP07",
+          "name": "红方多用途战斗机 (A)"
+        },
+        "defender_location": "蓝方-第一岛链近海水面巡逻区",
+        "defender_platform": {
+          "id": "BP01",
+          "name": "伯克级驱逐舰"
+        },
+        "engagement_distance_km": 1.2,
+        "main_threat_equipment": {
+          "name": "红方空对地导弹 (A)",
+          "threat_class": "air_to_surface_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000120_L4_04",
+      "status": "AMBIGUOUS"
+    }
+  ],
+  "scenario_id": "SCN_000120"
+}

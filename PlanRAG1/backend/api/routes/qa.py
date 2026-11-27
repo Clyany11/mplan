@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from fastapi.responses import PlainTextResponse
+from fastapi.responses import PlainTextResponse, StreamingResponse
 
 from backend.schemas.qa import AskRequest
 from backend.services.planrag_service import PlanRAGService
@@ -15,3 +15,16 @@ def ask_question(request: AskRequest):
         return service.run_text(**request.dict())
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+@router.post("/stream")
+def ask_question_stream(request: AskRequest):
+    return StreamingResponse(
+        service.run_stream(**request.dict()),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )

@@ -1,279 +1,113 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import KnowledgeManagement from "./pages/KnowledgeManagement";
+import PlanRagConsole from "./pages/PlanRagConsole";
+import Settings from "./pages/Settings";
+import DominoExpansion from "./pages/DominoExpansion";
+import ScenarioDataset from "./pages/ScenarioDataset";
+import ExperimentAnalysis from "./pages/ExperimentAnalysis";
 
-const defaultForm = {
-  technique: "PlanRAG",
-  scenario: "L1",
-  question_num: 1,
-  model_method: "openai",
-  model: "deepseek-v4-pro",
-};
-
-const techniqueOptions = [
-  "PlanRAG",
-  "PlanRAG_eval",
-  "SingleRAG",
-  "IterRAG",
-  "PlanRAG_woReplan",
+const NAV_ITEMS = [
+  { key: "home", label: "系统首页" },
+  { key: "knowledge", label: "知识管理" },
+  { key: "scenario", label: "QA 数据集" },
+  { key: "domino", label: "数据扩增" },
+  { key: "planrag", label: "推理验证" },
+  { key: "experiment", label: "实验结果分析" },
+  { key: "settings", label: "系统设置" },
 ];
-
-const LEVEL_START = {
-  L1: 1,
-  L2: 251,
-  L3: 501,
-  L4: 751,
-};
-
-const LEVEL_END = {
-  L1: 250,
-  L2: 500,
-  L3: 750,
-  L4: 1000,
-};
-
-const levelOptions = [
-  { value: "L1", label: "L1 装备性能查询" },
-  { value: "L2", label: "L2 部署阵位评估" },
-  { value: "L3", label: "L3 来袭目标辨别" },
-  { value: "L4", label: "L4 拦截方案决策" },
-];
-const modelMethodOptions = ["openai", "vllm", "huggingface"];
 
 export default function App() {
-  const [form, setForm] = useState(defaultForm);
-  const [result, setResult] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [questionPreview, setQuestionPreview] = useState("");
-  const [questionLoading, setQuestionLoading] = useState(false);
-  const [questionError, setQuestionError] = useState("");
-
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setForm((current) => {
-      const next = {
-        ...current,
-        [name]: name === "question_num" ? Number(value) : value,
-      };
-      if (name === "scenario") {
-        next.question_num = LEVEL_START[value] || 1;
-      }
-      return next;
-    });
-  };
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    setLoading(true);
-    setError("");
-    setResult("");
-
-    try {
-      const response = await fetch("/api/v1/qa/ask", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(form),
-      });
-
-      const text = await response.text();
-      if (!response.ok) {
-        throw new Error(text || "Request failed");
-      }
-
-      setResult(text);
-    } catch (submitError) {
-      setError(submitError.message || "请求失败");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    const loadQuestionPreview = async () => {
-      setQuestionLoading(true);
-      setQuestionError("");
-
-      try {
-        const response = await fetch(
-          `/api/v1/questions/${form.scenario}/${form.question_num}`,
-          {
-            signal: controller.signal,
-          }
-        );
-        const text = await response.text();
-        if (!response.ok) {
-          throw new Error(text || "加载题目失败");
-        }
-
-        const data = JSON.parse(text);
-        setQuestionPreview(JSON.stringify(data, null, 2));
-      } catch (previewError) {
-        if (previewError.name === "AbortError") {
-          return;
-        }
-        setQuestionPreview("");
-        setQuestionError(previewError.message || "加载题目失败");
-      } finally {
-        setQuestionLoading(false);
-      }
-    };
-
-    loadQuestionPreview();
-    return () => controller.abort();
-  }, [form.question_num, form.scenario]);
+  const [active, setActive] = useState("home");
 
   return (
-    <div className="page-shell">
-      <div className="background-grid" />
-      <main className="app-layout">
-        <section className="hero-card">
-          <h1>基于动态记忆推理的智能虚兵决策增强系统</h1>
-        </section>
-
-        <section className="panel-grid">
-          <form className="panel-card form-card" onSubmit={handleSubmit}>
-            <div className="card-header">
-              <h2>参数配置</h2>
-              <span>请求体将按后端接口格式提交</span>
-            </div>
-
-            <div className="form-grid">
-              <Field label="Technique">
-                <select
-                  name="technique"
-                  value={form.technique}
-                  onChange={handleChange}
-                >
-                  {techniqueOptions.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-
-              <Field label="Level">
-                <select
-                  name="scenario"
-                  value={form.scenario}
-                  onChange={handleChange}
-                >
-                  {levelOptions.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-
-              <Field label="Question Number">
-                <input
-                  type="number"
-                  min={LEVEL_START[form.scenario] || 1}
-                  max={LEVEL_END[form.scenario] || 1000}
-                  name="question_num"
-                  value={form.question_num}
-                  onChange={handleChange}
-                />
-              </Field>
-
-              <Field label="Model Method">
-                <select
-                  name="model_method"
-                  value={form.model_method}
-                  onChange={handleChange}
-                >
-                  {modelMethodOptions.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-
-              <Field label="Model">
-                <input
-                  type="text"
-                  name="model"
-                  value={form.model}
-                  onChange={handleChange}
-                />
-              </Field>
-            </div>
-
-            <button className="submit-button" type="submit" disabled={loading}>
-              {loading ? "提交中..." : "提交"}
-            </button>
-
-            <div className="status-stack">
-              <StatusCard
-                title="加载状态"
-                tone={loading ? "loading" : "idle"}
-                content={loading ? "后端正在执行推理，请稍候。" : "当前空闲，等待提交。"}
-              />
-              <StatusCard
-                title="错误提示"
-                tone={error ? "error" : "idle"}
-                content={error || "暂无错误"}
-              />
-            </div>
-
-            <div className="preview-meta">
-              <strong>题目 JSON 预览</strong>
-              <span>
-                输入或切换 `question_num` 后，会按 JSON 中的全局编号展示题目。
-              </span>
-            </div>
-          </form>
-
-          <div className="right-column">
-            <section className="panel-card question-card">
-              <div className="card-header">
-                <h2>题目 JSON</h2>
-                <span>用于确认当前 `question_num` 对应的原始题目内容</span>
-              </div>
-              <pre className="result-box preview-box">
-                {questionLoading
-                  ? "题目加载中..."
-                  : questionError
-                    ? `加载失败：${questionError}`
-                    : questionPreview || "暂无题目数据"}
-              </pre>
-            </section>
-
-            <section className="panel-card result-card">
-              <div className="card-header">
-                <h2>结果输出</h2>
-                <span>展示后端返回的纯文本推理结果</span>
-              </div>
-              <pre className="result-box">
-                {result || "提交后，这里会显示 Question / Plan / Action / Observation / Final answer。"}
-              </pre>
-            </section>
+    <div className="console-shell">
+      <aside className="sidebar">
+        <div className="sidebar-brand">
+          <span className="brand-mark">MD</span>
+          <div className="brand-text">
+            <strong>军事决策智能研究平台</strong>
+            <small>知识构建 · 数据扩增 · 推理验证</small>
           </div>
-        </section>
+        </div>
+        <nav className="sidebar-nav">
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.key}
+              className={`nav-item ${active === item.key ? "active" : ""}`}
+              onClick={() => setActive(item.key)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
+      </aside>
+
+      <main className="console-main">
+        {active === "home" && <HomePage onNavigate={setActive} />}
+        {active === "knowledge" && <KnowledgeManagement />}
+        {active === "scenario" && <ScenarioDataset />}
+        {active === "domino" && <DominoExpansion />}
+        {active === "planrag" && <PlanRagConsole />}
+        {active === "experiment" && <ExperimentAnalysis />}
+        {active === "settings" && <Settings />}
       </main>
     </div>
   );
 }
 
-function Field({ label, children }) {
+function HomePage({ onNavigate }) {
   return (
-    <label className="field">
-      <span>{label}</span>
-      {children}
-    </label>
+    <div className="home-page">
+      <section className="hero-card">
+        <span className="eyebrow">面向虚兵决策决策</span>
+        <h1>智能虚兵决策能力增强</h1>
+        <p>
+          整合 MDOMINO 与 MPlanRAG 研究成果，形成「知识素材上传 → 知识抽取入库 → 场景数据集构建
+          → MDOMINO 问答数据扩增 → MPlanRAG 推理验证 → 实验结果分析」的完整业务闭环。
+        </p>
+      </section>
+
+      <section className="home-modules">
+        <ModuleCard
+          title="① 知识管理"
+          desc="文档素材管理、知识抽取、数据库入库与场景数据集构建。"
+          onClick={() => onNavigate("knowledge")}
+        />
+        <ModuleCard
+          title="② QA 数据集"
+          desc="按场景类型浏览 MPlanRAG_Decision_Dataset_V2.3 的 200 个场景与 2000 道分层问答。"
+          onClick={() => onNavigate("scenario")}
+        />
+        <ModuleCard
+          title="③ 数据扩增"
+          desc="基于软 Token 与对比学习的领域数据合成，支持四种实验方法。"
+          onClick={() => onNavigate("domino")}
+        />
+        <ModuleCard
+          title="④ 推理验证"
+          desc="规划、检索、执行反馈与动态重规划，支持四种实验方法与推理过程可视化。"
+          onClick={() => onNavigate("planrag")}
+        />
+        <ModuleCard
+          title="⑤ 实验结果分析"
+          desc="查看 DOMINO 数据扩增评测与 MPlanRAG 推理验证的真实实验指标。"
+          onClick={() => onNavigate("experiment")}
+        />
+        <ModuleCard
+          title="⑥ 系统设置"
+          desc="配置模型服务与数据库连接，查看各依赖项运行状态。"
+          onClick={() => onNavigate("settings")}
+        />
+      </section>
+    </div>
   );
 }
 
-function StatusCard({ title, content, tone }) {
+function ModuleCard({ title, desc, onClick }) {
   return (
-    <div className={`status-card ${tone}`}>
+    <button className="module-card" onClick={onClick}>
       <strong>{title}</strong>
-      <p>{content}</p>
-    </div>
+      <span>{desc}</span>
+    </button>
   );
 }

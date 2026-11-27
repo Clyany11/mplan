@@ -1,0 +1,125 @@
+{
+  "bcae78dd2ed24df8aee807414eb481e2": {
+    "id": "bcae78dd2ed24df8aee807414eb481e2",
+    "filename": "面向决策型检索增强生成的评测数据集.docx",
+    "ext": ".docx",
+    "size": 624527,
+    "hash": "ac17c285f9915e3a64ae8264fba0cb7dbbd90200d520f70b5e89234f980bf033",
+    "scenario_id": "",
+    "uploaded_at": "2026-11-24T08:48:44Z",
+    "parse_status": "parsed",
+    "parsed_text": "面向决策型检索增强生成的评测数据集\n\n陈嘉怡¹，凌艳香²*，傅妍芳³，陆正之⁴，张嘉豪⁵\n\n摘  要：向复杂决策任务的检索增强生成（Retrieval Augmented Generation，RAG），需要同时访问关系库、图库与规则文本等多源异构知识，具备长链推理与严格约束遵循等特征。现有RAG基准多基于单一文档库，无法有效评估模型在多源环境下的规划式检索能力。为此，本文构建了面向决策型RAG评测的数据集，以防空反导决策为场景，建立关系数据库、图谱和文本多源异构知识底座，设计实体性能查询、部署位置评估、目标辨识、方案决策四个递进式检索任务，通过实体规范化、模板化均匀采样、自动校验及人工复核，生成高质量样本，每条样本显式记录推理步骤，支持对模型“选库、检索、融合、规则判断”全链路的细粒度测试；最后，选取典型RAG方法在数据集上进行系统性实验。\n\n关键词：检索增强生成；规划式检索；决策型问答；多源异构知识；评测数据集\n\nConstruction of a Tactical Wargaming Decision Question Answering Dataset for Plan-Based Retrieval-Augmented Generation\n\nAbstract:Retrieval-augmented generation (RAG) models still lack effective evaluation benchmarks for complex military decision-making scenarios. Existing question answering datasets usually assume a single document corpus as the knowledge source, and therefore cannot adequately cover heterogeneous decision knowledge environments involving relational databases, graph databases, and rule texts. This study constructs MDQA (Military Decision Question Answering), a four-level decision question answering dataset for area defense scenarios. MDQA is built on a knowledge base consisting of an equipment-parameter database (MySQL), a graph-relation database (Neo4j), and tactical rule texts, and it defines four progressive task levels: equipment performance query (L1), deployment position assessment (L2), incoming target identification (L3), and interception scheme decision-making (L4). Through entity normalization, cross-database consistency checking, and automated assisted review, 1,000 high-quality evaluation samples are generated. Systematic experiments with four RAG paradigms, namely SingleRAG, IterRAG, PlanRAG, and PlanRAG-woReplan, show that MDQA can effectively distinguish the capability boundaries of different retrieval strategies. Plan-based retrieval achieves the best performance on multi-step complex decision tasks, reaching 85.2% accuracy on L4 and improving by 16.4 percentage points over the ablated variant without replanning. MDQA provides a hierarchical and traceable benchmark for evaluating model capabilities in military intelligent decision-support scenarios.\n\nKeywords:retrieval-augmented generation; plan-based retrieval; military decision-making question answering dataset\n\n\n\n\n\n大语言模型（Large Language Models, LLMs）在自然语言处理领域取得了显著进展，但在知识密集型任务中仍面临知识滞后和幻觉等挑战[1,2]。检索增强生成（Retrieval-Augmented Generation, RAG）通过引入外部知识检索，有效缓解了上述问题[1,3]。然而，大多数现有RAG方法假设知识存储在单一文档库中，而现实中的复杂决策任务(如战术兵棋推演、应急指挥、资源调度等)要求模型同时访问关系数据库、图数据库和规则文本等多源异构知识。这类决策型RAG任务具有三个共性特征：一是知识分散于不同结构的来源；二是长链路推理，答案依赖多步条件判断与中间结果的级联传递；三是输出不仅需正确，还需可解释、可追溯且严格遵循边界约束。这些特征使决策型RAG对评测基准提出了远超通用问答场景的要求。\n\n不同于传统的事实性问答或关键词检索，决策过程中的检索本质上是规划式检索，即模型不能被动地执行单次或并行的检索操作，而需要先分析问题、生成全局检索计划，然后按计划执行，并根据中间检索结果动态调整后续步骤。Lee等人提出的PlanRAG[4]首次将这种“先规划、后检索”范式引入决策型问答，在理论上能够有效应对多源异构和长链推理挑战。当前RAG领域严重缺乏面向规划式检索的异构知识评测数据集。现有基准如RGB[12]、CRUD[13]、FRAMES[14]等多轮检索或知识操作基准，以及HotpotQA[5]、2WikiMultihopQA[20]等多跳问答数据集，普遍假设知识源为单一文档库或扁平文本段落，且采用端到端准确率作为主要评价指标。这意味着：（1）无法定量评估模型在多源异构环境中的“先规划、后检索”能力；（2）无法诊断规划式检索中重规划机制的作用；（3）无法支撑对决策型RAG从“能检索”走向“会规划”的进程进行系统性评测。\n\n为此，本文以防空反导决策为典型场景，构建面向规划式RAG评测的数据集。首先，建立由结构化数据库、图谱关系库和战术规则文本构成的多源异构知识底座；其次，依据实际决策链条，设计实体性能查询、部署位置评估、目标辨识、方案决策四个递进式检索任务，考察模型从单源检索到跨库规划的多种能力。然后，通过实体规范化、模板化均匀采样、自动校验及人工复核，生成1000条高质量样本，每条样本显式记录推理步骤，支持对模型“选库、检索、融合、规则判断”全链路的细粒度测试；最后，选取典型RAG方法在数据集上进行系统性实验。\n\n本文的主要贡献总结如下：\n\n（1）构建了面向决策型RAG的评测数据集，覆盖决策所需的实体属性、拓扑关系与约束条件等异构知识，具备多决策环节级评测能力，填补了当前RAG评测的空白。\n\n（2）设计了检索过程可追溯的多层校验机制，涵盖字段完整性、查询回放、跨库一致性及规则遵循性四层管线，支持对模型“选库→检索→融合→判断”全链路的独立诊断。\n\n（3）基于典型RAG方法开展了大量实验分析，揭示了现有方法在不同复杂度决策任务中的能力边界。\n\n1相关工作\n\n1.1检索增强生成与规划式检索\n\nRAG通过在生成过程中引入外部知识检索，显著提升了LLM在知识密集型任务上的表现[1]。早期研究主要聚焦文档级检索与开放域问答。REALM将检索机制引入语言模型预训练[15]；DPR利用稠密向量表示提升开放域问答中的段落召回率[16]；FiD则在生成阶段融合多条检索结果，以提高答案质量[17]。\n\n随着研究不断推进，RAG的发展大体可分为三个阶段：（1）扁平检索阶段，以Lewis等人[1]的工作为代表，检索目标局限于单一文档库；（2）工具增强阶段，Toolformer[18]、ReAct[19]和Self-RAG[20]引入自主工具调用与推理—行动交替机制，使模型能够主动调用外部工具进行检索；（3）多源融合阶段，TableRAG[21]针对表格与文本混合数据设计了基于SQL驱动的联合检索框架，HedraRAG和UniversalRAG[22]则从系统层面对跨模态异构检索效率进行了优化。上述方法的主要局限在于：它们往往将异构检索视为并行的信息收集过程，而非全局规划约束下的有序执行过程。\n\n针对这一问题，Lee等人提出PlanRAG[7]，首次将规划式检索引入面向决策的问答。其核心思想是在检索之前先生成全局计划，确定各知识源的访问顺序以及所需数据。在评测层面，现有RAG基准，如RGB[8]、CRUD[9]和FRAMES[10]，虽然从多轮检索、知识操作、事实推理等维度对模型进行评估，但其知识来源仍是单一文档库，无法覆盖多源异构场景。因此，亟需构建一种复杂决策测试环境，以定量分离并评测“先规划、后检索”的全链路能力。\n\n1.2 问答数据集的质量控制\n\n高质量问答基准的构建离不开严格的质量控制机制。早期数据集主要依赖人工标注，成本较高且覆盖范围有限。随着大模型语义理解能力的提升，自动化和半自动化的数据构建方式逐渐成为主流[23]。例如，Zou等提出了基于大语言模型的数据集构建方法，并引入来源忠实度和语义质量等自动评价机制，以保证数据质量。\n\n然而，现有质量控制机制大多面向扁平文本上的问答语义对齐[24]。对于跨数据库关联正确性[25][26]、战术规则边界约束，以及SQL、Cypher等结构化推理步骤[27]的细粒度校验，目前仍缺乏成熟方案。\n\n1.3 垂直领域决策型问答数据集\n\n近年来，垂直领域问答数据集不断涌现，如生物医学领域的PubMedQA[28]、法律推理领域的LegalBench[29]、多模态文档推理数据集SPIQA[30]以及面向制造业文档理解的ManuStdVQA。在安全与防务领域，PNNL开发的GraphCyRAG将知识图谱与结构化数据库结合，用于网络威胁分析[31]。\n\n与上述研究相比，本文数据集主要具有以下三点差异：（1）采用多源知识库，同时集成关系数据库、图数据库和规则文本三类异构知识源；（2）采用渐进式评估，从单数据库事实抽取逐步过渡到多约束、跨数据库决策，形成完整的认知难度梯度；（3）强调样本可追溯性，保留reasoning_steps和tactical_rules字段，从而支持对知识源选择、检索、融合及规则判断进行独立诊断。\n\n2  知识底座构建\n\n本数据集的构建流程包括两个核心阶段：知识库构建，以及四层问答样本的生成与验证。首先介绍知识库设计。图1给出了数据集整体构建流程。\n\n\n\n图1：MDQA数据集构建总体流程图\n\n\n\n\n\n2.1  问题定义\n\n设结构化实体参数数据库为 D_r，图关系数据库为 D_g，规则文本数据库为 D_t。对于一个决策问题 Q，模型首先生成规划 P，以确定应访问的知识源集合 S(Q)⊆{D_r,D_g,D_t}；随后检索证据 E={e_r,e_g,e_t}，最终生成答案 A 及推理过程 R。每条样本定义为一个七元组：\n\nx = (scenario, level, question_num, tactical_rules, question, answer, reasoning_steps)。\n\n2.2  结构化参数库（MySQL）\n\n结构化参数数据库基于MySQL构建，用于存储平台目录及关键性能字段。对于防空与目标防御拦截装备，提取的字段包括最小射程、最大射程、最大速度、适配目标类型以及制导方式等。数据库共包含双方各12个作战平台的参数记录，共计24种实体型号。\n\n2.3  图谱关系库（Neo4j）\n\n图关系数据库用于存储平台、实体、位置以及挂载关系之间的连接结构。典型关系包括：防御阵地驻于某位置（STATIONED_AT）、目标/实体被平台挂载（MOUNTS），以及实体隶属于某平台（BELONGS_TO）等，共设计6类关系。\n\n在构建过程中，重点保证三类一致性：第一，每个平台必须具有明确的阵营归属与位置；第二，每个地点均需具有可用于距离计算的相对位置坐标；第三，图数据库中的实体节点必须能够与关系数据库中的参数记录完成对齐。距离计算采用Haversine公式，以考虑地球曲率。\n\n2.4  规则文本与战术知识单元\n\n拦截决策主要依赖三类规则约束：（a）威胁筛选，即判断 threat_class 是否出现在拦截装备的 preferred_targets 列表中；（b）射程校验，即判断目标距离是否处于拦截装备的 min_range_km 至 max_range_km 范围内；（c）优先级排序，即当多种实体同时满足前两项约束时，根据 threat_class 匹配情况以及拦截等级优先级进行选择。\n\n3 四层QA设计\n\n3.1  四层任务体系\n\n本数据集的任务设计在检索目标、推理路径和答案约束三个方面同步递进。表3给出了四层任务的总体设计。\n\n层级\n\n任务名称\n\n样本数量\n\n平均推理步数\n\nL1\n\n实体性能查询\n\n250\n\n2.2步\n\nL2\n\n位置评估\n\n250\n\n2.4步\n\nL3\n\n目标识别\n\n250\n\n3.4步\n\nL4\n\n拦截方案决策\n\n250\n\n4.5步\n\n表3  数据集四层任务设计（按编号）\n\n各层任务定义如下：\n\nL1（实体性能查询）：该层主要评估模型从关系数据库中稳定抽取事实信息的能力。任务覆盖排序、条件筛选和字段比较等操作。例如，要求模型比较速度最快的两个防御目标，并说明其制导方式的差异。答案可通过SQL语句直接验证。\n\nL2（位置评估）：该层引入图拓扑关系与空间距离计算。模型需要沿STATIONED_AT和MOUNTS等关系边完成多跳检索，例如查询攻防双方点位坐标、计算直线距离，并列出某目标平台所挂载的全部实体型号。\n\nL3（目标识别）：该层采用两阶段级联式证据融合范式。系统首先查询图数据库，得到某攻击平台可挂载的候选目标集合；随后以该候选集为索引，调用关系数据库读取候选型号的速度、弹道特征和制导方式等参数，并据此匹配与观测描述最吻合的目标型号。\n\nL4（拦截方案决策）：该层为数据集中难度最高的任务，综合考虑目标、平台、距离和拦截资源等多维约束。标准推理路径为“基于图数据库进行态势求解→读取关系数据库参数→判断是否触发战术规则→依据优先级进行资源分配”。模型需要同时满足 threat_class、射程边界、preferred_targets 以及拦截等级四项约束。\n\n为更直观地展示任务难度的逐级提升，图2比较了基础单数据库事实抽取任务（L1）与跨数据库、多约束决策任务（L4）在知识源覆盖范围和全链路控制流程方面的差异。\n\n\n\n图2 L1基础事实查询与L4复杂拦截决策的检索推理链路对比\n\n\n\n\n\n3.2  样本生成与质量控制\n\n3.2.1  均匀随机采样与模板生成\n\n每一层均采用均匀随机采样策略。采样对象包括平台实体、位置和距离条件，以避免某一类实体被过度采样。模板分为三类：问题模板、答案模板和推理步骤模板。需要指出的是，均匀采样可能遗漏靠近规则边界、但诊断价值较高的场景。\n\n数据构建过程如算法1所示。\n\n算法1：MDQA数据集自动生成与校验流程\n\n输入：平台实体集P，装备实体集E，部署位置集L，模板库T={T_q,T_a,T_r}, 规则库R\n\n输出：MDQA数据集D={x₁,x₂,...,xₙ}\n\n1：\n\n2：\n\n3：\n\n4：\n\n5：\n\n6：\n\n7：\n\n8：//生成候选问题、标准答案、推理步骤与规则约束\n\n9：\n\n\n\n10：//校验 1：查询回放与一致性检查\n\n11：\n\n12：if \n\n13：continue //剔除执行结果与标准答案不一致的坏样本\n\n14：end if\n\n\n\n15：//校验 2：大模型语义一致性筛查\n\n16：\n\n17：\n\n18：\n\n19：end if\n\n20：end while\n\n\n\n21：\n\n22：\n\n23：end for\n\n24：return \n\n3.2.2  多层自动校验\n\n自动校验共包括四个层次：（1）字段完整性校验，检查七元组中的核心字段是否为空；（2）查询回放校验，重新执行推理步骤中的SQL或Cypher语句，并确认标准答案与知识库一致；（3）跨数据库一致性校验，确认通过图数据库获得的候选实体能够追溯到关系数据库中的对应结构化参数；（4）规则一致性校验，检查L4答案是否满足 threat_class、preferred_targets、射程以及拦截优先级等约束。\n\n从初始采样到最终形成数据集，基于校验机制的总体淘汰率约为32%。其中，查询回放不一致占被淘汰样本的55%，跨数据库一致性失败占30%，规则一致性失败与语义检查失败合计占15%。\n\n3.2.3  大模型语义检查与人工复核\n\n完成自动校验后，使用LLM对问题表述、答案完整性以及推理步骤连贯性进行检查。人工复核由两名具备相关背景知识的研究人员独立开展，覆盖约15%的样本，重点关注多候选并列样本、规则边界样本以及答案较长的L4样本。对于发现的问题，进行修正或删除相应样本。\n\n需要说明的是，当前人工复核仍停留在领域知识层面的检查，并非权威专家验证，主要关注逻辑合理性，尚未由现役领域专家对规则的现实性进行验证。这是本数据集目前存在的一项局限。\n\n4  实验与分析\n\n4.1  评测指标与方法\n\n本文设计四个评价维度：（1）答案正确性，即模型输出中的实体、数值和类别是否与标准答案一致；（2）证据一致性，即模型所引用的数据库及其检索路径是否与预设推理步骤一致；（3）规则遵循度（L4），即模型是否严格遵守 preferred_targets、射程边界和拦截等级等约束；（4）规划可解释性，即模型是否在检索前生成逻辑合理的知识源选择计划。\n\n为降低逐条人工判断的成本，并保证不同方法在统一标准下进行比较，本文采用程序化校验、LLM-as-judge与人工抽查相结合的评测方式。对于可由数据库查询直接验证的字段，优先依据标准答案和预设推理步骤进行程序化匹配；对于涉及多步推理、规则解释和答案措辞的样本，则引入LLM评审器进行一致性评价。\n\n4.2  实验设置与基线方法\n\n为评估结论的泛化性，所有测试均采用DeepSeek-V4-Pro与GPT-4o作为基础模型，参数设置为 temperature=0、max_tokens=8192，并通过云端API调用。实验基于共享的MySQL + Neo4j知识库开展。本地硬件环境为单张NVIDIA RTX 3060 16 GB GPU，仅用于数据库部署、查询回放和程序化校验，不承担模型推理。\n\n本文选取四种RAG方法进行对比评测：（1）SingleRAG：不进行检索策略规划，完成一次检索后直接回答；（2）IterRAG：通过多轮迭代检索补充证据，但不进行显式全局规划；（3）PlanRAG[7]：先规划后检索，并通过Replan机制动态修正执行过程；（4）PlanRAG-woReplan：PlanRAG的消融版本，关闭Replan机制，用于评估初始规划的独立贡献。\n\n为进一步说明不同检索范式在复杂决策链中的差异，图3以L4样本Q827为例，对比了SingleRAG与PlanRAG的执行流程。表1给出了不同任务层级对应的提示约束差异。\n\n表1  不同任务层级的提示约束差异\n\n层级\n\n允许使用的工具\n\n核心约束\n\n目标能力\n\nL1\n\n仅关系数据库\n\n禁止使用图数据库与自行推断\n\nSQL生成与字段抽取\n\nL2\n\n仅图数据库\n\n禁止使用关系数据库与自行推断\n\n图路径与空间推理\n\nL3\n\n图数据库 + 关系数据库 + 自行推理\n\n先获得图数据库候选集，再进行关系数据库特征匹配\n\n候选集约束 + 特征融合\n\nL4\n\n图数据库 + 关系数据库 + 自行推理\n\n结合 tactical_rules，依据规则进行决策\n\n跨数据库融合 + 规则遵循\n\n\n\n\n\n图3 SingleRAG与MilPlanRAG在L4任务中的检索流程对比\n\n\n\n4.3  总体结果\n\n根据图4中的数据，可得到以下主要结论。第一，PlanRAG在三个层级上取得最高准确率，分别为L1的88.4%、L3的80.8%和L4的85.2%。这表明规划式检索在单数据库事实抽取、跨数据库级联推理以及规则约束决策中具有明显优势。\n\n第二，L2是一个重要例外：PlanRAG的准确率为72.0%，略低于PlanRAG-woReplan的73.6%，二者均与IterRAG的70.4%较为接近。这说明在以图路径规划为主的场景中，动态重规划的边际收益并不显著，甚至可能产生轻微负作用，相关原因在讨论部分进一步分析。\n\n第三，SingleRAG在L2和L3上的表现较差，准确率分别仅为23.6%和32.0%。这说明在多步骤场景中，缺乏规划的一次性检索容易引发级联失败和事实幻觉。\n\n此外，为验证上述结论并非依赖于某一特定基础模型，作者还使用GPT-4o进行了重复评测。其性能趋势与DeepSeek-V4-Pro高度一致：PlanRAG在复杂任务中仍保持明显领先，而SingleRAG在多步推理任务上依然表现不佳。这表明不同RAG范式所体现出的能力边界主要取决于其检索架构，而非某一基础模型的特有现象。\n\n\n\n图4：四种方法在各层级任务下的准确率对比\n\n4.4讨论\n\n实验结果进一步揭示了以下现象。值得注意的是，SingleRAG在L4上的准确率（49.6%）反而高于L1（40.0%）。进一步分析表明，这是因为L4任务更接近高信息密度、强规则约束的实际指挥环境，其输入上下文天然包含完整的战术规则（tactical_rules）。这一设置较真实地反映了指挥人员在决策过程中可随时调用标准作业程序（SOP）的情况。\n\n实验结果说明，SingleRAG对显式提供的规则提示高度敏感，但当任务涉及跨数据库信息融合的深层推理链时，仍会暴露出难以突破的瓶颈。相比之下，PlanRAG依靠全局规划获得85.2%的准确率，优势明显。该差异从侧面验证了本文分层渐进式任务设计的合理性，即能够在多维约束环境下有效刻画不同检索范式的能力边界。\n\n对PlanRAG在L4任务中产生的37个错误样本进行归因后，可分为三类主要原因：（1）细粒度目标选择混淆，约占50%，主要表现为当距离接近边界或拦截等级相近时出现小幅偏差；（2）极端边界约束遗漏，约占30%，即在多目标并发情况下，对部分极端边界条件的判断偶有失误；（3）偏离决策逻辑，约占20%，即输出偏离具体资源分配要求，转而给出宏观层面的体系压制原则。\n\n\n\n图5 四种RAG方法在MDQA各层级上的失败案例分布\n\n如图5所示，SingleRAG在L1和L2上的错误主要集中于检索路径和字段解析，表明缺乏规划的检索容易在字段调用和图路径定位的早期阶段失败。进入L3后，跨数据库融合错误显著增加，反映出候选集召回与结构化参数匹配之间存在明显的级联依赖关系。到了L4，规则约束错误占比最高，尤其在PlanRAG-woReplan中更为突出，说明仅依赖初始规划不足以覆盖距离、preferred_targets以及拦截等级等动态约束。\n\n在此基础上，还可将各类失败数量直接映射到四个评价维度，并通过对失败数量取反得到相应成功率，从而给出L4任务的细分指标。例如，PlanRAG总体准确率为85.2%，但其部分单项指标更高：规划可解释性保持较强稳定性，规则遵循度约为78%。相比之下，SingleRAG虽然总体准确率达到49.6%，但其规划可解释性几乎失效，证据一致性低于30%。\n\n5结论\n\n针对多源异构领域知识环境中缺少RAG评测基准的问题，本文构建了一个面向防空与目标防御决策的四层渐进式问答数据集。该数据集集成三类异构知识源：结构化参数（MySQL）、空间关系图（Neo4j）以及战术规则文本。通过可追溯字段设计，可实现从单数据库事实抽取到多约束、基于规则的决策任务的综合评估与阶段级诊断。\n\n基于四种RAG范式的系统实验得到三点结论。第一，规划式检索（PlanRAG）在复杂规则约束场景下具有显著优势，在L4上的准确率达到85.2%，比其消融版本高16.4个百分点，验证了全局规划与动态重规划机制的价值。\n\n第二，该优势具有场景依赖性：在图路径相对简单的L2场景中，重规划可能引入噪声，抵消其原有收益。因此，后续研究应考虑自适应调整规划粒度。\n\n第三，缺乏规划的一次性检索（SingleRAG）在多步骤、跨数据库场景中的准确率极低，说明在多源异构环境下采用规划式检索范式具有必要性。\n\n本数据集的分层诊断设计和可追溯字段，为分析RAG模型的薄弱环节提供了一套评测工具。为支持后续面向决策型RAG研究，本文所涉及的完整资源，包括四层渐进式数据集、知识库模式以及评测脚本，计划公开发布。数据集拟采用Creative Commons Attribution 4.0 International（CC BY 4.0）许可证，代码采用MIT许可证。仓库链接将在论文正式发表后提供。\n\n参考文献\n\nP. Lewis, E. Perez, A. Piktus, F. Petroni, V. Karpukhin, N. Goyal,et al., \"Retrieval-Augmented Generation for knowledge-intensive NLP tasks,\" in Proc. Advances in Neural Information Processing Systems (NeurIPS),2020, pp. 9459–9474.\n\nZ. Ji, N. Lee, R. Frieske, T. Yu, D. Su, Y. Xu, et al., \"Survey of hallucination in natural language generation,\" ACM Comput. Surv., vol. 55, no. 12, Art. no. 248, pp. 1–38, Dec. 2023, doi: 10.1145/3571730.\n\nW. Fan, Y. Ding, L. Ning, S. Wang, H. Li, D. Yin, et al., \"A survey on RAG meeting LLMs: towards retrieval-augmented large language models,\" in Proc. 30th ACM SIGKDD Conf. Knowl. Discov. Data Min. (KDD), 2024, pp. 6491–6501, doi:10.1145/3637528.3671470\n\nM. G. Ozsoy, L. Messallem, J. Besga, and G. Minneci, \"Text2Cypher: Bridging natural language and graph databases,\" in Proc. Workshop Generative AI and Knowledge Graphs (GenAIK), Abu Dhabi, UAE, 2025, pp. 100-108.\n\nY. Li, W. Zhang, Y. Yang, W.-C. Huang, Y. Wu, J. Luo, et al., \"A Survey of RAG-Reasoning Systems in Large Language Models,\" in Findings EMNLP, 2025, pp. 12120–12145, doi: 10.18653/v1/2025.findings-emnlp.648.\n\nJ. R. Parekh, P. Jiang, and J. Han, \"Structure-Augmented Reasoning Generation,\" 2025. [Online]. Available: arXiv:2506.08364.\n\nM. Lee, S. Kim, and J. Park, \"PlanRAG: A Plan-then-Retrieval Augmented Generation for Generative Large Language Models as Decision Makers,\" 2024. [Online]. Available: arXiv:2406.12430.\n\nJ. Chen, H. Lin, X. Han, and L. Sun, \"Benchmarking Large Language Models in Retrieval-Augmented Generation,\" in Proc. AAAI, 2024.\n\nY. Lyu, Z. Li, S. Niu, F. Xiong, B. Tang, W. Wang, et al., \"CRUD-RAG: A Comprehensive Chinese Benchmark for Retrieval-Augmented Generation of Large Language Models,\" in ACM Trans. Inf. Syst., vol. 43, no. 2, pp. 41:1-41:32, 2025, doi: 10.1145/3701228.\n\nS. Krishna, K. Krishna, A. Mohananey, S. Schwarcz, A. Stambler, S. Upadhyay, et al., \"Fact, Fetch, and Reason: A Unified Evaluation of Retrieval-Augmented Generation,\" in Proc. NAACL, 2025.\n\nZ. Yang, P. Qi, S. Zhang, Y. Bengio, W. Cohen, R. Salakhutdinov, et al., \"HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering,\" in Proc. EMNLP, 2018, pp. 2369–2380, doi: 10.18653/v1/D18-1259.\n\nX. Ho, A. D. Nguyen, S. Sugawara, and A. Aizawa, \"Constructing A Multi-hop QA Dataset for Comprehensive Evaluation of Reasoning Steps,\" in Proc. COLING, 2020, pp. 6609–6625, doi: 10.18653/v1/2020.coling-main.580\n\nG. Yan, Y. Zhang, P. Cai, D. Wang, S. Mao, H. Zhang, et al., \"HetaRAG: Hybrid Deep Retrieval-Augmented Generation across Heterogeneous Data Stores,\" 2025. [Online]. Available: arXiv:2509.21336.\n\nJ. Lee, D. Kwon, and K. Jin, \"GRADE: Generating Multi-hop QA and Fine-Grained Difficulty Matrix for RAG Evaluation,\" in Findings of the Association for Computational Linguistics: EMNLP 2025, pp. 4405–4424, 2025. doi: 10.18653/v1/2025.findings-emnlp.236. \n\nK. Guu, K. Lee, Z. Tung, P. Pasupat, and M. Chang, \"Retrieval augmented language model pre-training,\" in Proc. 37th Int. Conf. Machine Learning (ICML), 2020, pp. 3929-3938.\n\nV. Karpukhin, B. Oguz, S. Min, P. Lewis, L. Wu, S. Edunov, et al., \"Dense Passage Retrieval for Open-Domain Question Answering,\" in Proc. EMNLP, 2020, pp. 6769–6781, doi: 10.18653/v1/2020.emnlp-main.550.\n\nG. Izacard and E. Grave, \"Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering,\" in Proc. EACL, 2021, pp. 874–880, doi: 10.18653/v1/2021.eacl-main.74.\n\nT. Schick, J. Dwivedi-Yu, R. Dessì, R. Raileanu, M. Lomeli, E. Hambro, et al., \"Toolformer: Language Models Can Teach Themselves to Use Tools,\" in Proc. NeurIPS, 2023.\n\nS. Yao, J. Zhao, D. Yu, N. Du, I. Shafran, K. Narasimhan, et al., \"ReAct: Synergizing Reasoning and Acting in Language Models,\" in Proc. ICLR, 2023.\n\nA. Asai, Z. Wu, Y. Wang, A. Sil, and H. Hajishirzi, \"Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection,\" in Proc. ICLR, 2024.\n\nX. Yu, P. Jian, and C. Chen, \"TableRAG: A Retrieval Augmented Generation Framework for Heterogeneous Document Reasoning,\" in Proc. EMNLP, 2025.\n\nW. Yeo, K. Kim, S. Jeong, J. Baek, and S. J. Hwang, \"UniversalRAG: Retrieval-Augmented Generation over Corpora of Diverse Modalities and Granularities,\" in Proc. ACL, 2026.\n\nC. Niu, Y. Wu, J. Zhu, S. Xu, K. Shum, R. Zhong, et al., \"RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models,\" in Proc. ACL, 2024, pp. 10862–10878, doi: 10.18653/v1/2024.acl-long.585.\n\nP. Rajpurkar, J. Zhang, K. Lopyrev, and P. Liang, \"SQuAD: 100,000+ Questions for Machine Comprehension of Text,\" in Proc. EMNLP, 2016, pp. 2383-2392.\n\nT. Yu, R. Zhang, K. Yang, M. Yasunaga, D. Wang, Z. Li, et al., \"Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task,\" in Proc. EMNLP, 2018, pp. 3911–3921, doi: 10.18653/v1/D18-1425.\n\nW. Chen, H. Zha, Z. Chen, W. Xiong, H. Wang, and W. Y. Wang, \"HybridQA: A Dataset of Multi-hop Question Answering over Tabular and Textual Data,\" in Findings EMNLP, 2020, pp. 1026–1036, doi: 10.18653/v1/2020.findings-emnlp.91.\n\nS. Cao, J. Shi, L. Pan, L. Nie, Y. Xiang, L. Hou, et al., \"KQA Pro: A Dataset with Explicit Compositional Programs for Complex Question Answering over Knowledge Base,\" in Proc. ACL, 2022, pp. 6101–6119, doi: 10.18653/v1/2022.acl-long.422.\n\nQ. Jin, B. Dhingra, Z. Liu, W. W. Cohen, and X. Lu, \"PubMedQA: A Dataset for Biomedical Research Question Answering,\" in Proc. EMNLP, 2019, pp. 2567–2577, doi: 10.18653/v1/D19-1259.\n\nN. Guha, J. Nyarko, D. E. Ho, C. Ré, A. Chilton, A. Narayana, et al., \"LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models,\" in Proc. NeurIPS, 2023.\n\nS. Pramanick, R. Chellappa, and S. Venugopalan, \"SPIQA: A Dataset for Multimodal Question Answering on Scientific Papers,\" \n\nM. Rahman, K. O. Piryani, A. M. Sanchez, S. Munikoti, L. De La Torre, M. Akbar, et al., \"Retrieval Augmented Generation for Robust Cyber Defense,\" Pacific Northwest National Laboratory (PNNL), Richland, WA, USA, Rep. PNNL-36792, Nov. 2024. doi: 10.2172/2474934.",
+    "extraction_status": "extracted",
+    "char_count": 16926,
+    "extraction": {
+      "platforms": [
+        {
+          "id": null,
+          "name": "防御平台",
+          "type": "防空反导作战平台",
+          "description": "文档提及双方各12个作战平台，共24种实体型号，但未给出具体平台名称或编号",
+          "source_text": "数据库共包含双方各12个作战平台的参数记录，共计24种实体型号。"
+        },
+        {
+          "id": null,
+          "name": "攻击平台",
+          "type": "作战平台",
+          "description": "文档提及攻击平台可挂载候选目标集合，但未给出具体平台名称或编号",
+          "source_text": "系统首先查询图数据库，得到某攻击平台可挂载的候选目标集合"
+        }
+      ],
+      "equipment": [
+        {
+          "id": null,
+          "name": "拦截装备",
+          "type": "防空与目标防御拦截装备",
+          "attributes": {
+            "min_range_km": null,
+            "max_range_km": null,
+            "max_speed": null,
+            "preferred_targets": null,
+            "guidance_mode": null
+          },
+          "source_text": "对于防空与目标防御拦截装备，提取的字段包括最小射程、最大射程、最大速度、适配目标类型以及制导方式等。"
+        }
+      ],
+      "locations": [
+        {
+          "id": null,
+          "name": "防御阵地",
+          "type": "阵地位置",
+          "coordinates": null,
+          "description": "文档提及防御阵地驻于某位置（STATIONED_AT关系），每个地点需具有可用于距离计算的相对位置坐标，但未给出具体地点名称或坐标",
+          "source_text": "防御阵地驻于某位置（STATIONED_AT）……每个地点均需具有可用于距离计算的相对位置坐标"
+        }
+      ],
+      "deployments": [
+        {
+          "platform_id": null,
+          "location_id": null,
+          "source_text": "每个平台必须具有明确的阵营归属与位置"
+        }
+      ],
+      "mounts": [
+        {
+          "platform_id": null,
+          "equip_id": null,
+          "quantity": null,
+          "source_text": "目标/实体被平台挂载（MOUNTS）"
+        }
+      ],
+      "rules": [
+        {
+          "id": null,
+          "name": "威胁筛选规则",
+          "description": "判断 threat_class 是否出现在拦截装备的 preferred_targets 列表中",
+          "source_text": "（a）威胁筛选，即判断 threat_class 是否出现在拦截装备的 preferred_targets 列表中"
+        },
+        {
+          "id": null,
+          "name": "射程校验规则",
+          "description": "判断目标距离是否处于拦截装备的 min_range_km 至 max_range_km 范围内",
+          "source_text": "（b）射程校验，即判断目标距离是否处于拦截装备的 min_range_km 至 max_range_km 范围内"
+        },
+        {
+          "id": null,
+          "name": "优先级排序规则",
+          "description": "当多种实体同时满足威胁筛选和射程校验约束时，根据 threat_class 匹配情况以及拦截等级优先级进行选择",
+          "source_text": "（c）优先级排序，即当多种实体同时满足前两项约束时，根据 threat_class 匹配情况以及拦截等级优先级进行选择。"
+        },
+        {
+          "id": null,
+          "name": "L4拦截方案决策约束",
+          "description": "模型需要同时满足 threat_class、射程边界、preferred_targets 以及拦截等级四项约束",
+          "source_text": "模型需要同时满足 threat_class、射程边界、preferred_targets 以及拦截等级四项约束。"
+        },
+        {
+          "id": null,
+          "name": "L1提示约束",
+          "description": "仅允许使用关系数据库，禁止使用图数据库与自行推断",
+          "source_text": "L1 仅关系数据库 禁止使用图数据库与自行推断 SQL生成与字段抽取"
+        },
+        {
+          "id": null,
+          "name": "L2提示约束",
+          "description": "仅允许使用图数据库，禁止使用关系数据库与自行推断",
+          "source_text": "L2 仅图数据库 禁止使用关系数据库与自行推断 图路径与空间推理"
+        },
+        {
+          "id": null,
+          "name": "L3提示约束",
+          "description": "允许使用图数据库、关系数据库与自行推理，先获得图数据库候选集，再进行关系数据库特征匹配",
+          "source_text": "L3 图数据库 + 关系数据库 + 自行推理 先获得图数据库候选集，再进行关系数据库特征匹配 候选集约束 + 特征融合"
+        },
+        {
+          "id": null,
+          "name": "L4提示约束",
+          "description": "允许使用图数据库、关系数据库与自行推理，结合 tactical_rules 依据规则进行决策",
+          "source_text": "L4 图数据库 + 关系数据库 + 自行推理 结合 tactical_rules，依据规则进行决策 跨数据库融合 + 规则遵循"
+        }
+      ],
+      "doc_id": "bcae78dd2ed24df8aee807414eb481e2",
+      "_raw_length": 16926
+    }
+  }
+}

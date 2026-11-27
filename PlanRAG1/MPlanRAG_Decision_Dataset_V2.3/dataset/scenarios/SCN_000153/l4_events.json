@@ -1,0 +1,101 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "并列无法唯一",
+      "engagement_condition": {
+        "attacker_location": "蓝方-南部海峡前哨基地",
+        "attacker_platform": {
+          "id": "BP25",
+          "name": "蓝方察打一体无人机中队 (A)"
+        },
+        "defender_location": "红方-东部沿海导弹基地",
+        "defender_platform": {
+          "id": "RP23",
+          "name": "红方末端防空分队 (A)"
+        },
+        "engagement_distance_km": 2.5,
+        "main_threat_equipment": {
+          "name": "蓝方察打一体无人机 (A)",
+          "threat_class": "uav"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000153_L4_01",
+      "status": "AMBIGUOUS"
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-南部海峡前哨基地",
+        "attacker_platform": {
+          "id": "BP25",
+          "name": "蓝方察打一体无人机中队 (A)"
+        },
+        "defender_location": "红方-东部沿海导弹基地",
+        "defender_platform": {
+          "id": "RP21",
+          "name": "红方远程防空营 (A)"
+        },
+        "engagement_distance_km": 1.0,
+        "main_threat_equipment": {
+          "name": "蓝方轻型多用途空地导弹 (C)",
+          "threat_class": "air_to_surface_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000153_L4_02",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-南部海峡前哨基地",
+        "attacker_platform": {
+          "id": "BP25",
+          "name": "蓝方察打一体无人机中队 (A)"
+        },
+        "defender_location": "红方-东部沿海导弹基地",
+        "defender_platform": {
+          "id": "RP21",
+          "name": "红方远程防空营 (A)"
+        },
+        "engagement_distance_km": 1.0,
+        "main_threat_equipment": {
+          "name": "蓝方察打一体无人机 (A)",
+          "threat_class": "uav"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000153_L4_03",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-南部海峡前哨基地",
+        "attacker_platform": {
+          "id": "BP25",
+          "name": "蓝方察打一体无人机中队 (A)"
+        },
+        "defender_location": "红方-东部沿海导弹基地",
+        "defender_platform": {
+          "id": "RP21",
+          "name": "红方远程防空营 (A)"
+        },
+        "engagement_distance_km": 1.0,
+        "main_threat_equipment": {
+          "name": "蓝方激光制导火箭弹 (A)",
+          "threat_class": "air_to_surface_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000153_L4_04",
+      "status": "UNIQUE_CANDIDATE"
+    }
+  ],
+  "scenario_id": "SCN_000153"
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "question_num": 1,
+    "level": "L1",
+    "task_id": "SCN_000001_L1_01",
+    "scenario_id": "SCN_000001",
+    "final_answer": "红方舰载相控阵雷达 (A)（装备编号 RE04，红方）在 MySQL 的 equipment_catalog 表中登记信息如下：\n\n1. 类别（category）：舰载多功能相控阵雷达\n2. 核心规格（core_specs）：\n   - band（工作波段）：S 波段\n   - features（功能特征）：主力驱逐舰主雷达，四面阵，多目标搜索与火控支援\n   - mobility（机动方式）：舰载固定\n3. 附带登记参数：最大射程 max_range_km = 450.0 km\n\n结论：该装备登记类别为“舰载多功能相控阵雷达”，核心规格为 S 波段、四面阵、舰载固定式主力驱逐舰主雷达，具备多目标搜索与火控支援能力，最大探测/作用距离 450 km。本题为 L1 级装备参数查询，数据来源为关系库静态登记事实，无风险或难度评估项。",
+    "original_answer": "equip_id=RE04；equipment_name=红方舰载相控阵雷达 (A)；equipment_category=舰载多功能相控阵雷达；max_range_km=450.0；core_specs={\"band\": \"S波段\", \"features\": \"主力驱逐舰主雷达，四面阵，多目标搜索与火控支援\", \"mobility\": \"舰载固定\"}"
+  }
+]

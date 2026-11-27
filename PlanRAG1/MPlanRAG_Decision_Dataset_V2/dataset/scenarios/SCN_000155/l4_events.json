@@ -1,0 +1,101 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-关岛战略基地",
+        "attacker_platform": {
+          "id": "BP22",
+          "name": "F-35A隐身战斗机"
+        },
+        "defender_location": "红方-近海舰队防空巡逻区",
+        "defender_platform": {
+          "id": "RP04",
+          "name": "红方大型驱逐舰 (A)"
+        },
+        "engagement_distance_km": 3.0,
+        "main_threat_equipment": {
+          "name": "AGM-88E AARGM",
+          "threat_class": "anti_radiation_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000155_L4_01",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-关岛战略基地",
+        "attacker_platform": {
+          "id": "BP22",
+          "name": "F-35A隐身战斗机"
+        },
+        "defender_location": "红方-近海舰队防空巡逻区",
+        "defender_platform": {
+          "id": "RP04",
+          "name": "红方大型驱逐舰 (A)"
+        },
+        "engagement_distance_km": 3.0,
+        "main_threat_equipment": {
+          "name": "AGM-65G Maverick",
+          "threat_class": "air_to_surface_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000155_L4_02",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-关岛战略基地",
+        "attacker_platform": {
+          "id": "BP22",
+          "name": "F-35A隐身战斗机"
+        },
+        "defender_location": "红方-近海舰队防空巡逻区",
+        "defender_platform": {
+          "id": "RP04",
+          "name": "红方大型驱逐舰 (A)"
+        },
+        "engagement_distance_km": 3.0,
+        "main_threat_equipment": {
+          "name": "GBU-31 JDAM",
+          "threat_class": "guided_bomb"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000155_L4_03",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-关岛战略基地",
+        "attacker_platform": {
+          "id": "BP22",
+          "name": "F-35A隐身战斗机"
+        },
+        "defender_location": "红方-近海舰队防空巡逻区",
+        "defender_platform": {
+          "id": "RP04",
+          "name": "红方大型驱逐舰 (A)"
+        },
+        "engagement_distance_km": 3.0,
+        "main_threat_equipment": {
+          "name": "GBU-39/B SDB I",
+          "threat_class": "guided_bomb"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000155_L4_04",
+      "status": "UNIQUE_CANDIDATE"
+    }
+  ],
+  "scenario_id": "SCN_000155"
+}

@@ -1,0 +1,101 @@
+{
+  "decision_points": [
+    {
+      "as_of_s": 3600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-关岛战略基地",
+        "attacker_platform": {
+          "id": "BP22",
+          "name": "F-35A隐身战斗机"
+        },
+        "defender_location": "红方-前哨岛礁监听站",
+        "defender_platform": {
+          "id": "RP25",
+          "name": "反无人机电子对抗分队"
+        },
+        "engagement_distance_km": 5.5,
+        "main_threat_equipment": {
+          "name": "AGM-88E AARGM",
+          "threat_class": "anti_radiation_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000047_L4_01",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 4800,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-关岛战略基地",
+        "attacker_platform": {
+          "id": "BP22",
+          "name": "F-35A隐身战斗机"
+        },
+        "defender_location": "红方-前哨岛礁监听站",
+        "defender_platform": {
+          "id": "RP25",
+          "name": "反无人机电子对抗分队"
+        },
+        "engagement_distance_km": 5.5,
+        "main_threat_equipment": {
+          "name": "AGM-65G Maverick",
+          "threat_class": "air_to_surface_missile"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000047_L4_02",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 6600,
+      "decision_conclusion": "唯一最优候选",
+      "engagement_condition": {
+        "attacker_location": "蓝方-关岛战略基地",
+        "attacker_platform": {
+          "id": "BP22",
+          "name": "F-35A隐身战斗机"
+        },
+        "defender_location": "红方-前哨岛礁监听站",
+        "defender_platform": {
+          "id": "RP25",
+          "name": "反无人机电子对抗分队"
+        },
+        "engagement_distance_km": 5.5,
+        "main_threat_equipment": {
+          "name": "GBU-31 JDAM",
+          "threat_class": "guided_bomb"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000047_L4_03",
+      "status": "UNIQUE_CANDIDATE"
+    },
+    {
+      "as_of_s": 8400,
+      "decision_conclusion": "威胁不可拦截",
+      "engagement_condition": {
+        "attacker_location": "蓝方-第一岛链近海水面巡逻区",
+        "attacker_platform": {
+          "id": "BP01",
+          "name": "伯克级驱逐舰"
+        },
+        "defender_location": "红方-前哨岛礁监听站",
+        "defender_platform": {
+          "id": "RP26",
+          "name": "激光反无人机分队"
+        },
+        "engagement_distance_km": 4.0,
+        "main_threat_equipment": {
+          "name": "RUM-139C VL-ASROC",
+          "threat_class": "asw_weapon"
+        }
+      },
+      "fault_injection": [],
+      "question_id": "SCN_000047_L4_04",
+      "status": "THREAT_NOT_INTERCEPTABLE"
+    }
+  ],
+  "scenario_id": "SCN_000047"
+}
