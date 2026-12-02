@@ -1,85 +1,77 @@
-"""Format retrieved historical episodes for prompt injection."""
+"""Non-leaky episodic memory prompt formatting and token-budget injection."""
 
 from __future__ import annotations
 
-import re
-from typing import List
+from typing import List, Optional, Union
 
 from .episode_types import Episode
 
 
+def format_episode_for_prompt(episode: Episode, index: int = 1) -> str:
+    """Format a retrieved episode to transfer search/verification patterns without answer leakage."""
+    tools = ", ".join(episode.tools_used) if episode.tools_used else "未知"
+    entities = ", ".join(episode.key_entities[:6]) if episode.key_entities else "无"
+    q_preview = (episode.question or "").strip().replace("\n", " ")
+    if len(q_preview) > 120:
+        q_preview = q_preview[:117] + "..."
+
+    lines = [
+        f"### 相似案例 {index}（{episode.level or 'L?'} | 类型: {episode.task_type} | 覆盖度: {episode.coverage_score:.2f} | 工具链: {tools}）",
+        f"- 相似问题参考: {q_preview} (涉及实体样本: {entities})",
+    ]
+
+    if episode.plan_summary:
+        lines.append(f"- 规划思路: {episode.plan_summary[:180]}")
+
+    if episode.reasoning_summary:
+        summary_lines = [ln.strip() for ln in episode.reasoning_summary.splitlines() if ln.strip()][:4]
+        if summary_lines:
+            lines.append("- 有效检索与推理路径:")
+            for sl in summary_lines:
+                lines.append(f"    {sl[:180]}")
+
+    if episode.extracted_facts:
+        fact_keys = list(episode.extracted_facts.keys())[:6]
+        lines.append(f"- 曾核验的关键字段模式: {', '.join(fact_keys)}")
+
+    lines.append(
+        f"- 历史决策步数: {episode.num_steps} 步（注意：仅借鉴检索路径、表名/字段与规则核验逻辑，严禁照搬历史答案或数值）"
+    )
+    return "\n".join(lines)
+
+
 def inject_episodes_into_prompt(
-    episodes: List[Episode],
-    max_cases: int = 3,
+    question_or_episodes: Union[str, List[Episode]],
+    episodes: Optional[List[Episode]] = None,
+    max_chars: int = 1800,
 ) -> str:
-    """Build a prompt section with historical similar cases.
+    """Support both 1-arg `(episodes)` prefix formatting and 2-arg `(question, episodes)` injection."""
+    if isinstance(question_or_episodes, list):
+        ep_list = question_or_episodes
+        question_text: Optional[str] = None
+    else:
+        ep_list = episodes or []
+        question_text = question_or_episodes
 
-    Args:
-        episodes: Retrieved episodes sorted by similarity (best first).
-        max_cases: Maximum number of cases to include.
+    if not ep_list:
+        return "" if question_text is None else question_text
 
-    Returns:
-        A string ready to prepend to the model input.
-    """
-    if not episodes:
-        return ""
+    header = (
+        "【历史相似决策经验参考（仅作检索路径、工具切换与字段核验借鉴，严禁直接照搬历史数值或结论，必须针对本题独立查库验证）】\n"
+    )
+    chunks: List[str] = []
+    used = len(header) + 40
+    for idx, ep in enumerate(ep_list, start=1):
+        formatted = format_episode_for_prompt(ep, index=idx)
+        if used + len(formatted) + 2 > max_chars and chunks:
+            break
+        chunks.append(formatted)
+        used += len(formatted) + 2
 
-    cases = episodes[:max_cases]
-    lines = [
-        "【历史相似案例 — 来自情景记忆（Episodic Memory）】",
-        "以下是以往推理中与当前问题相似的案例，按“情境 → 决策 → 执行”组织，供参考行动方式。",
-        "案例的正确性标注为自动判定（字符串匹配），仅供参考。",
-        "",
-    ]
+    if not chunks:
+        return "" if question_text is None else question_text
 
-    for i, ep in enumerate(cases, 1):
-        sim = getattr(ep, "_similarity", 0.0)
-        lines.append(format_episode_for_prompt(ep, index=i, similarity=sim))
-
-    lines.append("---")
-    lines.append("请参考上述历史案例的推理思路和决策模式，但必须基于当前题目的实际数据独立判断。")
-    lines.append("如果当前题目与历史案例有明显差异（如距离不同、武器不同），请以当前数据为准。")
-    lines.append("")
-    return "\n".join(lines)
-
-
-def format_episode_for_prompt(
-    episode: Episode,
-    index: int = 1,
-    similarity: float = 0.0,
-) -> str:
-    """Format a single episode for inclusion in the prompt.
-
-    以“情境 / 决策 / 执行”三段呈现，关键实体与 plan 不重复注入：实体本就来自
-    问题文本，plan 已包含在执行轨迹的开头。保持紧凑以免占用过多 token。
-    """
-    status = "自动判定为正确" if episode.is_correct else "未通过自动校验"
-    sim_pct = f"{similarity * 100:.0f}%"
-
-    lines = [
-        f"案例{index}（相似度 {sim_pct}，{status}）：",
-        f"  情境：{episode.question[:300]}",
-    ]
-
-    # 决策：只需要结论，去掉解释性长文与“答案：”前缀
-    if episode.final_answer:
-        answer = re.sub(r"^(?:最终)?答案[:：]\s*", "", episode.final_answer.strip())
-        answer_short = answer[:250] + "…" if len(answer) > 250 else answer
-        lines.append(f"  决策：{answer_short}")
-
-    # 执行：优先用带工具入参的执行轨迹，没有时退回计划本身
-    trace = episode.reasoning_summary or episode.plan_summary
-    if trace:
-        lines.append(f"  执行：{trace[:400]}")
-
-    # 事实：只保留影响决策的标量事实
-    fact_items = []
-    for k, v in list(episode.extracted_facts.items())[:6]:
-        if isinstance(v, (list, dict)):
-            continue
-        fact_items.append(f"{k}={v}")
-    if fact_items:
-        lines.append(f"  事实：{'，'.join(fact_items)}")
-
-    lines.append("")
-    return "\n".join(lines)
+    block = header + "\n".join(chunks)
+    if question_text is None:
+        return block
+    return block + "\n【当前待解决决策问题】\n" + question_text

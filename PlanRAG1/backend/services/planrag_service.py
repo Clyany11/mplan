@@ -39,7 +39,14 @@ class PlanRAGService:
         def worker() -> None:
             try:
                 result = run_planrag(**kwargs, on_event=on_event)
-                events.put({"type": "answer", "answer": str(result.get("answer") or "")})
+                events.put({
+                    "type": "answer",
+                    "answer": str(result.get("answer") or ""),
+                    "question_id": result.get("question_id", ""),
+                    "scenario_id": result.get("scenario_id", ""),
+                    "coverage_score": result.get("coverage_score", 0.0),
+                    "evaluation": result.get("evaluation") or {},
+                })
             except Exception as exc:
                 events.put({"type": "error", "message": str(exc)})
             finally:

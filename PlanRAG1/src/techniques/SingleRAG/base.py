@@ -11,8 +11,16 @@ from langchain.prompts.chat import (
     SystemMessagePromptTemplate,
 )
 
+from langchain.schema import AgentAction
 from langchain.tools import BaseTool
 
+from techniques.eval_support import (
+    EvaluationState,
+    extract_question_and_rules,
+    make_evaluation_event,
+    normalize_eval_level,
+)
+from techniques.PlanRAG.PlanRAG.evaluator import DecisionEvaluator
 from techniques.SingleRAG.prompt import (
     FORMAT_INSTRUCTIONS,
     FORMAT_INSTRUCTIONS_AFTER_RETRIEVE,
@@ -53,8 +61,13 @@ class TaskManagerSingleRAG:
 
     def __init__(self, db_engine=None):
         self.db_engine = db_engine
+        self.llm = None
+        self.last_evaluation: Dict[str, Any] = {}
+        self.coverage_score = 0.0
+        self._on_event = None
 
     def from_llm_and_tools(self, llm: BaseLanguageModel, tools: Sequence[BaseTool], **kwargs: Any):
+        self.llm = llm
         human_message_template = HUMAN_MESSAGE_TEMPLATE
         supported_tools = [tool for tool in tools if tool.name in {"Graph DB", "Relational DB"}]
 
@@ -239,12 +252,60 @@ class TaskManagerSingleRAG:
         compact_retrieved_data = self._compact_tool_result(retrieved_data)
         print_text("\nObservation:", end="\n")
         print_text(compact_retrieved_data, color="blue", end="\n")
+
+        # 评估器：审计本次检索对决策问题的四维覆盖情况，并把反馈交给作答链。
+        question_text, rules = extract_question_and_rules(str(question))
+        eval_state = EvaluationState(
+            level=level,
+            question=question_text,
+            rules=rules,
+            available_tools=list(tools_by_name),
+            evaluator=DecisionEvaluator(
+                llm=self.llm, level=normalize_eval_level(level)
+            ),
+        )
+        eval_state.working_memory.add_step(
+            tool=parsed_output.tool,
+            action_input=query,
+            observation=compact_retrieved_data,
+            thought="",
+        )
+        evaluation = eval_state.evaluate([
+            (
+                AgentAction(
+                    tool=parsed_output.tool,
+                    tool_input=query,
+                    log="",
+                ),
+                compact_retrieved_data,
+            )
+        ])
+        self.last_evaluation = evaluation
+        self.coverage_score = float(evaluation.get("coverage_score", 0.0) or 0.0)
+        eval_feedback = eval_state.feedback_text(evaluation)
+        if self._on_event is not None:
+            try:
+                self._on_event(make_evaluation_event(1, evaluation))
+            except Exception:
+                pass
+        print(
+            f"\n{'='*60}\n"
+            f"[评估器] SingleRAG 检索评估"
+            f"  |  覆盖度: {self.coverage_score:.2f}"
+            f"  |  方式: {evaluation.get('method', '?')}"
+            f"  |  可决策: {'是' if evaluation.get('ready_to_decide') else '否'}"
+            f"\n{'='*60}\n",
+            flush=True,
+        )
+
         chain_input = f"""
 {question}
 Selected tool: {parsed_output.tool}
 Retrieving query:{query}
 Retrieved data: {compact_retrieved_data}
 """
+        if eval_feedback:
+            chain_input += f"\n{eval_feedback}\n"
         answer_result = answering_chain.invoke({"input": chain_input})
         answer_raw = self._extract_chain_output(answer_result, "output")
         print_text(answer_raw, color="green", end="\n")

@@ -1,0 +1,77 @@
+# MPlanRAG V2.4 MySQL Schema Summary (generated --from-v24)
+Source SQL: /home/chen/code/DOMINO_1/PlanRAG1/MPlanRAG_Decision_Dataset_V2.4/data/mysql_data_v2.sql
+
+## Table Counts
+- military_platforms: 180
+- equipment_catalog: 248
+- platform_loadout: 938
+
+## DDL
+-- 创建并切换到你的独立推演数据库
+CREATE DATABASE IF NOT EXISTS mdqa;
+USE mdqa;
+
+-- 1. 战场平台载具总表 (Platform)
+-- 记录所有“能动、能载物”的实体
+CREATE TABLE military_platforms (
+    platform_id VARCHAR(20) PRIMARY KEY,
+    name VARCHAR(80) NOT NULL,
+    faction VARCHAR(20),       -- '红方' 或 '蓝方'
+    domain VARCHAR(20),        -- '海基', '陆基', '空基'
+    platform_type VARCHAR(50), -- '驱逐舰', '岸基营', '战斗机'等
+    max_speed_kmh FLOAT        -- 平台本身的最高移动速度
+);
+
+-- 2. 武器装备总表 (Equipment)
+-- 记录所有武器、雷达的固定物理参数
+CREATE TABLE equipment_catalog (
+    equip_id VARCHAR(20) PRIMARY KEY,
+    name VARCHAR(80) NOT NULL,
+    faction VARCHAR(20),
+    category VARCHAR(50),      -- '反舰导弹', '防空导弹', '预警雷达'等
+    max_range_km FLOAT,        -- 核心数值：大模型比对距离的最重要依据
+    core_specs JSON            -- 【魔法列】：存放不规则的专属属性 (如速度马赫、RCS、波段)
+);
+
+
+CREATE TABLE IF NOT EXISTS platform_loadout (
+    platform_id VARCHAR(20) NOT NULL,
+    equip_id VARCHAR(20) NOT NULL,
+    quantity INT NOT NULL DEFAULT 1,
+
+    PRIMARY KEY (platform_id, equip_id),
+
+    KEY idx_loadout_equip_id (equip_id),
+
+    CONSTRAINT fk_loadout_platform
+        FOREIGN KEY (platform_id)
+        REFERENCES military_platforms(platform_id),
+
+    CONSTRAINT fk_loadout_equipment
+        FOREIGN KEY (equip_id)
+        REFERENCES equipment_catalog(equip_id),
+
+    CONSTRAINT chk_loadout_positive_qty
+        CHECK (quantity > 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+## Observed Domain & Category Values
+- platform_type (32): 中程防空营, 反导基地, 反导阵地, 反潜机, 地对地导弹营, 基地防空排, 多用途战斗机, 导弹驱逐舰, 巡洋舰, 巡飞弹分队, 弹道导弹旅, 弹道导弹营, 战斗轰炸机, 护卫舰, 无人机中队, 无人机分队, 末端防空分队, 歼击轰炸机, 电子战机, 电子防空分队, 舰载战斗机, 轰炸机, 近程防空分队, 近程防空连, 远程火箭炮连, 远程防空营, 迫击炮排, 防空连, 陆基防空营, 预警机, 驱逐舰, 高超导弹营
+- equipment.category (59): P波段远程预警相控阵, UHF波段反隐身雷达, X波段弹道导弹预警雷达, 三维对空搜索雷达, 中段反导拦截弹, 中程防空导弹, 中近程防空拦截弹, 传统防空导弹, 制导武器, 制导炸弹, 反导拦截弹, 反潜导弹, 反潜武器, 反舰导弹, 反舰巡航导弹, 反舰弹道导弹, 反辐射导弹, 地基防空火控雷达, 地对空/舰对空导弹, 多功能相控阵雷达, 定向能/反无人机, 巡航导弹, 巡飞弹, 弹道导弹, 战术弹道导弹, 新型反高超弹, 无人机, 机载雷达, 火箭弹, 火箭炮, 电子反制系统, 电子战装备, 短程弹道导弹, 空对地/反舰巡航导弹, 空对地导弹, 空对空导弹, 空射反舰/对地巡航导弹, 空射反舰导弹, 米波反隐身远程警戒雷达, 精确制导火箭弹, 舰载多功能相控阵雷达, 诱饵压制弹, 轻型鱼雷, 近程舰空导弹, 近程防空定向能武器, 近程防空导弹, 近程防空电子压制系统, 近防炮, 迫击炮, 迫击炮弹, 防区外空地巡航弹, 防空/反导拦截弹, 防空导弹, 防空指挥控制节点, 防空炮/反迫, 隐身反舰导弹, 预警雷达, 高超音速导弹, 鱼雷
+- equipment.core_specs JSON keys (28): band, detect_rcs_min, detection_range_km, engagement_domain, engagement_layer, features, flight_profile, guidance, interceptor_class, kill_mechanism, launch_domain, max_altitude_m, min_altitude_m, min_range_km, mobility, note, penetration, preferred_targets, rcs, reaction_time_sec, speed_band, speed_mach, stealth, target_domain, threat_band, threat_class, trajectory, warhead_type
+
+## Sample Rows
+### military_platforms
+(platform_id, name, faction, domain, platform_type, max_speed_kmh) VALUES
+('BP01', '蓝方导弹驱逐舰 (A)', '蓝方', '海基', '驱逐舰', 30.0),
+('BP02', '蓝方导弹巡洋舰 (A)', '蓝方', '海基', '巡洋舰', 32.0),
+
+### equipment_catalog
+(equip_id, name, faction, category, max_range_km, core_specs) VALUES
+('BM17', '蓝方末段高层反导拦截弹 (A)', '蓝方', '反导拦截弹', 200.0, '{"speed_mach": 8.2, "trajectory": "高空拦截", "guidance": "红外寻的+命中杀伤", "target_domain": "弹道导弹", "stealth": false, "max_altitude_m": 150000.0, "interceptor_class": "terminal_missile_defense", "engagement_layer": "upper_terminal", "engagement_domain": "ballistic", "kill_mechanism": "hit_to_kill", "preferred_targets": ["ballistic_missile", "hypersonic_glide"]}'),
+('BM23', '蓝方舰载远程防空导弹 (A)', '蓝方', '防空导弹', 240.0, '{"min_range_km": 15.0, "speed_mach": 3.5, "max_altitude_m": 33000.0, "min_altitude_m": 15.0, "reaction_time_sec": 8.0, "guidance": "主动雷达末制导", "interceptor_class": "area_air_defense", "engagement_layer": "terminal", "engagement_domain": "air_breathing", "kill_mechanism": "fragmentation", "preferred_targets": ["manned_aircraft", "cruise_missile", "anti_ship_missile", "air_to_surface_missile", "anti_radiation_missile"]}'),
+
+### platform_loadout
+(platform_id, equip_id, quantity) VALUES
+('RP04', 'RM25', 48), ('RP04', 'RE03', 1), ('RP03', 'RE04', 1), ('RP03', 'RM25', 32), ('RP07', 'RM23', 4), ('RP07', 'RM24', 2), ('RP12', 'RE02', 1), ('RP15', 'RM10', 12), ('RP17', 'RM09', 24), ('RP16', 'RM10', 18),
+('RP08', 'RM25', 32), ('RP08', 'RE04', 1), ('RP11', 'RM25', 32), ('RP18', 'RE02', 1), ('BP01', 'BM23', 24), ('BP01', 'BM25', 32), ('BP01', 'BM27', 2), ('BP01', 'BR05', 1), ('BP02', 'BM23', 24), ('BP02', 'BM24', 12),

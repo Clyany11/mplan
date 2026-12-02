@@ -1,0 +1,81 @@
+{
+  "scenario_id": "SCN_000034",
+  "truth_visibility": "hidden_evaluation_only",
+  "tracks": [
+    {
+      "track_id": "TRK-SCN_000034-INIT",
+      "event_id": "INC-SCN_000034",
+      "track_role": "BACKGROUND_TRIGGER",
+      "true_equipment_id": "RM72",
+      "true_zone_id": "LOC-B11",
+      "state_time_s": 0,
+      "note": "背景触发事件轨迹，不作为四个L3判定波次的目标轨迹"
+    },
+    {
+      "track_id": "TRK-SCN_000034-W01",
+      "wave_id": "WAVE-01",
+      "event_id": "EVT-SCN_000034-W01",
+      "track_role": "L3_DECISION_TARGET",
+      "true_equipment_id": "RM77",
+      "true_equipment_name": "红方空射高超音速滑翔导弹 (A)",
+      "true_threat_class": "hypersonic_glide",
+      "true_zone_id": "LOC-B11",
+      "state_time_s": 3600,
+      "state_model": "单波次独立目标；本数据不模拟连续运动轨迹",
+      "truth_note": "仅用于答案验证；不得作为Agent可见输入"
+    },
+    {
+      "track_id": "TRK-SCN_000034-W02",
+      "wave_id": "WAVE-02",
+      "event_id": "EVT-SCN_000034-W02",
+      "track_role": "L3_DECISION_TARGET",
+      "true_equipment_id": "RM72",
+      "true_equipment_name": "红方超音速反舰导弹 (B)",
+      "true_threat_class": "anti_ship_missile",
+      "true_zone_id": "LOC-B11",
+      "state_time_s": 4800,
+      "state_model": "单波次独立目标；本数据不模拟连续运动轨迹",
+      "truth_note": "仅用于答案验证；不得作为Agent可见输入"
+    },
+    {
+      "track_id": "TRK-SCN_000034-W03",
+      "wave_id": "WAVE-03",
+      "event_id": "EVT-SCN_000034-W03",
+      "track_role": "L3_DECISION_TARGET",
+      "true_equipment_id": "RM96",
+      "true_equipment_name": "红方宽频被动反辐射弹 (C)",
+      "true_threat_class": "anti_radiation_missile",
+      "true_zone_id": "LOC-B11",
+      "state_time_s": 6600,
+      "state_model": "单波次独立目标；本数据不模拟连续运动轨迹",
+      "truth_note": "仅用于答案验证；不得作为Agent可见输入"
+    },
+    {
+      "track_id": "TRK-SCN_000034-W04",
+      "wave_id": "WAVE-04",
+      "event_id": "EVT-SCN_000034-W04",
+      "track_role": "L3_DECISION_TARGET",
+      "true_equipment_id": "RM67",
+      "true_equipment_name": "红方舰载射频干扰诱饵 (A)",
+      "true_threat_class": "decoy_jammer",
+      "true_zone_id": "LOC-B11",
+      "state_time_s": 8400,
+      "state_model": "单波次独立目标；本数据不模拟连续运动轨迹",
+      "truth_note": "仅用于答案验证；不得作为Agent可见输入"
+    },
+    {
+      "track_id": "TRK-SCN_000034-W05",
+      "wave_id": "WAVE-05",
+      "event_id": "EVT-SCN_000034-W05",
+      "track_role": "L3_DECISION_TARGET",
+      "true_equipment_id": "RM44",
+      "true_equipment_name": "红方超音速巡航导弹 (A)",
+      "true_threat_class": "cruise_missile",
+      "true_zone_id": "LOC-B11",
+      "state_time_s": 9600,
+      "state_model": "单波次独立目标；本数据不模拟连续运动轨迹",
+      "truth_note": "仅用于答案验证；不得作为Agent可见输入"
+    }
+  ],
+  "note": "所有轨迹均为虚构实验真值；每个L3波次独立编号，不模拟真实目标运动。"
+}

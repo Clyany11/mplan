@@ -1,7 +1,7 @@
-"""MPlanRAG 场景工具。
+"""MPlanRAG 场景工具（V2.4）。
 
-只暴露四类场景内数据：观测、事件、受保护区域、规则。所有读取都受白名单与 as_of_s 截断约束，
-不会读取 gold_hidden / ground_truth_hidden / events_hidden 等隐藏文件。
+只暴露 V2.4 公开场景数据：原始观测、数据源可用状态、规则文本。所有读取都受
+可见文件白名单与 as_of_s 截断约束，不会读取 gold_hidden / ground_truth_hidden 等隐藏文件。
 """
 
 from __future__ import annotations
@@ -21,11 +21,33 @@ except ImportError:  # pragma: no cover
     from .zh_terms import translate_obj, translate_text
 
 DEFAULT_DATASET_ROOT = (
-    Path(__file__).resolve().parents[1] / "MPlanRAG_Decision_Dataset_V2.3" / "dataset"
+    Path(__file__).resolve().parents[1] / "MPlanRAG_Decision_Dataset_V2.4" / "dataset"
 )
-VISIBLE_SCENARIO_FILES = {"scenario.json", "observations.json"}
-ZONES_FILE = Path(__file__).resolve().parents[1] / "mdqa_v6" / "output" / "mplanrag_zones.json"
-_ZONES_CACHE: Optional[Dict[str, str]] = None
+VISIBLE_SCENARIO_FILES = {"scenario_public.json", "runtime_state.json"}
+RAW_REPORT_FIELDS = (
+    "observation_id",
+    "wave_id",
+    "event_id",
+    "round_no",
+    "reported_at_s",
+    "reported_zone_name",
+    "source_status",
+    "track_id",
+    "source_id",
+    "source_name",
+    "independence_group",
+    "observed_at_s",
+    "received_at_s",
+    "reported_equipment_id",
+    "reported_threat_class",
+    "reported_zone_id",
+    "reported_state",
+    "confidence_band",
+    "report_quality",
+    "source_status_at_receipt",
+    "report_text",
+)
+INFRA_SOURCES = ("mysql", "neo4j", "rules")
 
 
 @dataclass(frozen=True)
@@ -34,6 +56,7 @@ class ScenarioContext:
     as_of_s: int
     level: str
     dataset_root: Path
+    track_id: str = ""
 
 
 _CURRENT: contextvars.ContextVar[Optional[ScenarioContext]] = contextvars.ContextVar(
@@ -46,12 +69,14 @@ def set_scenario_context(
     as_of_s: int,
     level: str,
     dataset_root: Optional[Path] = None,
+    track_id: str = "",
 ) -> contextvars.Token:
     context = ScenarioContext(
         scenario_id=str(scenario_id),
         as_of_s=int(as_of_s or 0),
         level=str(level or "").upper(),
         dataset_root=Path(dataset_root) if dataset_root else DEFAULT_DATASET_ROOT,
+        track_id=str(track_id or ""),
     )
     return _CURRENT.set(context)
 
@@ -79,69 +104,144 @@ def _read_json(context: ScenarioContext, filename: str) -> Dict[str, Any]:
         return json.load(file)
 
 
-def _parse_as_of(query: str, default: int) -> int:
-    match = re.search(r"(\d+)", query or "")
-    if not match:
-        return default
-    return min(int(match.group(1)), default)
+def _parse_query(query: str) -> Dict[str, Any]:
+    """解析 'track_id=...; as_of_s=3550' 形式的工具输入。"""
+    params: Dict[str, Any] = {}
+    bare: List[str] = []
+    for token in re.split(r"[,，、;\s]+", (query or "").strip()):
+        if not token:
+            continue
+        if "=" in token:
+            key, value = token.split("=", 1)
+            params[key.strip().lower()] = value.strip()
+        elif token.isdigit():
+            params.setdefault("as_of_s", token)
+        else:
+            bare.append(token)
+    params["_bare"] = bare
+    return params
 
 
-def _format_observation(row: Dict[str, Any]) -> str:
-    return (
-        f"{row.get('observation_id', '')} | 来源 {row.get('source_id', '')}"
-        f"（{row.get('independence_group', '')}）"
-        f" | 跟踪 {row.get('track_id', '')}"
-        f" | 观测时刻 {row.get('observed_at_s', '')}s"
-        f" | 接收时刻 {row.get('received_at_s', '')}s"
-        f" | 上报区域 {row.get('reported_zone_id', '')}"
-        f"（{row.get('reported_zone_name', '')}）"
-        f" | 报告装备标识 {row.get('reported_equipment_id', '')}"
-        f" | 报告威胁类别 {translate_text(row.get('reported_threat_class', ''))}"
-        f" | 接收时来源状态 {translate_text(row.get('source_status_at_receipt', ''))}"
-        f" | 报告质量 {translate_text(row.get('report_quality', ''))}"
-        f" | 置信等级 {row.get('confidence_band', '')}"
-    )
+def _as_of(context: ScenarioContext, params: Dict[str, Any]) -> int:
+    raw = params.get("as_of_s")
+    if raw is None:
+        return context.as_of_s
+    try:
+        return min(int(raw), context.as_of_s)
+    except (TypeError, ValueError):
+        return context.as_of_s
 
 
-def scenario_observations(query: str = "") -> str:
-    """查询截至当前题目 as_of 时点已接收的演训观测，可按更早时点过滤。"""
+def scenario_observation_lookup(query: str = "") -> str:
+    """查询指定航迹截至 as_of_s 已接收的原始观测报告（不做证据状态判定）。"""
     context = _context()
     if context is None:
         return "当前题目未绑定演训场景，无法查询观测。"
-    cutoff = _parse_as_of(query, context.as_of_s)
-    doc = _read_json(context, "observations.json")
+    params = _parse_query(query)
+    cutoff = _as_of(context, params)
+    track_id = str(
+        params.get("track_id")
+        or (params["_bare"][0] if params["_bare"] else "")
+        or context.track_id
+        or ""
+    )
+    runtime = _read_json(context, "runtime_state.json")
     rows = [
-        row for row in doc.get("observations", [])
+        row for row in runtime.get("observations", [])
         if int(row.get("received_at_s", 0)) <= cutoff
+        and (not track_id or row.get("track_id") == track_id)
     ]
     rows.sort(key=lambda row: (int(row.get("received_at_s", 0)), row.get("observation_id", "")))
-    if not rows:
-        return f"截至 {cutoff}s 没有任何已接收观测。"
-    lines = [f"截至 {cutoff}s 共 {len(rows)} 条已接收观测："]
-    lines.extend(_format_observation(row) for row in rows)
-    return "\n".join(lines)
+    arrived = [
+        {field: row.get(field) for field in RAW_REPORT_FIELDS if field in row}
+        for row in rows
+    ]
+    payload = {
+        "track_id": track_id,
+        "as_of_s": cutoff,
+        "arrived_report_count": len(arrived),
+        "arrived_reports": arrived,
+        "note": "仅返回 received_at_s <= as_of_s 的原始观测，不代为判定证据状态或冲突。",
+    }
+    return json.dumps(translate_obj(payload), ensure_ascii=False, indent=2)
 
 
-def scenario_incident(query: str = "") -> str:
-    """查询当前演训事件本体、想定背景、来袭波次与虚拟观测来源。"""
+def _active_intervals(
+    intervals: List[Dict[str, Any]], key: str, value: str, as_of: int
+) -> List[Dict[str, Any]]:
+    return [
+        item for item in intervals
+        if item.get(key) == value
+        and int(item.get("from_s", 0)) <= as_of < int(item.get("until_s", 10**18))
+    ]
+
+
+def scenario_source_status_lookup(query: str = "") -> str:
+    """查询虚拟观测来源或知识库数据源在 as_of_s 的可用状态。"""
     context = _context()
     if context is None:
-        return "当前题目未绑定演训场景，无法查询事件。"
-    scenario = _read_json(context, "scenario.json")
-    story = scenario.get("story") or {}
-    payload = {
-        "scenario_id": scenario.get("scenario_id", context.scenario_id),
-        "incident": scenario.get("incident", {}),
-        "story": {
-            "title": story.get("title", ""),
-            "background": story.get("background", ""),
-            "force_roles": story.get("force_roles", {}),
-            "timeline": story.get("timeline", []),
-        },
-        "strike_waves": scenario.get("strike_waves", []),
-        "observation_sources": scenario.get("observation_sources", []),
-        "source_availability": scenario.get("source_availability", []),
+        return "当前题目未绑定演训场景，无法查询数据源状态。"
+    params = _parse_query(query)
+    cutoff = _as_of(context, params)
+    wanted = str(
+        params.get("source_id")
+        or (params["_bare"][0] if params["_bare"] else "")
+        or ""
+    )
+
+    runtime = _read_json(context, "runtime_state.json")
+    registry = {
+        str(item.get("source_id")): item
+        for item in runtime.get("observation_sources", [])
     }
+    obs_intervals = runtime.get("observation_source_availability", [])
+    infra_intervals = runtime.get("source_availability", [])
+
+    observation_sources = []
+    for source_id, meta in registry.items():
+        active = _active_intervals(obs_intervals, "source_id", source_id, cutoff)
+        observation_sources.append(
+            {
+                "source_id": source_id,
+                "source_name": meta.get("source_name", ""),
+                "independence_group": meta.get("independence_group", ""),
+                "source_type": meta.get("source_type", ""),
+                "status": "不可用" if active else "可用",
+                "active_intervals": active,
+            }
+        )
+
+    infrastructure = []
+    for source in INFRA_SOURCES:
+        active = _active_intervals(infra_intervals, "source", source, cutoff)
+        infrastructure.append(
+            {
+                "source": source,
+                "status": "不可用" if active else "可用",
+                "active_intervals": active,
+            }
+        )
+
+    if wanted:
+        matched = [
+            item for item in observation_sources
+            if item["source_id"].lower() == wanted.lower()
+        ]
+        if not matched:
+            matched = [
+                item for item in infrastructure
+                if item["source"].lower() == wanted.lower()
+            ]
+        if not matched:
+            return f"未找到数据源：{wanted}（可选 S-A/B/C 或 mysql/neo4j/rules）"
+        payload: Dict[str, Any] = {"as_of_s": cutoff, "sources": matched}
+    else:
+        payload = {
+            "as_of_s": cutoff,
+            "observation_sources": observation_sources,
+            "infrastructure_sources": infrastructure,
+            "note": "数据源在故障窗口内不可用；D_SOURCE 要求不可用时只能回答证据不足。",
+        }
     return json.dumps(translate_obj(payload), ensure_ascii=False, indent=2)
 
 
@@ -184,9 +284,13 @@ def rules_lookup(query: str = "") -> str:
     catalog_path = context.dataset_root / "agent_visible" / "rule_catalog.json"
     with catalog_path.open("r", encoding="utf-8") as file:
         catalog = json.load(file)
-    layer_rules = [
-        (str(item.get("rule_id", "")), str(item.get("content", "")))
-        for item in catalog.get("layer_rules", [])
+    runtime_rules = [
+        (
+            str(item.get("rule_id", "")),
+            str(item.get("title", "")),
+            str(item.get("content", "")),
+        )
+        for item in catalog.get("runtime_rules", [])
     ]
     observation_rules: List = []
     if context.level == "L3":
@@ -194,79 +298,52 @@ def rules_lookup(query: str = "") -> str:
         with obs_path.open("r", encoding="utf-8") as file:
             obs_doc = json.load(file)
         observation_rules = [
-            (str(item.get("id", "")), str(item.get("content", "")))
+            (str(item.get("id", "")), "", str(item.get("content", "")))
             for item in obs_doc.get("rules", [])
         ]
 
     selected = [
-        (rule_id, desc)
-        for rule_id, desc in layer_rules + observation_rules
+        (rule_id, title, desc)
+        for rule_id, title, desc in runtime_rules + observation_rules
         if not wanted or rule_id in wanted
     ]
     if not selected:
         return f"未找到规则：{query}"
     lines = [f"规则集：{catalog.get('rule_set_id', '')}"]
-    lines.extend(f"- {rule_id}：{translate_text(desc)}" for rule_id, desc in selected)
+    for rule_id, title, desc in selected:
+        head = f"- {rule_id}（{title}）" if title else f"- {rule_id}"
+        lines.append(f"{head}：{translate_text(desc)}")
     return "\n".join(lines)
-
-
-def _load_zones() -> Dict[str, str]:
-    global _ZONES_CACHE
-    if _ZONES_CACHE is None:
-        if ZONES_FILE.is_file():
-            _ZONES_CACHE = json.loads(ZONES_FILE.read_text(encoding="utf-8"))
-        else:
-            _ZONES_CACHE = {}
-    return _ZONES_CACHE
-
-
-def scenario_protected_zone(query: str = "") -> str:
-    """查询当前演训场景的离散受保护区域编码，用于与观测报告区域比较。"""
-    context = _context()
-    if context is None:
-        return "当前题目未绑定演训场景，无法查询受保护区域。"
-    zone = _load_zones().get(context.scenario_id)
-    if not zone:
-        return f"场景 {context.scenario_id} 未登记受保护区域。"
-    return (
-        f"场景 {context.scenario_id} 的受保护区域为 {zone}。"
-        "观测报告的“上报区域”字段同为 LOC-xx 编码，可直接比较是否落入受保护区域。"
-    )
 
 
 def build_scenario_tools() -> List[Tool]:
     """构造场景工具，供 L3/L4 使用。"""
     return [
         Tool(
-            name="scenario.observations",
-            func=scenario_observations,
+            name="scenario.observation_lookup",
+            func=scenario_observation_lookup,
             description=(
-                "查询当前演训场景截至指定时点已接收的观测报告。"
-                "输入可为空字符串，或形如 'as_of_s=4800' 的更早时点。"
-                "返回观测编号、来源、观测/接收时刻、报告区域、完整性与区域字段有效性。"
+                "查询指定航迹截至指定时点已接收的原始观测报告（不做状态判定）。"
+                "输入可为空字符串（使用当前题目航迹与判定时点），"
+                "或形如 'track_id=TRK-SCN_000001-W01 as_of_s=3550'。"
+                "返回观测编号、来源、独立性分组、观测/接收时刻、上报装备/类别/区域、"
+                "报告质量、接收时来源状态与报告原文。"
             ),
         ),
         Tool(
-            name="scenario.incident",
-            func=scenario_incident,
+            name="scenario.source_status_lookup",
+            func=scenario_source_status_lookup,
             description=(
-                "查询当前演训事件本体，包括事件状态、发射/目标平台、想定背景、"
-                "来袭波次与虚拟观测来源。输入为空字符串即可。"
-            ),
-        ),
-        Tool(
-            name="scenario.protected_zone",
-            func=scenario_protected_zone,
-            description=(
-                "查询当前演训场景的离散受保护区域编码（如 LOC-R1）。"
-                "输入为空字符串即可。用于判断已确认观测是否落在受保护区域内。"
+                "查询虚拟观测来源（S-A/S-B/S-C）或知识库数据源（mysql/neo4j/rules）"
+                "在指定时点的可用状态。输入可为来源编号，或形如 'source_id=S-C as_of_s=8700'；"
+                "输入空字符串返回全部来源状态与故障窗口原因。"
             ),
         ),
         Tool(
             name="rules.lookup",
             func=rules_lookup,
             description=(
-                "查询判定规则文本。输入规则编号（可逗号分隔，如 'D_NEED,D_ZONE' 或 'R12'）；"
+                "查询判定规则文本。输入规则编号（可逗号分隔，如 'D_SOURCE' 或 'R4,R17'）；"
                 "输入空字符串返回当前 level 的全部规则与参数。"
             ),
         ),

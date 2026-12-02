@@ -37,7 +37,27 @@ class SettingsService:
         config = _load_config()
         mysql = config.get("MYSQL", {})
         neo4j = config.get("NEO4J", {})
+        project_root = Path(__file__).resolve().parents[2]
+        manifest_path = project_root / "MPlanRAG_Decision_Dataset_V2.4" / "dataset" / "manifest.json"
+        dataset_info: Dict[str, Any] = {
+            "name": "MPlanRAG_Decision_Dataset_V2.4",
+            "version": "",
+            "scenarios": 0,
+            "questions": 0,
+        }
+        if manifest_path.is_file():
+            try:
+                m = json.loads(manifest_path.read_text(encoding="utf-8"))
+                dataset_info = {
+                    "name": "MPlanRAG_Decision_Dataset_V2.4",
+                    "version": m.get("dataset_version", "2.4.0"),
+                    "scenarios": m.get("scenario_count", 400),
+                    "questions": m.get("question_count", 4000),
+                }
+            except Exception:
+                pass
         return {
+            "dataset": dataset_info,
             "model": {
                 "api_key_masked": _mask(config.get("OPENAI_API_KEY", "")),
                 "api_key_set": bool(config.get("OPENAI_API_KEY")),
@@ -104,15 +124,19 @@ class SettingsService:
 
     def check_chroma(self) -> Dict[str, Any]:
         try:
-            import chromadb
+            from memory.episode_store import EpisodeStore
+
             project_root = Path(__file__).resolve().parents[2]
             persist_dir = str(project_root / "chroma_db" / "episodes")
-            client = chromadb.PersistentClient(path=persist_dir)
-            collections = client.list_collections()
-            names = [c.name for c in collections]
+            store = EpisodeStore(persist_dir=persist_dir)
+            stats = store.stats()
             return {
                 "status": "ok",
-                "detail": f"collections: {', '.join(names) if names else '无'}",
+                "detail": (
+                    f"episodes: {stats.get('total_episodes', 0)} 条"
+                    f"（正确 {stats.get('correct_count', 0)} 条）"
+                ),
+                "stats": stats,
             }
         except Exception as exc:
             return {"status": "error", "detail": str(exc)}

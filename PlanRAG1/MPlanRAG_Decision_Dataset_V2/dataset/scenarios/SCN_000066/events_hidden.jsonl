@@ -1,8 +1,0 @@
-{"event_id":"INC-SCN_000066","as_of_s":0,"event_type":"事件建立","related_id":"RM10","note":"红方高超导弹营 (A) 发射 红方高超音速滑翔导弹 (A)，目标为 伯克级驱逐舰，事件进入进行中"}
-{"event_id":"OBS-SCN_000066-R1-1","as_of_s":4200,"event_type":"观测接收","related_id":"S-A","note":"S-A 报告区域 蓝方-深海攻击核潜艇伏击区，来源状态 可用"}
-{"event_id":"OBS-SCN_000066-R1-2","as_of_s":4400,"event_type":"观测接收","related_id":"S-B","note":"S-B 报告区域 蓝方-深海攻击核潜艇伏击区，来源状态 可用"}
-{"event_id":"OBS-SCN_000066-R1-3","as_of_s":4600,"event_type":"来源不可用","related_id":"S-C","note":"S-C 报告区域 蓝方-第一岛链近海水面巡逻区，来源状态 不可用"}
-{"event_id":"OBS-SCN_000066-R2-1","as_of_s":8100,"event_type":"观测接收","related_id":"S-A","note":"S-A 报告区域 蓝方-第一岛链近海水面巡逻区，来源状态 可用"}
-{"event_id":"INC-SCN_000066-END","as_of_s":8400,"event_type":"末段判定","related_id":"INC-SCN_000066","note":"到达最后一个判定时点，场景时间轴结束"}
-{"event_id":"OBS-SCN_000066-R2-2","as_of_s":8400,"event_type":"来源不可用","related_id":"S-B","note":"S-B 报告区域 蓝方-第一岛链近海水面巡逻区，来源状态 不可用"}
-{"event_id":"OBS-SCN_000066-R2-3","as_of_s":9300,"event_type":"观测接收","related_id":"S-C","note":"S-C 报告区域 蓝方-第一岛链近海水面巡逻区，来源状态 可用"}

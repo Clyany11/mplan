@@ -1,5 +1,7 @@
 """实验结果分析路由。"""
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 
 from backend.services.experiment_service import ExperimentService
@@ -35,8 +37,8 @@ def get_domino_coverage():
 
 
 @router.get("/mplanrag")
-def get_planrag_results():
+def get_planrag_results(technique: Optional[str] = None):
     try:
-        return service.get_planrag_results()
+        return service.get_planrag_results(technique=technique)
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc

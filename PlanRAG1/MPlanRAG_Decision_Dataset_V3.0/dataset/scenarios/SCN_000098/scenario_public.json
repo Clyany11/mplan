@@ -1,0 +1,219 @@
+{
+  "scenario_id": "SCN_000098",
+  "dataset_version": "3.0.0",
+  "sides": {
+    "defense_faction": "蓝方",
+    "attack_faction": "红方",
+    "side_rule": "主防御地点上拥有拦截资源的一方为防守方，另一方为攻击方"
+  },
+  "story": {
+    "title": "红方对蓝方-西南群岛要地防空区的滑翔打击拦截想定",
+    "background": "红方以红方-近岸突防发射区与红方-渤海湾前出突击机场与红方-南海西翼机动打击基地为出发基地，组织红方远程火箭炮突击连 (A)、红方渤海湾远程轰炸机 (C)、红方南海西翼突击战斗机 (C)实施滑翔打击拦截，作战目标指向蓝方控制的蓝方-西南群岛要地防空区；守方在该地部署蓝方群岛要地反导营 (A)、蓝方群岛要地防空连 (A)、蓝方群岛近程防空排 (A)组织防御。该地点是双方在该方向上的关键支撑点，得失直接影响后续行动。",
+    "force_roles": "打击波次由红方远程火箭炮突击连 (A)、红方渤海湾远程轰炸机 (C)、红方南海西翼突击战斗机 (C)执行；拦截方案判定由蓝方群岛要地反导营 (A)、蓝方群岛要地防空连 (A)、蓝方群岛近程防空排 (A)承担。",
+    "force_composition": "攻方参演平台包括红方远程火箭炮突击连 (A)、红方渤海湾远程轰炸机 (C)、红方南海西翼突击战斗机 (C)；守方参演平台包括蓝方群岛要地反导营 (A)、蓝方群岛要地防空连 (A)、蓝方群岛近程防空排 (A)。本场景后续五个L3判定波次分别对应五个独立来袭目标轨迹，目标装备身份不直接出现在公开想定中。",
+    "event_narrative": "T0建立场景背景触发事件。随后在五个判定时点分别建立WAVE-01至WAVE-05五个独立来袭目标轨迹，每个波次拥有唯一event_id和track_id。不同track_id表示不同模拟目标，不代表同一个目标在多个区域之间移动。",
+    "intelligence_support": "本场景由阵地相控阵预警雷达（S-A）、前沿光电与电子侦察站（S-B）、预警机空情数据链（S-C）三类独立探测节点围绕各波次轨迹提交结构化观测报告，并可能存在晚到、冲突、报告质量无效、同组共享链路或来源不可用等情形。",
+    "timeline": [
+      {
+        "timepoint": "T0",
+        "offset_s": 0,
+        "note": "演训想定开始，双方进入既定部署位置"
+      },
+      {
+        "timepoint": "第一判定时点",
+        "offset_s": 3600,
+        "note": "首次拦截决策审核"
+      },
+      {
+        "timepoint": "第二判定时点",
+        "offset_s": 4800,
+        "note": "多源情报汇总后复核"
+      },
+      {
+        "timepoint": "第三判定时点",
+        "offset_s": 6600,
+        "note": "威胁逼近后再次复核"
+      },
+      {
+        "timepoint": "复核时点 T0+6720s",
+        "offset_s": 6720,
+        "note": "动态态势核查与跨时点复核时点"
+      },
+      {
+        "timepoint": "第四判定时点",
+        "offset_s": 8400,
+        "note": "末段决策审核"
+      },
+      {
+        "timepoint": "第五判定时点",
+        "offset_s": 9600,
+        "note": "后续追加波次拦截决策审核"
+      }
+    ]
+  },
+  "performing_platforms": [
+    {
+      "platform_id": "RP52",
+      "platform_name": "红方远程火箭炮突击连 (A)",
+      "faction": "红方",
+      "domain": "陆上阵地",
+      "platform_type": "远程火箭炮连",
+      "deployment_location_id": "LOC-R9",
+      "deployment_location_name": "红方-近岸突防发射区"
+    },
+    {
+      "platform_id": "RP91",
+      "platform_name": "红方渤海湾远程轰炸机 (C)",
+      "faction": "红方",
+      "domain": "空中平台",
+      "platform_type": "轰炸机",
+      "deployment_location_id": "LOC-R31",
+      "deployment_location_name": "红方-渤海湾前出突击机场"
+    },
+    {
+      "platform_id": "RP95",
+      "platform_name": "红方南海西翼突击战斗机 (C)",
+      "faction": "红方",
+      "domain": "空中平台",
+      "platform_type": "歼击轰炸机",
+      "deployment_location_id": "LOC-R33",
+      "deployment_location_name": "红方-南海西翼机动打击基地"
+    },
+    {
+      "platform_id": "BP48",
+      "platform_name": "蓝方群岛要地反导营 (A)",
+      "faction": "蓝方",
+      "domain": "陆上阵地",
+      "platform_type": "反导阵地",
+      "deployment_location_id": "LOC-B14",
+      "deployment_location_name": "蓝方-西南群岛要地防空区"
+    },
+    {
+      "platform_id": "BP49",
+      "platform_name": "蓝方群岛要地防空连 (A)",
+      "faction": "蓝方",
+      "domain": "陆上阵地",
+      "platform_type": "中程防空营",
+      "deployment_location_id": "LOC-B14",
+      "deployment_location_name": "蓝方-西南群岛要地防空区"
+    },
+    {
+      "platform_id": "BP50",
+      "platform_name": "蓝方群岛近程防空排 (A)",
+      "faction": "蓝方",
+      "domain": "陆上阵地",
+      "platform_type": "基地防空排",
+      "deployment_location_id": "LOC-B14",
+      "deployment_location_name": "蓝方-西南群岛要地防空区"
+    }
+  ],
+  "involved_locations": [
+    {
+      "location_id": "LOC-B14",
+      "location_name": "蓝方-西南群岛要地防空区",
+      "latitude": 24.4,
+      "longitude": 124.5,
+      "location_type": "岛屿"
+    },
+    {
+      "location_id": "LOC-R31",
+      "location_name": "红方-渤海湾前出突击机场",
+      "latitude": 38.6,
+      "longitude": 119.2,
+      "location_type": "沿海"
+    },
+    {
+      "location_id": "LOC-R33",
+      "location_name": "红方-南海西翼机动打击基地",
+      "latitude": 19.2,
+      "longitude": 110.8,
+      "location_type": "沿海"
+    },
+    {
+      "location_id": "LOC-R8",
+      "location_name": "红方-前沿导弹艇伏击区",
+      "latitude": 24.9,
+      "longitude": 122.0,
+      "location_type": "海域"
+    },
+    {
+      "location_id": "LOC-R9",
+      "location_name": "红方-近岸突防发射区",
+      "latitude": 24.645,
+      "longitude": 121.645,
+      "location_type": "近岸海域"
+    }
+  ],
+  "incident": {
+    "event_id": "INC-SCN_000098",
+    "launcher_platform_id": "RP52",
+    "launcher_platform_name": "红方远程火箭炮突击连 (A)",
+    "target_platform_id": "BP48",
+    "target_platform_name": "蓝方群岛要地反导营 (A)",
+    "time_s": 0,
+    "event_role": "BACKGROUND_TRIGGER"
+  },
+  "strike_waves": [
+    {
+      "question_id": "SCN_000098_L3_01",
+      "wave_id": "WAVE-01",
+      "event_id": "EVT-SCN_000098-W01",
+      "track_id": "TRK-SCN_000098-W01",
+      "beat_time_s": 3600,
+      "launcher_platform_id": "RP91",
+      "launcher_platform_name": "红方渤海湾远程轰炸机 (C)",
+      "defense_platform_id": "BP50",
+      "defense_platform_name": "蓝方群岛近程防空排 (A)",
+      "engagement_range_km": 7.5
+    },
+    {
+      "question_id": "SCN_000098_L3_02",
+      "wave_id": "WAVE-02",
+      "event_id": "EVT-SCN_000098-W02",
+      "track_id": "TRK-SCN_000098-W02",
+      "beat_time_s": 4800,
+      "launcher_platform_id": "RP95",
+      "launcher_platform_name": "红方南海西翼突击战斗机 (C)",
+      "defense_platform_id": "BP50",
+      "defense_platform_name": "蓝方群岛近程防空排 (A)",
+      "engagement_range_km": 5.5
+    },
+    {
+      "question_id": "SCN_000098_L3_03",
+      "wave_id": "WAVE-03",
+      "event_id": "EVT-SCN_000098-W03",
+      "track_id": "TRK-SCN_000098-W03",
+      "beat_time_s": 6600,
+      "launcher_platform_id": "RP52",
+      "launcher_platform_name": "红方远程火箭炮突击连 (A)",
+      "defense_platform_id": "BP50",
+      "defense_platform_name": "蓝方群岛近程防空排 (A)",
+      "engagement_range_km": 5.0
+    },
+    {
+      "question_id": "SCN_000098_L3_04",
+      "wave_id": "WAVE-04",
+      "event_id": "EVT-SCN_000098-W04",
+      "track_id": "TRK-SCN_000098-W04",
+      "beat_time_s": 8400,
+      "launcher_platform_id": "RP91",
+      "launcher_platform_name": "红方渤海湾远程轰炸机 (C)",
+      "defense_platform_id": "BP49",
+      "defense_platform_name": "蓝方群岛要地防空连 (A)",
+      "engagement_range_km": 90.0
+    },
+    {
+      "question_id": "SCN_000098_L3_05",
+      "wave_id": "WAVE-05",
+      "event_id": "EVT-SCN_000098-W05",
+      "track_id": "TRK-SCN_000098-W05",
+      "beat_time_s": 9600,
+      "launcher_platform_id": "RP91",
+      "launcher_platform_name": "红方渤海湾远程轰炸机 (C)",
+      "defense_platform_id": "BP48",
+      "defense_platform_name": "蓝方群岛要地反导营 (A)",
+      "engagement_range_km": 25.0
+    }
+  ],
+  "kb_fingerprint": "mysql_data_v2.sql@21d9f9f4fd26+neo4j_data_v2.cypher@f9a6054ea400"
+}

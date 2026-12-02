@@ -17,7 +17,7 @@ class ScenarioDatasetService:
         if dataset_root is None:
             project_root = Path(__file__).resolve().parents[2]
             dataset_root = (
-                project_root / "MPlanRAG_Decision_Dataset_V2.3" / "dataset"
+                project_root / "MPlanRAG_Decision_Dataset_V2.4" / "dataset"
             )
         self.root = Path(dataset_root)
 
@@ -51,6 +51,7 @@ class ScenarioDatasetService:
                 "equipment": kb_counts["equipment"],
                 "locations": kb_counts["locations"],
                 "deployments": kb_counts["deployments"],
+                "env_edges": kb_counts["env_edges"],
                 "mounts": kb_counts["mounts"],
             },
             "qa_count": m.get("question_count"),

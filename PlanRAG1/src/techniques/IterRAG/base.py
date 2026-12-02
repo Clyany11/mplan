@@ -1,9 +1,9 @@
 import re
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, List, Optional, Sequence
 
 from pydantic import Field
 
-from langchain.agents.agent import Agent, AgentExecutor, AgentOutputParser
+from langchain.agents.agent import Agent, AgentOutputParser
 from langchain.base_language import BaseLanguageModel
 from langchain.callbacks.base import BaseCallbackManager
 from langchain.chains.llm import LLMChain
@@ -13,13 +13,18 @@ from langchain.prompts.chat import (
     HumanMessagePromptTemplate,
     SystemMessagePromptTemplate,
 )
-from langchain.schema import AgentAction
 from langchain.tools import BaseTool
 
+from techniques.eval_support import (
+    EvaluatedAgent,
+    EvaluatedAgentExecutor,
+    normalize_eval_level,
+)
 from techniques.IterRAG.prompt import (
     FORMAT_INSTRUCTIONS, PREFIX, PREFIX_BY_LEVEL, SUFFIX, HUMAN_MESSAGE_TEMPLATE,
 )
 from techniques.IterRAG.output_parser import TaskManagerOutputParserWithRetries
+from techniques.PlanRAG.PlanRAG.evaluator import DecisionEvaluator
 
 LEVEL_TOOL_NAMES = {
     "L1": {"Relational DB"},
@@ -45,49 +50,16 @@ def _select_tools_for_level(
     return selected or list(tools)
 
 
-class TaskManagerAgent(Agent):
+class TaskManagerAgent(EvaluatedAgent):
     output_parser: AgentOutputParser = Field(
         default_factory=TaskManagerOutputParserWithRetries
     )
-
-    @property
-    def observation_prefix(self) -> str:
-        """Prefix to append the observation with."""
-        return "Observation:"
-
-    @property
-    def llm_prefix(self) -> str:
-        """Prefix to append the llm call with."""
-        return ""
-
-    def _construct_scratchpad(
-        self, intermediate_steps: List[Tuple[AgentAction, str]]
-    ) -> str:
-        agent_scratchpad = super()._construct_scratchpad(intermediate_steps)
-        if not isinstance(agent_scratchpad, str):
-            raise ValueError("agent_scratchpad should be of type string.")
-        if agent_scratchpad:
-            return (
-                f"This was your previous work "
-                f"(but I haven't seen any of it! I only see what "
-                f"you return as final answer):\n{agent_scratchpad}"
-            )
-        else:
-            return agent_scratchpad
-
-    @classmethod
-    def _validate_tools(cls, tools: Sequence[BaseTool]) -> None:
-        pass
 
     @classmethod
     def _get_default_output_parser(
         cls, llm: Optional[BaseLanguageModel] = None, **kwargs: Any
     ) -> AgentOutputParser:
         return TaskManagerOutputParserWithRetries.from_llm(llm=llm)
-
-    @property
-    def _stop(self) -> List[str]:
-        return ["Observation:"]
 
     @classmethod
     def create_prompt(
@@ -137,6 +109,9 @@ class TaskManagerAgent(Agent):
     ) -> Agent:
         """Construct an agent from an LLM and tools."""
         level = _normalize_level(kwargs.pop("level", None))
+        evaluator = kwargs.pop("evaluator", None) or DecisionEvaluator(
+            llm=llm, level=normalize_eval_level(level)
+        )
         selected_tools = _select_tools_for_level(tools, level)
         prefix = PREFIX_BY_LEVEL.get(level, prefix)
         cls._validate_tools(selected_tools)
@@ -160,24 +135,33 @@ class TaskManagerAgent(Agent):
             llm_chain=llm_chain,
             allowed_tools=tool_names,
             output_parser=_output_parser,
+            evaluator=evaluator,
             **kwargs,
         )
 
     @property
     def _agent_type(self) -> str:
         raise ValueError
-    
 
 
-class TaskManagerChain(AgentExecutor):
+class TaskManagerChain(EvaluatedAgentExecutor):
     """Agent executor for the TaskManagerAgent."""
+
     @classmethod
     def from_llm_and_tools(
         cls, llm: BaseLanguageModel, tools: Sequence[BaseTool], **kwargs: Any
-    ) -> AgentExecutor:
+    ) -> "TaskManagerChain":
         level = _normalize_level(kwargs.pop("level", None))
+        evaluator = kwargs.pop("evaluator", None)
         selected_tools = _select_tools_for_level(tools, level)
         agent = TaskManagerAgent.from_llm_and_tools(
-            llm, selected_tools, level=level
+            llm, selected_tools, level=level, evaluator=evaluator
         )
-        return cls(agent=agent, tools=selected_tools, **kwargs)
+        chain = cls(
+            agent=agent,
+            tools=selected_tools,
+            max_iterations=kwargs.pop("max_iterations", 12),
+            **kwargs,
+        )
+        chain._eval_level = normalize_eval_level(level)
+        return chain

@@ -1,0 +1,81 @@
+{
+  "scenario_id": "SCN_000079",
+  "truth_visibility": "hidden_evaluation_only",
+  "tracks": [
+    {
+      "track_id": "TRK-SCN_000079-INIT",
+      "event_id": "INC-SCN_000079",
+      "track_role": "BACKGROUND_TRIGGER",
+      "true_equipment_id": "BM127",
+      "true_zone_id": "LOC-R19",
+      "state_time_s": 0,
+      "note": "背景触发事件轨迹，不作为四个L3判定波次的目标轨迹"
+    },
+    {
+      "track_id": "TRK-SCN_000079-W01",
+      "wave_id": "WAVE-01",
+      "event_id": "EVT-SCN_000079-W01",
+      "track_role": "L3_DECISION_TARGET",
+      "true_equipment_id": "BM67",
+      "true_equipment_name": "蓝方远程反辐射导弹 (B)",
+      "true_threat_class": "anti_radiation_missile",
+      "true_zone_id": "LOC-R19",
+      "state_time_s": 3600,
+      "state_model": "单波次独立目标；本数据不模拟连续运动轨迹",
+      "truth_note": "仅用于答案验证；不得作为Agent可见输入"
+    },
+    {
+      "track_id": "TRK-SCN_000079-W02",
+      "wave_id": "WAVE-02",
+      "event_id": "EVT-SCN_000079-W02",
+      "track_role": "L3_DECISION_TARGET",
+      "true_equipment_id": "BM46",
+      "true_equipment_name": "蓝方反辐射导弹 (A)",
+      "true_threat_class": "anti_radiation_missile",
+      "true_zone_id": "LOC-R19",
+      "state_time_s": 4800,
+      "state_model": "单波次独立目标；本数据不模拟连续运动轨迹",
+      "truth_note": "仅用于答案验证；不得作为Agent可见输入"
+    },
+    {
+      "track_id": "TRK-SCN_000079-W03",
+      "wave_id": "WAVE-03",
+      "event_id": "EVT-SCN_000079-W03",
+      "track_role": "L3_DECISION_TARGET",
+      "true_equipment_id": "BM129",
+      "true_equipment_name": "蓝方高速双模反辐射导弹 (C)",
+      "true_threat_class": "anti_radiation_missile",
+      "true_zone_id": "LOC-R19",
+      "state_time_s": 6600,
+      "state_model": "单波次独立目标；本数据不模拟连续运动轨迹",
+      "truth_note": "仅用于答案验证；不得作为Agent可见输入"
+    },
+    {
+      "track_id": "TRK-SCN_000079-W04",
+      "wave_id": "WAVE-04",
+      "event_id": "EVT-SCN_000079-W04",
+      "track_role": "L3_DECISION_TARGET",
+      "true_equipment_id": "BM109",
+      "true_equipment_name": "蓝方隐身巡航导弹 (B)",
+      "true_threat_class": "cruise_missile",
+      "true_zone_id": "LOC-R19",
+      "state_time_s": 8400,
+      "state_model": "单波次独立目标；本数据不模拟连续运动轨迹",
+      "truth_note": "仅用于答案验证；不得作为Agent可见输入"
+    },
+    {
+      "track_id": "TRK-SCN_000079-W05",
+      "wave_id": "WAVE-05",
+      "event_id": "EVT-SCN_000079-W05",
+      "track_role": "L3_DECISION_TARGET",
+      "true_equipment_id": "BM123",
+      "true_equipment_name": "蓝方隐身远程巡航导弹 (C)",
+      "true_threat_class": "cruise_missile",
+      "true_zone_id": "LOC-R19",
+      "state_time_s": 9600,
+      "state_model": "单波次独立目标；本数据不模拟连续运动轨迹",
+      "truth_note": "仅用于答案验证；不得作为Agent可见输入"
+    }
+  ],
+  "note": "所有轨迹均为虚构实验真值；每个L3波次独立编号，不模拟真实目标运动。"
+}

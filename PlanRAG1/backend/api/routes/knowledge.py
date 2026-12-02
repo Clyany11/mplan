@@ -42,3 +42,11 @@ def get_kb_snapshot():
         return service.get_kb_snapshot()
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+@router.get("/rules")
+def get_rules():
+    try:
+        return service.get_rules()
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc

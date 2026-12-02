@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const defaultForm = {
-  technique: "PlanRAG",
+  technique: "PlanRAG_eval",
   scenario: "L1",
   question_num: 1,
   model_method: "openai",
@@ -9,6 +9,7 @@ const defaultForm = {
 };
 
 const techniqueOptions = [
+  "PlanRAG_eval",
   "PlanRAG",
   "SingleRAG",
   "IterRAG",
@@ -34,6 +35,9 @@ export default function PlanRagConsole() {
   const [questionPreview, setQuestionPreview] = useState("");
   const [questionLoading, setQuestionLoading] = useState(false);
   const [questionError, setQuestionError] = useState("");
+  const [goldPreview, setGoldPreview] = useState("");
+  const [goldLoading, setGoldLoading] = useState(false);
+  const [goldError, setGoldError] = useState("");
   const resultRef = useRef(null);
   const abortRef = useRef(null);
 
@@ -136,7 +140,27 @@ export default function PlanRagConsole() {
         setQuestionLoading(false);
       }
     };
+    const loadGoldPreview = async () => {
+      setGoldLoading(true);
+      setGoldError("");
+      try {
+        const response = await fetch(
+          `/api/v1/questions/${form.scenario}/${form.question_num}/gold`,
+          { signal: controller.signal }
+        );
+        const text = await response.text();
+        if (!response.ok) throw new Error(text || "加载隐藏答案失败");
+        setGoldPreview(JSON.stringify(JSON.parse(text), null, 2));
+      } catch (goldPreviewError) {
+        if (goldPreviewError.name === "AbortError") return;
+        setGoldPreview("");
+        setGoldError(goldPreviewError.message || "加载隐藏答案失败");
+      } finally {
+        setGoldLoading(false);
+      }
+    };
     loadQuestionPreview();
+    loadGoldPreview();
     return () => controller.abort();
   }, [form.question_num, form.scenario]);
 
@@ -228,19 +252,35 @@ export default function PlanRagConsole() {
           </form>
 
           <div className="right-column">
-            <section className="panel-card question-card">
-              <div className="card-header">
-                <h2>题目 JSON</h2>
-                <span>用于确认当前 question_num 对应的原始题目内容</span>
-              </div>
-              <pre className="result-box preview-box">
-                {questionLoading
-                  ? "题目加载中..."
-                  : questionError
-                    ? `加载失败：${questionError}`
-                    : questionPreview || "暂无题目数据"}
-              </pre>
-            </section>
+            <div className="preview-grid">
+              <section className="panel-card question-card">
+                <div className="card-header">
+                  <h2>题目 JSON</h2>
+                  <span>用于确认当前 question_num 对应的原始题目内容</span>
+                </div>
+                <pre className="result-box preview-box">
+                  {questionLoading
+                    ? "题目加载中..."
+                    : questionError
+                      ? `加载失败：${questionError}`
+                      : questionPreview || "暂无题目数据"}
+                </pre>
+              </section>
+
+              <section className="panel-card question-card">
+                <div className="card-header">
+                  <h2>Gold（隐藏答案）</h2>
+                  <span>gold_hidden.json 对应记录，仅供推理验证核对</span>
+                </div>
+                <pre className="result-box preview-box">
+                  {goldLoading
+                    ? "隐藏答案加载中..."
+                    : goldError
+                      ? `加载失败：${goldError}`
+                      : goldPreview || "暂无隐藏答案数据"}
+                </pre>
+              </section>
+            </div>
 
             <section className="panel-card result-card">
               <div className="card-header">

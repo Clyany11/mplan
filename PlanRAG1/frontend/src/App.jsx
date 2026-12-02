@@ -18,6 +18,12 @@ const NAV_ITEMS = [
 
 export default function App() {
   const [active, setActive] = useState("home");
+  const [consoleTarget, setConsoleTarget] = useState(null);
+
+  const handleTryQuestion = (target) => {
+    setConsoleTarget({ ...target, _ts: Date.now() });
+    setActive("planrag");
+  };
 
   return (
     <div className="console-shell">
@@ -44,10 +50,16 @@ export default function App() {
 
       <main className="console-main">
         {active === "home" && <HomePage onNavigate={setActive} />}
-        {active === "knowledge" && <KnowledgeManagement />}
-        {active === "scenario" && <ScenarioDataset />}
+        {active === "knowledge" && (
+          <KnowledgeManagement onTryQuestion={handleTryQuestion} />
+        )}
+        {active === "scenario" && (
+          <ScenarioDataset onTryQuestion={handleTryQuestion} />
+        )}
         {active === "domino" && <DominoExpansion />}
-        {active === "planrag" && <PlanRagConsole />}
+        {active === "planrag" && (
+          <PlanRagConsole initialTarget={consoleTarget} />
+        )}
         {active === "experiment" && <ExperimentAnalysis />}
         {active === "settings" && <Settings />}
       </main>
@@ -59,23 +71,23 @@ function HomePage({ onNavigate }) {
   return (
     <div className="home-page">
       <section className="hero-card">
-        <span className="eyebrow">面向虚兵决策决策</span>
+        <span className="eyebrow">面向虚兵决策推演</span>
         <h1>智能虚兵决策能力增强</h1>
         <p>
-          整合 MDOMINO 与 MPlanRAG 研究成果，形成「知识素材上传 → 知识抽取入库 → 场景数据集构建
-          → MDOMINO 问答数据扩增 → MPlanRAG 推理验证 → 实验结果分析」的完整业务闭环。
+          整合 MDOMINO 与 MPlanRAG V2.4 研究成果，形成「知识素材上传 → 知识抽取入库 → 场景数据集构建
+          → MDOMINO 问答数据扩增 → PlanRAG_eval 动态评估与情景记忆推理 → 实验结果分析」的完整业务闭环。
         </p>
       </section>
 
       <section className="home-modules">
         <ModuleCard
           title="① 知识管理"
-          desc="文档素材管理、知识抽取、数据库入库与场景数据集构建。"
+          desc="文档素材管理、知识抽取与 MPlanRAG_Decision_Dataset_V2.4 SSoT 快照浏览。"
           onClick={() => onNavigate("knowledge")}
         />
         <ModuleCard
           title="② QA 数据集"
-          desc="按场景类型浏览 MPlanRAG_Decision_Dataset_V2.3 的 200 个场景与 2000 道分层问答。"
+          desc="按场景类型浏览 MPlanRAG_Decision_Dataset_V2.4 的 400 个场景与 4000 道分层问答。"
           onClick={() => onNavigate("scenario")}
         />
         <ModuleCard
@@ -85,7 +97,7 @@ function HomePage({ onNavigate }) {
         />
         <ModuleCard
           title="④ 推理验证"
-          desc="规划、检索、执行反馈与动态重规划，支持四种实验方法与推理过程可视化。"
+          desc="默认启用 PlanRAG_eval，支持四维 DecisionEvaluator 实时反馈、动态重规划与情景记忆检索。"
           onClick={() => onNavigate("planrag")}
         />
         <ModuleCard
@@ -95,7 +107,7 @@ function HomePage({ onNavigate }) {
         />
         <ModuleCard
           title="⑥ 系统设置"
-          desc="配置模型服务与数据库连接，查看各依赖项运行状态。"
+          desc="配置模型服务与数据库连接，查看 V2.4 数据集与各依赖项运行状态。"
           onClick={() => onNavigate("settings")}
         />
       </section>

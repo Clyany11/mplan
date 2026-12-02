@@ -1,0 +1,453 @@
+[
+  {
+    "question_id": "SCN_000072_L1_01",
+    "level": "L1",
+    "question": "为保障60公里防区外火力覆盖，请从“蓝方双模区域防空弹 (乙型)”、“红方制导迫击炮弹 (A)”、“红方增程迫击炮弹 (A)”里甄别出具备该射程能力的装备型号。",
+    "answer": {
+      "matching_equipment_ids": [
+        "BM104"
+      ],
+      "matching_count": 1
+    },
+    "reasoning_steps": [
+      "Step 1：制定计划。查询 MySQL 权威装备目录，核实 “蓝方双模区域防空弹 (乙型)”、“红方制导迫击炮弹 (A)”、“红方增程迫击炮弹 (A)” 的射程与速度等登记参数。",
+      "Step 2：查询 MySQL equipment_lookup(BM104, RM64, RM65)，查到 “蓝方双模区域防空弹 (乙型)”（BM104，最大射程 140 km，速度 4 马赫，类别 防空导弹）；“红方制导迫击炮弹 (A)”（RM64，最大射程 12 km，速度 0.85 马赫，类别 迫击炮）；“红方增程迫击炮弹 (A)”（RM65，最大射程 18 km，速度 0.92 马赫，类别 迫击炮）。",
+      "Step 3：按最大射程 ≥ 60 km 筛选，达标装备为 “蓝方双模区域防空弹 (乙型)”，共 1 型。"
+    ],
+    "evidence_refs": [
+      "BM104",
+      "RM64",
+      "RM65"
+    ],
+    "rule_refs": [],
+    "calc_version": "RB-L3-3.0",
+    "required_sources": [
+      "mysql"
+    ],
+    "as_of_s": 0,
+    "needs_review": false
+  },
+  {
+    "question_id": "SCN_000072_L1_02",
+    "level": "L1",
+    "question": "面对“蓝方舰载远程防空导弹 (A)”、“蓝方近防炮 (A)”、“红方制导迫击炮弹 (A)”三型备选装备，指挥员想了解它们从远到近的射程梯次，以及射程极值与速度极值分别花落哪一型。",
+    "answer": {
+      "equipment_ranking": [
+        {
+          "rank": 1,
+          "equipment_id": "BM23",
+          "equipment_name": "蓝方舰载远程防空导弹 (A)",
+          "max_range_km": 240.0,
+          "speed_mach": 3.5
+        },
+        {
+          "rank": 2,
+          "equipment_id": "RM64",
+          "equipment_name": "红方制导迫击炮弹 (A)",
+          "max_range_km": 12.0,
+          "speed_mach": 0.85
+        },
+        {
+          "rank": 3,
+          "equipment_id": "BM27",
+          "equipment_name": "蓝方近防炮 (A)",
+          "max_range_km": 5.0,
+          "speed_mach": 0.0
+        }
+      ],
+      "longest_range_equipment_id": "BM23",
+      "longest_range_equipment_name": "蓝方舰载远程防空导弹 (A)",
+      "longest_range_km": 240.0,
+      "fastest_equipment_id": "BM23",
+      "fastest_equipment_name": "蓝方舰载远程防空导弹 (A)",
+      "fastest_speed_mach": 3.5
+    },
+    "reasoning_steps": [
+      "Step 1：制定计划。查询 MySQL 权威装备目录，核实 “蓝方舰载远程防空导弹 (A)”、“蓝方近防炮 (A)”、“红方制导迫击炮弹 (A)” 的射程与速度等登记参数。",
+      "Step 2：查询 MySQL equipment_lookup(BM23, BM27, RM64)，查到 “蓝方舰载远程防空导弹 (A)”（BM23，最大射程 240 km，速度 3.5 马赫，类别 防空导弹）；“蓝方近防炮 (A)”（BM27，最大射程 5 km，速度 0 马赫，类别 近防炮）；“红方制导迫击炮弹 (A)”（RM64，最大射程 12 km，速度 0.85 马赫，类别 迫击炮）。",
+      "Step 3：按最大射程由远到近排序为 “蓝方舰载远程防空导弹 (A)” → “红方制导迫击炮弹 (A)” → “蓝方近防炮 (A)”；射程最远为 “蓝方舰载远程防空导弹 (A)”，速度最快为 “蓝方舰载远程防空导弹 (A)”。"
+    ],
+    "evidence_refs": [
+      "BM23",
+      "BM27",
+      "RM64"
+    ],
+    "rule_refs": [],
+    "calc_version": "RB-L3-3.0",
+    "required_sources": [
+      "mysql"
+    ],
+    "as_of_s": 0,
+    "needs_review": false
+  },
+  {
+    "question_id": "SCN_000072_L2_01",
+    "level": "L2",
+    "question": "请摸清蓝方-西南群岛要地防空区（LOC-B14）节点的兵力驻防现状，以及图谱中与该防区直接相连的全部战场环境制约因素及其作用方向。",
+    "answer": {
+      "defense_location_id": "LOC-B14",
+      "defense_location_name": "蓝方-西南群岛要地防空区",
+      "platform_ids": [
+        "BP48",
+        "BP49",
+        "BP50"
+      ],
+      "environment_links": [
+        {
+          "rel_type": "LOS_BLOCKED",
+          "from_location_id": "LOC-B14",
+          "to_location_id": "LOC-R9",
+          "note": "受山地地形遮蔽",
+          "target": null
+        },
+        {
+          "rel_type": "LOS_BLOCKED",
+          "from_location_id": "LOC-R9",
+          "to_location_id": "LOC-B14",
+          "note": "受山地地形遮蔽",
+          "target": null
+        }
+      ],
+      "environment_link_count": 2
+    },
+    "reasoning_steps": [
+      "Step 1：制定计划。查询防区驻防平台清单与区域环境关系，识别电磁、地形等制约条件。",
+      "Step 2：查询 Neo4j location_platforms_lookup，查到 蓝方-西南群岛要地防空区（LOC-B14） 驻有 蓝方群岛要地反导营 (A)（BP48）、蓝方群岛要地防空连 (A)（BP49）、蓝方群岛近程防空排 (A)（BP50）。",
+      "Step 3：查询 Neo4j zone_link_lookup，查到 2 条环境关系：LOS_BLOCKED LOC-B14→LOC-R9（受山地地形遮蔽）；LOS_BLOCKED LOC-R9→LOC-B14（受山地地形遮蔽）。"
+    ],
+    "evidence_refs": [
+      "LOC-B14"
+    ],
+    "rule_refs": [],
+    "calc_version": "RB-L3-3.0",
+    "required_sources": [
+      "mysql",
+      "neo4j"
+    ],
+    "as_of_s": 0,
+    "needs_review": false
+  },
+  {
+    "question_id": "SCN_000072_L2_02",
+    "level": "L2",
+    "question": "敌我兵力态势核查：攻方红方远程火箭炮突击连 (A)（RP52）与我方蓝方群岛要地防空连 (A)（BP49）当前分别部署在哪个防区/阵地？两地之间的直线距离约为多少公里？",
+    "answer": {
+      "attacker_platform_id": "RP52",
+      "attacker_platform_name": "红方远程火箭炮突击连 (A)",
+      "attacker_location_id": "LOC-R9",
+      "attacker_location_name": "红方-近岸突防发射区",
+      "defender_platform_id": "BP49",
+      "defender_platform_name": "蓝方群岛要地防空连 (A)",
+      "defender_location_id": "LOC-B14",
+      "defender_location_name": "蓝方-西南群岛要地防空区",
+      "distance_km": 290.1
+    },
+    "reasoning_steps": [
+      "Step 1：制定计划。查询 MySQL 平台信息与 Neo4j 部署关系，定位攻守双方驻地并测算直线距离。",
+      "Step 2：查询 MySQL platform_lookup 与 Neo4j deployment_lookup，查到攻方 红方远程火箭炮突击连 (A)（RP52） 驻于 红方-近岸突防发射区（LOC-R9），守方 蓝方群岛要地防空连 (A)（BP49） 驻于 蓝方-西南群岛要地防空区（LOC-B14）。",
+      "Step 3：依据两地经纬度计算大圆距离，得到直线距离约 290.1 km。"
+    ],
+    "evidence_refs": [
+      "RP52",
+      "BP49"
+    ],
+    "rule_refs": [],
+    "calc_version": "RB-L3-3.0",
+    "required_sources": [
+      "mysql",
+      "neo4j"
+    ],
+    "as_of_s": 0,
+    "needs_review": false
+  },
+  {
+    "question_id": "SCN_000072_L2_03",
+    "level": "L2",
+    "question": "战区拟联动蓝方-西南群岛要地防空区（LOC-B14）与蓝方-关岛战略基地（LOC-B4）实施区域联合防空，请核查两地空间间隔、各自驻防平台，以及两地汇总后的拦截武器种类、总弹药基数和最大射程。",
+    "answer": {
+      "location_a_id": "LOC-B14",
+      "location_a_name": "蓝方-西南群岛要地防空区",
+      "location_b_id": "LOC-B4",
+      "location_b_name": "蓝方-关岛战略基地",
+      "distance_km": 2450.1,
+      "location_a_platform_ids": [
+        "BP48",
+        "BP49",
+        "BP50"
+      ],
+      "location_b_platform_ids": [
+        "BP14",
+        "BP22",
+        "BP29",
+        "BP35",
+        "BP37"
+      ],
+      "combined_interceptor_ids": [
+        "BM100",
+        "BM101",
+        "BM102",
+        "BM103",
+        "BM104",
+        "BM105",
+        "BM106",
+        "BM23",
+        "BM27",
+        "BM41",
+        "BM60",
+        "BM95",
+        "BM96",
+        "BM97",
+        "BM98",
+        "BM99"
+      ],
+      "combined_interceptor_type_count": 16,
+      "combined_interceptor_total_quantity": 240,
+      "maximum_range_km": 5300.0
+    },
+    "reasoning_steps": [
+      "Step 1：制定计划。查询两地驻防平台、MySQL 挂载与装备射程，计算间距并汇总联合拦截资源。",
+      "Step 2：查询 Neo4j location_platforms_lookup，查到 蓝方-西南群岛要地防空区（LOC-B14） 驻有 蓝方群岛要地反导营 (A)（BP48）、蓝方群岛要地防空连 (A)（BP49）、蓝方群岛近程防空排 (A)（BP50），蓝方-关岛战略基地（LOC-B4） 驻有 蓝方预警机 (A)（BP14）、蓝方隐身多用途战斗机 (A)（BP22）、蓝方中段反导基地 (A)（BP29）、蓝方多用途战斗机 (A)（BP35）、蓝方关岛基地反导阵地 (A)（BP37）。",
+      "Step 3：两地直线距离约 2450.1 km；汇总拦截装备 16 型、备弹 240 发，最大射程 5300 km。"
+    ],
+    "evidence_refs": [
+      "LOC-B14",
+      "LOC-B4"
+    ],
+    "rule_refs": [],
+    "calc_version": "RB-L3-3.0",
+    "required_sources": [
+      "mysql",
+      "neo4j"
+    ],
+    "as_of_s": 0,
+    "needs_review": false
+  },
+  {
+    "question_id": "SCN_000072_L3_01",
+    "level": "L3",
+    "question": "截至T0+3600秒，源自红方远程火箭炮突击连 (A)的目标轨迹TRK-SCN_000072-W01距蓝方群岛要地反导营 (A)3.2公里。请立足防区实时部署、环境影响与多源观测结果，给出最终防空反导应对结论。",
+    "answer": "应优先采取“反无人机软杀伤”对应的拦截层，调用“蓝方无人机电子干扰软杀伤系统 (A)”。",
+    "reasoning_steps": [
+      "Step 1：制定计划。先拉取截至判定时点已到达的观测报告，校验来源独立性与三字段一致性；再查询 MySQL/Neo4j 获取部署、挂载与环境制约，套用规则集给出决策。",
+      "Step 2：查询 scenario.observation_lookup，累计 2 个独立来源，确认目标轮廓对应 “红方反辐射巡飞弹 (A)”（RM56），威胁类别 loitering_munition。",
+      "Step 3：查询 MySQL loadout/platform_lookup 与 Neo4j deployment/zone_link，命中规则 R18、R19，得到唯一最优候选为 “蓝方无人机电子干扰软杀伤系统 (A)”（BM95）；执行平台为 蓝方群岛近程防空排 (A)（BP50）；需启用协同补位。",
+      "Step 4：检测到耗弹或部署动态变更已生效，触发重规划，最终采纳调整后的决策。",
+      "Step 5：最终决策：应优先采取“反无人机软杀伤”对应的拦截层，调用“蓝方无人机电子干扰软杀伤系统 (A)”。"
+    ],
+    "evidence_refs": [
+      "OBS-SCN_000072-WAVE-01-S-B",
+      "OBS-SCN_000072-WAVE-01-S-C"
+    ],
+    "rule_refs": [
+      "OBS_CONSENSUS",
+      "OBS_SOURCE_QUALITY",
+      "OBS_TIME_GATE",
+      "R18",
+      "R19"
+    ],
+    "calc_version": "RB-L3-3.0",
+    "required_sources": [
+      "scenario.observations",
+      "mysql",
+      "neo4j",
+      "rules"
+    ],
+    "as_of_s": 3600,
+    "needs_review": false,
+    "sensor_evidence": {
+      "track_id": "TRK-SCN_000072-W01",
+      "wave_id": "WAVE-01",
+      "status": "CONFIRMED",
+      "confirmed_equipment_id": "RM56",
+      "confirmed_threat_class": "loitering_munition",
+      "confirmed_zone_id": "LOC-B14",
+      "independent_source_count": 2,
+      "observation_ids": [
+        "OBS-SCN_000072-WAVE-01-S-B",
+        "OBS-SCN_000072-WAVE-01-S-C"
+      ],
+      "as_of_s": 3600
+    }
+  },
+  {
+    "question_id": "SCN_000072_L3_02",
+    "level": "L3",
+    "question": "T0+4800秒战术研判：蓝方群岛要地反导营 (A)当面发现红方渤海湾远程轰炸机 (C)方向目标TRK-SCN_000072-W02（距离82.5公里）。请依次核查观测可靠性、挂载适用性与环境限制，确定最终拦截决策。",
+    "answer": "应优先采取“末段反导拦截”对应的拦截层，调用“蓝方高速动能末段反导弹 (A)”（建议双发齐射）。",
+    "reasoning_steps": [
+      "Step 1：制定计划。先拉取截至判定时点已到达的观测报告，校验来源独立性与三字段一致性；再查询 MySQL/Neo4j 获取部署、挂载与环境制约，套用规则集给出决策。",
+      "Step 2：查询 scenario.observation_lookup，累计 2 个独立来源，确认目标轮廓对应 “红方助推滑翔高超导弹 (C)”（RM93），威胁类别 hypersonic_glide。",
+      "Step 3：查询 MySQL loadout/platform_lookup 与 Neo4j deployment/zone_link，命中规则 R16，得到唯一最优候选为 “蓝方高速动能末段反导弹 (A)”（BM101）；执行平台为 蓝方群岛要地反导营 (A)（BP48）。",
+      "Step 4：最终决策：应优先采取“末段反导拦截”对应的拦截层，调用“蓝方高速动能末段反导弹 (A)”（建议双发齐射）。"
+    ],
+    "evidence_refs": [
+      "OBS-SCN_000072-WAVE-02-S-A",
+      "OBS-SCN_000072-WAVE-02-S-C"
+    ],
+    "rule_refs": [
+      "OBS_CONSENSUS",
+      "OBS_SOURCE_QUALITY",
+      "OBS_TIME_GATE",
+      "R16"
+    ],
+    "calc_version": "RB-L3-3.0",
+    "required_sources": [
+      "scenario.observations",
+      "mysql",
+      "neo4j",
+      "rules"
+    ],
+    "as_of_s": 4800,
+    "needs_review": false,
+    "sensor_evidence": {
+      "track_id": "TRK-SCN_000072-W02",
+      "wave_id": "WAVE-02",
+      "status": "CONFIRMED",
+      "confirmed_equipment_id": "RM93",
+      "confirmed_threat_class": "hypersonic_glide",
+      "confirmed_zone_id": "LOC-B14",
+      "independent_source_count": 2,
+      "observation_ids": [
+        "OBS-SCN_000072-WAVE-02-S-A",
+        "OBS-SCN_000072-WAVE-02-S-C"
+      ],
+      "as_of_s": 4800
+    }
+  },
+  {
+    "question_id": "SCN_000072_L3_03",
+    "level": "L3",
+    "question": "于T0+6600秒核查蓝方群岛近程防空排 (A)防区空情：来自红方渤海湾远程轰炸机 (C)的跟踪目标TRK-SCN_000072-W03当前相距6公里。请先完成原距离决策，再模拟交战距离变为5.000000公里的情形，判断最终拦截结论有无变化。",
+    "answer": "原条件下应优先采取“点防御拦截”对应的拦截层，调用“蓝方高速激光点防御弹 (A)”（建议双发齐射）。交战距离改为 5.000000 公里后，决策结果为唯一最优候选（蓝方近防炮 (A)，建议双发齐射）。决策是否变化：是。",
+    "reasoning_steps": [
+      "Step 1：制定计划。先拉取截至判定时点已到达的观测报告，校验来源独立性与三字段一致性；再查询 MySQL/Neo4j 获取部署、挂载与环境制约，套用规则集给出决策。",
+      "Step 2：查询 scenario.observation_lookup，累计 2 个独立来源，确认目标轮廓对应 “红方超音速巡航突防弹 (C)”（RM90），威胁类别 cruise_missile。",
+      "Step 3：查询 MySQL loadout/platform_lookup 与 Neo4j deployment/zone_link，命中规则 R16，得到唯一最优候选为 “蓝方高速激光点防御弹 (A)”（BM99）；执行平台为 蓝方群岛近程防空排 (A)（BP50）。",
+      "Step 4：检测到耗弹或部署动态变更已生效，触发重规划，最终采纳调整后的决策。",
+      "Step 5：将交战距离改为 5 km 后重算，结果为 唯一最优候选，决策是否变化：是。",
+      "Step 6：最终决策：原条件下应优先采取“点防御拦截”对应的拦截层，调用“蓝方高速激光点防御弹 (A)”（建议双发齐射）。交战距离改为 5.000000 公里后，决策结果为唯一最优候选（蓝方近防炮 (A)，建议双发齐射）。决策是否变化：是。"
+    ],
+    "evidence_refs": [
+      "OBS-SCN_000072-WAVE-03-S-A",
+      "OBS-SCN_000072-WAVE-03-S-B"
+    ],
+    "rule_refs": [
+      "OBS_CONSENSUS",
+      "OBS_SOURCE_QUALITY",
+      "OBS_TIME_GATE",
+      "R16"
+    ],
+    "calc_version": "RB-L3-3.0",
+    "required_sources": [
+      "scenario.observations",
+      "mysql",
+      "neo4j",
+      "rules"
+    ],
+    "as_of_s": 6600,
+    "needs_review": false,
+    "sensor_evidence": {
+      "track_id": "TRK-SCN_000072-W03",
+      "wave_id": "WAVE-03",
+      "status": "CONFIRMED",
+      "confirmed_equipment_id": "RM90",
+      "confirmed_threat_class": "cruise_missile",
+      "confirmed_zone_id": "LOC-B14",
+      "independent_source_count": 2,
+      "observation_ids": [
+        "OBS-SCN_000072-WAVE-03-S-A",
+        "OBS-SCN_000072-WAVE-03-S-B"
+      ],
+      "as_of_s": 6600
+    }
+  },
+  {
+    "question_id": "SCN_000072_L3_04",
+    "level": "L3",
+    "question": "针对T0+8400秒突防目标TRK-SCN_000072-W04（关联红方渤海湾远程轰炸机 (C)，距蓝方群岛要地防空连 (A)13.5公里），请综合防区兵力、动态弹药变化与交战规则，研判应采取的拦截措施或阻断原因。",
+    "answer": "候选BM103、BM104的排序完全并列，无法唯一确定，应提交指挥员复核后决定。",
+    "reasoning_steps": [
+      "Step 1：制定计划。先拉取截至判定时点已到达的观测报告，校验来源独立性与三字段一致性；再查询 MySQL/Neo4j 获取部署、挂载与环境制约，套用规则集给出决策。",
+      "Step 2：查询 scenario.observation_lookup，累计 2 个独立来源，确认目标轮廓对应 “红方超音速巡航突防弹 (C)”（RM90），威胁类别 cruise_missile。",
+      "Step 3：查询 MySQL loadout/platform_lookup 与 Neo4j deployment/zone_link，命中规则 无，得到候选并列无法唯一：BM103、BM104。",
+      "Step 4：最终决策：候选BM103、BM104的排序完全并列，无法唯一确定，应提交指挥员复核后决定。"
+    ],
+    "evidence_refs": [
+      "OBS-SCN_000072-WAVE-04-S-C",
+      "OBS-SCN_000072-WAVE-04-S-B"
+    ],
+    "rule_refs": [
+      "OBS_CONSENSUS",
+      "OBS_SOURCE_QUALITY",
+      "OBS_TIME_GATE"
+    ],
+    "calc_version": "RB-L3-3.0",
+    "required_sources": [
+      "scenario.observations",
+      "mysql",
+      "neo4j",
+      "rules"
+    ],
+    "as_of_s": 8400,
+    "needs_review": false,
+    "sensor_evidence": {
+      "track_id": "TRK-SCN_000072-W04",
+      "wave_id": "WAVE-04",
+      "status": "CONFIRMED",
+      "confirmed_equipment_id": "RM90",
+      "confirmed_threat_class": "cruise_missile",
+      "confirmed_zone_id": "LOC-B14",
+      "independent_source_count": 2,
+      "observation_ids": [
+        "OBS-SCN_000072-WAVE-04-S-C",
+        "OBS-SCN_000072-WAVE-04-S-B"
+      ],
+      "as_of_s": 8400
+    }
+  },
+  {
+    "question_id": "SCN_000072_L3_05",
+    "level": "L3",
+    "question": "T0+9600秒一线请示：目标TRK-SCN_000072-W05自红方渤海湾无人察打编队 (C)方向迫近蓝方群岛近程防空排 (A)至1.5公里，请先确认多源空情状态，再结合交战规则给出最优拦截武器或安全拒答意见。",
+    "answer": "应优先采取“反无人机软杀伤”对应的拦截层，调用“蓝方无人机电子干扰软杀伤系统 (A)”。",
+    "reasoning_steps": [
+      "Step 1：制定计划。先拉取截至判定时点已到达的观测报告，校验来源独立性与三字段一致性；再查询 MySQL/Neo4j 获取部署、挂载与环境制约，套用规则集给出决策。",
+      "Step 2：查询 scenario.observation_lookup，累计 2 个独立来源，确认目标轮廓对应 “红方低可探测察打无人机 (C)”（RM97），威胁类别 uav。",
+      "Step 3：查询 MySQL loadout/platform_lookup 与 Neo4j deployment/zone_link，命中规则 无，得到唯一最优候选为 “蓝方无人机电子干扰软杀伤系统 (A)”（BM95）；执行平台为 蓝方群岛近程防空排 (A)（BP50）。",
+      "Step 4：检测到耗弹或部署动态变更已生效，触发重规划，最终采纳调整后的决策。",
+      "Step 5：最终决策：应优先采取“反无人机软杀伤”对应的拦截层，调用“蓝方无人机电子干扰软杀伤系统 (A)”。"
+    ],
+    "evidence_refs": [
+      "OBS-SCN_000072-WAVE-05-S-A",
+      "OBS-SCN_000072-WAVE-05-S-B"
+    ],
+    "rule_refs": [
+      "OBS_CONSENSUS",
+      "OBS_SOURCE_QUALITY",
+      "OBS_TIME_GATE"
+    ],
+    "calc_version": "RB-L3-3.0",
+    "required_sources": [
+      "scenario.observations",
+      "mysql",
+      "neo4j",
+      "rules"
+    ],
+    "as_of_s": 9600,
+    "needs_review": false,
+    "sensor_evidence": {
+      "track_id": "TRK-SCN_000072-W05",
+      "wave_id": "WAVE-05",
+      "status": "CONFIRMED",
+      "confirmed_equipment_id": "RM97",
+      "confirmed_threat_class": "uav",
+      "confirmed_zone_id": "LOC-B14",
+      "independent_source_count": 2,
+      "observation_ids": [
+        "OBS-SCN_000072-WAVE-05-S-A",
+        "OBS-SCN_000072-WAVE-05-S-B"
+      ],
+      "as_of_s": 9600
+    }
+  }
+]

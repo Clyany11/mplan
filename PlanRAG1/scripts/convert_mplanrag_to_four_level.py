@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""把 MPlanRAG_Decision_Dataset_V2.3 转成 PlanRAG 可读的 four_level 数据集。
+"""把 MPlanRAG_Decision_Dataset_V2.4 转成 PlanRAG 可读的 four_level 数据集。
 
 输出：
   mdqa_v6/output/mplanrag_L1.json  ... mplanrag_L4.json
   mdqa_v6/output/mplanrag_gold.jsonl
+  mdqa_v6/output/mplanrag_zones.json
 
 只读取 questions_visible.json 与每题对应的 gold_hidden.json（以及 agent_visible 规则），
 不会把 evidence_refs / ground_truth 写进题干。
@@ -29,29 +30,31 @@ LEVELS = ("L1", "L2", "L3", "L4")
 
 ANSWER_KEY_ORDER = {
     "L1": [
-        "equip_id", "equipment_name", "equipment_category", "max_range_km",
-        "core_specs", "field", "value", "platform_id",
+        "equipment_ranking", "fastest_equipment_id", "fastest_equipment_name",
+        "fastest_speed_mach", "fastest_eligible_ids", "longest_range_equipment_id",
+        "longest_range_equipment_name", "longest_range_km", "matching_count",
+        "matching_equipment_ids", "maximum_range_ids", "minimum_range_ids",
+        "range_spread_km",
     ],
     "L2": [
-        "platform_id", "platform_type", "location_id", "location_name",
-        "distance_km", "unit", "locations", "first_location_id",
-        "second_location_id", "co_deployed", "first", "second", "equip_id",
-        "quantity", "equipment_category", "max_range_km", "core_specs",
-        "location_type",
+        "platform_id", "platform_name", "distance_km", "location_a_id",
+        "location_a_name", "location_b_id", "location_b_name",
+        "attacker_location_id", "attacker_location_name", "defender_location_id",
+        "defender_location_name", "defense_location_id", "defense_location_name",
+        "deployment_location_id", "deployment_location_name", "loadout",
+        "total_quantity", "equipment_totals", "interceptor_count",
+        "combined_interceptor_total_quantity", "class_statistics",
+        "deployment_changed", "same_deployment", "any_change",
     ],
     "L3": [
-        "response_need", "evidence_status", "incident_state", "protected_zone",
-        "evidence_ids", "previous", "current", "changed", "preserve_old",
-        "origin_type", "target_type", "target_location", "weapon_equip_id",
-        "weapon_name", "weapon_category", "weapon_core_specs",
-        "registered_mount_quantity", "location_id",
+        "assessment_time_s", "track_id", "evidence_status",
+        "confirmed_equipment_id", "confirmed_threat_class", "confirmed_zone_id",
+        "confirmed_zone_name", "independent_source_count", "required_source_count",
+        "eligible_observation_ids", "excluded_reports", "conflict_fields",
+        "unknown_fields", "report_count", "confidence_bands",
+        "conflicting_track_count", "insufficient_track_count", "track_summaries",
     ],
-    "L4": [
-        "decision_status", "decision_status_cn", "interceptor_id",
-        "interceptor_name", "interceptor_class", "unique_candidate_id",
-        "ambiguous_candidate_ids", "dual_salvo", "rank", "threat_id",
-        "threat_class", "engagement_distance_km", "platform_distance_km",
-    ],
+    "L4": [],
 }
 
 
@@ -59,7 +62,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--dataset-root",
-        default="MPlanRAG_Decision_Dataset_V2.3/dataset",
+        default="MPlanRAG_Decision_Dataset_V2.4/dataset",
         help="MPlanRAG 数据集根目录（含 agent_visible/ 与 scenarios/）",
     )
     parser.add_argument(
@@ -144,7 +147,7 @@ class RuleRepository:
     def __init__(self, dataset_root: Path) -> None:
         self.dataset_root = dataset_root
         self._l4_rules: Optional[Dict[str, Any]] = None
-        self._layer_rules: Optional[List[Tuple[str, str]]] = None
+        self._layer_rules: Optional[List[Tuple[str, str, str]]] = None
         self._layer_set_id: str = ""
         self._observation_rules: Optional[List[Tuple[str, str]]] = None
         self._observation_set_id: str = ""
@@ -154,13 +157,17 @@ class RuleRepository:
             self._l4_rules = read_json(self.dataset_root / "agent_visible" / "l4_rules.json")
         return self._l4_rules
 
-    def _load_layer(self) -> List[Tuple[str, str]]:
+    def _load_layer(self) -> List[Tuple[str, str, str]]:
         if self._layer_rules is None:
             doc = read_json(self.dataset_root / "agent_visible" / "rule_catalog.json")
             self._layer_set_id = str(doc.get("rule_set_id", ""))
             self._layer_rules = [
-                (str(item.get("rule_id", "")), str(item.get("content", "")))
-                for item in doc.get("layer_rules", [])
+                (
+                    str(item.get("rule_id", "")),
+                    str(item.get("title", "")),
+                    str(item.get("content", "")),
+                )
+                for item in doc.get("runtime_rules", [])
             ]
         return self._layer_rules
 
@@ -201,8 +208,9 @@ class RuleRepository:
 
         layer_rules = self._load_layer()
         lines = [f"规则集：{self._layer_set_id}"]
-        for rule_id, content in layer_rules:
-            lines.append(f"- {rule_id}：{translate_text(content)}")
+        for rule_id, title, content in layer_rules:
+            head = f"- {rule_id}（{title}）" if title else f"- {rule_id}"
+            lines.append(f"{head}：{translate_text(content)}")
         # L3 判定依赖观测证据规则（OBS_*），与分层规则共同决定是否可确认。
         if level == "L3":
             lines.append(f"观测判定规则集：{self._observation_set_id}")
@@ -227,7 +235,7 @@ def load_scenario_index(dataset_root: Path) -> List[Dict[str, Any]]:
 
 
 def build_zone_mapping(index: List[Dict[str, Any]]) -> Dict[str, str]:
-    """从场景索引中抽取每场景的离散受保护区域，供 scenario.protected_zone 工具查询。"""
+    """从场景索引中抽取每场景的受保护区域编码，供评估与前端展示使用。"""
     zones: Dict[str, str] = {}
     for row in index:
         scenario_id = str(row.get("scenario_id", ""))
@@ -264,11 +272,14 @@ def convert(
             continue
 
         if scenario_id not in scenario_cache:
-            scenario_path = dataset_root / "scenarios" / scenario_id / "scenario.json"
+            scenario_path = (
+                dataset_root / "scenarios" / scenario_id / "scenario_public.json"
+            )
             scenario_cache[scenario_id] = read_json(scenario_path)
         scenario = scenario_cache[scenario_id]
         incident = scenario.get("incident") or {}
         incident_id = incident.get("event_id", incident.get("incident_id", ""))
+        task_parameters = item.get("task_parameters") or {}
 
         rule_refs = gold.get("rule_refs") or []
         tactical_rules = rules.build(scenario_id, level, rule_refs)
@@ -285,6 +296,8 @@ def convert(
                 "scenario_id": scenario_id,
                 "task_kind": item.get("task_kind", ""),
                 "as_of_s": item.get("as_of_s", 0),
+                "track_id": task_parameters.get("track_id", ""),
+                "task_parameters": task_parameters,
                 "allowed_tools": item.get("allowed_tools", []),
                 "incident_id": incident_id,
                 "output_fields": answer_field_names(answer_text),
@@ -298,6 +311,7 @@ def convert(
                 "scenario_id": scenario_id,
                 "task_kind": item.get("task_kind", ""),
                 "as_of_s": item.get("as_of_s", 0),
+                "task_parameters": task_parameters,
                 "answer": translate_obj(gold.get("answer")),
                 "rule_refs": rule_refs,
                 "required_sources": gold.get("required_sources", []),

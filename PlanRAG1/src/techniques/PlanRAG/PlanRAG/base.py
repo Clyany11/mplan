@@ -22,17 +22,16 @@ from techniques.PlanRAG.PlanRAG.prompt import (
 from techniques.PlanRAG.PlanRAG.output_parser import TaskManagerOutputParserWithRetries
 
 SCENARIO_TOOL_NAMES = {
-    "scenario.observations",
-    "scenario.incident",
-    "scenario.protected_zone",
+    "scenario.observation_lookup",
+    "scenario.source_status_lookup",
     "rules.lookup",
 }
 
 LEVEL_TOOL_NAMES = {
     "L1": {"Relational DB"},
-    "L2": {"Graph DB"},
-    "L3": {"Graph DB", "Relational DB", "Self thinking"} | SCENARIO_TOOL_NAMES,
-    "L4": {"Graph DB", "Relational DB", "Self thinking"} | SCENARIO_TOOL_NAMES,
+    "L2": {"Graph DB", "Relational DB"},
+    "L3": set(SCENARIO_TOOL_NAMES),
+    "L4": {"Graph DB", "Relational DB"} | SCENARIO_TOOL_NAMES,
 }
 
 

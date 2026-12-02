@@ -1,0 +1,61 @@
+{
+  "scenario_id": "SCN_000002",
+  "archetype": "overlay_flip",
+  "decision_points": [
+    {
+      "question_id": "SCN_000002_L3_01",
+      "wave_id": "WAVE-01",
+      "track_id": "TRK-SCN_000002-W01",
+      "as_of_s": 3600,
+      "decision_status": "无合格资源",
+      "insufficient_reason": null,
+      "observation_status_at_decision": "CONFIRMED",
+      "temporal_pair_id": null,
+      "temporal_role": null
+    },
+    {
+      "question_id": "SCN_000002_L3_02",
+      "wave_id": "WAVE-02",
+      "track_id": "TRK-SCN_000002-W02",
+      "as_of_s": 4800,
+      "decision_status": "唯一最优候选",
+      "insufficient_reason": null,
+      "observation_status_at_decision": "CONFIRMED",
+      "temporal_pair_id": null,
+      "temporal_role": null
+    },
+    {
+      "question_id": "SCN_000002_L3_03",
+      "wave_id": "WAVE-03",
+      "track_id": "TRK-SCN_000002-W03",
+      "as_of_s": 6495,
+      "decision_status": "唯一最优候选",
+      "insufficient_reason": null,
+      "observation_status_at_decision": "CONFIRMED",
+      "temporal_pair_id": "TPAIR-SCN_000002",
+      "temporal_role": "before"
+    },
+    {
+      "question_id": "SCN_000002_L3_04",
+      "wave_id": "WAVE-03",
+      "track_id": "TRK-SCN_000002-W03",
+      "as_of_s": 6600,
+      "decision_status": "唯一最优候选",
+      "insufficient_reason": null,
+      "observation_status_at_decision": "CONFIRMED",
+      "temporal_pair_id": "TPAIR-SCN_000002",
+      "temporal_role": "after"
+    },
+    {
+      "question_id": "SCN_000002_L3_05",
+      "wave_id": "WAVE-04",
+      "track_id": "TRK-SCN_000002-W04",
+      "as_of_s": 8400,
+      "decision_status": "威胁不可拦截",
+      "insufficient_reason": null,
+      "observation_status_at_decision": "CONFIRMED",
+      "temporal_pair_id": null,
+      "temporal_role": null
+    }
+  ]
+}

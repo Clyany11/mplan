@@ -1,0 +1,237 @@
+{
+  "scenario_id": "SCN_000043",
+  "dataset_version": "3.0.0",
+  "sides": {
+    "defense_faction": "红方",
+    "attack_faction": "蓝方",
+    "side_rule": "主防御地点上拥有拦截资源的一方为防守方，另一方为攻击方"
+  },
+  "story": {
+    "title": "蓝方对红方-长江口海域防空区的两栖登陆想定",
+    "background": "蓝方以蓝方-吕宋海峡北侧突击基地与蓝方-南部海峡前哨基地与蓝方-近岸末端防御区为出发基地，组织蓝方吕宋海峡反潜导弹编队 (C)、蓝方协同作战无人机分队 (A)、蓝方近岸护航舰 (A)实施两栖登陆，作战目标指向红方控制的红方-长江口海域防空区；守方在该地部署红方长江口反导驱逐舰 (C)、红方长江口防空巡洋舰 (C)、红方长江口近程护卫舰 (C)组织防御。该地点是双方在该方向上的关键支撑点，得失直接影响后续行动。",
+    "force_roles": "打击波次由蓝方吕宋海峡反潜导弹编队 (C)、蓝方协同作战无人机分队 (A)、蓝方近岸护航舰 (A)执行；拦截方案判定由红方长江口反导驱逐舰 (C)、红方长江口防空巡洋舰 (C)、红方长江口近程护卫舰 (C)承担；蓝方吕宋海峡高速突防战机 (C)等平台为同基地待命兵力，不承担本场景打击任务。",
+    "force_composition": "攻方参演平台包括蓝方吕宋海峡反潜导弹编队 (C)、蓝方协同作战无人机分队 (A)、蓝方近岸护航舰 (A)、蓝方吕宋海峡高速突防战机 (C)；守方参演平台包括红方长江口反导驱逐舰 (C)、红方长江口防空巡洋舰 (C)、红方长江口近程护卫舰 (C)。本场景后续五个L3判定波次分别对应五个独立来袭目标轨迹，目标装备身份不直接出现在公开想定中。",
+    "event_narrative": "T0建立场景背景触发事件。随后在五个判定时点分别建立WAVE-01至WAVE-05五个独立来袭目标轨迹，每个波次拥有唯一event_id和track_id。不同track_id表示不同模拟目标，不代表同一个目标在多个区域之间移动。",
+    "intelligence_support": "本场景由舰载相控阵预警雷达（S-A）、前沿光电与电子侦察站（S-B）、预警机空情数据链（S-C）三类独立探测节点围绕各波次轨迹提交结构化观测报告，并可能存在晚到、冲突、报告质量无效、同组共享链路或来源不可用等情形。",
+    "timeline": [
+      {
+        "timepoint": "T0",
+        "offset_s": 0,
+        "note": "演训想定开始，双方进入既定部署位置"
+      },
+      {
+        "timepoint": "第一判定时点",
+        "offset_s": 3600,
+        "note": "首次拦截决策审核"
+      },
+      {
+        "timepoint": "第二判定时点",
+        "offset_s": 4800,
+        "note": "多源情报汇总后复核"
+      },
+      {
+        "timepoint": "第三判定时点",
+        "offset_s": 6600,
+        "note": "威胁逼近后再次复核"
+      },
+      {
+        "timepoint": "第四判定时点",
+        "offset_s": 8400,
+        "note": "末段决策审核"
+      },
+      {
+        "timepoint": "第五判定时点",
+        "offset_s": 9600,
+        "note": "后续追加波次拦截决策审核"
+      }
+    ]
+  },
+  "performing_platforms": [
+    {
+      "platform_id": "BP98",
+      "platform_name": "蓝方吕宋海峡反潜导弹编队 (C)",
+      "faction": "蓝方",
+      "domain": "海上平台",
+      "platform_type": "护卫舰",
+      "deployment_location_id": "LOC-B32",
+      "deployment_location_name": "蓝方-吕宋海峡北侧突击基地"
+    },
+    {
+      "platform_id": "BP33",
+      "platform_name": "蓝方协同作战无人机分队 (A)",
+      "faction": "蓝方",
+      "domain": "空中平台",
+      "platform_type": "无人机中队",
+      "deployment_location_id": "LOC-B3",
+      "deployment_location_name": "蓝方-南部海峡前哨基地"
+    },
+    {
+      "platform_id": "BP18",
+      "platform_name": "蓝方近岸护航舰 (A)",
+      "faction": "蓝方",
+      "domain": "海上平台",
+      "platform_type": "护卫舰",
+      "deployment_location_id": "LOC-B11",
+      "deployment_location_name": "蓝方-近岸末端防御区"
+    },
+    {
+      "platform_id": "BP97",
+      "platform_name": "蓝方吕宋海峡高速突防战机 (C)",
+      "faction": "蓝方",
+      "domain": "空中平台",
+      "platform_type": "战斗轰炸机",
+      "deployment_location_id": "LOC-B32",
+      "deployment_location_name": "蓝方-吕宋海峡北侧突击基地"
+    },
+    {
+      "platform_id": "RP67",
+      "platform_name": "红方长江口反导驱逐舰 (C)",
+      "faction": "红方",
+      "domain": "海上平台",
+      "platform_type": "导弹驱逐舰",
+      "deployment_location_id": "LOC-R23",
+      "deployment_location_name": "红方-长江口海域防空区"
+    },
+    {
+      "platform_id": "RP68",
+      "platform_name": "红方长江口防空巡洋舰 (C)",
+      "faction": "红方",
+      "domain": "海上平台",
+      "platform_type": "巡洋舰",
+      "deployment_location_id": "LOC-R23",
+      "deployment_location_name": "红方-长江口海域防空区"
+    },
+    {
+      "platform_id": "RP69",
+      "platform_name": "红方长江口近程护卫舰 (C)",
+      "faction": "红方",
+      "domain": "海上平台",
+      "platform_type": "护卫舰",
+      "deployment_location_id": "LOC-R23",
+      "deployment_location_name": "红方-长江口海域防空区"
+    }
+  ],
+  "involved_locations": [
+    {
+      "location_id": "LOC-B11",
+      "location_name": "蓝方-近岸末端防御区",
+      "latitude": 24.65,
+      "longitude": 121.85,
+      "location_type": "近岸海域"
+    },
+    {
+      "location_id": "LOC-B3",
+      "location_name": "蓝方-南部海峡前哨基地",
+      "latitude": 14.5,
+      "longitude": 120.9,
+      "location_type": "岛屿"
+    },
+    {
+      "location_id": "LOC-B32",
+      "location_name": "蓝方-吕宋海峡北侧突击基地",
+      "latitude": 20.5,
+      "longitude": 122.1,
+      "location_type": "岛屿"
+    },
+    {
+      "location_id": "LOC-R18",
+      "location_name": "红方-东翼前沿航空基地",
+      "latitude": 26.8,
+      "longitude": 120.3,
+      "location_type": "沿海"
+    },
+    {
+      "location_id": "LOC-R23",
+      "location_name": "红方-长江口海域防空区",
+      "latitude": 31.2,
+      "longitude": 122.4,
+      "location_type": "海域"
+    },
+    {
+      "location_id": "LOC-R32",
+      "location_name": "红方-华东纵深远程打击基地",
+      "latitude": 32.2,
+      "longitude": 118.4,
+      "location_type": "内陆"
+    },
+    {
+      "location_id": "LOC-R5",
+      "location_name": "红方-轰炸机高空待机空域",
+      "latitude": 27.0,
+      "longitude": 118.0,
+      "location_type": "空域"
+    }
+  ],
+  "incident": {
+    "event_id": "INC-SCN_000043",
+    "launcher_platform_id": "BP98",
+    "launcher_platform_name": "蓝方吕宋海峡反潜导弹编队 (C)",
+    "target_platform_id": "RP67",
+    "target_platform_name": "红方长江口反导驱逐舰 (C)",
+    "time_s": 0,
+    "event_role": "BACKGROUND_TRIGGER"
+  },
+  "strike_waves": [
+    {
+      "question_id": "SCN_000043_L3_01",
+      "wave_id": "WAVE-01",
+      "event_id": "EVT-SCN_000043-W01",
+      "track_id": "TRK-SCN_000043-W01",
+      "beat_time_s": 3600,
+      "launcher_platform_id": "BP98",
+      "launcher_platform_name": "蓝方吕宋海峡反潜导弹编队 (C)",
+      "defense_platform_id": "RP69",
+      "defense_platform_name": "红方长江口近程护卫舰 (C)",
+      "engagement_range_km": 75.5
+    },
+    {
+      "question_id": "SCN_000043_L3_02",
+      "wave_id": "WAVE-02",
+      "event_id": "EVT-SCN_000043-W02",
+      "track_id": "TRK-SCN_000043-W02",
+      "beat_time_s": 4800,
+      "launcher_platform_id": "BP33",
+      "launcher_platform_name": "蓝方协同作战无人机分队 (A)",
+      "defense_platform_id": "RP68",
+      "defense_platform_name": "红方长江口防空巡洋舰 (C)",
+      "engagement_range_km": 85.0
+    },
+    {
+      "question_id": "SCN_000043_L3_03",
+      "wave_id": "WAVE-03",
+      "event_id": "EVT-SCN_000043-W03",
+      "track_id": "TRK-SCN_000043-W03",
+      "beat_time_s": 6600,
+      "launcher_platform_id": "BP33",
+      "launcher_platform_name": "蓝方协同作战无人机分队 (A)",
+      "defense_platform_id": "RP69",
+      "defense_platform_name": "红方长江口近程护卫舰 (C)",
+      "engagement_range_km": 90.5
+    },
+    {
+      "question_id": "SCN_000043_L3_04",
+      "wave_id": "WAVE-04",
+      "event_id": "EVT-SCN_000043-W04",
+      "track_id": "TRK-SCN_000043-W04",
+      "beat_time_s": 8400,
+      "launcher_platform_id": "BP33",
+      "launcher_platform_name": "蓝方协同作战无人机分队 (A)",
+      "defense_platform_id": "RP68",
+      "defense_platform_name": "红方长江口防空巡洋舰 (C)",
+      "engagement_range_km": 45.0
+    },
+    {
+      "question_id": "SCN_000043_L3_05",
+      "wave_id": "WAVE-05",
+      "event_id": "EVT-SCN_000043-W05",
+      "track_id": "TRK-SCN_000043-W05",
+      "beat_time_s": 9600,
+      "launcher_platform_id": "BP33",
+      "launcher_platform_name": "蓝方协同作战无人机分队 (A)",
+      "defense_platform_id": "RP67",
+      "defense_platform_name": "红方长江口反导驱逐舰 (C)",
+      "engagement_range_km": 8.0
+    }
+  ],
+  "kb_fingerprint": "mysql_data_v2.sql@21d9f9f4fd26+neo4j_data_v2.cypher@f9a6054ea400"
+}

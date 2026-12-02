@@ -535,7 +535,10 @@ def run_planrag(
     task_manager_class = build_task_manager(technique)
     llm = build_llm(model, model_method, technique, device, config["OPENAI_API_KEY"])
 
+    from techniques.eval_support import get_last_evaluation
+
     result = None
+    evaluation: Dict[str, Any] = {}
     reasoning_steps: Optional[List[Dict[str, Any]]] = None
     plan_summary = ""
     extracted_facts: Optional[Dict[str, Any]] = None
@@ -555,6 +558,10 @@ def run_planrag(
                 task_manager = task_manager_class.from_llm_and_tools(
                     llm=llm, tools=tools, verbose=True, level=scenario
                 )
+                if on_event is not None:
+                    event_target = getattr(task_manager, "agent", task_manager)
+                    if hasattr(event_target, "_on_event"):
+                        event_target._on_event = on_event
                 # ── Attach reasoning capture callback ──────────────────
                 from memory.reasoning_callback import ReasoningCaptureCallback
                 capture = ReasoningCaptureCallback()
@@ -563,6 +570,7 @@ def run_planrag(
                     from memory.streaming_callback import StreamingCallback
                     callbacks.append(StreamingCallback(on_event))
                 result = run_task_manager(task_manager, model_input, callbacks)
+                evaluation = get_last_evaluation(task_manager)
                 reasoning_steps = capture.steps
                 plan_summary = capture.plan_text
                 extracted_facts = capture.extract_key_facts()
@@ -602,4 +610,6 @@ def run_planrag(
         "model_method": model_method,
         "model": model,
         "answer": result,
+        "coverage_score": float(evaluation.get("coverage_score", 0.0) or 0.0),
+        "evaluation": evaluation,
     }

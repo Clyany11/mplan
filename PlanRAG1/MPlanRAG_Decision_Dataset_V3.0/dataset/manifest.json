@@ -1,0 +1,79 @@
+{
+  "dataset_version": "3.0.0",
+  "calc_version": "RB-L3-3.0",
+  "generator_version": "build_v3.py (100-scenario x 10-question edition)",
+  "rule_set_id": "DOMINO-Benchmark-v3.0",
+  "world_version": "统一故事世界-v3.0",
+  "kb_fingerprint": "mysql_data_v2.sql@21d9f9f4fd26+neo4j_data_v2.cypher@f9a6054ea400",
+  "source_hashes": {
+    "mysql_data_v2.sql": "21d9f9f4fd26bfe350ec11a94c2be81542ca07299211e34bf7450f21dddfaa93",
+    "neo4j_data_v2.cypher": "f9a6054ea400924acf26610fd557b29688b7c447295b150c9c3af9a25c339c54",
+    "rules_v24.json": "3fb9c24ea1be8fd18d9a99ad0550e456be43e6678071f41ff12d7100fdfa92ce"
+  },
+  "seed": 20261201,
+  "split_mode": "unsplit",
+  "scenario_count": 100,
+  "questions_per_scenario": 10,
+  "per_scenario_level_quota": {
+    "L1": 2,
+    "L2": 3,
+    "L3": 5
+  },
+  "scenario_archetypes": {
+    "obs_flip": 20,
+    "overlay_flip": 20,
+    "fault_flip": 20,
+    "five_wave": 40
+  },
+  "temporal_flip_pair_count": 60,
+  "temporal_flip_pair_types": {
+    "obs_arrival_flip": 20,
+    "overlay_depletion_flip": 20,
+    "fault_recovery_flip": 20
+  },
+  "question_count": 1000,
+  "level_counts": {
+    "L1": 200,
+    "L2": 300,
+    "L3": 500
+  },
+  "l3_status_distribution": {
+    "证据不足": 79,
+    "唯一最优候选": 294,
+    "威胁不可拦截": 30,
+    "无合格资源": 34,
+    "并列无法唯一": 63
+  },
+  "l3_insufficient_reason_distribution": {
+    "观测独立来源不足": 23,
+    "观测报告冲突": 33,
+    "数据源故障": 23
+  },
+  "task_kind_counts": {
+    "L1:多属性高速拦截择优": 50,
+    "L1:火力覆盖条件筛选": 50,
+    "L1:装备作用距离跨度评估": 50,
+    "L1:远距与高速极限性能判定": 50,
+    "L2:双平台协同挂载交集与共址研判": 60,
+    "L2:双防区联合防空覆盖与距离研判": 70,
+    "L2:攻防部署空间态势与距离研判": 60,
+    "L2:时点前后移防与耗弹变更研判": 60,
+    "L2:防区电磁与地形环境制约研判": 50,
+    "L3:常规多约束协同拦截决策": 88,
+    "L3:环境制约与动态重规划决策": 150,
+    "L3:突防距离变化反事实决策": 100,
+    "L3:高风险边界安全拒答决策": 162
+  },
+  "tools": [
+    "mysql.platform_lookup",
+    "mysql.loadout_lookup",
+    "mysql.equipment_lookup",
+    "neo4j.deployment_lookup",
+    "neo4j.location_platforms_lookup",
+    "neo4j.zone_link_lookup",
+    "rules.lookup",
+    "scenario.observation_lookup",
+    "scenario.source_status_lookup"
+  ],
+  "observation_schema_version": "OBS-POLICY-1.1"
+}

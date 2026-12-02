@@ -1,0 +1,1302 @@
+[
+  {
+    "scenario_id": "SCN_000001",
+    "archetype": "obs_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R26",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000002",
+    "archetype": "overlay_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B13",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000003",
+    "archetype": "fault_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R30",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000004",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B24",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000005",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R6",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000006",
+    "archetype": "fault_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B27",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000007",
+    "archetype": "fault_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R10",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000008",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B6",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000009",
+    "archetype": "overlay_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R14",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000010",
+    "archetype": "obs_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B11",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000011",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R21",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000012",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B14",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000013",
+    "archetype": "fault_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R23",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000014",
+    "archetype": "obs_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B19",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000015",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R25",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000016",
+    "archetype": "fault_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B27",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000017",
+    "archetype": "obs_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R27",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000018",
+    "archetype": "overlay_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B7",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000019",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R28",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000020",
+    "archetype": "overlay_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B10",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000021",
+    "archetype": "overlay_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R4",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000022",
+    "archetype": "obs_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B12",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000023",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R6",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000024",
+    "archetype": "fault_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B18",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000025",
+    "archetype": "obs_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R11",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000026",
+    "archetype": "fault_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B23",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000027",
+    "archetype": "fault_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R19",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000028",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B26",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000029",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R22",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000030",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B6",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000031",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R23",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000032",
+    "archetype": "obs_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B8",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000033",
+    "archetype": "obs_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R24",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000034",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B11",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000035",
+    "archetype": "fault_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R15",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000036",
+    "archetype": "overlay_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B14",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000037",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R19",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000038",
+    "archetype": "obs_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B18",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000039",
+    "archetype": "fault_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R21",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000040",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B19",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000041",
+    "archetype": "obs_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R22",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000042",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B20",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000043",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R23",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000044",
+    "archetype": "overlay_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B23",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000045",
+    "archetype": "fault_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R24",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000046",
+    "archetype": "obs_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B24",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000047",
+    "archetype": "fault_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R28",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000048",
+    "archetype": "fault_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B25",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000049",
+    "archetype": "fault_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R6",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000050",
+    "archetype": "fault_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B26",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000051",
+    "archetype": "fault_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R12",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000052",
+    "archetype": "fault_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B27",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000053",
+    "archetype": "obs_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R13",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000054",
+    "archetype": "fault_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B28",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000055",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R15",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000056",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B7",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000057",
+    "archetype": "obs_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R16",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000058",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B11",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000059",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R19",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000060",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B18",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000061",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R30",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000062",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B19",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000063",
+    "archetype": "overlay_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R4",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000064",
+    "archetype": "fault_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B2",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000065",
+    "archetype": "overlay_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R7",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000066",
+    "archetype": "fault_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B20",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000067",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R10",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000068",
+    "archetype": "overlay_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B8",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000069",
+    "archetype": "overlay_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R14",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000070",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B11",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000071",
+    "archetype": "overlay_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R2",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000072",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B14",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000073",
+    "archetype": "obs_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R20",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000074",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B18",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000075",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R23",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000076",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B18",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000077",
+    "archetype": "overlay_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R4",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000078",
+    "archetype": "overlay_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B2",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000079",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R19",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000080",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B26",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000081",
+    "archetype": "overlay_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R2",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000082",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B19",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000083",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R21",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000084",
+    "archetype": "overlay_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B21",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000085",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R24",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000086",
+    "archetype": "obs_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B22",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000087",
+    "archetype": "overlay_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R25",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000088",
+    "archetype": "obs_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B29",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000089",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R27",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000090",
+    "archetype": "obs_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B4",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000091",
+    "archetype": "overlay_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R4",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000092",
+    "archetype": "overlay_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B6",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000093",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R15",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000094",
+    "archetype": "obs_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B9",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000095",
+    "archetype": "five_wave",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R24",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000096",
+    "archetype": "overlay_flip",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B1",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000097",
+    "archetype": "obs_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R29",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000098",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B14",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000099",
+    "archetype": "obs_flip",
+    "defense_faction": "红方",
+    "main_defense_location_id": "LOC-R1",
+    "track_count": 5,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  },
+  {
+    "scenario_id": "SCN_000100",
+    "archetype": "five_wave",
+    "defense_faction": "蓝方",
+    "main_defense_location_id": "LOC-B19",
+    "track_count": 6,
+    "question_count": 10,
+    "level_counts": {
+      "L1": 2,
+      "L2": 3,
+      "L3": 5
+    }
+  }
+]

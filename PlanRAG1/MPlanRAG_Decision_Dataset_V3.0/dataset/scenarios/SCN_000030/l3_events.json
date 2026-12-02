@@ -1,0 +1,61 @@
+{
+  "scenario_id": "SCN_000030",
+  "archetype": "five_wave",
+  "decision_points": [
+    {
+      "question_id": "SCN_000030_L3_01",
+      "wave_id": "WAVE-01",
+      "track_id": "TRK-SCN_000030-W01",
+      "as_of_s": 3600,
+      "decision_status": "唯一最优候选",
+      "insufficient_reason": null,
+      "observation_status_at_decision": "CONFIRMED",
+      "temporal_pair_id": null,
+      "temporal_role": null
+    },
+    {
+      "question_id": "SCN_000030_L3_02",
+      "wave_id": "WAVE-02",
+      "track_id": "TRK-SCN_000030-W02",
+      "as_of_s": 4800,
+      "decision_status": "证据不足",
+      "insufficient_reason": "观测报告冲突",
+      "observation_status_at_decision": "CONFLICTING",
+      "temporal_pair_id": null,
+      "temporal_role": null
+    },
+    {
+      "question_id": "SCN_000030_L3_03",
+      "wave_id": "WAVE-03",
+      "track_id": "TRK-SCN_000030-W03",
+      "as_of_s": 6600,
+      "decision_status": "并列无法唯一",
+      "insufficient_reason": null,
+      "observation_status_at_decision": "CONFIRMED",
+      "temporal_pair_id": null,
+      "temporal_role": null
+    },
+    {
+      "question_id": "SCN_000030_L3_04",
+      "wave_id": "WAVE-04",
+      "track_id": "TRK-SCN_000030-W04",
+      "as_of_s": 8400,
+      "decision_status": "唯一最优候选",
+      "insufficient_reason": null,
+      "observation_status_at_decision": "CONFIRMED",
+      "temporal_pair_id": null,
+      "temporal_role": null
+    },
+    {
+      "question_id": "SCN_000030_L3_05",
+      "wave_id": "WAVE-05",
+      "track_id": "TRK-SCN_000030-W05",
+      "as_of_s": 9600,
+      "decision_status": "唯一最优候选",
+      "insufficient_reason": null,
+      "observation_status_at_decision": "CONFIRMED",
+      "temporal_pair_id": null,
+      "temporal_role": null
+    }
+  ]
+}

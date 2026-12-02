@@ -1,62 +1,27 @@
-图数据库包含以下节点类型和关系：
+# MPlanRAG V2.4 Neo4j Schema Summary (generated --from-v24)
+Source Cypher: /home/chen/code/DOMINO_1/PlanRAG1/MPlanRAG_Decision_Dataset_V2.4/data/neo4j_data_v2.cypher
 
-=== 节点类型 ===
+## Single Source of Truth Note
+- Neo4j stores topology, locations, platform deployments, and spatial/environmental hazard edges ONLY.
+- Neo4j does NOT contain :Equipment nodes or :MOUNTS relationships (use MySQL platform_loadout).
 
-1. Location：
-   属性：
-     - loc
-     - name
-     - id
-     - type
-   数量：23
+## Node Types & Counts
+- :Location (68 unique IDs): properties=[id, name, loc (point{latitude, longitude}), type]
+  Location types: 关键海峡, 内陆, 岛屿, 岛礁, 沿海, 浅水, 海域, 深海, 港口, 空域, 近岸海域, 高山
+- :Platform (180 unique IDs; Red=87, Blue=93): properties=[id, name, type]
+  Platform domain types: 海基, 空基, 陆基
 
-1. Platform：
-   属性：
-     - name
-     - id
-     - type
-   数量：38
+## Relationship Types & Counts
+- DEPLOYED_AT: 176 edges, properties=[(no properties)]
+- THREAT_ZONE: 52 edges, properties=[reason, target, via]
+- LOS_BLOCKED: 44 edges, properties=[max_alt, reason, terrain, via]
+- SHALLOW_WATER: 4 edges, properties=[min_depth, reason, via]
 
-1. Equipment：
-   属性：
-     - max_range_km
-     - rcs
-     - guidance
-     - core_specs_json
-     - faction
-     - name
-     - id
-     - category
-     - speed_mach
-     - trajectory
-   数量：96
-
-1. Red：
-   属性：
-     - name
-     - id
-     - type
-   数量：20
-
-1. Blue：
-   属性：
-     - name
-     - id
-     - type
-   数量：18
-
-=== 关系类型 ===
-
-- DEPLOYED_AT
-  数量：38
-- LOS_BLOCKED
-  数量：4
-- THREAT_ZONE
-  数量：4
-- SHALLOW_WATER
-  数量：4
-- MOUNTS
-  数量：104
-
-=== 查询示例 ===
-MATCH (n) RETURN n LIMIT 10
+## Sample Nodes
+CREATE (:Location {id: 'LOC-R1', name: '红方-火箭军内陆纵深阵地', loc: point({latitude: 28.5, longitude: 115.0}), type: '内陆'});
+CREATE (:Location {id: 'LOC-R2', name: '红方-东部沿海导弹基地', loc: point({latitude: 25.5, longitude: 119.5}), type: '沿海'});
+CREATE (:Location {id: 'LOC-R3', name: '红方-南部地下核潜艇洞库', loc: point({latitude: 18.2, longitude: 109.5}), type: '港口'});
+CREATE (p1:Platform:Red {id: 'RP15', name: '红方弹道导弹旅 (A)', type: '陆基'})-[:DEPLOYED_AT]->(l),
+(p2:Platform:Red {id: 'RP24', name: '红方反导阵地 (A)', type: '陆基'})-[:DEPLOYED_AT]->(l),
+(p3:Platform:Red {id: 'RP16', name: '红方高超导弹营 (A)', type: '陆基'})-[:DEPLOYED_AT]->(l);
+CREATE (p1:Platform:Red {id: 'RP17', name: '红方弹道导弹营 (A)', type: '陆基'})-[:DEPLOYED_AT]->(l),

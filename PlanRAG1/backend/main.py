@@ -6,6 +6,7 @@ from backend.api.routes.domino import router as domino_router
 from backend.api.routes.experiments import router as experiments_router
 from backend.api.routes.health import router as health_router
 from backend.api.routes.knowledge import router as knowledge_router
+from backend.api.routes.memory import router as memory_router
 from backend.api.routes.qa import router as qa_router
 from backend.api.routes.questions import router as questions_router
 from backend.api.routes.root import router as root_router
@@ -43,3 +44,4 @@ app.include_router(settings_router)
 app.include_router(domino_router)
 app.include_router(scenarios_router)
 app.include_router(experiments_router)
+app.include_router(memory_router)

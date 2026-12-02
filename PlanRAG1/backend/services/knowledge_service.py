@@ -1,8 +1,8 @@
-"""知识管理模块 —— MPlanRAG_Decision_Dataset_V2.3 只读展示服务。
+"""知识管理模块 —— MPlanRAG_Decision_Dataset_V2.4 只读展示服务。
 
 安全约定（与项目硬约束一致）：
 - 只读取「可见」文件白名单：manifest / scenario_index / questions_visible / kb_snapshot，
-  以及每个场景目录下的 scenario.json / observations.json / questions.json。
+  以及每个场景目录下的 scenario_public.json / runtime_state.json / questions.json。
 - 任何文件名包含 `_hidden` 的一律拒绝，绝不把 gold / ground_truth / events / 参考轨迹泄漏给前端。
 """
 
@@ -14,8 +14,8 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 _VISIBLE_SCENARIO_FILES = {
-    "scenario.json",
-    "observations.json",
+    "scenario_public.json",
+    "runtime_state.json",
     "questions.json",
 }
 
@@ -25,18 +25,19 @@ _VISIBLE_TOP_FILES = {
     "questions_visible.json",
     "kb_snapshot.json",
     "agent_visible/l4_rules.json",
+    "agent_visible/observation_rules.json",
     "agent_visible/rule_catalog.json",
 }
 
 
 class KnowledgeService:
-    """读取并结构化 MPlanRAG_Decision_Dataset_V2.3 数据集，供前端展示。"""
+    """读取并结构化 MPlanRAG_Decision_Dataset_V2.4 数据集，供前端展示。"""
 
     def __init__(self, dataset_root: Optional[str] = None) -> None:
         if dataset_root is None:
             project_root = Path(__file__).resolve().parents[2]
             dataset_root = (
-                project_root / "MPlanRAG_Decision_Dataset_V2.3" / "dataset"
+                project_root / "MPlanRAG_Decision_Dataset_V2.4" / "dataset"
             )
         self.root = Path(dataset_root)
         if not self.root.is_dir():
@@ -108,6 +109,7 @@ class KnowledgeService:
 
     def get_kb_snapshot(self) -> Dict[str, Any]:
         snapshot = self._read_json("kb_snapshot.json")
+        loadouts = snapshot.get("loadouts", [])
         return {
             "snapshot_mode": "frozen",
             "kb_note": "构建期知识库快照（%s）" % snapshot.get("world_version", ""),
@@ -117,21 +119,37 @@ class KnowledgeService:
             "equipment": snapshot.get("equipment", []),
             "locations": snapshot.get("locations", []),
             "deployments": snapshot.get("deployments", []),
-            "mounts": snapshot.get("loadouts", []),
+            "env_edges": snapshot.get("env_edges", []),
+            "loadouts": loadouts,
+            "mounts": loadouts,
+        }
+
+    def get_rules(self) -> Dict[str, Any]:
+        """读取 V2.4 可见规则集（l4_rules / observation_rules / rule_catalog）。"""
+        l4_rules = self._read_json("agent_visible/l4_rules.json")
+        obs_rules = self._read_json("agent_visible/observation_rules.json")
+        catalog = self._read_json("agent_visible/rule_catalog.json")
+        return {
+            "rule_set_id": catalog.get("rule_set_id") or l4_rules.get("rule_set_id", ""),
+            "dataset_version": catalog.get("dataset_version", "2.4.0"),
+            "l4_rules": l4_rules,
+            "observation_rules": obs_rules,
+            "rule_catalog": catalog,
         }
 
     def get_kb_repo_counts(self) -> Dict[str, int]:
         """统计本数据集自带知识仓库规模（data/ 下的源 SQL/cypher）。"""
         import re
         data_root = self.root.parent / "data"
-        sql_path = data_root / "mysql_data_v1.sql"
-        cypher_path = data_root / "neo4j_data_v1.cypher"
+        sql_path = data_root / "mysql_data_v2.sql"
+        cypher_path = data_root / "neo4j_data_v2.cypher"
 
         counts = {
             "platforms": 0,
             "equipment": 0,
             "locations": 0,
             "deployments": 0,
+            "env_edges": 0,
             "mounts": 0,
         }
 
@@ -151,15 +169,21 @@ class KnowledgeService:
             cypher = cypher_path.read_text(encoding="utf-8")
             counts["locations"] = len(re.findall(r"CREATE\s+\(:Location", cypher))
             counts["deployments"] = len(re.findall(r"DEPLOYED_AT", cypher))
+            counts["env_edges"] = len(re.findall(r"\[:(?:THREAT_ZONE|LOS_BLOCKED|SHALLOW_WATER)\b", cypher))
+        else:
+            snap_path = self.root / "kb_snapshot.json"
+            if snap_path.is_file():
+                snap = json.loads(snap_path.read_text(encoding="utf-8"))
+                counts["env_edges"] = len(snap.get("env_edges") or [])
 
         return counts
 
     def get_scenario(self, scenario_id: str) -> Dict[str, Any]:
         base = f"scenarios/{scenario_id}"
-        scenario = self._read_json(f"{base}/scenario.json")
+        scenario = self._read_json(f"{base}/scenario_public.json")
+        runtime_state = self._read_json(f"{base}/runtime_state.json")
         questions = self._read_json(f"{base}/questions.json")
-        observation_doc = self._read_json(f"{base}/observations.json")
-        observations = observation_doc.get("observations", [])
+        observations = runtime_state.get("observations", [])
 
         tasks = [
             {
@@ -180,8 +204,12 @@ class KnowledgeService:
             "sides": scenario.get("sides", {}),
             "incident": scenario.get("incident", {}),
             "strike_waves": scenario.get("strike_waves", []),
-            "observation_policy": scenario.get("observation_policy", {}),
-            "source_names": scenario.get("observation_sources", []),
+            "observation_policy": runtime_state.get("observation_policy", {}),
+            "source_names": runtime_state.get("observation_sources", []),
+            "source_availability": runtime_state.get("source_availability", []),
+            "observation_source_availability": runtime_state.get(
+                "observation_source_availability", []
+            ),
             "rules_ref": self._read_json("manifest.json").get("rule_set_id", ""),
             "rules": self._read_json("agent_visible/l4_rules.json"),
             "question_count": len(questions),

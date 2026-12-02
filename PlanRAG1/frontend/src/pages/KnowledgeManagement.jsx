@@ -11,14 +11,16 @@ const LEVEL_LABELS = {
 const KB_ENTITY_LABELS = {
   platforms: "平台",
   equipment: "装备",
+  mounts: "挂载关系 (MySQL)",
   locations: "地点",
-  deployments: "部署关系",
-  mounts: "挂载关系",
+  deployments: "部署关系 (Neo4j)",
+  env_edges: "环境阻碍边 (Neo4j)",
 };
 
-export default function KnowledgeManagement() {
+export default function KnowledgeManagement({ onTryQuestion }) {
   const [overview, setOverview] = useState(null);
   const [kb, setKb] = useState(null);
+  const [rules, setRules] = useState(null);
   const [scenarios, setScenarios] = useState([]);
   const [selected, setSelected] = useState(null);
   const [versionOpen, setVersionOpen] = useState(false);
@@ -30,10 +32,11 @@ export default function KnowledgeManagement() {
       setLoading(true);
       setError("");
       try {
-        const [ovRes, kbRes, scRes] = await Promise.all([
+        const [ovRes, kbRes, scRes, ruRes] = await Promise.all([
           fetch("/api/v1/knowledge/overview"),
           fetch("/api/v1/knowledge/kb"),
           fetch("/api/v1/knowledge/scenarios"),
+          fetch("/api/v1/knowledge/rules"),
         ]);
         if (!ovRes.ok || !kbRes.ok || !scRes.ok) {
           throw new Error("知识数据加载失败");
@@ -41,6 +44,9 @@ export default function KnowledgeManagement() {
         setOverview(await ovRes.json());
         setKb(await kbRes.json());
         setScenarios(await scRes.json());
+        if (ruRes.ok) {
+          setRules(await ruRes.json());
+        }
       } catch (err) {
         setError(err.message || "加载失败");
       } finally {
@@ -55,7 +61,7 @@ export default function KnowledgeManagement() {
       <div className="page-panel">
         <div className="card-header">
           <h2>知识管理</h2>
-          <span>正在加载 MPlanRAG_Decision_Dataset_V2.3 数据集…</span>
+          <span>正在加载 MPlanRAG_Decision_Dataset_V2.4 数据集…</span>
         </div>
         <div className="status-card loading">
           <strong>加载中</strong>
@@ -96,10 +102,10 @@ export default function KnowledgeManagement() {
 
       <section className="panel-card">
         <div className="card-header">
-          <h2>知识库快照</h2>
-          <span>仅展示参与推理的可见文件，不含隐藏答案</span>
+          <h2>知识库快照（MPlanRAG V2.4 SSoT）</h2>
+          <span>MySQL: 平台/装备/挂载 · Neo4j: 地点/部署/环境阻碍 · 不含隐藏答案</span>
         </div>
-        <KnowledgeBrowser kb={kb} />
+        <KnowledgeBrowser kb={kb} rules={rules} />
       </section>
 
       <section className="panel-card">
@@ -113,7 +119,7 @@ export default function KnowledgeManagement() {
           onClick={() => setVersionOpen((v) => !v)}
         >
           <div className="version-entry-head">
-            <strong>MPlanRAG_Decision_Dataset_V2.3</strong>
+            <strong>MPlanRAG_Decision_Dataset_V2.4</strong>
             <span className="version-entry-tag">{overview.version}</span>
           </div>
           <div className="version-entry-stats">
@@ -144,7 +150,11 @@ export default function KnowledgeManagement() {
       </section>
 
       {selected && (
-        <ScenarioDetail scenarioId={selected.scenario_id} onClose={() => setSelected(null)} />
+        <ScenarioDetail
+          scenarioId={selected.scenario_id}
+          onClose={() => setSelected(null)}
+          onTryQuestion={onTryQuestion}
+        />
       )}
     </div>
   );
@@ -159,17 +169,19 @@ function StatCard({ label, value }) {
   );
 }
 
-function KnowledgeBrowser({ kb }) {
+function KnowledgeBrowser({ kb, rules }) {
   const [tab, setTab] = useState("platforms");
   const tabs = [
-    { key: "platforms", label: "平台", data: kb.platforms },
-    { key: "equipment", label: "装备", data: kb.equipment },
-    { key: "locations", label: "地点", data: kb.locations },
-    { key: "deployments", label: "部署", data: kb.deployments },
-    { key: "mounts", label: "挂载", data: kb.mounts },
+    { key: "platforms", label: "平台 (MySQL)", data: kb.platforms },
+    { key: "equipment", label: "装备 (MySQL)", data: kb.equipment },
+    { key: "mounts", label: "挂载 (MySQL)", data: kb.loadouts || kb.mounts },
+    { key: "locations", label: "地点 (Neo4j)", data: kb.locations },
+    { key: "deployments", label: "部署 (Neo4j)", data: kb.deployments },
+    { key: "env_edges", label: "环境阻碍 (Neo4j)", data: kb.env_edges || [] },
+    { key: "rules", label: "规则集 (V2.4)", data: rules || {} },
   ];
 
-  const current = tabs.find((t) => t.key === tab);
+  const current = tabs.find((t) => t.key === tab) || tabs[0];
 
   return (
     <div className="kb-browser">
@@ -244,7 +256,7 @@ function ScenarioTable({ scenarios, onSelect, selectedId }) {
   );
 }
 
-function ScenarioDetail({ scenarioId, onClose }) {
+function ScenarioDetail({ scenarioId, onClose, onTryQuestion }) {
   const [detail, setDetail] = useState(null);
   const [error, setError] = useState("");
 
@@ -300,8 +312,21 @@ function ScenarioDetail({ scenarioId, onClose }) {
               <div className="qa-list">
                 {detail.questions.map((q) => (
                   <div key={q.task_id} className="qa-item">
-                    <div className="qa-meta mono">
-                      {q.task_id} · {q.level} · {q.task_kind}
+                    <div className="qa-item-head">
+                      <div className="qa-meta mono">
+                        {q.task_id} · {q.level} · {q.task_kind}
+                      </div>
+                      {onTryQuestion && (
+                        <button
+                          className="link-btn"
+                          onClick={() => {
+                            onClose();
+                            onTryQuestion({ scenario: q.level, question_id: q.task_id });
+                          }}
+                        >
+                          去推理验证 →
+                        </button>
+                      )}
                     </div>
                     <div className="qa-question">{q.question}</div>
                   </div>

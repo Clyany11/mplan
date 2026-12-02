@@ -7,7 +7,7 @@ const LEVEL_LABELS = {
   L4: "L4 拦截方案决策",
 };
 
-export default function ScenarioDataset() {
+export default function ScenarioDataset({ onTryQuestion }) {
   const [version, setVersion] = useState(null);
   const [families, setFamilies] = useState([]);
   const [selectedFamily, setSelectedFamily] = useState(null);
@@ -151,6 +151,7 @@ export default function ScenarioDataset() {
         <ScenarioDetail
           scenarioId={selected.scenario_id}
           onClose={() => setSelected(null)}
+          onTryQuestion={onTryQuestion}
         />
       )}
     </div>
@@ -171,7 +172,7 @@ function VersionCard({ version }) {
     <section className="panel-card">
       <div className="card-header">
         <h2>数据集版本</h2>
-        <span>MPlanRAG_Decision_Dataset_V2.3 · 元信息</span>
+        <span>MPlanRAG_Decision_Dataset_V2.4 · 元信息</span>
       </div>
 
       <div className="version-grid">
@@ -203,6 +204,9 @@ function VersionCard({ version }) {
             </span>
             <span>
               挂载 <b>{kb.mount_records ?? kb.mounts}</b>
+            </span>
+            <span>
+              环境阻碍 <b>{kb.env_edges ?? 0}</b>
             </span>
           </div>
         </>
@@ -276,7 +280,7 @@ function ScenarioTable({ scenarios, onSelect, selectedId }) {
   );
 }
 
-function ScenarioDetail({ scenarioId, onClose }) {
+function ScenarioDetail({ scenarioId, onClose, onTryQuestion }) {
   const [detail, setDetail] = useState(null);
   const [error, setError] = useState("");
 
@@ -334,8 +338,21 @@ function ScenarioDetail({ scenarioId, onClose }) {
               <div className="qa-list">
                 {detail.questions.map((q) => (
                   <div key={q.task_id} className="qa-item">
-                    <div className="qa-meta mono">
-                      {q.task_id} · {q.level} · {q.task_kind}
+                    <div className="qa-item-head">
+                      <div className="qa-meta mono">
+                        {q.task_id} · {q.level} · {q.task_kind}
+                      </div>
+                      {onTryQuestion && (
+                        <button
+                          className="link-btn"
+                          onClick={() => {
+                            onClose();
+                            onTryQuestion({ scenario: q.level, question_id: q.task_id });
+                          }}
+                        >
+                          去推理验证 →
+                        </button>
+                      )}
                     </div>
                     <div className="qa-question">{q.question}</div>
                   </div>

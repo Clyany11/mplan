@@ -1,0 +1,254 @@
+[
+  {
+    "question_id": "SCN_000068_L1_01",
+    "scenario_id": "SCN_000068",
+    "level": "L1",
+    "task_kind": "火力覆盖条件筛选",
+    "source_task_kind": "装备射程条件筛选",
+    "as_of_s": 0,
+    "question": "前沿阵地拟对25公里以外的目标组织火力抗击，现有备选装备“蓝方舰载远程防空导弹 (A)”、“蓝方近程点防御导弹 (B)”、“红方重型多用途突防战机 (C)”，哪些型号的最大射程足以覆盖该任务距离？",
+    "allowed_tools": [
+      "mysql.equipment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v3.0",
+    "provenance": "统一故事场景装备底座（MySQL 权威装备参数库）",
+    "task_parameters": {
+      "equipment_ids": [
+        "BM23",
+        "BM91",
+        "RM94"
+      ],
+      "range_threshold_km": 25.0
+    }
+  },
+  {
+    "question_id": "SCN_000068_L1_02",
+    "scenario_id": "SCN_000068",
+    "level": "L1",
+    "task_kind": "远距与高速极限性能判定",
+    "source_task_kind": "装备性能查询",
+    "as_of_s": 0,
+    "question": "请核查“红方高超音速滑翔导弹 (A)”、“红方高超速掠海反舰弹 (C)”、“红方宽频被动反辐射弹 (C)”的射程与速度登记指标，明确射程覆盖最远的是哪型、速度最快的是哪型，并给出由远及近的射程排序。",
+    "allowed_tools": [
+      "mysql.equipment_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v3.0",
+    "provenance": "统一故事场景装备底座（MySQL 权威装备参数库）",
+    "task_parameters": {
+      "equipment_ids": [
+        "RM10",
+        "RM91",
+        "RM96"
+      ]
+    }
+  },
+  {
+    "question_id": "SCN_000068_L2_01",
+    "scenario_id": "SCN_000068",
+    "level": "L2",
+    "task_kind": "时点前后移防与耗弹变更研判",
+    "source_task_kind": "时点前后部署与挂载变更核查",
+    "as_of_s": 6600,
+    "question": "时态态势核验：请追踪蓝方导弹驱逐舰 (B)（BP03）从T0到T0+6600秒的动态演进，明确其初始与当前部署地点，以及移除、补增或数量改变的挂载武器。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.location_platforms_lookup",
+      "neo4j.zone_link_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v3.0",
+    "provenance": "统一故事场景态势 + MySQL/Neo4j 跨库权威登记",
+    "task_parameters": {
+      "platform_id": "BP03",
+      "baseline_time_s": 0
+    }
+  },
+  {
+    "question_id": "SCN_000068_L2_02",
+    "scenario_id": "SCN_000068",
+    "level": "L2",
+    "task_kind": "攻防部署空间态势与距离研判",
+    "source_task_kind": "部署位置与距离核查",
+    "as_of_s": 0,
+    "question": "请查询红方南海西翼突击战斗机 (C)（RP95）与蓝方导弹驱逐舰 (C)（BP04）的部署拓扑关系，汇报双方所在阵地以及相隔多少公里。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.location_platforms_lookup",
+      "neo4j.zone_link_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v3.0",
+    "provenance": "统一故事场景态势 + MySQL/Neo4j 跨库权威登记",
+    "task_parameters": {
+      "attacker_id": "RP95",
+      "defender_id": "BP04"
+    }
+  },
+  {
+    "question_id": "SCN_000068_L2_03",
+    "scenario_id": "SCN_000068",
+    "level": "L2",
+    "task_kind": "双防区联合防空覆盖与距离研判",
+    "source_task_kind": "双地点联合防空覆盖与距离核查",
+    "as_of_s": 0,
+    "question": "针对蓝方-南部海峡外海防空巡逻区（LOC-B8）与蓝方-马里亚纳前哨防空区（LOC-B25）的联合防空筹划，请提供两地直线间距、驻防平台配置以及联合拦截武器清单、总弹量和最大射程极值。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.location_platforms_lookup",
+      "neo4j.zone_link_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v3.0",
+    "provenance": "统一故事场景态势 + MySQL/Neo4j 跨库权威登记",
+    "task_parameters": {
+      "location_a_id": "LOC-B8",
+      "location_b_id": "LOC-B25"
+    }
+  },
+  {
+    "question_id": "SCN_000068_L3_01",
+    "scenario_id": "SCN_000068",
+    "level": "L3",
+    "task_kind": "常规多约束协同拦截决策",
+    "source_task_kind": "拦截决策与优先级判定",
+    "as_of_s": 3495,
+    "question": "面向T0+3495秒的来袭威胁：轨迹TRK-SCN_000068-W01（来自红方南海西翼突击战斗机 (C)）已进入蓝方导弹驱逐舰 (B)15公里抗击范围。请核验多源空情可信度与防区可用弹药，给出最终决策意见。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.location_platforms_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup",
+      "scenario.observation_lookup",
+      "scenario.source_status_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v3.0",
+    "provenance": "统一故事场景动态态势 + 知识库权威登记（多源观测 / MySQL / Neo4j / 规则集）",
+    "task_parameters": {
+      "track_id": "TRK-SCN_000068-W01",
+      "wave_id": "WAVE-01",
+      "engagement_range_km": 15.0
+    },
+    "temporal_pair_id": "TPAIR-SCN_000068",
+    "temporal_role": "before"
+  },
+  {
+    "question_id": "SCN_000068_L3_02",
+    "scenario_id": "SCN_000068",
+    "level": "L3",
+    "task_kind": "环境制约与动态重规划决策",
+    "source_task_kind": "拦截决策与优先级判定",
+    "as_of_s": 3600,
+    "question": "T0+3600秒作战简报：发现红方南海西翼突击战斗机 (C)方向目标TRK-SCN_000068-W01向蓝方导弹驱逐舰 (B)突防，当前相距15公里。请综合规则优先级、环境影响及友邻协同条件，制定处置对策。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.location_platforms_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup",
+      "scenario.observation_lookup",
+      "scenario.source_status_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v3.0",
+    "provenance": "统一故事场景动态态势 + 知识库权威登记（多源观测 / MySQL / Neo4j / 规则集）",
+    "task_parameters": {
+      "track_id": "TRK-SCN_000068-W01",
+      "wave_id": "WAVE-01",
+      "engagement_range_km": 15.0
+    },
+    "temporal_pair_id": "TPAIR-SCN_000068",
+    "temporal_role": "after"
+  },
+  {
+    "question_id": "SCN_000068_L3_03",
+    "scenario_id": "SCN_000068",
+    "level": "L3",
+    "task_kind": "环境制约与动态重规划决策",
+    "source_task_kind": "拦截决策与优先级判定",
+    "as_of_s": 4800,
+    "question": "在T0+4800秒这一时刻，蓝方外海协同驱逐舰 (A)侦获源自红方无人察打突击中队 (A)的目标TRK-SCN_000068-W02，交战距离5.5公里。请研判是否应组织防空拦截、优先动用何种武器，或阐明阻断因素。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.location_platforms_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup",
+      "scenario.observation_lookup",
+      "scenario.source_status_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v3.0",
+    "provenance": "统一故事场景动态态势 + 知识库权威登记（多源观测 / MySQL / Neo4j / 规则集）",
+    "task_parameters": {
+      "track_id": "TRK-SCN_000068-W02",
+      "wave_id": "WAVE-02",
+      "engagement_range_km": 5.5
+    }
+  },
+  {
+    "question_id": "SCN_000068_L3_04",
+    "scenario_id": "SCN_000068",
+    "level": "L3",
+    "task_kind": "突防距离变化反事实决策",
+    "source_task_kind": "距离反事实与规则重算",
+    "as_of_s": 6600,
+    "question": "T0+6600秒距离敏感性研判：蓝方导弹驱逐舰 (C)需拦截红方高超导弹营 (A)方向来袭目标TRK-SCN_000068-W03（原距离2公里）。请对比原距离与80.000000公里两种交战距离下的规则决策结果，明确是否发生决策变化。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.location_platforms_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup",
+      "scenario.observation_lookup",
+      "scenario.source_status_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v3.0",
+    "provenance": "统一故事场景动态态势 + 知识库权威登记（多源观测 / MySQL / Neo4j / 规则集）",
+    "task_parameters": {
+      "counterfactual_range_km": 80.0,
+      "track_id": "TRK-SCN_000068-W03",
+      "wave_id": "WAVE-03",
+      "engagement_range_km": 2.0
+    }
+  },
+  {
+    "question_id": "SCN_000068_L3_05",
+    "scenario_id": "SCN_000068",
+    "level": "L3",
+    "task_kind": "常规多约束协同拦截决策",
+    "source_task_kind": "拦截决策与优先级判定",
+    "as_of_s": 8400,
+    "question": "T0+8400秒实时空情：红方南海西翼突击战斗机 (C)关联目标TRK-SCN_000068-W04正朝蓝方外海协同驱逐舰 (A)高速接近，距离5.5公里。请结合观测融合结果与当前防区态势，给出权威拦截结论。",
+    "allowed_tools": [
+      "mysql.platform_lookup",
+      "mysql.loadout_lookup",
+      "mysql.equipment_lookup",
+      "neo4j.deployment_lookup",
+      "neo4j.location_platforms_lookup",
+      "neo4j.zone_link_lookup",
+      "rules.lookup",
+      "scenario.observation_lookup",
+      "scenario.source_status_lookup"
+    ],
+    "rule_set_id": "DOMINO-Benchmark-v3.0",
+    "provenance": "统一故事场景动态态势 + 知识库权威登记（多源观测 / MySQL / Neo4j / 规则集）",
+    "task_parameters": {
+      "track_id": "TRK-SCN_000068-W04",
+      "wave_id": "WAVE-04",
+      "engagement_range_km": 5.5
+    }
+  }
+]

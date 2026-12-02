@@ -1,0 +1,19 @@
+{
+  "verifier_version": "independent-sqlite-rules-observation-aware-3.0",
+  "all_passed": true,
+  "question_count": 1000,
+  "checked_by_level": {
+    "L1": 200,
+    "L2": 300,
+    "L3": 500
+  },
+  "failed_count": 0,
+  "zero_future_observation_leak": true,
+  "scope": "从MySQL/Neo4j/规则库源数据、V3.0公开题目与拟真化runtime_state独立复算L1-L3全量1,000题，并验证零未来信息引用闭环。",
+  "source_hashes": {
+    "mysql_data_v2.sql": "21d9f9f4fd26bfe350ec11a94c2be81542ca07299211e34bf7450f21dddfaa93",
+    "neo4j_data_v2.cypher": "f9a6054ea400924acf26610fd557b29688b7c447295b150c9c3af9a25c339c54",
+    "rules_v24.json": "3fb9c24ea1be8fd18d9a99ad0550e456be43e6678071f41ff12d7100fdfa92ce"
+  },
+  "failures": []
+}

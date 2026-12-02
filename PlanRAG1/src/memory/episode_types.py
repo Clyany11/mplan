@@ -1,322 +1,443 @@
-"""Episode data structure for episodic memory."""
+"""Structured Episode schema, entity extraction, answer matching, and quality scoring."""
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Any, Dict, List, Optional
+
+# MPlanRAG V2.4 domain entity ID pattern
+V24_ENTITY_PATTERN = re.compile(
+    r"\b("
+    r"(?:RP|BP|RM|BM|RE|BE)\d+[A-Za-z0-9_-]*"
+    r"|LOC-[A-Za-z0-9_-]+"
+    r"|LRAD-[A-Za-z0-9_-]+"
+    r"|TRK-[A-Za-z0-9_-]+"
+    r"|SCN_\d+"
+    r"|WAVE-\d+"
+    r"|AREA-\d+"
+    r"|R(?:[1-9]|1\d|20)"
+    r")\b"
+)
+
+ERROR_MARKERS = (
+    "tool error",
+    "error:",
+    "traceback",
+    "syntaxerror",
+    "cyphersyntaxerror",
+    "programmingerror",
+    "operationalerror",
+    "exception:",
+    "调用失败",
+    "执行失败",
+)
 
 
 def _extract_entities_from_text(text: str) -> List[str]:
-    """Extract military entity names from text (reuse pattern from working_memory.py)."""
-    entities: List[str] = []
-    for pattern in [
-        re.compile(r'“([^”]+)”'),       # Chinese quotes  "…"
-        re.compile(r'「([^」]+)」'),       # Japanese-style quotes 「…」
-        re.compile(r'"([^"]+)"'),
-        re.compile(r"'([^']+)'"),
-    ]:
-        for match in pattern.findall(text):
-            if match.strip() and len(match.strip()) > 1:
-                entities.append(match.strip())
-    for match in re.findall(r'\b(?:BP|RP|BM|RM|BE|RE|LOC)[\-]?\d+', text):
-        entities.append(match)
-    # Deduplicate preserving order
+    """Extract ordered, deduplicated V2.4 entity and rule IDs from text."""
+    if not text:
+        return []
     seen = set()
-    unique = []
-    for e in entities:
-        if e not in seen:
-            seen.add(e)
-            unique.append(e)
-    return unique
+    ordered: List[str] = []
+    for match in V24_ENTITY_PATTERN.finditer(text):
+        val = match.group(1)
+        if val not in seen:
+            seen.add(val)
+            ordered.append(val)
+    return ordered
+
+
+def _make_episode_id(
+    question: str,
+    technique: str,
+    level: str = "",
+    question_num: int = 0,
+) -> str:
+    """Deterministic episode ID so repeated runs deduplicate cleanly in ChromaDB."""
+    norm_q = re.sub(r"\s+", " ", (question or "").strip())
+    q_hash = hashlib.sha256(norm_q.encode("utf-8")).hexdigest()[:12]
+    tech = re.sub(r"[^A-Za-z0-9_-]", "_", (technique or "PlanRAG_eval").strip())
+    lvl = re.sub(r"[^A-Za-z0-9_-]", "_", (level or "L0").strip())
+    return f"ep_{tech}_{lvl}_q{question_num}_{q_hash}"
+
+
+def _is_error_observation(obs: Any) -> bool:
+    text = str(obs or "").strip().lower()
+    if not text or text in ("[]", "{}", "()", "none", "结果为空"):
+        return True
+    return any(marker in text for marker in ERROR_MARKERS)
+
+
+def _compact_value(text: str, max_len: int = 90) -> str:
+    cleaned = re.sub(r"\s+", " ", str(text or "").strip())
+    if len(cleaned) <= max_len:
+        return cleaned
+    return cleaned[: max_len - 3] + "..."
+
+
+def _build_reasoning_summary(
+    steps: Optional[List[Dict[str, Any]]] = None,
+    execution_log: str = "",
+    plan_summary: str = "",
+    max_steps: int = 6,
+) -> str:
+    """Build a noise-free reasoning summary focusing on plan & successful tool steps."""
+    if steps:
+        ok_lines: List[str] = []
+        plan_line = f"Plan: {_compact_value(plan_summary, 160)}" if plan_summary else ""
+        for idx, step in enumerate(steps, start=1):
+            tool = str(step.get("tool") or step.get("action") or "Tool").strip()
+            thought = str(step.get("thought") or "").strip()
+            action_in = str(step.get("action_input") or "").strip()
+            obs = str(step.get("observation") or "").strip()
+            is_err = bool(step.get("is_error")) or _is_error_observation(obs)
+
+            if not plan_line and "Plan:" in thought:
+                m = re.search(
+                    r"Plan\s*:\s*(.*?)(?:\n(?:Current step|Thought|Action)|$)",
+                    thought,
+                    re.DOTALL,
+                )
+                if m:
+                    plan_line = "Plan: " + _compact_value(m.group(1), 160)
+
+            if is_err:
+                continue
+
+            ok_lines.append(
+                f"Step {idx}[{tool}]: in={_compact_value(action_in, 75)} -> out={_compact_value(obs, 80)}"
+            )
+
+        summary_parts: List[str] = []
+        if plan_line:
+            summary_parts.append(plan_line)
+        summary_parts.extend(ok_lines[:max_steps])
+        if summary_parts:
+            return "\n".join(summary_parts)
+
+    if plan_summary:
+        return f"Plan: {_compact_value(plan_summary, 200)}"
+    if execution_log:
+        return _compact_value(execution_log, 420)
+    return ""
+
+
+def _extract_key_terms(text: str) -> List[str]:
+    """Extract normalized candidate tokens and key=value RHS values from an answer."""
+    if not text:
+        return []
+    raw = str(text).strip()
+    terms: List[str] = []
+
+    if raw.startswith("{") and raw.endswith("}"):
+        try:
+            obj = json.loads(raw)
+            if isinstance(obj, dict):
+                for k, v in obj.items():
+                    terms.append(str(v).strip())
+                    terms.append(f"{k}={v}")
+        except Exception:
+            pass
+
+    for part in re.split(r"[;；\n]+", raw):
+        part = part.strip()
+        if not part:
+            continue
+        terms.append(part)
+        if "=" in part:
+            _, rhs = part.split("=", 1)
+            terms.append(rhs.strip())
+        if ":" in part and not part.startswith("http"):
+            _, rhs = part.split(":", 1)
+            terms.append(rhs.strip())
+
+    terms.extend(_extract_entities_from_text(raw))
+
+    seen = set()
+    uniq: List[str] = []
+    for t in terms:
+        tl = t.lower().strip()
+        if tl and tl not in seen:
+            seen.add(tl)
+            uniq.append(tl)
+    return uniq
+
+
+def _substring_containment(a: str, b: str) -> bool:
+    al, bl = a.lower().strip(), b.lower().strip()
+    if not al or not bl:
+        return False
+    return al in bl or bl in al
+
+
+def _numbers_match(a: str, b: str, tol: float = 1e-3) -> bool:
+    try:
+        fa = float(a)
+        fb = float(b)
+    except Exception:
+        return False
+    return abs(fa - fb) <= max(tol, tol * max(abs(fa), abs(fb)))
+
+
+def _simple_match(expected: str, answer: str) -> bool:
+    """Evaluate answer correctness across IDs, floats, booleans, and key=value specs."""
+    exp = str(expected or "").strip()
+    ans = str(answer or "").strip()
+    if not exp or not ans:
+        return False
+
+    exp_lower = exp.lower()
+    ans_lower = ans.lower()
+    if exp_lower == ans_lower:
+        return True
+
+    exp_terms = _extract_key_terms(exp)
+    ans_terms = _extract_key_terms(ans)
+
+    # Multi-field key=value spec separated by ';' or '；' or newline
+    if ";" in exp or "；" in exp or "=" in exp:
+        exp_pairs = [p.strip() for p in re.split(r"[;；\n]+", exp) if p.strip()]
+        if exp_pairs:
+            matched_all = True
+            for pair in exp_pairs:
+                rhs = pair.split("=", 1)[1].strip() if "=" in pair else pair
+                rhs_lower = rhs.lower()
+                rhs_hit = rhs_lower in ans_lower or any(
+                    _numbers_match(rhs, at) for at in ans_terms
+                )
+                if not rhs_hit:
+                    matched_all = False
+                    break
+            if matched_all:
+                return True
+
+    # Single expected token against extracted key=value RHS or IDs
+    for et in exp_terms:
+        if any(et == at or _numbers_match(et, at) for at in ans_terms):
+            return True
+
+    # Direct boundary-safe containment when expected is unambiguous
+    if len(exp_lower) >= 3 and exp_lower in ans_lower:
+        if re.fullmatch(r"[A-Za-z0-9_-]+", exp_lower):
+            if re.search(
+                rf"(?<![A-Za-z0-9_-]){re.escape(exp_lower)}(?![A-Za-z0-9_-])",
+                ans_lower,
+            ):
+                return True
+        else:
+            return True
+
+    return False
 
 
 @dataclass
 class Episode:
-    """A single inference episode stored in episodic memory.
+    """One decision reasoning episode stored in episodic memory."""
 
-    Each episode captures the question, what was retrieved, what decision was made,
-    and whether it was correct — so future similar questions can reference it.
-    """
-
-    episode_id: str
-    question: str
-    question_num: int
-    level: str                     # L1 / L2 / L3 / L4
-    technique: str                 # PlanRAG / IterRAG / SingleRAG / PlanRAG_woReplan
-    task_type: str = ""           # AirDefense / AntiShipStrike / etc. (inferred)
+    episode_id: str = ""
+    question: str = ""
+    question_num: int = 0
+    level: str = ""
+    technique: str = "PlanRAG_eval"
+    task_type: str = ""
     key_entities: List[str] = field(default_factory=list)
-    extracted_facts: Dict[str, Any] = field(default_factory=dict)
-    plan_summary: str = ""        # The plan steps the LLM generated
-    reasoning_summary: str = ""   # Compact chain: Plan → Step1 → Step2 → ...
+    tools_used: List[str] = field(default_factory=list)
+    num_steps: int = 0
+    plan_summary: str = ""
+    reasoning_summary: str = ""
+    extracted_facts: Dict[str, str] = field(default_factory=dict)
     final_answer: str = ""
     ground_truth: str = ""
     is_correct: bool = False
     coverage_score: float = 0.0
+    duration_sec: float = 0.0
     timestamp: str = ""
+    _similarity: float = 0.0
+    _hybrid_score: float = 0.0
 
-    def __post_init__(self):
+    # Compatibility property aliases
+    @property
+    def answer(self) -> str:
+        return self.final_answer
+
+    @property
+    def expected_answer(self) -> str:
+        return self.ground_truth
+
+    @property
+    def key_facts(self) -> Dict[str, str]:
+        return self.extracted_facts
+
+    @property
+    def created_at(self) -> str:
+        return self.timestamp
+
+    def __post_init__(self) -> None:
         if not self.timestamp:
-            self.timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            self.timestamp = datetime.now().strftime("%Y-%m-%dT%H:%M:%SZ")
         if not self.key_entities:
             self.key_entities = _extract_entities_from_text(self.question)
+        if not self.task_type:
+            self.task_type = self.infer_task_type(self.question)
+        if not self.episode_id:
+            self.episode_id = _make_episode_id(
+                question=self.question,
+                technique=self.technique,
+                level=self.level,
+                question_num=self.question_num,
+            )
 
-    # ── task type inference ──────────────────────────────────────────
+    @staticmethod
+    def infer_task_type(question: str) -> str:
+        q = (question or "").strip()
+        ql = q.lower()
+        if any(k in q or k in ql for k in ("观测", "故障", "中断", "突发", "冲突", "outage", "incident", "protected_zone")):
+            return "scenario_anomaly"
+        if any(k in q or k in ql for k in ("range_fit", "speed_fit", "比例", "比值", "拟合", "精度")):
+            return "precision_calc"
+        if any(k in q for k in ("能否拦截", "是否可拦截", "防空拦截", "突防", "拦截窗口")):
+            return "interception_check"
+        if any(k in q for k in ("威胁区", "视线", "遮挡", "浅水", "地形", "绕行", "规避")):
+            return "hazard_evasion"
+        if any(k in q for k in ("规则", "允许", "违反", "优先级", "判定")) or re.search(r"\bR\d{1,2}\b", q):
+            return "rule_compliance"
+        if any(k in q for k in ("部署", "位于", "距离", "公里", "防区")):
+            return "deployment_query"
+        if any(k in q for k in ("挂载", "配备", "携带", "搭载", "数量")):
+            return "loadout_query"
+        if any(k in q for k in ("最高", "最大", "最小", "对比", "比较", "哪个更", "排名")):
+            return "comparison"
+        return "general_qa"
 
-    _TASK_KEYWORDS: Dict[str, List[str]] = field(default_factory=lambda: {
-        "AirDefense":       ["防空", "拦截", "air defense", "地空导弹", "要地防空", "反导"],
-        "MissileDefense":   ["反导", "弹道导弹", "ballistic", "末端防御", "萨德", "THAAD"],
-        "AntiShipStrike":   ["反舰", "打击", "anti-ship", "对海", "攻舰", "掠海"],
-        "ElectronicWarfare": ["电子战", "压制", "干扰", "electronic", "电磁"],
-        "ASW":              ["反潜", "潜艇", "anti-submarine", "浅水", "深水"],
-        "ReconWarning":     ["侦察", "预警", "探测", "雷达", "补盲", "监视"],
-        "ThreatAssessment": ["威胁评估", "威胁排序", "threat", "优先级"],
-    })
+    def quality_score(self) -> float:
+        """Compute normalized quality score in [0, 1] for dedup and reranking."""
+        score = 0.0
+        if self.is_correct:
+            score += 0.50
 
-    def infer_task_type(self) -> str:
-        """Infer the military task type from the question text."""
-        text_lower = self.question.lower()
-        for task, keywords in self._TASK_KEYWORDS.items():
-            for kw in keywords:
-                if kw.lower() in text_lower:
-                    return task
-        return "Unknown"
+        cov = max(0.0, min(1.0, float(self.coverage_score or 0.0)))
+        score += 0.25 * cov
 
-    # ── text for embedding ────────────────────────────────────────────
+        if self.reasoning_summary.strip():
+            score += 0.10
+        if self.extracted_facts:
+            score += min(0.10, 0.02 * len(self.extracted_facts))
+        if 1 <= self.num_steps <= 8:
+            score += 0.05
+        return round(min(1.0, score), 3)
 
     def to_searchable_text(self) -> str:
-        """Build the text that gets embedded for similarity search.
-
-        只编码问题本身：库侧向量与 query 向量必须同口径。答案、推理链只作为
-        payload 存在 metadata 中，否则长答案会稀释问题语义，检索到的“相似”
-        往往是答案措辞相似而不是情境相似。
-        """
-        return self.question
-
-    # ── metadata for ChromaDB ─────────────────────────────────────────
+        """Dense retrieval representation emphasizing intent, domain entities, and task type."""
+        ents = ", ".join(self.key_entities[:10])
+        tools = ", ".join(self.tools_used)
+        parts = [f"级别: {self.level}", f"任务类型: {self.task_type}"]
+        if ents:
+            parts.append(f"关键实体: {ents}")
+        if tools:
+            parts.append(f"使用工具: {tools}")
+        parts.append(f"问题: {self.question}")
+        return "\n".join(parts)
 
     def to_metadata(self) -> Dict[str, Any]:
+        """Flat scalar metadata dictionary compatible with ChromaDB and scripts/view_episodes.py."""
         return {
-            "question": self.question[:500],
-            "question_num": self.question_num,
-            "level": self.level,
-            "technique": self.technique,
-            "task_type": self.task_type or self.infer_task_type(),
-            "is_correct": self.is_correct,
-            "coverage_score": self.coverage_score,
-            "timestamp": self.timestamp,
-            "key_entities": ", ".join(self.key_entities[:10]),
-            "plan_summary": self.plan_summary[:800],
-            "reasoning_summary": self.reasoning_summary[:1200],
-            "extracted_facts": json.dumps(self.extracted_facts, ensure_ascii=False)[:1000],
-            "final_answer": self.final_answer[:800],
-            "ground_truth": self.ground_truth[:500],
+            "episode_id": self.episode_id,
+            "question": (self.question or "")[:1000],
+            "question_num": int(self.question_num or 0),
+            "level": self.level or "",
+            "technique": self.technique or "",
+            "task_type": self.task_type or "",
+            "key_entities": json.dumps(self.key_entities, ensure_ascii=False),
+            "tools_used": json.dumps(self.tools_used, ensure_ascii=False),
+            "num_steps": int(self.num_steps or 0),
+            "plan_summary": (self.plan_summary or "")[:1000],
+            "reasoning_summary": (self.reasoning_summary or "")[:1800],
+            "extracted_facts": json.dumps(self.extracted_facts, ensure_ascii=False)[:1500],
+            "final_answer": (self.final_answer or "")[:1000],
+            "ground_truth": (self.ground_truth or "")[:1000],
+            "is_correct": bool(self.is_correct),
+            "coverage_score": float(self.coverage_score or 0.0),
+            "quality_score": float(self.quality_score()),
+            "duration_sec": float(self.duration_sec or 0.0),
+            "timestamp": self.timestamp or "",
         }
-
-    # ── factory ───────────────────────────────────────────────────────
 
     @classmethod
     def from_result(
         cls,
-        *,
         question: str,
-        question_num: int,
-        level: str,
-        technique: str,
-        final_answer: str,
+        final_answer: str = "",
+        technique: str = "PlanRAG_eval",
+        level: str = "",
+        question_num: int = 0,
         ground_truth: str = "",
-        key_entities: Optional[List[str]] = None,
-        extracted_facts: Optional[Dict[str, Any]] = None,
-        plan_summary: str = "",
-        reasoning_steps: Optional[List[Dict[str, Any]]] = None,
-        coverage_score: float = 0.0,
         is_correct: Optional[bool] = None,
-    ) -> Episode:
-        """Create an episode from an inference result.
+        reasoning_steps: Optional[List[Dict[str, Any]]] = None,
+        plan_summary: str = "",
+        extracted_facts: Optional[Dict[str, Any]] = None,
+        coverage_score: float = 0.0,
+        duration_sec: float = 0.0,
+        tools_used: Optional[List[str]] = None,
+        # Backward/test keyword aliases
+        answer: Optional[str] = None,
+        expected_answer: Optional[str] = None,
+        steps: Optional[List[Dict[str, Any]]] = None,
+        execution_log: str = "",
+        key_facts: Optional[Dict[str, Any]] = None,
+    ) -> "Episode":
+        resolved_answer = final_answer if final_answer else str(answer or "")
+        resolved_truth = ground_truth if ground_truth else str(expected_answer or "")
+        resolved_steps = reasoning_steps if reasoning_steps is not None else steps
+        raw_facts = extracted_facts if extracted_facts is not None else (key_facts or {})
+        resolved_facts = {str(k): str(v) for k, v in raw_facts.items()}
 
-        Args:
-            reasoning_steps: Optional list of dicts with keys
-                ``thought``, ``tool``, ``tool_input``, ``observation_summary``.
-        """
-        entities = key_entities or _extract_entities_from_text(question)
+        if is_correct is not None:
+            resolved_correct = bool(is_correct)
+        elif resolved_truth:
+            resolved_correct = _simple_match(resolved_truth, resolved_answer)
+        else:
+            resolved_correct = False
 
-        # Auto-detect correctness if not provided
-        if is_correct is None and ground_truth:
-            is_correct = _simple_match(ground_truth, final_answer)
+        resolved_tools = list(tools_used or [])
+        if not resolved_tools and resolved_steps:
+            seen_t = set()
+            for s in resolved_steps:
+                t = str(s.get("tool") or "").strip()
+                if t and t != "Self thinking" and t not in seen_t:
+                    seen_t.add(t)
+                    resolved_tools.append(t)
 
-        # Build reasoning summary from steps
-        reasoning_summary = ""
-        if reasoning_steps:
-            reasoning_summary = _build_reasoning_summary(
-                plan_summary, reasoning_steps
-            )
+        entities = _extract_entities_from_text(question)
+        for fk, fv in resolved_facts.items():
+            for e in _extract_entities_from_text(f"{fk} {fv}"):
+                if e not in entities and not e.startswith("R"):
+                    entities.append(e)
 
-        episode_id = _make_episode_id(question_num, technique)
+        summary = _build_reasoning_summary(
+            steps=resolved_steps,
+            execution_log=execution_log,
+            plan_summary=plan_summary,
+        )
+        num_steps = len(resolved_steps) if resolved_steps is not None else 0
 
-        ep = cls(
-            episode_id=episode_id,
+        return cls(
             question=question,
             question_num=question_num,
-            level=level.upper(),
+            level=level,
             technique=technique,
             key_entities=entities,
-            extracted_facts=extracted_facts or {},
+            tools_used=resolved_tools,
+            num_steps=num_steps,
             plan_summary=plan_summary,
-            reasoning_summary=reasoning_summary,
-            final_answer=final_answer,
-            ground_truth=ground_truth,
-            is_correct=is_correct or False,
-            coverage_score=coverage_score,
+            reasoning_summary=summary,
+            extracted_facts=resolved_facts,
+            final_answer=resolved_answer,
+            ground_truth=resolved_truth,
+            is_correct=resolved_correct,
+            coverage_score=float(coverage_score or 0.0),
+            duration_sec=float(duration_sec or 0.0),
         )
-        ep.task_type = ep.infer_task_type()
-        return ep
-
-
-def _make_episode_id(question_num: int, technique: str) -> str:
-    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
-    return f"ep_{question_num}_{technique}_{ts}"
-
-
-def _build_reasoning_summary(
-    plan: str, steps: List[Dict[str, Any]]
-) -> str:
-    """Compress the plan and execution steps into a compact, replayable trace.
-
-    每一步保留工具名、入参、决策理由和观察摘要——只有这些都在，检索到的案例
-    才能被当作“行动方式”来参考，而不是只知道调用了哪个工具。
-    """
-    parts: list = []
-    if plan:
-        parts.append(f"P:{plan[:150]}")
-    for i, step in enumerate(steps, 1):
-        tool = step.get("tool", "?")
-        seg = f"S{i} {tool}"
-        tool_input = _compact_value(step.get("tool_input"))
-        if tool_input:
-            seg += f"({tool_input})"
-        thought = _compact_value(step.get("thought"), limit=60)
-        if thought:
-            seg += f" 决策:{thought}"
-        obs = _compact_value(step.get("observation_summary"), limit=120)
-        if obs:
-            seg += f"→{obs}"
-        parts.append(seg)
-    return " | ".join(parts)[:900]
-
-
-def _compact_value(value: Any, limit: int = 80) -> str:
-    """Render a tool input / observation as one short line."""
-    if isinstance(value, dict):
-        text = ", ".join(f"{k}={v}" for k, v in list(value.items())[:4])
-    elif isinstance(value, (list, tuple)):
-        text = ", ".join(str(v) for v in list(value)[:4])
-    else:
-        text = str(value or "")
-    text = re.sub(r"\s+", " ", text).strip()
-    return text[:limit]
-
-
-def _simple_match(golden: str, predicted: str) -> bool:
-    """Auto-labelling correctness by checking whether key terms from the
-    ground-truth answer appear in the predicted answer.
-
-    This is intentionally lenient: the ground truth is often a short label while
-    the LLM produces a long, richly-annotated tactical answer.  We match on
-    entity-level coverage rather than exact string containment.
-    """
-    if not golden or not predicted:
-        return False
-
-    # ── extract key terms from the golden answer ──
-    key_terms = _extract_key_terms(golden)
-    if not key_terms:
-        # Fallback to substring containment
-        return _substring_containment(golden, predicted)
-
-    pred_lower = predicted.lower()
-    matched = 0
-    for term in key_terms:
-        if term.lower() in pred_lower:
-            matched += 1
-    # Require >= 2/3 of key terms to be present
-    ratio = matched / len(key_terms)
-    if ratio >= 0.67:
-        return True
-    # Few terms + borderline ratio -> fall back to substring/bigram
-    if len(key_terms) <= 3 and matched >= 1:
-        return _substring_containment(golden, predicted)
-    return False
-
-
-def _extract_key_terms(text: str) -> list:
-    """Extract quoted / bold / proper-name terms from an answer string.
-
-    Only extracts terms that are clearly delimited (quoted, bolded, or proper-name
-    patterns), avoiding sentence fragments like "红方最佳拦截".
-    """
-    terms: list = []
-    # Chinese-style quotes: "…"  and  "…"
-    for match in re.findall(r'“(.+?)”', text):
-        clean = match.strip()
-        if len(clean) >= 2:
-            terms.append(clean)
-    # Japanese-style quotes
-    for match in re.findall(r'「(.+?)」', text):
-        clean = match.strip()
-        if len(clean) >= 2:
-            terms.append(clean)
-    # Markdown bold: **...**
-    for match in re.findall(r'\*\*(.+?)\*\*', text):
-        clean = match.strip()
-        if len(clean) >= 2:
-            terms.append(clean)
-    # English proper names: "Precision Strike Missile (PrSM)"
-    for match in re.findall(
-        r'(?:[A-Z][A-Za-z0-9\-]{2,}(?:\s+[A-Z][A-Za-z0-9\-]{2,})+)'
-        r'(?:\s*\([^)]+\))?',
-        text,
-    ):
-        clean = match.strip()
-        if len(clean) >= 5:
-            terms.append(clean)
-    # Compact Chinese tactical terms: 外层拦截, 反导拦截, 双发齐射, etc.
-    # Only 1-2 prefix chars to avoid sentence fragments like 红方最佳拦截
-    for match in re.findall(
-        r'[一-鿿]{1,2}(?:拦截|齐射|防御|打击|压制|探测|反导)',
-        text,
-    ):
-        clean = match.strip()
-        if 3 <= len(clean) <= 6 and clean not in terms:
-            terms.append(clean)
-    return list(dict.fromkeys(terms))  # deduplicate preserving order
-
-
-def _substring_containment(golden: str, predicted: str) -> bool:
-    """Last-resort exact substring check, with CJK-chunk overlap fallback."""
-    def normalize(s: str) -> str:
-        s = s.lower()
-        s = re.sub(r"\s+", "", s)
-        s = re.sub(r"[，。！？、；：,.!?;:（）()【】\[\]「」『』“”\*\#\-\—]", "", s)
-        return s
-    g = normalize(golden)
-    p = normalize(predicted)
-    if not g or not p:
-        return False
-    if g == p:
-        return True
-    if len(g) > 8 and g in p:
-        return True
-    if len(p) > 8 and p in g:
-        return True
-    # Short ground-truth (<= 40 chars): use CJK bigram overlap.
-    # Split into overlapping 2-gram tokens and require >= 50% present.
-    if len(g) <= 40:
-        cjk_only = re.sub(r'[^一-鿿]', '', g)
-        if len(cjk_only) >= 4:
-            bigrams = [cjk_only[i:i+2] for i in range(len(cjk_only)-1)]
-            bigrams = list(dict.fromkeys(bigrams))  # unique
-            matched = sum(1 for b in bigrams if b in p)
-            return matched / len(bigrams) >= 0.5
-    return False

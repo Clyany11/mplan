@@ -64,23 +64,25 @@ LEVEL_L1_INSTRUCTIONS = """
 
 LEVEL_L2_INSTRUCTIONS = """
 【当前 Level 专用约束：L2】
-- 本级别只允许使用 Graph DB；Plan 中不要安排 Relational DB 步骤，也不要安排 Self thinking 步骤。
-- L2 通常是图谱拓扑、部署位置、空间距离、环境关系、路径约束或节点关系类问题。
-- Plan 应围绕 Cypher 查询节点、关系、point.distance、路径或环境标签展开；不要把平台参数误查到 MySQL。
+- 本级别允许联合使用 Graph DB 与 Relational DB；Plan 中不要安排 Self thinking 步骤。
+- L2 通常是部署位置、空间距离、环境关系、平台挂载或装备参数类问题。
+- 空间拓扑、部署、距离与路径环境优先用 Cypher 查询；平台挂载与装备参数用 MySQL 查询。
 """
 
 LEVEL_L3_INSTRUCTIONS = """
 【当前 Level 专用约束：L3】
-- 本级别允许联合使用 Graph DB 与 Relational DB，并可在必要时使用 Self thinking 综合判断。
-- Plan 必须区分拓扑/位置情报与装备/参数情报：通常先查 Graph DB 建立对象和空间关系，再查 Relational DB 补齐性能参数。
-- 由于当前模式不允许 Re-plan，初始 Plan 应覆盖所有必要查询，避免中途遗漏关键字段。
+- 本级别只允许使用场景与规则工具：`scenario.observation_lookup`、`scenario.source_status_lookup`、`rules.lookup`；不要安排 Graph DB / Relational DB 步骤。
+- 必须先调用 `rules.lookup` 读取观测判定规则，再用 `scenario.observation_lookup` 按题目航迹与判定时点读取已到达观测；必要时用 `scenario.source_status_lookup` 核实来源可用性。
+- 由于当前模式不允许 Re-plan，初始 Plan 应覆盖规则读取、观测读取与来源状态核实。
+- 判定口径：仅使用 received_at_s <= as_of_s 的报告；同一 independence_group 只计 1 个独立来源；至少两个独立来源且装备/类别/区域一致才可确认。
 """
 
 LEVEL_L4_INSTRUCTIONS = """
 【当前 Level 专用约束：L4】
-- 本级别允许联合使用 Graph DB 与 Relational DB，并可在必要时使用 Self thinking 综合战术规则。
+- 本级别允许联合使用 Graph DB 与 Relational DB，并配合 `rules.lookup`、`scenario.observation_lookup`、`scenario.source_status_lookup` 完成拦截决策。
 - Plan 必须包含规则决策所需信息：威胁类型、双方距离、可用资源、武器参数和规则匹配。
 - 由于当前模式不允许 Re-plan，初始 Plan 应覆盖规则判断所需的关键字段。
+- 若 mysql / neo4j / rules 在判定时点处于故障窗口，只能回答证据不足，不得给出拦截方案。
 - 最终答案必须给出具体型号或平台，不能只回答类别；若规则要求射程、速度、RCS、双发齐射或不可拦截，也必须写明。
 """
 
@@ -102,6 +104,9 @@ Action input: 传给该工具的具体输入。
   - 如果 Action 是 Graph DB，这里必须只写 Cypher 查询语句。
   - 如果 Action 是 Relational DB，这里必须只写 MySQL 查询语句（注意使用 INSTR 代替 LIKE）。
   - 如果 Action 是 Self thinking，这里写你的推理过程。
+  - 如果 Action 是 scenario.observation_lookup，这里写 `track_id=... as_of_s=...`（可省略，省略时使用题目给定航迹与判定时点）。
+  - 如果 Action 是 scenario.source_status_lookup，这里写来源编号（S-A/S-B/S-C 或 mysql/neo4j/rules），可附 `as_of_s=...`。
+  - 如果 Action 是 rules.lookup，这里写规则 ID（逗号分隔）；留空返回全部规则。
 Observation: 工具返回的情报数据。
 ... (以上过程重复执行，直到情报收集完毕)
 

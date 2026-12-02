@@ -86,11 +86,13 @@ export default function Settings() {
 
       <section className="panel-card">
         <div className="card-header">
-          <h2>模型服务</h2>
-          <span>大模型调用配置</span>
+          <h2>知识数据集与模型服务</h2>
+          <span>当前知识与问答来源：MPlanRAG_Decision_Dataset_V2.4</span>
         </div>
         <ConfigTable
           rows={[
+            ["活跃数据集", config?.dataset?.name || "MPlanRAG_Decision_Dataset_V2.4", true],
+            ["数据集版本 / 规模", `${config?.dataset?.version || "2.4.0"} · ${config?.dataset?.scenarios || 400} 场景 / ${config?.dataset?.questions || 4000} 题`, true],
             ["API Key", config?.model?.api_key_masked || "-", config?.model?.api_key_set],
             ["DeepSeek 地址", config?.model?.deepseek_base, true],
             ["本地 vLLM 地址", config?.model?.local_vllm_base, true],
