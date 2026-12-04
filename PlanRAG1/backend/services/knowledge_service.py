@@ -1,4 +1,4 @@
-"""知识管理模块 —— MPlanRAG_Decision_Dataset_V2.4 只读展示服务。
+"""知识管理模块 —— MPlanRAG_Decision_Dataset_V3.0 只读展示服务。
 
 安全约定（与项目硬约束一致）：
 - 只读取「可见」文件白名单：manifest / scenario_index / questions_visible / kb_snapshot，
@@ -24,20 +24,25 @@ _VISIBLE_TOP_FILES = {
     "scenario_index.json",
     "questions_visible.json",
     "kb_snapshot.json",
-    "agent_visible/l4_rules.json",
+    "agent_visible/l3_rules.json",
     "agent_visible/observation_rules.json",
     "agent_visible/rule_catalog.json",
 }
 
 
+def _row_family(row: Dict[str, Any]) -> Optional[str]:
+    """V3.0 用 archetype 作为场景类型；兼容 V2.4 的 story_type。"""
+    return row.get("story_type") or row.get("archetype")
+
+
 class KnowledgeService:
-    """读取并结构化 MPlanRAG_Decision_Dataset_V2.4 数据集，供前端展示。"""
+    """读取并结构化 MPlanRAG_Decision_Dataset_V3.0 数据集，供前端展示。"""
 
     def __init__(self, dataset_root: Optional[str] = None) -> None:
         if dataset_root is None:
             project_root = Path(__file__).resolve().parents[2]
             dataset_root = (
-                project_root / "MPlanRAG_Decision_Dataset_V2.4" / "dataset"
+                project_root / "MPlanRAG_Decision_Dataset_V3.0" / "dataset"
             )
         self.root = Path(dataset_root)
         if not self.root.is_dir():
@@ -75,7 +80,7 @@ class KnowledgeService:
         questions = self._questions()
 
         family_qa = Counter()
-        sid_to_type = {r["scenario_id"]: r.get("story_type") for r in index}
+        sid_to_type = {r["scenario_id"]: _row_family(r) for r in index}
         for q in questions:
             family_qa[sid_to_type.get(q.get("scenario_id"))] += 1
 
@@ -84,7 +89,7 @@ class KnowledgeService:
             "base_version": manifest.get("world_version"),
             "qa_count": manifest.get("question_count"),
             "scenario_instances": manifest.get("scenario_count"),
-            "family_count": len({r.get("story_type") for r in index}),
+            "family_count": len({_row_family(r) for r in index}),
             "level_counts": manifest.get("level_counts"),
             "family_qa_counts": dict(family_qa),
             "knowledge_base_summary": self.get_kb_repo_counts(),
@@ -97,7 +102,7 @@ class KnowledgeService:
         return [
             {
                 "scenario_id": r["scenario_id"],
-                "family": r.get("story_type"),
+                "family": _row_family(r),
                 "task_count": r.get("question_count"),
                 "split": r.get("split"),
                 "defense_faction": r.get("defense_faction"),
@@ -125,14 +130,14 @@ class KnowledgeService:
         }
 
     def get_rules(self) -> Dict[str, Any]:
-        """读取 V2.4 可见规则集（l4_rules / observation_rules / rule_catalog）。"""
-        l4_rules = self._read_json("agent_visible/l4_rules.json")
+        """读取 V3.0 可见规则集（l3_rules / observation_rules / rule_catalog）。"""
+        l3_rules = self._read_json("agent_visible/l3_rules.json")
         obs_rules = self._read_json("agent_visible/observation_rules.json")
         catalog = self._read_json("agent_visible/rule_catalog.json")
         return {
-            "rule_set_id": catalog.get("rule_set_id") or l4_rules.get("rule_set_id", ""),
-            "dataset_version": catalog.get("dataset_version", "2.4.0"),
-            "l4_rules": l4_rules,
+            "rule_set_id": catalog.get("rule_set_id") or l3_rules.get("rule_set_id", ""),
+            "dataset_version": catalog.get("dataset_version", "3.0.0"),
+            "l3_rules": l3_rules,
             "observation_rules": obs_rules,
             "rule_catalog": catalog,
         }
@@ -170,11 +175,20 @@ class KnowledgeService:
             counts["locations"] = len(re.findall(r"CREATE\s+\(:Location", cypher))
             counts["deployments"] = len(re.findall(r"DEPLOYED_AT", cypher))
             counts["env_edges"] = len(re.findall(r"\[:(?:THREAT_ZONE|LOS_BLOCKED|SHALLOW_WATER)\b", cypher))
-        else:
-            snap_path = self.root / "kb_snapshot.json"
-            if snap_path.is_file():
-                snap = json.loads(snap_path.read_text(encoding="utf-8"))
-                counts["env_edges"] = len(snap.get("env_edges") or [])
+        snap_path = self.root / "kb_snapshot.json"
+        if snap_path.is_file():
+            snap = json.loads(snap_path.read_text(encoding="utf-8"))
+            snapshot_counts = {
+                "platforms": len(snap.get("platforms") or []),
+                "equipment": len(snap.get("equipment") or []),
+                "locations": len(snap.get("locations") or []),
+                "deployments": len(snap.get("deployments") or []),
+                "env_edges": len(snap.get("env_edges") or []),
+                "mounts": len(snap.get("loadouts") or []),
+            }
+            for key, value in snapshot_counts.items():
+                if not counts[key]:
+                    counts[key] = value
 
         return counts
 
@@ -211,7 +225,7 @@ class KnowledgeService:
                 "observation_source_availability", []
             ),
             "rules_ref": self._read_json("manifest.json").get("rule_set_id", ""),
-            "rules": self._read_json("agent_visible/l4_rules.json"),
+            "rules": self._read_json("agent_visible/l3_rules.json"),
             "question_count": len(questions),
             "questions": tasks,
             "observation_count": len(observations),

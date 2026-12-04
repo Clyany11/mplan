@@ -16,14 +16,13 @@ const techniqueOptions = [
   "PlanRAG_woReplan",
 ];
 
-const LEVEL_START = { L1: 1, L2: 1, L3: 1, L4: 1 };
-const LEVEL_END = { L1: 200, L2: 400, L3: 600, L4: 800 };
+const LEVEL_START = { L1: 1, L2: 1, L3: 1 };
+const LEVEL_END = { L1: 200, L2: 300, L3: 500 };
 
 const levelOptions = [
   { value: "L1", label: "L1 装备性能查询" },
   { value: "L2", label: "L2 部署阵位评估" },
   { value: "L3", label: "L3 来袭目标辨别" },
-  { value: "L4", label: "L4 拦截方案决策" },
 ];
 const modelMethodOptions = ["openai", "vllm", "huggingface"];
 
@@ -208,7 +207,7 @@ export default function PlanRagConsole() {
                 <input
                   type="number"
                   min={LEVEL_START[form.scenario] || 1}
-                  max={LEVEL_END[form.scenario] || 800}
+                  max={LEVEL_END[form.scenario] || 500}
                   name="question_num"
                   value={form.question_num}
                   onChange={handleChange}

@@ -1,4 +1,4 @@
-"""数据集题目服务 —— 基于 MPlanRAG_Decision_Dataset_V2.4/dataset/questions_visible.json。
+"""数据集题目服务 —— 基于 MPlanRAG_Decision_Dataset_V3.0/dataset/questions_visible.json。
 
 题目相关接口只读取 agent_visible / visible 文件与 manifest.json；隐藏答案（gold_hidden.json）
 仅通过独立的 gold 接口按需返回，供“推理验证”界面人工核对，不混入题目响应。
@@ -15,7 +15,7 @@ from typing import Any, Dict, List, Optional
 class DatasetService:
     DATASET_ROOT = (
         Path(__file__).resolve().parents[2]
-        / "MPlanRAG_Decision_Dataset_V2.4"
+        / "MPlanRAG_Decision_Dataset_V3.0"
         / "dataset"
     )
     DATASET_DIR = DATASET_ROOT  # 保留兼容属性名
@@ -24,7 +24,6 @@ class DatasetService:
         "L1": "装备性能查询",
         "L2": "部署阵位评估",
         "L3": "来袭目标辨别",
-        "L4": "拦截方案决策",
     }
 
     def __init__(self, dataset_root: Optional[str] = None) -> None:
@@ -46,7 +45,7 @@ class DatasetService:
             questions_path = self.dataset_root / "questions_visible.json"
             if not questions_path.is_file():
                 raise FileNotFoundError(
-                    f"未找到 V2.4 题目文件：{questions_path}"
+                    f"未找到 V3.0 题目文件：{questions_path}"
                 )
 
             self._cached_manifest = (
@@ -103,7 +102,7 @@ class DatasetService:
             gold_path = self.dataset_root / "gold_hidden.json"
             if not gold_path.is_file():
                 raise FileNotFoundError(
-                    f"未找到 V2.4 隐藏答案文件：{gold_path}"
+                    f"未找到 V3.0 隐藏答案文件：{gold_path}"
                 )
             raw_golds = json.loads(gold_path.read_text(encoding="utf-8"))
             self._cached_gold_by_id = {
@@ -138,11 +137,11 @@ class DatasetService:
             for lv, label in self.LEVEL_LABELS.items()
         }
         return {
-            "dataset_name": "MPlanRAG_Decision_Dataset_V2.4",
-            "dataset_version": m.get("dataset_version", "2.4.0"),
+            "dataset_name": "MPlanRAG_Decision_Dataset_V3.0",
+            "dataset_version": m.get("dataset_version", "3.0.0"),
             "world_version": m.get("world_version", ""),
             "rule_set_id": m.get("rule_set_id", ""),
-            "scenario_count": m.get("scenario_count", 400),
+            "scenario_count": m.get("scenario_count", 100),
             "question_count": m.get("question_count", sum(level_counts.values())),
             "level_counts": m.get("level_counts") or level_counts,
             "level_ranges": level_ranges,

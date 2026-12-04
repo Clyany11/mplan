@@ -6,14 +6,7 @@
       "overlay_id": "OV-SCN_000069-RP42",
       "kind": "loadout",
       "target_id": "RP42",
-      "changes": {
-        "replace": [
-          {
-            "equip_id": "RM29",
-            "quantity": 0
-          }
-        ]
-      },
+      "changes": {"replace": [{"equip_id": "RM29", "quantity": 0}]},
       "visible_at_s": 6555,
       "change_seq": 1,
       "note": "前序拦截消耗导致 RP42 的 RM29 备弹耗尽"

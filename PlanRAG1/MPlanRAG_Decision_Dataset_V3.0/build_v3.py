@@ -810,10 +810,7 @@ def finalize_gold_for_output(
         "reasoning_steps": steps,
         "evidence_refs": g.get("evidence_refs", []),
         "rule_refs": g.get("rule_refs", []),
-        "calc_version": g.get("calc_version"),
         "required_sources": g.get("required_sources", []),
-        "as_of_s": g.get("as_of_s", 0),
-        "needs_review": g.get("needs_review", False),
     }
     if "sensor_evidence" in g:
         out["sensor_evidence"] = g["sensor_evidence"]
@@ -821,6 +818,62 @@ def finalize_gold_for_output(
         out["temporal_pair_id"] = g["temporal_pair_id"]
         out["temporal_role"] = g["temporal_role"]
     return out
+
+
+def dumps_records(records: list) -> str:
+    """每条记录：顶层字段各占一行，值压缩为一行；reasoning_steps 每个 Step 单独一行。"""
+    lines = ["["]
+    for i, rec in enumerate(records):
+        lines.append("  {")
+        for j, (k, v) in enumerate(rec.items()):
+            tail = "," if j < len(rec) - 1 else ""
+            key = json.dumps(k, ensure_ascii=False)
+            if k == "reasoning_steps" and v:
+                lines.append(f"    {key}: [")
+                for si, step in enumerate(v):
+                    sep = "," if si < len(v) - 1 else ""
+                    lines.append(f"      {json.dumps(step, ensure_ascii=False)}{sep}")
+                lines.append(f"    ]{tail}")
+            else:
+                lines.append(f"    {key}: {json.dumps(v, ensure_ascii=False)}{tail}")
+        lines.append("  }" + ("," if i < len(records) - 1 else ""))
+    lines.append("]")
+    return "\n".join(lines) + "\n"
+
+
+def dumps_pretty(obj, indent: int = 0, parent_key=None,
+                 compact_list_keys=(), inline_keys=()) -> str:
+    """缩进 JSON；compact_list_keys 下的列表元素各压成一行，inline_keys 的值压成一行。"""
+    sp = "  " * indent
+    if isinstance(obj, dict):
+        if not obj:
+            return "{}"
+        items = list(obj.items())
+        out = ["{"]
+        for i, (k, v) in enumerate(items):
+            tail = "," if i < len(items) - 1 else ""
+            key = json.dumps(k, ensure_ascii=False)
+            if k in inline_keys:
+                out.append(f"{sp}  {key}: {json.dumps(v, ensure_ascii=False)}{tail}")
+            else:
+                out.append(f"{sp}  {key}: "
+                           f"{dumps_pretty(v, indent + 1, k, compact_list_keys, inline_keys)}{tail}")
+        out.append(sp + "}")
+        return "\n".join(out)
+    if isinstance(obj, list):
+        if not obj:
+            return "[]"
+        out = ["["]
+        for i, v in enumerate(obj):
+            tail = "," if i < len(obj) - 1 else ""
+            if parent_key in compact_list_keys:
+                out.append(f"{sp}  {json.dumps(v, ensure_ascii=False)}{tail}")
+            else:
+                out.append(f"{sp}  "
+                           f"{dumps_pretty(v, indent + 1, None, compact_list_keys, inline_keys)}{tail}")
+        out.append(sp + "]")
+        return "\n".join(out)
+    return json.dumps(obj, ensure_ascii=False)
 
 
 def format_l1_question(src_tk: str, tp: dict, eq_by_id: dict, idx: int) -> str:
@@ -1312,6 +1365,8 @@ def main():
     }
     l2_share_pos_count = 0
     l2_share_zero_count = 0
+    paraphrase_path = ROOT / "paraphrases_v3.json"
+    paraphrases = json.loads(paraphrase_path.read_text(encoding="utf-8")) if paraphrase_path.exists() else {}
 
     l1_tpl_idx = Counter()
     l2_tpl_idx = Counter()
@@ -1510,7 +1565,7 @@ def main():
             assert chosen_tp is not None, f"Failed to synthesize unique L1 for {q_id}"
 
             idx_t = l1_tpl_idx[src_tk]; l1_tpl_idx[src_tk] += 1
-            q_text = format_l1_question(src_tk, chosen_tp, eq_by_id, idx_t)
+            q_text = paraphrases.get(q_id, format_l1_question(src_tk, chosen_tp, eq_by_id, idx_t))
             v3_tk = V3_TASK_KIND_MAP[src_tk]
             q_obj = {
                 "question_id": q_id, "scenario_id": new_sid, "level": "L1",
@@ -1635,7 +1690,7 @@ def main():
 
             assert chosen_tp is not None, f"Failed to synthesize unique L2 {src_tk} for {q_id}"
             idx_t = l2_tpl_idx[src_tk]; l2_tpl_idx[src_tk] += 1
-            q_text = format_l2_question(src_tk, chosen_tp, as_of_l2, loc_by_id, plat_by_id, idx_t)
+            q_text = paraphrases.get(q_id, format_l2_question(src_tk, chosen_tp, as_of_l2, loc_by_id, plat_by_id, idx_t))
             v3_tk = V3_TASK_KIND_MAP[src_tk]
             q_obj = {
                 "question_id": q_id, "scenario_id": new_sid, "level": "L2",
@@ -1681,6 +1736,7 @@ def main():
             else:
                 q_text = format_l3_question(as_of_l3, tp, wave, False, l3_neutral_idx)
                 l3_neutral_idx += 1
+            q_text = paraphrases.get(qid, q_text)
 
             # Temporarily build question to solve exact gold & categorize cleanly
             q_obj = {
@@ -1784,14 +1840,16 @@ def main():
 
         sdir_out = V3_DS / "scenarios" / new_sid
         sdir_out.mkdir(parents=True, exist_ok=True)
-        (sdir_out / "scenario_public.json").write_text(json.dumps(scene, ensure_ascii=False, indent=2), encoding="utf-8")
-        (sdir_out / "questions.json").write_text(json.dumps(scn_qs, ensure_ascii=False, indent=2), encoding="utf-8")
-        (sdir_out / "runtime_state.json").write_text(json.dumps(rs, ensure_ascii=False, indent=2), encoding="utf-8")
+        (sdir_out / "scenario_public.json").write_text(
+            dumps_pretty(scene, compact_list_keys=("timeline",)), encoding="utf-8")
+        (sdir_out / "questions.json").write_text(dumps_records(scn_qs), encoding="utf-8")
+        (sdir_out / "runtime_state.json").write_text(
+            dumps_pretty(rs, inline_keys=("changes",)), encoding="utf-8")
         scn_gs_out = [
             finalize_gold_for_output(g, q, solver, rs, eq_by_id, loc_by_id, plat_by_id)
             for g, q in zip(scn_gs, scn_qs)
         ]
-        (sdir_out / "gold_hidden.json").write_text(json.dumps(scn_gs_out, ensure_ascii=False, indent=2), encoding="utf-8")
+        (sdir_out / "gold_hidden.json").write_text(dumps_records(scn_gs_out), encoding="utf-8")
         (sdir_out / "l3_events.json").write_text(json.dumps(l3ev, ensure_ascii=False, indent=2), encoding="utf-8")
         (sdir_out / "tracks_hidden.json").write_text(json.dumps(tracks, ensure_ascii=False, indent=2), encoding="utf-8")
         (sdir_out / "events_hidden.json").write_text(json.dumps(events, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -1861,13 +1919,15 @@ def main():
     obs_rules_obj = clean_v3_text(json.loads((V24_DS / "agent_visible/observation_rules.json").read_text(encoding="utf-8")))
     (V3_DS / "agent_visible/observation_rules.json").write_text(json.dumps(obs_rules_obj, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    (V3_DS / "questions_visible.json").write_text(json.dumps(all_v3_questions, ensure_ascii=False, indent=2), encoding="utf-8")
+    (V3_DS / "questions_visible.json").write_text(dumps_records(all_v3_questions), encoding="utf-8")
     agent_visible_qs = [
-        {k: v for k, v in q.items() if k not in ("task_parameters", "source_task_kind")}
+        {k: v for k, v in q.items() if k not in (
+            "task_parameters", "source_task_kind", "provenance", "as_of_s", "rule_set_id", "task_kind",
+        )}
         for q in all_v3_questions
     ]
-    (V3_DS / "agent_visible/questions.json").write_text(json.dumps(agent_visible_qs, ensure_ascii=False, indent=2), encoding="utf-8")
-    (V3_DS / "gold_hidden.json").write_text(json.dumps(all_v3_golds_out, ensure_ascii=False, indent=2), encoding="utf-8")
+    (V3_DS / "agent_visible/questions.json").write_text(dumps_records(agent_visible_qs), encoding="utf-8")
+    (V3_DS / "gold_hidden.json").write_text(dumps_records(all_v3_golds_out), encoding="utf-8")
     (V3_DS / "scenario_index.json").write_text(json.dumps(scn_index, ensure_ascii=False, indent=2), encoding="utf-8")
     (V3_DS / "temporal_flip_pairs.json").write_text(json.dumps(flip_pairs_summary, ensure_ascii=False, indent=2), encoding="utf-8")
 

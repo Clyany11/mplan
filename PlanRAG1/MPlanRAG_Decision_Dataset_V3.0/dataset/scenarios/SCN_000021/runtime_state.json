@@ -6,14 +6,7 @@
       "overlay_id": "OV-SCN_000021-RP04",
       "kind": "loadout",
       "target_id": "RP04",
-      "changes": {
-        "replace": [
-          {
-            "equip_id": "RM39",
-            "quantity": 0
-          }
-        ]
-      },
+      "changes": {"replace": [{"equip_id": "RM39", "quantity": 0}]},
       "visible_at_s": 4710,
       "change_seq": 1,
       "note": "前序拦截消耗导致 RP04 的 RM39 备弹耗尽"

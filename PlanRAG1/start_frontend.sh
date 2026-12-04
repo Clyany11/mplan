@@ -42,7 +42,7 @@ if [ -n "$PIDS" ]; then
   fi
 fi
 
-echo "启动 PlanRAG V2.4 前端: http://localhost:$PORT (代理后端 -> http://127.0.0.1:8001)"
+echo "启动 PlanRAG V3.0 前端: http://localhost:$PORT (代理后端 -> http://127.0.0.1:8001)"
 
 if [ "$BACKGROUND" -eq 1 ]; then
   mkdir -p "$LOG_DIR"

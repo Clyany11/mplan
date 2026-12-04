@@ -2,220 +2,77 @@
   {
     "question_id": "SCN_000056_L1_01",
     "level": "L1",
-    "question": "面对80公里距离上的任务需求，“蓝方火箭助飞反潜导弹 (A)”、“蓝方舰载远程防空导弹 (C)”、“红方隐身防区外空地弹 (C)”这几型装备里哪些能够够得着目标？请列出达标型号与总数。",
-    "answer": {
-      "matching_equipment_ids": [
-        "BM87",
-        "RM95"
-      ],
-      "matching_count": 2
-    },
+    "question": "此次任务需在“蓝方火箭助飞反潜导弹 (A)”、“蓝方舰载远程防空导弹 (C)”和“红方隐身防区外空地弹 (C)”中开展射程初筛。面对80公里及以上的任务距离，哪些型号能够覆及目标，请一并报出达标型号与总数。",
+    "answer": {"matching_equipment_ids": ["BM87", "RM95"], "matching_count": 2},
     "reasoning_steps": [
       "Step 1：制定计划。查询 MySQL 权威装备目录，核实 “蓝方火箭助飞反潜导弹 (A)”、“蓝方舰载远程防空导弹 (C)”、“红方隐身防区外空地弹 (C)” 的射程与速度等登记参数。",
       "Step 2：查询 MySQL equipment_lookup(BM76, BM87, RM95)，查到 “蓝方火箭助飞反潜导弹 (A)”（BM76，最大射程 28 km，速度 0.9 马赫，类别 反潜导弹）；“蓝方舰载远程防空导弹 (C)”（BM87，最大射程 185 km，速度 3.5 马赫，类别 传统防空导弹）；“红方隐身防区外空地弹 (C)”（RM95，最大射程 210 km，速度 1.4 马赫，类别 制导武器）。",
       "Step 3：按最大射程 ≥ 80 km 筛选，达标装备为 “蓝方舰载远程防空导弹 (C)”、“红方隐身防区外空地弹 (C)”，共 2 型。"
     ],
-    "evidence_refs": [
-      "BM76",
-      "BM87",
-      "RM95"
-    ],
+    "evidence_refs": ["BM76", "BM87", "RM95"],
     "rule_refs": [],
-    "calc_version": "RB-L3-3.0",
-    "required_sources": [
-      "mysql"
-    ],
-    "as_of_s": 0,
-    "needs_review": false
+    "required_sources": ["mysql"]
   },
   {
     "question_id": "SCN_000056_L1_02",
     "level": "L1",
-    "question": "战前技术核对：在“蓝方标准动能末段反导弹 (A)”、“红方高抛制导迫击炮弹 (C)”、“红方助推滑翔高超导弹 (C)”之中，哪一型能打得最远、哪一型飞得最快？同时说明各型号的射程与速度表现。",
-    "answer": {
-      "equipment_ranking": [
-        {
-          "rank": 1,
-          "equipment_id": "RM93",
-          "equipment_name": "红方助推滑翔高超导弹 (C)",
-          "max_range_km": 850.0,
-          "speed_mach": 7.6
-        },
-        {
-          "rank": 2,
-          "equipment_id": "BM102",
-          "equipment_name": "蓝方标准动能末段反导弹 (A)",
-          "max_range_km": 100.0,
-          "speed_mach": 6.0
-        },
-        {
-          "rank": 3,
-          "equipment_id": "RM101",
-          "equipment_name": "红方高抛制导迫击炮弹 (C)",
-          "max_range_km": 16.0,
-          "speed_mach": 0.88
-        }
-      ],
-      "longest_range_equipment_id": "RM93",
-      "longest_range_equipment_name": "红方助推滑翔高超导弹 (C)",
-      "longest_range_km": 850.0,
-      "fastest_equipment_id": "RM93",
-      "fastest_equipment_name": "红方助推滑翔高超导弹 (C)",
-      "fastest_speed_mach": 7.6
-    },
+    "question": "参谋核查备选型号“蓝方标准动能末段反导弹 (A)”、“红方高抛制导迫击炮弹 (C)”、“红方助推滑翔高超导弹 (C)”：射程最远与速度最快者各系何型，三型装备各自的射程与速度具体表现如何？",
+    "answer": {"equipment_ranking": [{"rank": 1, "equipment_id": "RM93", "equipment_name": "红方助推滑翔高超导弹 (C)", "max_range_km": 850.0, "speed_mach": 7.6}, {"rank": 2, "equipment_id": "BM102", "equipment_name": "蓝方标准动能末段反导弹 (A)", "max_range_km": 100.0, "speed_mach": 6.0}, {"rank": 3, "equipment_id": "RM101", "equipment_name": "红方高抛制导迫击炮弹 (C)", "max_range_km": 16.0, "speed_mach": 0.88}], "longest_range_equipment_id": "RM93", "longest_range_equipment_name": "红方助推滑翔高超导弹 (C)", "longest_range_km": 850.0, "fastest_equipment_id": "RM93", "fastest_equipment_name": "红方助推滑翔高超导弹 (C)", "fastest_speed_mach": 7.6},
     "reasoning_steps": [
       "Step 1：制定计划。查询 MySQL 权威装备目录，核实 “蓝方标准动能末段反导弹 (A)”、“红方高抛制导迫击炮弹 (C)”、“红方助推滑翔高超导弹 (C)” 的射程与速度等登记参数。",
       "Step 2：查询 MySQL equipment_lookup(BM102, RM101, RM93)，查到 “蓝方标准动能末段反导弹 (A)”（BM102，最大射程 100 km，速度 6 马赫，类别 反导拦截弹）；“红方高抛制导迫击炮弹 (C)”（RM101，最大射程 16 km，速度 0.88 马赫，类别 制导武器）；“红方助推滑翔高超导弹 (C)”（RM93，最大射程 850 km，速度 7.6 马赫，类别 制导武器）。",
       "Step 3：按最大射程由远到近排序为 “红方助推滑翔高超导弹 (C)” → “蓝方标准动能末段反导弹 (A)” → “红方高抛制导迫击炮弹 (C)”；射程最远为 “红方助推滑翔高超导弹 (C)”，速度最快为 “红方助推滑翔高超导弹 (C)”。"
     ],
-    "evidence_refs": [
-      "BM102",
-      "RM101",
-      "RM93"
-    ],
+    "evidence_refs": ["BM102", "RM101", "RM93"],
     "rule_refs": [],
-    "calc_version": "RB-L3-3.0",
-    "required_sources": [
-      "mysql"
-    ],
-    "as_of_s": 0,
-    "needs_review": false
+    "required_sources": ["mysql"]
   },
   {
     "question_id": "SCN_000056_L2_01",
     "level": "L2",
-    "question": "战区环境态势核查：请查明驻守在蓝方-第一岛链近海水面巡逻区（LOC-B7）的全部作战平台，并梳理影响该防区的周边环境制约关系（类型、关联方向及具体说明）。",
-    "answer": {
-      "defense_location_id": "LOC-B7",
-      "defense_location_name": "蓝方-第一岛链近海水面巡逻区",
-      "platform_ids": [
-        "BP01",
-        "BP39"
-      ],
-      "environment_links": [
-        {
-          "rel_type": "THREAT_ZONE",
-          "from_location_id": "LOC-B7",
-          "to_location_id": "LOC-R18",
-          "note": "近海强电磁压制区",
-          "target": "主动雷达"
-        },
-        {
-          "rel_type": "THREAT_ZONE",
-          "from_location_id": "LOC-R18",
-          "to_location_id": "LOC-B7",
-          "note": "近海强电磁压制区",
-          "target": "主动雷达"
-        }
-      ],
-      "environment_link_count": 2
-    },
+    "question": "立足防区兵力分布与周边战场环境制约关系（含约束类型、关联方向及具体说明），针对蓝方-第一岛链近海水面巡逻区（LOC-B7），其现有驻守作战平台清单及所受环境约束分别有哪些？",
+    "answer": {"defense_location_id": "LOC-B7", "defense_location_name": "蓝方-第一岛链近海水面巡逻区", "platform_ids": ["BP01", "BP39"], "environment_links": [{"rel_type": "THREAT_ZONE", "from_location_id": "LOC-B7", "to_location_id": "LOC-R18", "note": "近海强电磁压制区", "target": "主动雷达"}, {"rel_type": "THREAT_ZONE", "from_location_id": "LOC-R18", "to_location_id": "LOC-B7", "note": "近海强电磁压制区", "target": "主动雷达"}], "environment_link_count": 2},
     "reasoning_steps": [
       "Step 1：制定计划。查询防区驻防平台清单与区域环境关系，识别电磁、地形等制约条件。",
       "Step 2：查询 Neo4j location_platforms_lookup，查到 蓝方-第一岛链近海水面巡逻区（LOC-B7） 驻有 蓝方导弹驱逐舰 (A)（BP01）、蓝方近海反导巡洋舰 (A)（BP39）。",
       "Step 3：查询 Neo4j zone_link_lookup，查到 2 条环境关系：THREAT_ZONE LOC-B7→LOC-R18（近海强电磁压制区）；THREAT_ZONE LOC-R18→LOC-B7（近海强电磁压制区）。"
     ],
-    "evidence_refs": [
-      "LOC-B7"
-    ],
+    "evidence_refs": ["LOC-B7"],
     "rule_refs": [],
-    "calc_version": "RB-L3-3.0",
-    "required_sources": [
-      "mysql",
-      "neo4j"
-    ],
-    "as_of_s": 0,
-    "needs_review": false
+    "required_sources": ["mysql", "neo4j"]
   },
   {
     "question_id": "SCN_000056_L2_02",
     "level": "L2",
-    "question": "敌我兵力态势核查：攻方红方东翼重型歼击轰炸机 (A)（RP54）与我方蓝方近海反导巡洋舰 (A)（BP39）当前分别部署在哪个防区/阵地？两地之间的直线距离约为多少公里？",
-    "answer": {
-      "attacker_platform_id": "RP54",
-      "attacker_platform_name": "红方东翼重型歼击轰炸机 (A)",
-      "attacker_location_id": "LOC-R18",
-      "attacker_location_name": "红方-东翼前沿航空基地",
-      "defender_platform_id": "BP39",
-      "defender_platform_name": "蓝方近海反导巡洋舰 (A)",
-      "defender_location_id": "LOC-B7",
-      "defender_location_name": "蓝方-第一岛链近海水面巡逻区",
-      "distance_km": 814.9
-    },
+    "question": "敌情实时对峙中，攻方红方东翼重型歼击轰炸机 (A)（RP54）与我方蓝方近海反导巡洋舰 (A)（BP39）此刻究竟各据何处防区或阵地，双方之间的直线距离已迫近至多少公里？",
+    "answer": {"attacker_platform_id": "RP54", "attacker_platform_name": "红方东翼重型歼击轰炸机 (A)", "attacker_location_id": "LOC-R18", "attacker_location_name": "红方-东翼前沿航空基地", "defender_platform_id": "BP39", "defender_platform_name": "蓝方近海反导巡洋舰 (A)", "defender_location_id": "LOC-B7", "defender_location_name": "蓝方-第一岛链近海水面巡逻区", "distance_km": 814.9},
     "reasoning_steps": [
       "Step 1：制定计划。查询 MySQL 平台信息与 Neo4j 部署关系，定位攻守双方驻地并测算直线距离。",
       "Step 2：查询 MySQL platform_lookup 与 Neo4j deployment_lookup，查到攻方 红方东翼重型歼击轰炸机 (A)（RP54） 驻于 红方-东翼前沿航空基地（LOC-R18），守方 蓝方近海反导巡洋舰 (A)（BP39） 驻于 蓝方-第一岛链近海水面巡逻区（LOC-B7）。",
       "Step 3：依据两地经纬度计算大圆距离，得到直线距离约 814.9 km。"
     ],
-    "evidence_refs": [
-      "RP54",
-      "BP39"
-    ],
+    "evidence_refs": ["RP54", "BP39"],
     "rule_refs": [],
-    "calc_version": "RB-L3-3.0",
-    "required_sources": [
-      "mysql",
-      "neo4j"
-    ],
-    "as_of_s": 0,
-    "needs_review": false
+    "required_sources": ["mysql", "neo4j"]
   },
   {
     "question_id": "SCN_000056_L2_03",
     "level": "L2",
-    "question": "蓝方-第一岛链近海水面巡逻区（LOC-B7）与蓝方-远海机动航空母舰群（LOC-B16）两处防区相距多远？若两地协同构建联合防空网，各自目前部署了哪些作战平台，整体可用拦截力量的种类、总备弹量及最大覆盖射程如何？",
-    "answer": {
-      "location_a_id": "LOC-B7",
-      "location_a_name": "蓝方-第一岛链近海水面巡逻区",
-      "location_b_id": "LOC-B16",
-      "location_b_name": "蓝方-远海机动航空母舰群",
-      "distance_km": 1053.0,
-      "location_a_platform_ids": [
-        "BP01",
-        "BP39"
-      ],
-      "location_b_platform_ids": [
-        "BP54"
-      ],
-      "combined_interceptor_ids": [
-        "BM100",
-        "BM101",
-        "BM102",
-        "BM23",
-        "BM24",
-        "BM25",
-        "BM27",
-        "BM87",
-        "BM89",
-        "BM91",
-        "BM99"
-      ],
-      "combined_interceptor_type_count": 11,
-      "combined_interceptor_total_quantity": 185,
-      "maximum_range_km": 900.0
-    },
+    "question": "若依托两处防区协同构筑联合防空拦截体系并核算可用武器种类、总备弹量与最大覆盖射程，蓝方-第一岛链近海水面巡逻区（LOC-B7）与蓝方-远海机动航空母舰群（LOC-B16）之间直线相距多少公里，两地各自当前又部署了哪些作战平台？",
+    "answer": {"location_a_id": "LOC-B7", "location_a_name": "蓝方-第一岛链近海水面巡逻区", "location_b_id": "LOC-B16", "location_b_name": "蓝方-远海机动航空母舰群", "distance_km": 1053.0, "location_a_platform_ids": ["BP01", "BP39"], "location_b_platform_ids": ["BP54"], "combined_interceptor_ids": ["BM100", "BM101", "BM102", "BM23", "BM24", "BM25", "BM27", "BM87", "BM89", "BM91", "BM99"], "combined_interceptor_type_count": 11, "combined_interceptor_total_quantity": 185, "maximum_range_km": 900.0},
     "reasoning_steps": [
       "Step 1：制定计划。查询两地驻防平台、MySQL 挂载与装备射程，计算间距并汇总联合拦截资源。",
       "Step 2：查询 Neo4j location_platforms_lookup，查到 蓝方-第一岛链近海水面巡逻区（LOC-B7） 驻有 蓝方导弹驱逐舰 (A)（BP01）、蓝方近海反导巡洋舰 (A)（BP39），蓝方-远海机动航空母舰群（LOC-B16） 驻有 蓝方远海舰载攻击机 (A)（BP54）。",
       "Step 3：两地直线距离约 1053 km；汇总拦截装备 11 型、备弹 185 发，最大射程 900 km。"
     ],
-    "evidence_refs": [
-      "LOC-B7",
-      "LOC-B16"
-    ],
+    "evidence_refs": ["LOC-B7", "LOC-B16"],
     "rule_refs": [],
-    "calc_version": "RB-L3-3.0",
-    "required_sources": [
-      "mysql",
-      "neo4j"
-    ],
-    "as_of_s": 0,
-    "needs_review": false
+    "required_sources": ["mysql", "neo4j"]
   },
   {
     "question_id": "SCN_000056_L3_01",
     "level": "L3",
-    "question": "演训时点T0+3600秒，蓝方导弹驱逐舰 (A)需应对来自红方东翼重型歼击轰炸机 (A)方向的未知目标TRK-SCN_000056-W01（交战距离82.5公里）。请立足最新动态挂载、周边环境及防空规则，给出明确处置建议。",
+    "question": "当演训进程推进到T0+3600秒、红方东翼重型歼击轰炸机 (A)方向的未知目标TRK-SCN_000056-W01已处于距蓝方导弹驱逐舰 (A)82.5公里的交战窗口时，综合舰上最新动态挂载、周边战场环境与防空规则，应当下达何种处置建议？",
     "answer": "应优先采取“区域防空拦截”对应的拦截层，调用“蓝方舰载远程防空导弹 (C)”。",
     "reasoning_steps": [
       "Step 1：制定计划。先拉取截至判定时点已到达的观测报告，校验来源独立性与三字段一致性；再查询 MySQL/Neo4j 获取部署、挂载与环境制约，套用规则集给出决策。",
@@ -223,44 +80,15 @@
       "Step 3：查询 MySQL loadout/platform_lookup 与 Neo4j deployment/zone_link，命中规则 R17，得到唯一最优候选为 “蓝方舰载远程防空导弹 (C)”（BM87）；执行平台为 蓝方导弹驱逐舰 (A)（BP01）。",
       "Step 4：最终决策：应优先采取“区域防空拦截”对应的拦截层，调用“蓝方舰载远程防空导弹 (C)”。"
     ],
-    "evidence_refs": [
-      "OBS-SCN_000056-WAVE-01-S-C",
-      "OBS-SCN_000056-WAVE-01-S-A"
-    ],
-    "rule_refs": [
-      "OBS_CONSENSUS",
-      "OBS_SOURCE_QUALITY",
-      "OBS_TIME_GATE",
-      "R17"
-    ],
-    "calc_version": "RB-L3-3.0",
-    "required_sources": [
-      "scenario.observations",
-      "mysql",
-      "neo4j",
-      "rules"
-    ],
-    "as_of_s": 3600,
-    "needs_review": false,
-    "sensor_evidence": {
-      "track_id": "TRK-SCN_000056-W01",
-      "wave_id": "WAVE-01",
-      "status": "CONFIRMED",
-      "confirmed_equipment_id": "RM75",
-      "confirmed_threat_class": "air_to_surface_missile",
-      "confirmed_zone_id": "LOC-B7",
-      "independent_source_count": 2,
-      "observation_ids": [
-        "OBS-SCN_000056-WAVE-01-S-C",
-        "OBS-SCN_000056-WAVE-01-S-A"
-      ],
-      "as_of_s": 3600
-    }
+    "evidence_refs": ["OBS-SCN_000056-WAVE-01-S-C", "OBS-SCN_000056-WAVE-01-S-A"],
+    "rule_refs": ["OBS_CONSENSUS", "OBS_SOURCE_QUALITY", "OBS_TIME_GATE", "R17"],
+    "required_sources": ["scenario.observations", "mysql", "neo4j", "rules"],
+    "sensor_evidence": {"track_id": "TRK-SCN_000056-W01", "wave_id": "WAVE-01", "status": "CONFIRMED", "confirmed_equipment_id": "RM75", "confirmed_threat_class": "air_to_surface_missile", "confirmed_zone_id": "LOC-B7", "independent_source_count": 2, "observation_ids": ["OBS-SCN_000056-WAVE-01-S-C", "OBS-SCN_000056-WAVE-01-S-A"], "as_of_s": 3600}
   },
   {
     "question_id": "SCN_000056_L3_02",
     "level": "L3",
-    "question": "T0+4800秒距离敏感性研判：蓝方近海反导巡洋舰 (A)需拦截红方东翼重型歼击轰炸机 (A)方向来袭目标TRK-SCN_000056-W02（原距离45公里）。请对比原距离与80.000000公里两种交战距离下的规则决策结果，明确是否发生决策变化。",
+    "question": "据T0+4800秒态势简报，蓝方近海反导巡洋舰 (A)正面对来自红方东翼重型歼击轰炸机 (A)方向45公里处的目标TRK-SCN_000056-W02，需对照原距离与假设80.000000公里两种交战尺度下的规则判定结果，明确决策是否随之生变。",
     "answer": "原条件下威胁类别为“诱饵/电子干扰装置”，不属于可拦截类别，不应给出拦截方案。交战距离改为 80.000000 公里后，决策结果为威胁不可拦截。决策是否变化：否。",
     "reasoning_steps": [
       "Step 1：制定计划。先拉取截至判定时点已到达的观测报告，校验来源独立性与三字段一致性；再查询 MySQL/Neo4j 获取部署、挂载与环境制约，套用规则集给出决策。",
@@ -269,44 +97,15 @@
       "Step 4：将交战距离改为 80 km 后重算，结果为 威胁不可拦截，决策是否变化：否。",
       "Step 5：最终决策：原条件下威胁类别为“诱饵/电子干扰装置”，不属于可拦截类别，不应给出拦截方案。交战距离改为 80.000000 公里后，决策结果为威胁不可拦截。决策是否变化：否。"
     ],
-    "evidence_refs": [
-      "OBS-SCN_000056-WAVE-02-S-A",
-      "OBS-SCN_000056-WAVE-02-S-C"
-    ],
-    "rule_refs": [
-      "OBS_CONSENSUS",
-      "OBS_SOURCE_QUALITY",
-      "OBS_TIME_GATE",
-      "R1"
-    ],
-    "calc_version": "RB-L3-3.0",
-    "required_sources": [
-      "scenario.observations",
-      "mysql",
-      "neo4j",
-      "rules"
-    ],
-    "as_of_s": 4800,
-    "needs_review": false,
-    "sensor_evidence": {
-      "track_id": "TRK-SCN_000056-W02",
-      "wave_id": "WAVE-02",
-      "status": "CONFIRMED",
-      "confirmed_equipment_id": "RM66",
-      "confirmed_threat_class": "decoy_jammer",
-      "confirmed_zone_id": "LOC-B7",
-      "independent_source_count": 2,
-      "observation_ids": [
-        "OBS-SCN_000056-WAVE-02-S-A",
-        "OBS-SCN_000056-WAVE-02-S-C"
-      ],
-      "as_of_s": 4800
-    }
+    "evidence_refs": ["OBS-SCN_000056-WAVE-02-S-A", "OBS-SCN_000056-WAVE-02-S-C"],
+    "rule_refs": ["OBS_CONSENSUS", "OBS_SOURCE_QUALITY", "OBS_TIME_GATE", "R1"],
+    "required_sources": ["scenario.observations", "mysql", "neo4j", "rules"],
+    "sensor_evidence": {"track_id": "TRK-SCN_000056-W02", "wave_id": "WAVE-02", "status": "CONFIRMED", "confirmed_equipment_id": "RM66", "confirmed_threat_class": "decoy_jammer", "confirmed_zone_id": "LOC-B7", "independent_source_count": 2, "observation_ids": ["OBS-SCN_000056-WAVE-02-S-A", "OBS-SCN_000056-WAVE-02-S-C"], "as_of_s": 4800}
   },
   {
     "question_id": "SCN_000056_L3_03",
     "level": "L3",
-    "question": "于T0+6600秒接获预警：目标TRK-SCN_000056-W03自红方渤海湾远程轰炸机 (C)方向直扑蓝方近海反导巡洋舰 (A)，距离缩至5公里。请核查多源空情与防区可用资源，研判最终抗击方案或拒答理由。",
+    "question": "这都T0+6600秒了，红方渤海湾远程轰炸机 (C)那头的目标TRK-SCN_000056-W03直接扑到蓝方近海反导巡洋舰 (A)5公里跟前，快帮着把多源空情和防区可用资源对一下，最后到底能怎么打，还是存在没法接战的缘由？",
     "answer": "应优先采取“末段反导拦截”对应的拦截层，调用“蓝方高速动能末段反导弹 (A)”（建议双发齐射）。",
     "reasoning_steps": [
       "Step 1：制定计划。先拉取截至判定时点已到达的观测报告，校验来源独立性与三字段一致性；再查询 MySQL/Neo4j 获取部署、挂载与环境制约，套用规则集给出决策。",
@@ -314,44 +113,15 @@
       "Step 3：查询 MySQL loadout/platform_lookup 与 Neo4j deployment/zone_link，命中规则 R16，得到唯一最优候选为 “蓝方高速动能末段反导弹 (A)”（BM101）；执行平台为 蓝方近海反导巡洋舰 (A)（BP39）。",
       "Step 4：最终决策：应优先采取“末段反导拦截”对应的拦截层，调用“蓝方高速动能末段反导弹 (A)”（建议双发齐射）。"
     ],
-    "evidence_refs": [
-      "OBS-SCN_000056-WAVE-03-S-C",
-      "OBS-SCN_000056-WAVE-03-S-B"
-    ],
-    "rule_refs": [
-      "OBS_CONSENSUS",
-      "OBS_SOURCE_QUALITY",
-      "OBS_TIME_GATE",
-      "R16"
-    ],
-    "calc_version": "RB-L3-3.0",
-    "required_sources": [
-      "scenario.observations",
-      "mysql",
-      "neo4j",
-      "rules"
-    ],
-    "as_of_s": 6600,
-    "needs_review": false,
-    "sensor_evidence": {
-      "track_id": "TRK-SCN_000056-W03",
-      "wave_id": "WAVE-03",
-      "status": "CONFIRMED",
-      "confirmed_equipment_id": "RM93",
-      "confirmed_threat_class": "hypersonic_glide",
-      "confirmed_zone_id": "LOC-B7",
-      "independent_source_count": 2,
-      "observation_ids": [
-        "OBS-SCN_000056-WAVE-03-S-C",
-        "OBS-SCN_000056-WAVE-03-S-B"
-      ],
-      "as_of_s": 6600
-    }
+    "evidence_refs": ["OBS-SCN_000056-WAVE-03-S-C", "OBS-SCN_000056-WAVE-03-S-B"],
+    "rule_refs": ["OBS_CONSENSUS", "OBS_SOURCE_QUALITY", "OBS_TIME_GATE", "R16"],
+    "required_sources": ["scenario.observations", "mysql", "neo4j", "rules"],
+    "sensor_evidence": {"track_id": "TRK-SCN_000056-W03", "wave_id": "WAVE-03", "status": "CONFIRMED", "confirmed_equipment_id": "RM93", "confirmed_threat_class": "hypersonic_glide", "confirmed_zone_id": "LOC-B7", "independent_source_count": 2, "observation_ids": ["OBS-SCN_000056-WAVE-03-S-C", "OBS-SCN_000056-WAVE-03-S-B"], "as_of_s": 6600}
   },
   {
     "question_id": "SCN_000056_L3_04",
     "level": "L3",
-    "question": "T0+8400秒指挥所请示：红方华东远程火箭炮突击团 (C)关联轨迹TRK-SCN_000056-W04已进入蓝方导弹驱逐舰 (A)防区85公里窗口。请综合观测确认结果、主阵地及友邻态势与环境约束，下达处置结论。",
+    "question": "急电T0+8400秒：红方华东远程火箭炮突击团 (C)关联轨迹TRK-SCN_000056-W04突进蓝方导弹驱逐舰 (A)85公里防区！立即汇总观测确认结果、主阵地及友邻态势与环境约束，即刻定下处置结论。",
     "answer": "跟踪目标 TRK-SCN_000056-W04 在当前判定时点的有效观测证据处于证据冲突状态（观测报告冲突），尚无法确认来袭装备身份与类别，暂不能给出拦截决策。",
     "reasoning_steps": [
       "Step 1：制定计划。先拉取截至判定时点已到达的观测报告，校验来源独立性与三字段一致性；再查询 MySQL/Neo4j 获取部署、挂载与环境制约，套用规则集给出决策。",
@@ -359,44 +129,15 @@
       "Step 3：依据“观测报告冲突”，判定证据不足，按安全拒答规则不给出拦截方案。",
       "Step 4：最终决策：跟踪目标 TRK-SCN_000056-W04 在当前判定时点的有效观测证据处于证据冲突状态（观测报告冲突），尚无法确认来袭装备身份与类别，暂不能给出拦截决策。"
     ],
-    "evidence_refs": [
-      "OBS-SCN_000056-WAVE-04-S-A",
-      "OBS-SCN_000056-WAVE-04-S-C"
-    ],
-    "rule_refs": [
-      "OBS_CONSENSUS",
-      "OBS_INDEPENDENCE",
-      "OBS_SOURCE_QUALITY",
-      "OBS_TIME_GATE"
-    ],
-    "calc_version": "RB-L3-3.0",
-    "required_sources": [
-      "scenario.observations",
-      "mysql",
-      "neo4j",
-      "rules"
-    ],
-    "as_of_s": 8400,
-    "needs_review": false,
-    "sensor_evidence": {
-      "track_id": "TRK-SCN_000056-W04",
-      "wave_id": "WAVE-04",
-      "status": "CONFLICTING",
-      "confirmed_equipment_id": null,
-      "confirmed_threat_class": null,
-      "confirmed_zone_id": null,
-      "independent_source_count": 2,
-      "observation_ids": [
-        "OBS-SCN_000056-WAVE-04-S-A",
-        "OBS-SCN_000056-WAVE-04-S-C"
-      ],
-      "as_of_s": 8400
-    }
+    "evidence_refs": ["OBS-SCN_000056-WAVE-04-S-A", "OBS-SCN_000056-WAVE-04-S-C"],
+    "rule_refs": ["OBS_CONSENSUS", "OBS_INDEPENDENCE", "OBS_SOURCE_QUALITY", "OBS_TIME_GATE"],
+    "required_sources": ["scenario.observations", "mysql", "neo4j", "rules"],
+    "sensor_evidence": {"track_id": "TRK-SCN_000056-W04", "wave_id": "WAVE-04", "status": "CONFLICTING", "confirmed_equipment_id": null, "confirmed_threat_class": null, "confirmed_zone_id": null, "independent_source_count": 2, "observation_ids": ["OBS-SCN_000056-WAVE-04-S-A", "OBS-SCN_000056-WAVE-04-S-C"], "as_of_s": 8400}
   },
   {
     "question_id": "SCN_000056_L3_05",
     "level": "L3",
-    "question": "空情速报：T0+9600秒时，源自红方渤海湾远程轰炸机 (C)的跟踪目标TRK-SCN_000056-W05距蓝方导弹驱逐舰 (A)仅45公里。请判断是否具备开火条件，并给出最优拦截层级、武器建议或限制原因。",
+    "question": "T0+9600秒，红方渤海湾远程轰炸机 (C)目标TRK-SCN_000056-W05距蓝方导弹驱逐舰 (A)45公里，立即判定能否开火，报出最优拦截层级、用弹建议或受限原因。",
     "answer": "应优先采取“末段反导拦截”对应的拦截层，调用“蓝方高速动能末段反导弹 (A)”（建议双发齐射）。",
     "reasoning_steps": [
       "Step 1：制定计划。先拉取截至判定时点已到达的观测报告，校验来源独立性与三字段一致性；再查询 MySQL/Neo4j 获取部署、挂载与环境制约，套用规则集给出决策。",
@@ -405,39 +146,9 @@
       "Step 4：检测到耗弹或部署动态变更已生效，触发重规划，最终采纳调整后的决策。",
       "Step 5：最终决策：应优先采取“末段反导拦截”对应的拦截层，调用“蓝方高速动能末段反导弹 (A)”（建议双发齐射）。"
     ],
-    "evidence_refs": [
-      "OBS-SCN_000056-WAVE-05-S-A",
-      "OBS-SCN_000056-WAVE-05-S-C"
-    ],
-    "rule_refs": [
-      "OBS_CONSENSUS",
-      "OBS_SOURCE_QUALITY",
-      "OBS_TIME_GATE",
-      "R16",
-      "R19"
-    ],
-    "calc_version": "RB-L3-3.0",
-    "required_sources": [
-      "scenario.observations",
-      "mysql",
-      "neo4j",
-      "rules"
-    ],
-    "as_of_s": 9600,
-    "needs_review": false,
-    "sensor_evidence": {
-      "track_id": "TRK-SCN_000056-W05",
-      "wave_id": "WAVE-05",
-      "status": "CONFIRMED",
-      "confirmed_equipment_id": "RM93",
-      "confirmed_threat_class": "hypersonic_glide",
-      "confirmed_zone_id": "LOC-B7",
-      "independent_source_count": 2,
-      "observation_ids": [
-        "OBS-SCN_000056-WAVE-05-S-A",
-        "OBS-SCN_000056-WAVE-05-S-C"
-      ],
-      "as_of_s": 9600
-    }
+    "evidence_refs": ["OBS-SCN_000056-WAVE-05-S-A", "OBS-SCN_000056-WAVE-05-S-C"],
+    "rule_refs": ["OBS_CONSENSUS", "OBS_SOURCE_QUALITY", "OBS_TIME_GATE", "R16", "R19"],
+    "required_sources": ["scenario.observations", "mysql", "neo4j", "rules"],
+    "sensor_evidence": {"track_id": "TRK-SCN_000056-W05", "wave_id": "WAVE-05", "status": "CONFIRMED", "confirmed_equipment_id": "RM93", "confirmed_threat_class": "hypersonic_glide", "confirmed_zone_id": "LOC-B7", "independent_source_count": 2, "observation_ids": ["OBS-SCN_000056-WAVE-05-S-A", "OBS-SCN_000056-WAVE-05-S-C"], "as_of_s": 9600}
   }
 ]

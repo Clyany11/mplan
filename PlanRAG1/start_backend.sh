@@ -29,9 +29,9 @@ if [ ! -x "$PY" ]; then
   exit 1
 fi
 
-V24_MANIFEST="$ROOT_DIR/MPlanRAG_Decision_Dataset_V2.4/dataset/manifest.json"
-if [ ! -f "$V24_MANIFEST" ]; then
-  echo "警告: 未找到 V2.4 数据集清单 $V24_MANIFEST"
+V3_MANIFEST="$ROOT_DIR/MPlanRAG_Decision_Dataset_V3.0/dataset/manifest.json"
+if [ ! -f "$V3_MANIFEST" ]; then
+  echo "警告: 未找到 V3.0 数据集清单 $V3_MANIFEST"
 fi
 
 export PYTHONPATH="$ROOT_DIR:$ROOT_DIR/src:${PYTHONPATH:-}"
@@ -49,7 +49,7 @@ if [ -n "$PIDS" ]; then
   fi
 fi
 
-echo "启动 PlanRAG V2.4 后端 (PlanRAG_eval + MPlanRAG_Decision_Dataset_V2.4): http://localhost:$PORT"
+echo "启动 PlanRAG V3.0 后端 (PlanRAG_eval + MPlanRAG_Decision_Dataset_V3.0): http://localhost:$PORT"
 echo "接口文档: http://localhost:$PORT/docs"
 
 if [ "$BACKGROUND" -eq 1 ]; then

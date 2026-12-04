@@ -38,9 +38,9 @@ class SettingsService:
         mysql = config.get("MYSQL", {})
         neo4j = config.get("NEO4J", {})
         project_root = Path(__file__).resolve().parents[2]
-        manifest_path = project_root / "MPlanRAG_Decision_Dataset_V2.4" / "dataset" / "manifest.json"
+        manifest_path = project_root / "MPlanRAG_Decision_Dataset_V3.0" / "dataset" / "manifest.json"
         dataset_info: Dict[str, Any] = {
-            "name": "MPlanRAG_Decision_Dataset_V2.4",
+            "name": "MPlanRAG_Decision_Dataset_V3.0",
             "version": "",
             "scenarios": 0,
             "questions": 0,
@@ -49,10 +49,10 @@ class SettingsService:
             try:
                 m = json.loads(manifest_path.read_text(encoding="utf-8"))
                 dataset_info = {
-                    "name": "MPlanRAG_Decision_Dataset_V2.4",
-                    "version": m.get("dataset_version", "2.4.0"),
-                    "scenarios": m.get("scenario_count", 400),
-                    "questions": m.get("question_count", 4000),
+                    "name": "MPlanRAG_Decision_Dataset_V3.0",
+                    "version": m.get("dataset_version", "3.0.0"),
+                    "scenarios": m.get("scenario_count", 100),
+                    "questions": m.get("question_count", 1000),
                 }
             except Exception:
                 pass

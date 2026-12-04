@@ -5,7 +5,6 @@ const LEVEL_LABELS = {
   L1: "L1 装备性能查询",
   L2: "L2 部署阵位评估",
   L3: "L3 来袭目标辨别",
-  L4: "L4 拦截方案决策",
 };
 
 const KB_ENTITY_LABELS = {
@@ -61,7 +60,7 @@ export default function KnowledgeManagement({ onTryQuestion }) {
       <div className="page-panel">
         <div className="card-header">
           <h2>知识管理</h2>
-          <span>正在加载 MPlanRAG_Decision_Dataset_V2.4 数据集…</span>
+          <span>正在加载 MPlanRAG_Decision_Dataset_V3.0 数据集…</span>
         </div>
         <div className="status-card loading">
           <strong>加载中</strong>
@@ -102,7 +101,7 @@ export default function KnowledgeManagement({ onTryQuestion }) {
 
       <section className="panel-card">
         <div className="card-header">
-          <h2>知识库快照（MPlanRAG V2.4 SSoT）</h2>
+          <h2>知识库快照（MPlanRAG V3.0 SSoT）</h2>
           <span>MySQL: 平台/装备/挂载 · Neo4j: 地点/部署/环境阻碍 · 不含隐藏答案</span>
         </div>
         <KnowledgeBrowser kb={kb} rules={rules} />
@@ -119,7 +118,7 @@ export default function KnowledgeManagement({ onTryQuestion }) {
           onClick={() => setVersionOpen((v) => !v)}
         >
           <div className="version-entry-head">
-            <strong>MPlanRAG_Decision_Dataset_V2.4</strong>
+            <strong>MPlanRAG_Decision_Dataset_V3.0</strong>
             <span className="version-entry-tag">{overview.version}</span>
           </div>
           <div className="version-entry-stats">
@@ -178,7 +177,7 @@ function KnowledgeBrowser({ kb, rules }) {
     { key: "locations", label: "地点 (Neo4j)", data: kb.locations },
     { key: "deployments", label: "部署 (Neo4j)", data: kb.deployments },
     { key: "env_edges", label: "环境阻碍 (Neo4j)", data: kb.env_edges || [] },
-    { key: "rules", label: "规则集 (V2.4)", data: rules || {} },
+    { key: "rules", label: "规则集 (V3.0)", data: rules || {} },
   ];
 
   const current = tabs.find((t) => t.key === tab) || tabs[0];

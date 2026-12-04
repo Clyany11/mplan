@@ -1,7 +1,7 @@
 """场景数据集 —— 数据集版本、场景类型分组、场景与知识库快照绑定。
 
 定位：与「知识管理」模块（文档素材/知识库快照/平铺场景列表）互补，
-本服务聚焦「场景类型（story_type）维度」的组织视图 + 数据集版本元信息。
+本服务聚焦「场景类型（story_type / archetype）维度」的组织视图 + 数据集版本元信息。
 """
 
 from __future__ import annotations
@@ -12,12 +12,17 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 
+def _row_family(row: Dict[str, Any]) -> Optional[str]:
+    """V3.0 用 archetype 作为场景类型；兼容 V2.4 的 story_type。"""
+    return row.get("story_type") or row.get("archetype")
+
+
 class ScenarioDatasetService:
     def __init__(self, dataset_root: Optional[str] = None) -> None:
         if dataset_root is None:
             project_root = Path(__file__).resolve().parents[2]
             dataset_root = (
-                project_root / "MPlanRAG_Decision_Dataset_V2.4" / "dataset"
+                project_root / "MPlanRAG_Decision_Dataset_V3.0" / "dataset"
             )
         self.root = Path(dataset_root)
 
@@ -44,8 +49,8 @@ class ScenarioDatasetService:
             "base_version": m.get("world_version"),
             "snapshot_mode": "frozen",
             "source_snapshot_sha256": m.get("kb_fingerprint"),
-            "l4_rule_set_id": m.get("rule_set_id"),
-            "l4_kb_fingerprint": m.get("kb_fingerprint"),
+            "rule_set_id": m.get("rule_set_id"),
+            "kb_fingerprint": m.get("kb_fingerprint"),
             "knowledge_base_summary": {
                 "platforms": kb_counts["platforms"],
                 "equipment": kb_counts["equipment"],
@@ -62,11 +67,11 @@ class ScenarioDatasetService:
     # ── 场景类型分组 ─────────────────────────────────────────────
 
     def list_families(self) -> List[Dict[str, Any]]:
-        """按 scene story_type 分组统计：场景数、题目数、层级分布。"""
+        """按场景类型（story_type / archetype）分组统计：场景数、题目数、层级分布。"""
         index = self._scenario_index()
         questions = self._questions()
 
-        sid_to_family = {r["scenario_id"]: r.get("story_type") for r in index}
+        sid_to_family = {r["scenario_id"]: _row_family(r) for r in index}
 
         fam_level = defaultdict(Counter)
         fam_qcount = Counter()
@@ -76,7 +81,7 @@ class ScenarioDatasetService:
                 fam_level[fam][q.get("level")] += 1
                 fam_qcount[fam] += 1
 
-        fam_scene_count = Counter(r.get("story_type") for r in index)
+        fam_scene_count = Counter(_row_family(r) for r in index)
 
         families = []
         for fam in sorted(fam_level.keys()):
@@ -85,17 +90,17 @@ class ScenarioDatasetService:
                 "family": fam,
                 "scenario_count": fam_scene_count.get(fam, 0),
                 "question_count": fam_qcount.get(fam, 0),
-                "levels": {lv: levels.get(lv, 0) for lv in ("L1", "L2", "L3", "L4")},
+                "levels": {lv: levels.get(lv, 0) for lv in ("L1", "L2", "L3")},
             })
         return families
 
     def list_family_scenarios(self, family: str) -> List[Dict[str, Any]]:
         """某场景类型下的场景列表。"""
-        rows = [r for r in self._scenario_index() if r.get("story_type") == family]
+        rows = [r for r in self._scenario_index() if _row_family(r) == family]
         return [
             {
                 "scenario_id": r["scenario_id"],
-                "family": r.get("story_type"),
+                "family": _row_family(r),
                 "task_count": r.get("question_count"),
                 "split": r.get("split"),
                 "defense_location_name": r.get("defense_location_name"),

@@ -14,36 +14,12 @@
     "event_narrative": "T0建立场景背景触发事件。随后围绕WAVE-01至WAVE-04四个独立模拟目标轨迹在五个判定时点形成五个L3决策波次（含一组跨时点动态状态复核），每个波次拥有唯一question_id。不同track_id表示不同模拟目标，不代表同一个目标在多个区域之间移动。",
     "intelligence_support": "本场景由舰载相控阵预警雷达（S-A）、前沿光电与电子侦察站（S-B）、预警机空情数据链（S-C）三类独立探测节点围绕各波次轨迹提交结构化观测报告，并可能存在晚到、冲突、报告质量无效、同组共享链路或来源不可用等情形。",
     "timeline": [
-      {
-        "timepoint": "T0",
-        "offset_s": 0,
-        "note": "演训想定开始，双方进入既定部署位置"
-      },
-      {
-        "timepoint": "第一判定时点",
-        "offset_s": 3600,
-        "note": "首次拦截决策审核"
-      },
-      {
-        "timepoint": "复核时点 T0+4695s",
-        "offset_s": 4695,
-        "note": "动态态势核查与跨时点复核时点"
-      },
-      {
-        "timepoint": "第二判定时点",
-        "offset_s": 4800,
-        "note": "多源情报汇总后复核"
-      },
-      {
-        "timepoint": "第三判定时点",
-        "offset_s": 6600,
-        "note": "威胁逼近后再次复核"
-      },
-      {
-        "timepoint": "第四判定时点",
-        "offset_s": 8400,
-        "note": "末段决策审核"
-      }
+      {"timepoint": "T0", "offset_s": 0, "note": "演训想定开始，双方进入既定部署位置"},
+      {"timepoint": "第一判定时点", "offset_s": 3600, "note": "首次拦截决策审核"},
+      {"timepoint": "复核时点 T0+4695s", "offset_s": 4695, "note": "动态态势核查与跨时点复核时点"},
+      {"timepoint": "第二判定时点", "offset_s": 4800, "note": "多源情报汇总后复核"},
+      {"timepoint": "第三判定时点", "offset_s": 6600, "note": "威胁逼近后再次复核"},
+      {"timepoint": "第四判定时点", "offset_s": 8400, "note": "末段决策审核"}
     ]
   },
   "performing_platforms": [

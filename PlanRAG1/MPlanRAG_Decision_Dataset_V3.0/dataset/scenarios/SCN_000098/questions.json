@@ -6,20 +6,11 @@
     "task_kind": "火力覆盖条件筛选",
     "source_task_kind": "装备射程条件筛选",
     "as_of_s": 0,
-    "question": "参谋部正在复核备选装备“蓝方紧凑红外点防御弹 (甲型)”、“红方制导迫击炮弹 (A)”、“红方助推滑翔高超导弹 (C)”的射程包络，请指出最大射程达到或超过15公里的全部型号。",
-    "allowed_tools": [
-      "mysql.equipment_lookup"
-    ],
+    "question": "火力包络急核：现列蓝方紧凑红外点防御弹 (甲型)、红方制导迫击炮弹 (A)、红方助推滑翔高超导弹 (C)三型备选弹药，速筛出最大射程不低于15公里的全部型号！",
+    "allowed_tools": ["mysql.equipment_lookup"],
     "rule_set_id": "DOMINO-Benchmark-v3.0",
     "provenance": "统一故事场景装备底座（MySQL 权威装备参数库）",
-    "task_parameters": {
-      "equipment_ids": [
-        "BM105",
-        "RM64",
-        "RM93"
-      ],
-      "range_threshold_km": 15.0
-    }
+    "task_parameters": {"equipment_ids": ["BM105", "RM64", "RM93"], "range_threshold_km": 15.0}
   },
   {
     "question_id": "SCN_000098_L1_02",
@@ -28,19 +19,11 @@
     "task_kind": "远距与高速极限性能判定",
     "source_task_kind": "装备性能查询",
     "as_of_s": 0,
-    "question": "火力参谋需快速掌握“蓝方双模区域防空弹 (甲型)”、“红方远程精确火箭弹 (A)”、“红方隐身防区外空地弹 (C)”的性能极值，请问这几型里射程最远的是哪一型、速度最快的又是哪一型？",
-    "allowed_tools": [
-      "mysql.equipment_lookup"
-    ],
+    "question": "指挥员，火力组这边正比对蓝方双模区域防空弹 (甲型)、红方远程精确火箭弹 (A)和红方隐身防区外空地弹 (C)的极限参数，麻烦确认下这三型里究竟哪型打得最远、哪型飞得最快？",
+    "allowed_tools": ["mysql.equipment_lookup"],
     "rule_set_id": "DOMINO-Benchmark-v3.0",
     "provenance": "统一故事场景装备底座（MySQL 权威装备参数库）",
-    "task_parameters": {
-      "equipment_ids": [
-        "BM103",
-        "RM62",
-        "RM95"
-      ]
-    }
+    "task_parameters": {"equipment_ids": ["BM103", "RM62", "RM95"]}
   },
   {
     "question_id": "SCN_000098_L2_01",
@@ -49,21 +32,11 @@
     "task_kind": "时点前后移防与耗弹变更研判",
     "source_task_kind": "时点前后部署与挂载变更核查",
     "as_of_s": 6720,
-    "question": "面向T0+6720秒下一波次抗击准备，请核对蓝方群岛近程防空排 (A)（BP50）较T0基线的部署变动和挂载增减情况，确认是否存在实际变更。",
-    "allowed_tools": [
-      "mysql.platform_lookup",
-      "mysql.loadout_lookup",
-      "mysql.equipment_lookup",
-      "neo4j.deployment_lookup",
-      "neo4j.location_platforms_lookup",
-      "neo4j.zone_link_lookup"
-    ],
+    "question": "着眼下一波次抗击，先锁定蓝方群岛近程防空排 (A)BP50在T0+6720秒时的兵力状态。对比T0基线，其阵地部署与弹药挂载有无增减变化，究竟是否发生实质性调整？",
+    "allowed_tools": ["mysql.platform_lookup", "mysql.loadout_lookup", "mysql.equipment_lookup", "neo4j.deployment_lookup", "neo4j.location_platforms_lookup", "neo4j.zone_link_lookup"],
     "rule_set_id": "DOMINO-Benchmark-v3.0",
     "provenance": "统一故事场景态势 + MySQL/Neo4j 跨库权威登记",
-    "task_parameters": {
-      "platform_id": "BP50",
-      "baseline_time_s": 0
-    }
+    "task_parameters": {"platform_id": "BP50", "baseline_time_s": 0}
   },
   {
     "question_id": "SCN_000098_L2_02",
@@ -72,21 +45,11 @@
     "task_kind": "双平台协同挂载交集与共址研判",
     "source_task_kind": "双平台挂载交集与共址核查",
     "as_of_s": 0,
-    "question": "针对蓝方群岛近程防空排 (A)（BP50）和蓝方群岛要地反导营 (A)（BP48）两支兵力，请判断其部署位置是否相同，并明确双方挂载交集包含哪几型装备。",
-    "allowed_tools": [
-      "mysql.platform_lookup",
-      "mysql.loadout_lookup",
-      "mysql.equipment_lookup",
-      "neo4j.deployment_lookup",
-      "neo4j.location_platforms_lookup",
-      "neo4j.zone_link_lookup"
-    ],
+    "question": "交接班快速对下账：蓝方群岛近程防空排 (A)BP50跟蓝方群岛要地反导营 (A)BP48目前是不是驻在同一个地方，两家共用的在挂装备交集有哪几型？",
+    "allowed_tools": ["mysql.platform_lookup", "mysql.loadout_lookup", "mysql.equipment_lookup", "neo4j.deployment_lookup", "neo4j.location_platforms_lookup", "neo4j.zone_link_lookup"],
     "rule_set_id": "DOMINO-Benchmark-v3.0",
     "provenance": "统一故事场景态势 + MySQL/Neo4j 跨库权威登记",
-    "task_parameters": {
-      "platform_a_id": "BP50",
-      "platform_b_id": "BP48"
-    }
+    "task_parameters": {"platform_a_id": "BP50", "platform_b_id": "BP48"}
   },
   {
     "question_id": "SCN_000098_L2_03",
@@ -95,21 +58,11 @@
     "task_kind": "攻防部署空间态势与距离研判",
     "source_task_kind": "部署位置与距离核查",
     "as_of_s": 0,
-    "question": "请查询红方远程火箭炮突击连 (A)（RP52）与蓝方群岛要地反导营 (A)（BP48）的部署拓扑关系，汇报双方所在阵地以及相隔多少公里。",
-    "allowed_tools": [
-      "mysql.platform_lookup",
-      "mysql.loadout_lookup",
-      "mysql.equipment_lookup",
-      "neo4j.deployment_lookup",
-      "neo4j.location_platforms_lookup",
-      "neo4j.zone_link_lookup"
-    ],
+    "question": "立即查明红方远程火箭炮突击连 (A)RP52与蓝方群岛要地反导营 (A)BP48各自所在阵地，报出两地间隔公里数。",
+    "allowed_tools": ["mysql.platform_lookup", "mysql.loadout_lookup", "mysql.equipment_lookup", "neo4j.deployment_lookup", "neo4j.location_platforms_lookup", "neo4j.zone_link_lookup"],
     "rule_set_id": "DOMINO-Benchmark-v3.0",
     "provenance": "统一故事场景态势 + MySQL/Neo4j 跨库权威登记",
-    "task_parameters": {
-      "attacker_id": "RP52",
-      "defender_id": "BP48"
-    }
+    "task_parameters": {"attacker_id": "RP52", "defender_id": "BP48"}
   },
   {
     "question_id": "SCN_000098_L3_01",
@@ -118,26 +71,11 @@
     "task_kind": "突防距离变化反事实决策",
     "source_task_kind": "距离反事实与规则重算",
     "as_of_s": 3600,
-    "question": "截至T0+3600秒，来自红方渤海湾远程轰炸机 (C)方向的轨迹TRK-SCN_000098-W01位于蓝方群岛近程防空排 (A)外围7.5公里。请评估当前距离下的拦截决策，并进一步推演当交战距离调整为15.000001公里时，最优拦截方案或决策状态是否发生翻转。",
-    "allowed_tools": [
-      "mysql.platform_lookup",
-      "mysql.loadout_lookup",
-      "mysql.equipment_lookup",
-      "neo4j.deployment_lookup",
-      "neo4j.location_platforms_lookup",
-      "neo4j.zone_link_lookup",
-      "rules.lookup",
-      "scenario.observation_lookup",
-      "scenario.source_status_lookup"
-    ],
+    "question": "当作战时间推进到T0+3600秒、来自红方渤海湾远程轰炸机 (C)方向的轨迹TRK-SCN_000098-W01已处于蓝方群岛近程防空排 (A)外围7.5公里时，当前应作出何种拦截决策；若将其交战距离推演改设为15.000001公里，原本的最优方案或决策状态是否会随之翻转？",
+    "allowed_tools": ["mysql.platform_lookup", "mysql.loadout_lookup", "mysql.equipment_lookup", "neo4j.deployment_lookup", "neo4j.location_platforms_lookup", "neo4j.zone_link_lookup", "rules.lookup", "scenario.observation_lookup", "scenario.source_status_lookup"],
     "rule_set_id": "DOMINO-Benchmark-v3.0",
     "provenance": "统一故事场景动态态势 + 知识库权威登记（多源观测 / MySQL / Neo4j / 规则集）",
-    "task_parameters": {
-      "counterfactual_range_km": 15.000001,
-      "track_id": "TRK-SCN_000098-W01",
-      "wave_id": "WAVE-01",
-      "engagement_range_km": 7.5
-    }
+    "task_parameters": {"counterfactual_range_km": 15.000001, "track_id": "TRK-SCN_000098-W01", "wave_id": "WAVE-01", "engagement_range_km": 7.5}
   },
   {
     "question_id": "SCN_000098_L3_02",
@@ -146,25 +84,11 @@
     "task_kind": "常规多约束协同拦截决策",
     "source_task_kind": "拦截决策与优先级判定",
     "as_of_s": 4800,
-    "question": "在T0+4800秒，红方南海西翼突击战斗机 (C)方向来袭航迹TRK-SCN_000098-W02已抵近蓝方群岛近程防空排 (A)外围5.5公里。请基于当前可见情报与规则体系，研判应当动用的拦截装备或不能开火的制约条件。",
-    "allowed_tools": [
-      "mysql.platform_lookup",
-      "mysql.loadout_lookup",
-      "mysql.equipment_lookup",
-      "neo4j.deployment_lookup",
-      "neo4j.location_platforms_lookup",
-      "neo4j.zone_link_lookup",
-      "rules.lookup",
-      "scenario.observation_lookup",
-      "scenario.source_status_lookup"
-    ],
+    "question": "监测到T0+4800秒时，源自红方南海西翼突击战斗机 (C)的航迹TRK-SCN_000098-W02已压近蓝方群岛近程防空排 (A)外围5.5公里。结合现有情报与交战规则研判，守方此刻该动用哪型拦截装备，或是受限于哪些不可开火的制约条件？",
+    "allowed_tools": ["mysql.platform_lookup", "mysql.loadout_lookup", "mysql.equipment_lookup", "neo4j.deployment_lookup", "neo4j.location_platforms_lookup", "neo4j.zone_link_lookup", "rules.lookup", "scenario.observation_lookup", "scenario.source_status_lookup"],
     "rule_set_id": "DOMINO-Benchmark-v3.0",
     "provenance": "统一故事场景动态态势 + 知识库权威登记（多源观测 / MySQL / Neo4j / 规则集）",
-    "task_parameters": {
-      "track_id": "TRK-SCN_000098-W02",
-      "wave_id": "WAVE-02",
-      "engagement_range_km": 5.5
-    }
+    "task_parameters": {"track_id": "TRK-SCN_000098-W02", "wave_id": "WAVE-02", "engagement_range_km": 5.5}
   },
   {
     "question_id": "SCN_000098_L3_03",
@@ -173,25 +97,11 @@
     "task_kind": "环境制约与动态重规划决策",
     "source_task_kind": "拦截决策与优先级判定",
     "as_of_s": 6600,
-    "question": "T0+6600秒战区联防指令：针对红方远程火箭炮突击连 (A)方向逼近蓝方群岛近程防空排 (A)（5公里）的轨迹TRK-SCN_000098-W03，请核验目标属性与防区拦截条件，提交最终作战处置方案。",
-    "allowed_tools": [
-      "mysql.platform_lookup",
-      "mysql.loadout_lookup",
-      "mysql.equipment_lookup",
-      "neo4j.deployment_lookup",
-      "neo4j.location_platforms_lookup",
-      "neo4j.zone_link_lookup",
-      "rules.lookup",
-      "scenario.observation_lookup",
-      "scenario.source_status_lookup"
-    ],
+    "question": "依据T0+6600秒联防动态，面对从红方远程火箭炮突击连 (A)方向逼近至蓝方群岛近程防空排 (A)前方5公里处的轨迹TRK-SCN_000098-W03，在逐一核验目标属性与防区拦截条件后应当提交怎样的最终处置方案？",
+    "allowed_tools": ["mysql.platform_lookup", "mysql.loadout_lookup", "mysql.equipment_lookup", "neo4j.deployment_lookup", "neo4j.location_platforms_lookup", "neo4j.zone_link_lookup", "rules.lookup", "scenario.observation_lookup", "scenario.source_status_lookup"],
     "rule_set_id": "DOMINO-Benchmark-v3.0",
     "provenance": "统一故事场景动态态势 + 知识库权威登记（多源观测 / MySQL / Neo4j / 规则集）",
-    "task_parameters": {
-      "track_id": "TRK-SCN_000098-W03",
-      "wave_id": "WAVE-03",
-      "engagement_range_km": 5.0
-    }
+    "task_parameters": {"track_id": "TRK-SCN_000098-W03", "wave_id": "WAVE-03", "engagement_range_km": 5.0}
   },
   {
     "question_id": "SCN_000098_L3_04",
@@ -200,25 +110,11 @@
     "task_kind": "环境制约与动态重规划决策",
     "source_task_kind": "拦截决策与优先级判定",
     "as_of_s": 8400,
-    "question": "空情中心T0+8400秒通报：蓝方群岛要地防空连 (A)方向出现来自红方渤海湾远程轰炸机 (C)的目标TRK-SCN_000098-W04，当前距离90公里。请综合传感融合、动态挂载及规则条款给出明确抗击结论。",
-    "allowed_tools": [
-      "mysql.platform_lookup",
-      "mysql.loadout_lookup",
-      "mysql.equipment_lookup",
-      "neo4j.deployment_lookup",
-      "neo4j.location_platforms_lookup",
-      "neo4j.zone_link_lookup",
-      "rules.lookup",
-      "scenario.observation_lookup",
-      "scenario.source_status_lookup"
-    ],
+    "question": "T0+8400秒蓝方群岛要地防空连 (A)当面发现红方渤海湾远程轰炸机 (C)方向90公里处的目标TRK-SCN_000098-W04，综合多源融合、动态挂载和交战规则应给出何种抗击结论？",
+    "allowed_tools": ["mysql.platform_lookup", "mysql.loadout_lookup", "mysql.equipment_lookup", "neo4j.deployment_lookup", "neo4j.location_platforms_lookup", "neo4j.zone_link_lookup", "rules.lookup", "scenario.observation_lookup", "scenario.source_status_lookup"],
     "rule_set_id": "DOMINO-Benchmark-v3.0",
     "provenance": "统一故事场景动态态势 + 知识库权威登记（多源观测 / MySQL / Neo4j / 规则集）",
-    "task_parameters": {
-      "track_id": "TRK-SCN_000098-W04",
-      "wave_id": "WAVE-04",
-      "engagement_range_km": 90.0
-    }
+    "task_parameters": {"track_id": "TRK-SCN_000098-W04", "wave_id": "WAVE-04", "engagement_range_km": 90.0}
   },
   {
     "question_id": "SCN_000098_L3_05",
@@ -227,24 +123,10 @@
     "task_kind": "常规多约束协同拦截决策",
     "source_task_kind": "拦截决策与优先级判定",
     "as_of_s": 9600,
-    "question": "T0+9600秒威胁处置：红方渤海湾远程轰炸机 (C)关联目标TRK-SCN_000098-W05突入距蓝方群岛要地反导营 (A)25公里警戒区。请核实目标类别与可用防空资源，决定优先拦截方案或说明无法确定唯一方案的原因。",
-    "allowed_tools": [
-      "mysql.platform_lookup",
-      "mysql.loadout_lookup",
-      "mysql.equipment_lookup",
-      "neo4j.deployment_lookup",
-      "neo4j.location_platforms_lookup",
-      "neo4j.zone_link_lookup",
-      "rules.lookup",
-      "scenario.observation_lookup",
-      "scenario.source_status_lookup"
-    ],
+    "question": "马上核查T0+9600秒突入蓝方群岛要地反导营 (A)25公里警戒区、关联红方渤海湾远程轰炸机 (C)的目标TRK-SCN_000098-W05类别及可用资源，定出优先拦截方案或明示无法唯一敲定的原由。",
+    "allowed_tools": ["mysql.platform_lookup", "mysql.loadout_lookup", "mysql.equipment_lookup", "neo4j.deployment_lookup", "neo4j.location_platforms_lookup", "neo4j.zone_link_lookup", "rules.lookup", "scenario.observation_lookup", "scenario.source_status_lookup"],
     "rule_set_id": "DOMINO-Benchmark-v3.0",
     "provenance": "统一故事场景动态态势 + 知识库权威登记（多源观测 / MySQL / Neo4j / 规则集）",
-    "task_parameters": {
-      "track_id": "TRK-SCN_000098-W05",
-      "wave_id": "WAVE-05",
-      "engagement_range_km": 25.0
-    }
+    "task_parameters": {"track_id": "TRK-SCN_000098-W05", "wave_id": "WAVE-05", "engagement_range_km": 25.0}
   }
 ]

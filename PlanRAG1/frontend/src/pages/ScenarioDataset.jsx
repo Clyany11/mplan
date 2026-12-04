@@ -4,7 +4,6 @@ const LEVEL_LABELS = {
   L1: "L1 装备性能查询",
   L2: "L2 部署阵位评估",
   L3: "L3 来袭目标辨别",
-  L4: "L4 拦截方案决策",
 };
 
 export default function ScenarioDataset({ onTryQuestion }) {
@@ -172,7 +171,7 @@ function VersionCard({ version }) {
     <section className="panel-card">
       <div className="card-header">
         <h2>数据集版本</h2>
-        <span>MPlanRAG_Decision_Dataset_V2.4 · 元信息</span>
+        <span>MPlanRAG_Decision_Dataset_V3.0 · 元信息</span>
       </div>
 
       <div className="version-grid">

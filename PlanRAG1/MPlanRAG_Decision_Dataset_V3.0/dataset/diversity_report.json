@@ -1,0 +1,326 @@
+{
+  "V2.4": {
+    "label": "V2.4 (4000题)",
+    "levels": {
+      "L1": {
+        "n": 400,
+        "exact_unique_rate": 1.0,
+        "unique_skeletons": 32,
+        "top1_skeleton_share": 0.035,
+        "distinct_2": 0.034,
+        "distinct_3": 0.0542,
+        "delex_distinct_2": 0.0234,
+        "avg_delex_jaccard_3g": 0.1532
+      },
+      "L2": {
+        "n": 800,
+        "exact_unique_rate": 1.0,
+        "unique_skeletons": 32,
+        "top1_skeleton_share": 0.0625,
+        "distinct_2": 0.0209,
+        "distinct_3": 0.036,
+        "delex_distinct_2": 0.0104,
+        "avg_delex_jaccard_3g": 0.1276
+      },
+      "L3": {
+        "n": 1200,
+        "exact_unique_rate": 1.0,
+        "unique_skeletons": 24,
+        "top1_skeleton_share": 0.0417,
+        "distinct_2": 0.0074,
+        "distinct_3": 0.0138,
+        "delex_distinct_2": 0.0078,
+        "avg_delex_jaccard_3g": 0.173
+      },
+      "L4": {
+        "n": 1600,
+        "exact_unique_rate": 1.0,
+        "unique_skeletons": 128,
+        "top1_skeleton_share": 0.0125,
+        "distinct_2": 0.0077,
+        "distinct_3": 0.0146,
+        "delex_distinct_2": 0.0055,
+        "avg_delex_jaccard_3g": 0.2075
+      },
+      "ALL": {
+        "n": 4000,
+        "exact_unique_rate": 1.0,
+        "unique_skeletons": 216,
+        "top1_skeleton_share": 0.0125,
+        "distinct_2": 0.0092,
+        "distinct_3": 0.0181,
+        "delex_distinct_2": 0.0071,
+        "avg_delex_jaccard_3g": 0.1013
+      }
+    },
+    "task_kinds": {
+      "L1:装备多属性条件比较": {
+        "n": 96,
+        "unique_skeletons": 8,
+        "top1_share": 0.125,
+        "in_kind_delex_jaccard_3g": 0.2962
+      },
+      "L1:装备射程条件筛选": {
+        "n": 96,
+        "unique_skeletons": 8,
+        "top1_share": 0.125,
+        "in_kind_delex_jaccard_3g": 0.3384
+      },
+      "L1:装备性能查询": {
+        "n": 112,
+        "unique_skeletons": 8,
+        "top1_share": 0.125,
+        "in_kind_delex_jaccard_3g": 0.2327
+      },
+      "L1:装备极值与差值比较": {
+        "n": 96,
+        "unique_skeletons": 8,
+        "top1_share": 0.125,
+        "in_kind_delex_jaccard_3g": 0.3496
+      },
+      "L2:区域环境约束与部署核查": {
+        "n": 50,
+        "unique_skeletons": 2,
+        "top1_share": 0.74,
+        "in_kind_delex_jaccard_3g": 0.944
+      },
+      "L2:双地点联合防空覆盖与距离核查": {
+        "n": 152,
+        "unique_skeletons": 5,
+        "top1_share": 0.3289,
+        "in_kind_delex_jaccard_3g": 0.4313
+      },
+      "L2:双平台挂载交集与共址核查": {
+        "n": 100,
+        "unique_skeletons": 3,
+        "top1_share": 0.5,
+        "in_kind_delex_jaccard_3g": 0.4949
+      },
+      "L2:地点平台与拦截装备清单": {
+        "n": 50,
+        "unique_skeletons": 2,
+        "top1_share": 0.76,
+        "in_kind_delex_jaccard_3g": 0.9313
+      },
+      "L2:地点平台挂载汇总": {
+        "n": 50,
+        "unique_skeletons": 2,
+        "top1_share": 0.86,
+        "in_kind_delex_jaccard_3g": 0.9552
+      },
+      "L2:地点拦截资源分类统计": {
+        "n": 50,
+        "unique_skeletons": 2,
+        "top1_share": 0.74,
+        "in_kind_delex_jaccard_3g": 0.9377
+      },
+      "L2:地点拦截资源跨平台极值": {
+        "n": 50,
+        "unique_skeletons": 2,
+        "top1_share": 0.86,
+        "in_kind_delex_jaccard_3g": 0.9581
+      },
+      "L2:平台挂载清单核查": {
+        "n": 84,
+        "unique_skeletons": 7,
+        "top1_share": 0.3452,
+        "in_kind_delex_jaccard_3g": 0.3483
+      },
+      "L2:时点前后部署与挂载变更核查": {
+        "n": 114,
+        "unique_skeletons": 4,
+        "top1_share": 0.3333,
+        "in_kind_delex_jaccard_3g": 0.4269
+      },
+      "L2:部署位置与距离核查": {
+        "n": 100,
+        "unique_skeletons": 3,
+        "top1_share": 0.5,
+        "in_kind_delex_jaccard_3g": 0.6128
+      },
+      "L3:单目标观测信息汇总": {
+        "n": 200,
+        "unique_skeletons": 4,
+        "top1_share": 0.25,
+        "in_kind_delex_jaccard_3g": 0.3618
+      },
+      "L3:多源报告一致性分析": {
+        "n": 200,
+        "unique_skeletons": 4,
+        "top1_share": 0.25,
+        "in_kind_delex_jaccard_3g": 0.368
+      },
+      "L3:多目标动态态势汇总": {
+        "n": 400,
+        "unique_skeletons": 8,
+        "top1_share": 0.125,
+        "in_kind_delex_jaccard_3g": 0.2555
+      },
+      "L3:目标身份确认与属性完整性分析": {
+        "n": 200,
+        "unique_skeletons": 4,
+        "top1_share": 0.25,
+        "in_kind_delex_jaccard_3g": 0.3549
+      },
+      "L3:观测时间门控分析": {
+        "n": 200,
+        "unique_skeletons": 4,
+        "top1_share": 0.25,
+        "in_kind_delex_jaccard_3g": 0.3671
+      },
+      "L4:候选淘汰链与数量审计": {
+        "n": 400,
+        "unique_skeletons": 32,
+        "top1_share": 0.05,
+        "in_kind_delex_jaccard_3g": 0.2656
+      },
+      "L4:字典序排序与决胜字段分析": {
+        "n": 400,
+        "unique_skeletons": 32,
+        "top1_share": 0.0475,
+        "in_kind_delex_jaccard_3g": 0.2454
+      },
+      "L4:拦截决策与优先级判定": {
+        "n": 400,
+        "unique_skeletons": 32,
+        "top1_share": 0.0475,
+        "in_kind_delex_jaccard_3g": 0.2616
+      },
+      "L4:距离反事实与规则重算": {
+        "n": 400,
+        "unique_skeletons": 32,
+        "top1_share": 0.045,
+        "in_kind_delex_jaccard_3g": 0.2594
+      }
+    },
+    "max_in_kind_delex_jaccard_3g": 0.9581,
+    "mean_in_kind_delex_jaccard_3g": 0.4781
+  },
+  "V3.0": {
+    "label": "V3.0 (1000题)",
+    "levels": {
+      "L1": {
+        "n": 200,
+        "exact_unique_rate": 1.0,
+        "unique_skeletons": 200,
+        "top1_skeleton_share": 0.005,
+        "distinct_2": 0.1823,
+        "distinct_3": 0.3066,
+        "delex_distinct_2": 0.2093,
+        "avg_delex_jaccard_3g": 0.0916
+      },
+      "L2": {
+        "n": 300,
+        "exact_unique_rate": 1.0,
+        "unique_skeletons": 300,
+        "top1_skeleton_share": 0.0033,
+        "distinct_2": 0.2565,
+        "distinct_3": 0.4682,
+        "delex_distinct_2": 0.223,
+        "avg_delex_jaccard_3g": 0.034
+      },
+      "L3": {
+        "n": 500,
+        "exact_unique_rate": 1.0,
+        "unique_skeletons": 500,
+        "top1_skeleton_share": 0.002,
+        "distinct_2": 0.1223,
+        "distinct_3": 0.2347,
+        "delex_distinct_2": 0.1293,
+        "avg_delex_jaccard_3g": 0.1572
+      },
+      "ALL": {
+        "n": 1000,
+        "exact_unique_rate": 1.0,
+        "unique_skeletons": 1000,
+        "top1_skeleton_share": 0.001,
+        "distinct_2": 0.1354,
+        "distinct_3": 0.2797,
+        "delex_distinct_2": 0.1408,
+        "avg_delex_jaccard_3g": 0.0626
+      }
+    },
+    "task_kinds": {
+      "L1:多属性高速拦截择优": {
+        "n": 50,
+        "unique_skeletons": 50,
+        "top1_share": 0.02,
+        "in_kind_delex_jaccard_3g": 0.1393
+      },
+      "L1:火力覆盖条件筛选": {
+        "n": 50,
+        "unique_skeletons": 50,
+        "top1_share": 0.02,
+        "in_kind_delex_jaccard_3g": 0.1443
+      },
+      "L1:装备作用距离跨度评估": {
+        "n": 50,
+        "unique_skeletons": 50,
+        "top1_share": 0.02,
+        "in_kind_delex_jaccard_3g": 0.1056
+      },
+      "L1:远距与高速极限性能判定": {
+        "n": 50,
+        "unique_skeletons": 50,
+        "top1_share": 0.02,
+        "in_kind_delex_jaccard_3g": 0.0998
+      },
+      "L2:双平台协同挂载交集与共址研判": {
+        "n": 60,
+        "unique_skeletons": 60,
+        "top1_share": 0.0167,
+        "in_kind_delex_jaccard_3g": 0.0606
+      },
+      "L2:双防区联合防空覆盖与距离研判": {
+        "n": 70,
+        "unique_skeletons": 70,
+        "top1_share": 0.0143,
+        "in_kind_delex_jaccard_3g": 0.0906
+      },
+      "L2:攻防部署空间态势与距离研判": {
+        "n": 60,
+        "unique_skeletons": 60,
+        "top1_share": 0.0167,
+        "in_kind_delex_jaccard_3g": 0.0762
+      },
+      "L2:时点前后移防与耗弹变更研判": {
+        "n": 60,
+        "unique_skeletons": 60,
+        "top1_share": 0.0167,
+        "in_kind_delex_jaccard_3g": 0.0917
+      },
+      "L2:防区电磁与地形环境制约研判": {
+        "n": 50,
+        "unique_skeletons": 50,
+        "top1_share": 0.02,
+        "in_kind_delex_jaccard_3g": 0.0811
+      },
+      "L3:常规多约束协同拦截决策": {
+        "n": 88,
+        "unique_skeletons": 88,
+        "top1_share": 0.0114,
+        "in_kind_delex_jaccard_3g": 0.1649
+      },
+      "L3:环境制约与动态重规划决策": {
+        "n": 150,
+        "unique_skeletons": 150,
+        "top1_share": 0.0067,
+        "in_kind_delex_jaccard_3g": 0.1553
+      },
+      "L3:突防距离变化反事实决策": {
+        "n": 100,
+        "unique_skeletons": 100,
+        "top1_share": 0.01,
+        "in_kind_delex_jaccard_3g": 0.1708
+      },
+      "L3:高风险边界安全拒答决策": {
+        "n": 162,
+        "unique_skeletons": 162,
+        "top1_share": 0.0062,
+        "in_kind_delex_jaccard_3g": 0.1583
+      }
+    },
+    "max_in_kind_delex_jaccard_3g": 0.1708,
+    "mean_in_kind_delex_jaccard_3g": 0.1183
+  }
+}

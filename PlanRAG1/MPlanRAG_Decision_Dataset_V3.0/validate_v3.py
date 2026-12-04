@@ -50,13 +50,18 @@ def main():
 
     # 2. Unique IDs & 1-to-1 gold pairing + stripped agent_visible/questions.json
     qids = [q["question_id"] for q in qs]
+    q_as_of = {q["question_id"]: int(q["as_of_s"]) for q in qs}
     gids = [g["question_id"] for g in golds]
-    qs_stripped = [{k: v for k, v in q.items() if k not in ("task_parameters", "source_task_kind")} for q in qs]
-    av_clean = all("task_parameters" not in q and "source_task_kind" not in q for q in qs_av)
+    qs_stripped = [{k: v for k, v in q.items() if k not in (
+        "task_parameters", "source_task_kind", "provenance", "as_of_s", "rule_set_id", "task_kind",
+    )} for q in qs]
+    av_clean = all(not any(k in q for k in (
+        "task_parameters", "source_task_kind", "provenance", "as_of_s", "rule_set_id", "task_kind",
+    )) for q in qs_av)
     add_check(
         "2 题目与金标准一一配对且公开题面零参数泄漏",
         len(set(qids)) == 1000 and set(qids) == set(gids) and qs_av == qs_stripped and av_clean,
-        "1,000 对题目与金标准编号唯一，agent_visible/questions.json 已剥离 task_parameters 与 source_task_kind",
+        "1,000 对题目与金标准编号唯一，agent_visible/questions.json 已剥离 task_parameters/source_task_kind/provenance/as_of_s/rule_set_id/task_kind",
     )
 
     # 3. Exact question text 100% deduplication
@@ -119,7 +124,7 @@ def main():
             delays.add(int(obs["received_at_s"]) - int(obs["observed_at_s"]))
 
         for g in g_by_scn.get(sid, []):
-            as_of = int(g.get("as_of_s", 0))
+            as_of = q_as_of.get(g["question_id"], 0)
             blob = json.dumps({
                 "a": g.get("answer"),
                 "e": g.get("evidence_refs"),

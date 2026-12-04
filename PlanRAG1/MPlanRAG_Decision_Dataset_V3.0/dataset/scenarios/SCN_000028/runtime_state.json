@@ -6,14 +6,7 @@
       "overlay_id": "OV-SCN_000028-BP82",
       "kind": "loadout",
       "target_id": "BP82",
-      "changes": {
-        "replace": [
-          {
-            "equip_id": "BM154",
-            "quantity": 0
-          }
-        ]
-      },
+      "changes": {"replace": [{"equip_id": "BM154", "quantity": 0}]},
       "visible_at_s": 6360,
       "change_seq": 1,
       "note": "前序拦截消耗导致 BP82 的 BM154 备弹耗尽"

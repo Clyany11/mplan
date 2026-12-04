@@ -82,12 +82,12 @@ function HomePage({ onNavigate }) {
       <section className="home-modules">
         <ModuleCard
           title="① 知识管理"
-          desc="文档素材管理、知识抽取与 MPlanRAG_Decision_Dataset_V2.4 SSoT 快照浏览。"
+          desc="文档素材管理、知识抽取与 MPlanRAG_Decision_Dataset_V3.0 SSoT 快照浏览。"
           onClick={() => onNavigate("knowledge")}
         />
         <ModuleCard
           title="② QA 数据集"
-          desc="按场景类型浏览 MPlanRAG_Decision_Dataset_V2.4 的 400 个场景与 4000 道分层问答。"
+          desc="按场景类型浏览 MPlanRAG_Decision_Dataset_V3.0 的 100 个场景与 1000 道分层问答。"
           onClick={() => onNavigate("scenario")}
         />
         <ModuleCard
@@ -107,7 +107,7 @@ function HomePage({ onNavigate }) {
         />
         <ModuleCard
           title="⑥ 系统设置"
-          desc="配置模型服务与数据库连接，查看 V2.4 数据集与各依赖项运行状态。"
+          desc="配置模型服务与数据库连接，查看 V3.0 数据集与各依赖项运行状态。"
           onClick={() => onNavigate("settings")}
         />
       </section>

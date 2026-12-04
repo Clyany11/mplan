@@ -13,7 +13,7 @@
     {
       "名称": "2 题目与金标准一一配对且公开题面零参数泄漏",
       "通过": true,
-      "说明": "1,000 对题目与金标准编号唯一，agent_visible/questions.json 已剥离 task_parameters 与 source_task_kind"
+      "说明": "1,000 对题目与金标准编号唯一，agent_visible/questions.json 已剥离 task_parameters/source_task_kind/provenance/as_of_s/rule_set_id/task_kind"
     },
     {
       "名称": "3 全量精确题面零重复",

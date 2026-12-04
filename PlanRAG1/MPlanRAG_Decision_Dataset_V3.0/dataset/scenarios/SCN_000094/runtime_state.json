@@ -6,14 +6,7 @@
       "overlay_id": "OV-SCN_000094-BP30",
       "kind": "loadout",
       "target_id": "BP30",
-      "changes": {
-        "replace": [
-          {
-            "equip_id": "BM61",
-            "quantity": 0
-          }
-        ]
-      },
+      "changes": {"replace": [{"equip_id": "BM61", "quantity": 0}]},
       "visible_at_s": 8160,
       "change_seq": 1,
       "note": "前序拦截消耗导致 BP30 的 BM61 备弹耗尽"
