@@ -1,0 +1,87 @@
+<section id="scenario-evidence-replay" lang="zh-CN">
+  <style>
+    #scenario-evidence-replay { display:grid; gap:1em }
+    #scenario-evidence-replay .track { position:relative; margin:0 1.8em; height:4.8em }
+    #scenario-evidence-replay .rail { position:absolute; inset:2.5em 0 auto; height:2px; background:var(--border) }
+    #scenario-evidence-replay .pin { position:absolute; top:2.5em; transform:translate(-50%,-50%); height:.75em; width:.75em; border:1px solid var(--muted-foreground); border-radius:50%; background:var(--background) }
+    #scenario-evidence-replay .pin.arrived { background:var(--viz-series-1); border-color:var(--viz-series-1) }
+    #scenario-evidence-replay .identity, #scenario-evidence-replay .stamp { position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap }
+    #scenario-evidence-replay .identity { bottom:1.2em }
+    #scenario-evidence-replay .stamp { top:1.1em }
+    #scenario-evidence-replay .cut { position:absolute; top:1.7em; height:1.65em; width:2px; background:var(--foreground); pointer-events:none }
+    #scenario-evidence-replay .readouts { display:grid; gap:.4em }
+  </style>
+  <header><h2>场景一 · 报告送达回放</h2><span class="text-muted text-small">SCN_000001　/　TRK-SCN_000001-W01</span></header>
+  <div>
+    <label class="form-label" for="evidence-time">当前回放时刻　<strong class="tabular-nums" data-clock>T0 + 3375 秒</strong></label>
+    <input id="evidence-time" class="form-range" type="range" min="3000" max="3900" step="1" value="3375">
+    <div class="viz-controls"><button class="btn" type="button" data-jump="3375">第一题 · 3375 秒</button><button class="btn" type="button" data-jump="3600">第二题 · 3600 秒</button></div>
+  </div>
+  <div>
+    <h3>全程送达时间 <span class="text-muted text-small">审核视角 · 秒</span></h3>
+    <div class="track" role="img" aria-label="报告送达时间线，实心表示已到达，竖线表示回放时刻"><div class="rail"></div><div class="cut"></div></div>
+  </div>
+  <div class="readouts" aria-live="polite">
+    <div>截至此刻可引用的报告　<strong data-received></strong></div>
+    <div>复算独立来源数　<strong data-count></strong></div>
+    <div data-verdict></div>
+  </div>
+</section>
+<script type="application/json" id="evidence-replay-data">{"reports": [{"id": "OBS-SCN_000001-WAVE-01-S-B", "source": "S-B", "group": "GROUP-B", "received": 3180, "quality": "有效", "availability": "可用"}, {"id": "OBS-SCN_000001-WAVE-01-S-A", "source": "S-A", "group": "GROUP-A", "received": 3570, "quality": "有效", "availability": "可用"}, {"id": "OBS-SCN_000001-WAVE-01-S-C", "source": "S-C", "group": "GROUP-C", "received": 3780, "quality": "有效", "availability": "可用"}], "checkpoints": {"3375": {"count": 1, "ids": ["OBS-SCN_000001-WAVE-01-S-B"]}, "3600": {"count": 2, "ids": ["OBS-SCN_000001-WAVE-01-S-B", "OBS-SCN_000001-WAVE-01-S-A"]}}}</script>
+<script>
+(() => {
+  const root = document.getElementById('scenario-evidence-replay');
+  const data = JSON.parse(document.getElementById('evidence-replay-data').textContent);
+  const slider = root.querySelector('input');
+  const track = root.querySelector('.track');
+  const buttons = Array.from(root.querySelectorAll('[data-jump]'));
+  const percent = t => (t - Number(slider.min)) / (Number(slider.max) - Number(slider.min)) * 100 + '%';
+  const pins = data.reports.map(report => {
+    const pin = document.createElement('div');
+    pin.className = 'pin';
+    pin.style.left = percent(report.received);
+    for (const [klass, value] of [['identity', report.source], ['stamp text-small tabular-nums', report.received]]) {
+      const text = document.createElement('span');
+      text.className = klass;
+      text.textContent = value;
+      pin.append(text);
+    }
+    track.append(pin);
+    return pin;
+  });
+  function update(time) {
+    slider.value = time;
+    root.querySelector('[data-clock]').textContent = 'T0 + ' + time + ' 秒';
+    root.querySelector('.cut').style.left = percent(time);
+    data.reports.forEach((r,i) => pins[i].classList.toggle('arrived', r.received <= time));
+    buttons.forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.jump) === time));
+    const reports = data.reports.filter(r => r.received <= time && r.quality === '有效' && r.availability === '可用');
+    const groups = new Set(reports.map(r => r.group));
+    root.querySelector('[data-received]').textContent = reports.map(r => r.source).join('、') || '无';
+    root.querySelector('[data-count]').textContent = groups.size;
+    const ref = data.checkpoints[time];
+    let result = '此时刻没有标注题，仅回放原始记录';
+    if (ref) {
+      const ids = reports.map(r => r.id).sort();
+      const match = groups.size === ref.count && JSON.stringify(ids) === JSON.stringify([...ref.ids].sort());
+      result = '金标准 ' + ref.count + ' 个独立来源 · 报告编号与来源数核对' + (match ? '一致' : '有差异');
+    }
+    root.querySelector('[data-verdict]').textContent = result;
+    track.setAttribute('aria-label', '审核时间线，截止第' + time + '秒，可引用报告' + (reports.map(r=>r.source).join('、') || '无'));
+  }
+  function save() {
+    window.openai?.setWidgetState?.({modelContent:{as_of_s:Number(slider.value)},privateContent:null})?.catch(()=>{});
+  }
+  function restore(state) {
+    const value = state?.modelContent?.as_of_s;
+    update(Number.isInteger(value) && value >= 3000 && value <= 3900 ? value : 3375);
+  }
+  slider.addEventListener('input', () => update(Number(slider.value)));
+  slider.addEventListener('change', save);
+  buttons.forEach(b => b.addEventListener('click', () => { update(Number(b.dataset.jump)); save(); }));
+  window.addEventListener('openai:set_globals', e => {
+    if (e.detail?.globals && 'widgetState' in e.detail.globals) restore(e.detail.globals.widgetState);
+  });
+  restore(window.openai?.widgetState);
+})();
+</script>

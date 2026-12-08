@@ -1,0 +1,92 @@
+"""ExecutorAgent: chooses a single tool call or signals replan for one subtask."""
+
+from __future__ import annotations
+
+from typing import Optional
+
+from memory.schemas import SubtaskItem
+
+from .llm_client import AgentOutputParseError, LLMClient, chat_json
+from .schemas import ExecutorAction
+
+_EXECUTOR_SYSTEM_PROMPT = """You are the Executor in a structured multi-agent decision system.
+Focus strictly on the assigned active subtask using the structured WorkingMemory context.
+Rules:
+1. Reply ONLY with a single JSON object.
+2. Output schema:
+{
+  "thought": "<short reasoning for this step>",
+  "action_type": "tool_call | need_replan | subtask_done",
+  "tool_name": "<exact tool name from Available Tools when action_type=tool_call>",
+  "action_input": "<query string or argument for the tool>",
+  "reason": "<optional reason when action_type is need_replan or subtask_done>"
+}
+3. Do NOT repeat an already executed query unless prior attempt failed and you changed query parameters.
+4. Never fabricate tool observations or evidence."""
+
+
+class ExecutorAgent:
+    """Stateless Executor role generating single-step tool invocations."""
+
+    def __init__(
+        self,
+        llm_client: LLMClient,
+        *,
+        max_json_retries: int = 1,
+        temperature: float = 0.0,
+        max_tokens: int = 2048,
+    ) -> None:
+        self.llm_client = llm_client
+        self.max_json_retries = max_json_retries
+        self.temperature = temperature
+        self.max_tokens = max_tokens
+
+    def decide_action(
+        self,
+        subtask: SubtaskItem,
+        memory_context: str,
+        tool_descriptions: str,
+        *,
+        duplicate_warning: str = "",
+    ) -> ExecutorAction:
+        warn_block = f"\nWARNING: {duplicate_warning}\n" if duplicate_warning else ""
+        user_content = (
+            f"Active Subtask:\n"
+            f"- subtask_id: {subtask.subtask_id}\n"
+            f"- description: {subtask.description}\n"
+            f"- target_entities: {subtask.target_entities}\n"
+            f"- retry_count: {subtask.retry_count}\n"
+            f"- notes: {subtask.notes}\n"
+            f"{warn_block}\n"
+            f"Available Tools:\n{tool_descriptions}\n\n"
+            f"Structured WorkingMemory Context:\n{memory_context}\n\n"
+            "Return the next single action JSON."
+        )
+        messages = [
+            {"role": "system", "content": _EXECUTOR_SYSTEM_PROMPT},
+            {"role": "user", "content": user_content},
+        ]
+        try:
+            data, _ = chat_json(
+                self.llm_client,
+                messages,
+                max_retries=self.max_json_retries,
+                temperature=self.temperature,
+                max_tokens=self.max_tokens,
+            )
+            action_type = str(data.get("action_type") or "tool_call").strip().lower()
+            if action_type not in ("tool_call", "need_replan", "subtask_done"):
+                action_type = "tool_call"
+            return ExecutorAction(
+                thought=str(data.get("thought") or "").strip(),
+                action_type=action_type,
+                tool_name=str(data.get("tool_name") or "").strip(),
+                action_input=data.get("action_input", ""),
+                reason=str(data.get("reason") or "").strip(),
+            )
+        except (AgentOutputParseError, Exception) as exc:
+            return ExecutorAction(
+                thought="",
+                action_type="need_replan",
+                reason=f"executor_parse_failed: {exc}",
+            )

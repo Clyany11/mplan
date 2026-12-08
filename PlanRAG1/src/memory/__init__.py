@@ -1,13 +1,67 @@
-# Memory package: working memory + episodic memory
-from .episode_types import Episode
-from .episode_store import EpisodeStore
-from .episode_injector import inject_episodes_into_prompt, format_episode_for_prompt
-from .reasoning_callback import ReasoningCaptureCallback
+"""Single-task dynamic memory management package."""
+
+from __future__ import annotations
+
+from .adapters import (
+    AdapterRegistry,
+    GraphQueryAdapter,
+    ObservationAdapter,
+    RelationalTableAdapter,
+    RulesLookupAdapter,
+    ScenarioObservationAdapter,
+    ScenarioSourceStatusAdapter,
+    UnstructuredAdapter,
+)
+from .manager import MemoryManager
+from .schemas import (
+    ContextTraceRecord,
+    EvalFeedbackRecord,
+    EvidenceItem,
+    EvidenceStatus,
+    ExceptionRecord,
+    ExecutionLog,
+    GapItem,
+    GapStatus,
+    GapType,
+    MemoryMutationRecord,
+    ObservationRecord,
+    ParseStatus,
+    PlanHistoryRecord,
+    ReasoningItem,
+    ReasoningStatus,
+    SubtaskItem,
+    SubtaskStatus,
+    TaskMemory,
+    WorkingMemory,
+)
 
 __all__ = [
-    "Episode",
-    "EpisodeStore",
-    "inject_episodes_into_prompt",
-    "format_episode_for_prompt",
-    "ReasoningCaptureCallback",
+    "AdapterRegistry",
+    "ContextTraceRecord",
+    "EvalFeedbackRecord",
+    "EvidenceItem",
+    "EvidenceStatus",
+    "ExceptionRecord",
+    "ExecutionLog",
+    "GapItem",
+    "GapStatus",
+    "GapType",
+    "GraphQueryAdapter",
+    "MemoryManager",
+    "MemoryMutationRecord",
+    "ObservationAdapter",
+    "ObservationRecord",
+    "ParseStatus",
+    "PlanHistoryRecord",
+    "ReasoningItem",
+    "ReasoningStatus",
+    "RelationalTableAdapter",
+    "RulesLookupAdapter",
+    "ScenarioObservationAdapter",
+    "ScenarioSourceStatusAdapter",
+    "SubtaskItem",
+    "SubtaskStatus",
+    "TaskMemory",
+    "UnstructuredAdapter",
+    "WorkingMemory",
 ]

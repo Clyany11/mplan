@@ -1,0 +1,58 @@
+{
+  "dataset_version": "3.0.0",
+  "total_questions": 1000,
+  "public_text_fidelity": {
+    "passed": true,
+    "checked": 1000,
+    "failure_count": 0,
+    "failures": []
+  },
+  "full_source_provenance_resolution": {
+    "passed": true,
+    "checked": 1000,
+    "failure_count": 0,
+    "failures": [],
+    "level_avg_evidence_items": {
+      "L1": 3.0,
+      "L2": 24.44,
+      "L3": 21.65
+    }
+  },
+  "l3_structured_gold_crosscheck": {
+    "passed": true,
+    "checked": 500,
+    "decision_status_counts": {
+      "证据不足": 79,
+      "唯一最优候选": 294,
+      "威胁不可拦截": 30,
+      "无合格资源": 34,
+      "并列无法唯一": 63
+    },
+    "failures": []
+  },
+  "counterfactual_causal_perturbations": {
+    "P1_delay_obs": {
+      "tested": 421,
+      "flipped_as_expected": 421,
+      "rate": 1.0
+    },
+    "P2_inject_conflict": {
+      "tested": 421,
+      "flipped_as_expected": 421,
+      "rate": 1.0
+    },
+    "P3_source_fault": {
+      "tested": 421,
+      "flipped_as_expected": 421,
+      "rate": 1.0
+    },
+    "P4_deplete_winner": {
+      "tested": 294,
+      "flipped_as_expected": 294,
+      "rate": 1.0
+    },
+    "all_passed": true,
+    "failure_count": 0,
+    "failures": []
+  }
+}

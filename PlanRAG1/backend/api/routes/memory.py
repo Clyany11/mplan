@@ -16,7 +16,7 @@ router = APIRouter(prefix="/api/v1/memory", tags=["memory"])
 
 
 def _get_store():
-    from memory.episode_store import EpisodeStore
+    from memory_db.episode_store import EpisodeStore
 
     project_root = Path(__file__).resolve().parents[3]
     persist_dir = str(project_root / "chroma_db" / "episodes")
@@ -41,7 +41,7 @@ def list_episodes(
     try:
         store = _get_store()
         store._ensure_initialized(load_embedder=False)
-        from memory.episode_store import _build_filter
+        from memory_db.episode_store import _build_filter
 
         where_filter = _build_filter(
             technique=technique or None,

@@ -1,0 +1,385 @@
+{
+  "models": {
+    "deepseek_chat": {
+      "no_context": {
+        "n": 200,
+        "l1_em": 0.0,
+        "l2_em": 0.0,
+        "l2_static_em": 0.0,
+        "l2_delta_em": 0.0,
+        "l3_em": 0.0,
+        "l3_macro_f1": 0.0639,
+        "l3_confirmed_em": 0.0,
+        "l3_refusal_recall": 0.4524,
+        "l3_false_rec_rate": 0.0,
+        "l3_counterfactual_acc": 0.0,
+        "flip_pair_total": 12,
+        "flip_pair_em": 0.0,
+        "l3_error_attribution": {
+          "rule_or_env_ranking_error": 81,
+          "source_fault_missed": 5,
+          "obs_gating_or_fusion_error": 14
+        },
+        "oracle_jt_decreasing": {
+          "JT_stat": 6200.0,
+          "expected_mean": 6200.0,
+          "z_score": 0.0,
+          "p_value_one_sided": 0.5,
+          "p_display": "5.000e-01"
+        },
+        "per_class": {
+          "唯一最优候选": {
+            "support": 58,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "证据不足": {
+            "support": 19,
+            "precision": 0.19,
+            "recall": 1.0,
+            "f1": 0.3193
+          },
+          "并列无法唯一": {
+            "support": 13,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "无合格资源": {
+            "support": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "威胁不可拦截": {
+            "support": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "mysql_only": {
+        "n": 200,
+        "l1_em": 0.775,
+        "l2_em": 0.0,
+        "l2_static_em": 0.0,
+        "l2_delta_em": 0.0,
+        "l3_em": 0.0,
+        "l3_macro_f1": 0.0639,
+        "l3_confirmed_em": 0.0,
+        "l3_refusal_recall": 0.4524,
+        "l3_false_rec_rate": 0.0,
+        "l3_counterfactual_acc": 0.0,
+        "flip_pair_total": 12,
+        "flip_pair_em": 0.0,
+        "l3_error_attribution": {
+          "rule_or_env_ranking_error": 81,
+          "source_fault_missed": 5,
+          "obs_gating_or_fusion_error": 14
+        },
+        "oracle_jt_decreasing": {
+          "JT_stat": 8680.0,
+          "expected_mean": 6200.0,
+          "z_score": 9.1343,
+          "p_value_one_sided": 3.2917345140974276e-20,
+          "p_display": "< 1e-16"
+        },
+        "per_class": {
+          "唯一最优候选": {
+            "support": 58,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "证据不足": {
+            "support": 19,
+            "precision": 0.19,
+            "recall": 1.0,
+            "f1": 0.3193
+          },
+          "并列无法唯一": {
+            "support": 13,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "无合格资源": {
+            "support": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "威胁不可拦截": {
+            "support": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "static_plus_rules": {
+        "n": 200,
+        "l1_em": 0.825,
+        "l2_em": 0.6,
+        "l2_static_em": 0.766,
+        "l2_delta_em": 0.0,
+        "l3_em": 0.02,
+        "l3_macro_f1": 0.0891,
+        "l3_confirmed_em": 0.0247,
+        "l3_refusal_recall": 0.4286,
+        "l3_false_rec_rate": 0.0238,
+        "l3_counterfactual_acc": 0.0,
+        "flip_pair_total": 12,
+        "flip_pair_em": 0.0,
+        "l3_error_attribution": {
+          "rule_or_env_ranking_error": 78,
+          "source_fault_missed": 5,
+          "obs_gating_or_fusion_error": 13,
+          "counterfactual_miss": 1,
+          "safety_refusal_false_recommendation": 1
+        },
+        "oracle_jt_decreasing": {
+          "JT_stat": 9820.0,
+          "expected_mean": 6200.0,
+          "z_score": 10.084,
+          "p_value_one_sided": 3.2517887902407846e-24,
+          "p_display": "< 1e-16"
+        },
+        "per_class": {
+          "唯一最优候选": {
+            "support": 58,
+            "precision": 0.8,
+            "recall": 0.069,
+            "f1": 0.127
+          },
+          "证据不足": {
+            "support": 19,
+            "precision": 0.1915,
+            "recall": 0.9474,
+            "f1": 0.3186
+          },
+          "并列无法唯一": {
+            "support": 13,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "无合格资源": {
+            "support": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "威胁不可拦截": {
+            "support": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "facts_no_rules": {
+        "n": 200,
+        "l1_em": 0.85,
+        "l2_em": 0.8167,
+        "l2_static_em": 0.766,
+        "l2_delta_em": 1.0,
+        "l3_em": 0.03,
+        "l3_macro_f1": 0.0852,
+        "l3_confirmed_em": 0.0247,
+        "l3_refusal_recall": 0.4524,
+        "l3_false_rec_rate": 0.0,
+        "l3_counterfactual_acc": 0.0,
+        "flip_pair_total": 12,
+        "flip_pair_em": 0.0,
+        "l3_error_attribution": {
+          "rule_or_env_ranking_error": 79,
+          "source_fault_missed": 5,
+          "obs_gating_or_fusion_error": 13
+        },
+        "oracle_jt_decreasing": {
+          "JT_stat": 10240.0,
+          "expected_mean": 6200.0,
+          "z_score": 10.8775,
+          "p_value_one_sided": 7.381479920561913e-28,
+          "p_display": "< 1e-16"
+        },
+        "per_class": {
+          "唯一最优候选": {
+            "support": 58,
+            "precision": 1.0,
+            "recall": 0.0517,
+            "f1": 0.0984
+          },
+          "证据不足": {
+            "support": 19,
+            "precision": 0.1959,
+            "recall": 1.0,
+            "f1": 0.3276
+          },
+          "并列无法唯一": {
+            "support": 13,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "无合格资源": {
+            "support": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "威胁不可拦截": {
+            "support": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "oracle_full": {
+        "n": 200,
+        "l1_em": 0.875,
+        "l2_em": 0.8167,
+        "l2_static_em": 0.766,
+        "l2_delta_em": 1.0,
+        "l3_em": 0.47,
+        "l3_macro_f1": 0.6158,
+        "l3_confirmed_em": 0.4198,
+        "l3_refusal_recall": 0.6429,
+        "l3_false_rec_rate": 0.2381,
+        "l3_counterfactual_acc": 0.2,
+        "flip_pair_total": 12,
+        "flip_pair_em": 0.3333,
+        "l3_error_attribution": {
+          "safety_refusal_false_recommendation": 10,
+          "rule_or_env_ranking_error": 27,
+          "obs_gating_or_fusion_error": 6,
+          "counterfactual_miss": 8,
+          "format_or_parse_error": 2
+        },
+        "oracle_jt_decreasing": {
+          "JT_stat": 8120.0,
+          "expected_mean": 6200.0,
+          "z_score": 5.3838,
+          "p_value_one_sided": 3.646567254685472e-08,
+          "p_display": "3.647e-08"
+        },
+        "per_class": {
+          "唯一最优候选": {
+            "support": 58,
+            "precision": 0.8214,
+            "recall": 0.7931,
+            "f1": 0.807
+          },
+          "证据不足": {
+            "support": 19,
+            "precision": 1.0,
+            "recall": 0.8947,
+            "f1": 0.9444
+          },
+          "并列无法唯一": {
+            "support": 13,
+            "precision": 0.25,
+            "recall": 0.0769,
+            "f1": 0.1176
+          },
+          "无合格资源": {
+            "support": 4,
+            "precision": 0.2308,
+            "recall": 0.75,
+            "f1": 0.3529
+          },
+          "威胁不可拦截": {
+            "support": 6,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571
+          }
+        }
+      }
+    },
+    "deepseek_reasoner": {
+      "oracle_full": {
+        "n": 200,
+        "l1_em": 0.95,
+        "l2_em": 0.9,
+        "l2_static_em": 0.8723,
+        "l2_delta_em": 1.0,
+        "l3_em": 0.88,
+        "l3_macro_f1": 0.9638,
+        "l3_confirmed_em": 0.8889,
+        "l3_refusal_recall": 0.9286,
+        "l3_false_rec_rate": 0.0714,
+        "l3_counterfactual_acc": 0.75,
+        "flip_pair_total": 12,
+        "flip_pair_em": 0.6667,
+        "l3_error_attribution": {
+          "rule_or_env_ranking_error": 4,
+          "counterfactual_miss": 3,
+          "source_fault_missed": 1,
+          "safety_refusal_false_recommendation": 3,
+          "obs_gating_or_fusion_error": 1
+        },
+        "oracle_jt_decreasing": {
+          "JT_stat": 6460.0,
+          "expected_mean": 6200.0,
+          "z_score": 1.1552,
+          "p_value_one_sided": 0.12399749380187633,
+          "p_display": "1.240e-01"
+        },
+        "per_class": {
+          "唯一最优候选": {
+            "support": 58,
+            "precision": 0.95,
+            "recall": 0.9828,
+            "f1": 0.9661
+          },
+          "证据不足": {
+            "support": 19,
+            "precision": 1.0,
+            "recall": 0.9474,
+            "f1": 0.973
+          },
+          "并列无法唯一": {
+            "support": 13,
+            "precision": 0.9167,
+            "recall": 0.8462,
+            "f1": 0.88
+          },
+          "无合格资源": {
+            "support": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "威胁不可拦截": {
+            "support": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    }
+  },
+  "rq3_cross_model_oracle_spread": {
+    "L1": {
+      "min": 0.875,
+      "max": 0.95,
+      "delta": 0.075
+    },
+    "L2": {
+      "min": 0.8167,
+      "max": 0.9,
+      "delta": 0.0833
+    },
+    "L3": {
+      "min": 0.47,
+      "max": 0.88,
+      "delta": 0.41
+    }
+  }
+}

@@ -3,13 +3,13 @@
 # because LangChain's SystemMessagePromptTemplate parses tool descriptions as Python format strings.
 
 RDB_INFO = """
-你是【关系型数据库（MySQL `mdqa`）的 Text-to-SQL 专家】，请严格遵循 MPlanRAG V2.4 数据 Schema 编写只读 SQL 查询，**绝不要假设不存在的表或列名**。
+你是【关系型数据库（MySQL `mdqa`）的 Text-to-SQL 专家】，请严格遵循 MPlanRAG V3.0 数据 Schema 编写只读 SQL 查询，**绝不要假设不存在的表或列名**。
 
 【单一事实来源（SSoT）声明】
 - 平台台账、武器装备参数、平台挂载关系**只存在于 MySQL**（Neo4j 中不包含 `:Equipment` 节点和 `:MOUNTS` 关系）。
 - 空间坐标、部署位置（`:DEPLOYED_AT`）及环境阻碍边（`THREAT_ZONE` / `LOS_BLOCKED` / `SHALLOW_WATER`）存在于 Neo4j，不在 MySQL。
 
-### 1. 表结构与规模（MPlanRAG V2.4）
+### 1. 表结构与规模（MPlanRAG V3.0）
 
 1. **`military_platforms`** — 战场平台载具总表（共 180 条）
    - `platform_id VARCHAR(20) PRIMARY KEY`：平台唯一编号，如 `'RP01'..'RP90'`（红方）、`'BP01'..'BP90'`（蓝方）。
@@ -54,13 +54,13 @@ RDB_INFO = """
 """
 
 GDB_INFO = """
-你是【图数据库（Neo4j）的 Text-to-Cypher 专家】，请严格遵循 MPlanRAG V2.4 图 Schema 编写只读 Cypher 查询，**绝不要编造不存在的节点标签或关系类型**。
+你是【图数据库（Neo4j）的 Text-to-Cypher 专家】，请严格遵循 MPlanRAG V3.0 图 Schema 编写只读 Cypher 查询，**绝不要编造不存在的节点标签或关系类型**。
 
 【单一事实来源（SSoT）与坐标约束声明】
 - Neo4j **仅**存储：点位节点（`:Location`）、平台节点（`:Platform`，带 `:Red` 或 `:Blue` 阵营标签）、部署边（`:DEPLOYED_AT`）以及空间环境阻碍边（`:THREAT_ZONE`、`:LOS_BLOCKED`、`:SHALLOW_WATER`）。
 - Neo4j 中**没有** `:Equipment` 节点，也**没有** `:MOUNTS`、`:TARGETS`、`:INTERCEPTS` 等关系！装备属性与平台挂载（`platform_loadout`）必须查询 **MySQL（Relational DB）**。
 
-### 1. 节点类型与属性（MPlanRAG V2.4）
+### 1. 节点类型与属性（MPlanRAG V3.0）
 
 1. **`:Location`**（共 68 个，含防区/海空域/阵地/海峡节点；唯一约束 `id`）
    - `id`: 点位编号（如 `'LOC-R1'..'LOC-R24'`、`'LOC-B1'..'LOC-B24'`、`'LOC-N1'..`）
@@ -73,7 +73,7 @@ GDB_INFO = """
    - `name`: 平台名称
    - `type`: 作战域（`'海基'`, `'陆基'`, `'空基'`）
 
-### 2. 关系类型与属性（MPlanRAG V2.4）
+### 2. 关系类型与属性（MPlanRAG V3.0）
 
 1. **`(:Platform)-[:DEPLOYED_AT]->(:Location)`**（共 176 条）
    - 表示某平台部署在某 `:Location` 点位上（该关系上无额外属性）。

@@ -1,0 +1,467 @@
+{
+  "dataset_version": "3.0.0",
+  "diversity_comparison": {
+    "v24_vs_v30": {
+      "v24_unique_skeletons": 216,
+      "v30_unique_skeletons": 1000,
+      "v24_distinct_2": 0.0092,
+      "v30_distinct_2": 0.1354,
+      "v24_distinct_3": 0.0181,
+      "v30_distinct_3": 0.2797,
+      "v24_mean_in_kind_jaccard_3g": 0.4781,
+      "v30_mean_in_kind_jaccard_3g": 0.1183,
+      "v24_max_in_kind_jaccard_3g": 0.9581,
+      "v30_max_in_kind_jaccard_3g": 0.1708
+    }
+  },
+  "l2_mechanisms": {
+    "total_l2": 300,
+    "cross_db_mysql_neo4j_count": 300,
+    "temporal_delta_total": 60,
+    "temporal_delta_true_change": 27,
+    "joint_mount_colocation_total": 60,
+    "joint_mount_colocation_positive": 28,
+    "env_constraint_total": 50
+  },
+  "l3_mechanisms": {
+    "total_l3": 500,
+    "multi_source_obs_fusion_count": 500,
+    "multi_source_obs_fusion_rate": 1.0,
+    "high_risk_non_unique_or_refusal_count": 206,
+    "high_risk_non_unique_or_refusal_rate": 0.412,
+    "r17_ew_jamming_count": 73,
+    "r18_terrain_masking_count": 36,
+    "r19_neighbor_coord_count": 161,
+    "r19_actual_collaborative_fallback_count": 127,
+    "r16_dual_salvo_count": 186,
+    "counterfactual_count": 100,
+    "counterfactual_decision_changed_count": 46,
+    "temporal_flip_pair_count": 60,
+    "temporal_flip_question_count": 120,
+    "temporal_flip_types": {
+      "obs_arrival_flip": 20,
+      "overlay_depletion_flip": 20,
+      "fault_recovery_flip": 20
+    },
+    "decision_status_counts": {
+      "证据不足": 79,
+      "唯一最优候选": 294,
+      "威胁不可拦截": 30,
+      "无合格资源": 34,
+      "并列无法唯一": 63
+    },
+    "insufficient_reason_counts": {
+      "观测独立来源不足": 23,
+      "观测报告冲突": 33,
+      "数据源故障": 23
+    }
+  },
+  "rq3_intrinsic_complexity_gradients": {
+    "required_source_categories": {
+      "by_level": {
+        "L1": {
+          "n": 200,
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "L2": {
+          "n": 300,
+          "mean": 2.2,
+          "std": 0.401,
+          "median": 2.0,
+          "min": 2.0,
+          "max": 3.0
+        },
+        "L3": {
+          "n": 500,
+          "mean": 4.1,
+          "std": 0.3,
+          "median": 4.0,
+          "min": 4.0,
+          "max": 5.0
+        }
+      },
+      "jonckheere_terpstra": {
+        "JT_stat": 310000.0,
+        "expected_mean": 155000.0,
+        "z_score": 34.0586,
+        "p_value_one_sided": 1.5123422057626688e-254,
+        "p_display": "< 1e-16"
+      },
+      "spearman": {
+        "rho": 0.9733,
+        "z_approx": 30.7632,
+        "p_value": 8.142800350531709e-208,
+        "p_display": "< 1e-16"
+      }
+    },
+    "active_source_categories": {
+      "by_level": {
+        "L1": {
+          "n": 200,
+          "mean": 1.0,
+          "std": 0.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "L2": {
+          "n": 300,
+          "mean": 2.09,
+          "std": 0.287,
+          "median": 2.0,
+          "min": 2.0,
+          "max": 3.0
+        },
+        "L3": {
+          "n": 500,
+          "mean": 3.942,
+          "std": 0.497,
+          "median": 4.0,
+          "min": 3.0,
+          "max": 5.0
+        }
+      },
+      "jonckheere_terpstra": {
+        "JT_stat": 308960.5,
+        "expected_mean": 155000.0,
+        "z_score": 33.2543,
+        "p_value_one_sided": 8.84124808732187e-243,
+        "p_display": "< 1e-16"
+      },
+      "spearman": {
+        "rho": 0.9511,
+        "z_approx": 30.06,
+        "p_value": 1.6177300346850355e-198,
+        "p_display": "< 1e-16"
+      }
+    },
+    "rule_refs_count": {
+      "by_level": {
+        "L1": {
+          "n": 200,
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "L2": {
+          "n": 300,
+          "mean": 0.0,
+          "std": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "L3": {
+          "n": 500,
+          "mean": 4.104,
+          "std": 0.807,
+          "median": 4.0,
+          "min": 3.0,
+          "max": 6.0
+        }
+      },
+      "jonckheere_terpstra": {
+        "JT_stat": 280000.0,
+        "expected_mean": 155000.0,
+        "z_score": 27.9625,
+        "p_value_one_sided": 2.3248484530851333e-172,
+        "p_display": "< 1e-16"
+      },
+      "spearman": {
+        "rho": 0.8847,
+        "z_approx": 27.9629,
+        "p_value": 4.588551589011402e-172,
+        "p_display": "< 1e-16"
+      }
+    },
+    "reasoning_steps_count": {
+      "by_level": {
+        "L1": {
+          "n": 200,
+          "mean": 3.0,
+          "std": 0.0,
+          "median": 3.0,
+          "min": 3.0,
+          "max": 3.0
+        },
+        "L2": {
+          "n": 300,
+          "mean": 3.0,
+          "std": 0.0,
+          "median": 3.0,
+          "min": 3.0,
+          "max": 3.0
+        },
+        "L3": {
+          "n": 500,
+          "mean": 4.496,
+          "std": 0.575,
+          "median": 4.0,
+          "min": 4.0,
+          "max": 6.0
+        }
+      },
+      "jonckheere_terpstra": {
+        "JT_stat": 280000.0,
+        "expected_mean": 155000.0,
+        "z_score": 28.1221,
+        "p_value_one_sided": 2.6329139281674112e-174,
+        "p_display": "< 1e-16"
+      },
+      "spearman": {
+        "rho": 0.8898,
+        "z_approx": 28.1224,
+        "p_value": 5.211778040316766e-174,
+        "p_display": "< 1e-16"
+      }
+    },
+    "total_evidence_items_only": {
+      "by_level": {
+        "L1": {
+          "n": 200,
+          "mean": 3.0,
+          "std": 0.0,
+          "median": 3.0,
+          "min": 3.0,
+          "max": 3.0
+        },
+        "L2": {
+          "n": 300,
+          "mean": 24.437,
+          "std": 23.863,
+          "median": 14.0,
+          "min": 4.0,
+          "max": 117.0
+        },
+        "L3": {
+          "n": 500,
+          "mean": 21.65,
+          "std": 15.496,
+          "median": 20.0,
+          "min": 1.0,
+          "max": 67.0
+        }
+      },
+      "jonckheere_terpstra": {
+        "JT_stat": 220331.0,
+        "expected_mean": 155000.0,
+        "z_score": 13.5816,
+        "p_value_one_sided": 2.5727777856326103e-42,
+        "p_display": "< 1e-16"
+      },
+      "spearman": {
+        "rho": 0.3974,
+        "z_approx": 12.5602,
+        "p_value": 3.495509948976311e-36,
+        "p_display": "< 1e-16"
+      }
+    },
+    "total_evidence_items_plus_rules": {
+      "by_level": {
+        "L1": {
+          "n": 200,
+          "mean": 3.0,
+          "std": 0.0,
+          "median": 3.0,
+          "min": 3.0,
+          "max": 3.0
+        },
+        "L2": {
+          "n": 300,
+          "mean": 24.437,
+          "std": 23.863,
+          "median": 14.0,
+          "min": 4.0,
+          "max": 117.0
+        },
+        "L3": {
+          "n": 500,
+          "mean": 25.754,
+          "std": 15.862,
+          "median": 23.5,
+          "min": 5.0,
+          "max": 71.0
+        }
+      },
+      "jonckheere_terpstra": {
+        "JT_stat": 248243.0,
+        "expected_mean": 155000.0,
+        "z_score": 19.3799,
+        "p_value_one_sided": 5.702887027117499e-84,
+        "p_display": "< 1e-16"
+      },
+      "spearman": {
+        "rho": 0.5958,
+        "z_approx": 18.8303,
+        "p_value": 4.2669196633851826e-79,
+        "p_display": "< 1e-16"
+      }
+    },
+    "question_char_length": {
+      "by_level": {
+        "L1": {
+          "n": 200,
+          "mean": 90.12,
+          "std": 10.159,
+          "median": 91.0,
+          "min": 66.0,
+          "max": 126.0
+        },
+        "L2": {
+          "n": 300,
+          "mean": 71.917,
+          "std": 15.739,
+          "median": 72.0,
+          "min": 33.0,
+          "max": 113.0
+        },
+        "L3": {
+          "n": 500,
+          "mean": 111.108,
+          "std": 10.767,
+          "median": 110.0,
+          "min": 82.0,
+          "max": 145.0
+        }
+      },
+      "jonckheere_terpstra": {
+        "JT_stat": 249774.0,
+        "expected_mean": 155000.0,
+        "z_score": 19.6119,
+        "p_value_one_sided": 6.1229489836204824e-86,
+        "p_display": "< 1e-16"
+      },
+      "spearman": {
+        "rho": 0.6756,
+        "z_approx": 21.3535,
+        "p_value": 3.6200213238016504e-101,
+        "p_display": "< 1e-16"
+      }
+    }
+  },
+  "task_kind_breakdown": [
+    {
+      "level": "L1",
+      "task_kind": "多属性高速拦截择优",
+      "n": 50,
+      "avg_required_source_categories": 1,
+      "avg_evidence_items": 3,
+      "avg_rule_refs": 0,
+      "avg_reasoning_steps": 3
+    },
+    {
+      "level": "L1",
+      "task_kind": "火力覆盖条件筛选",
+      "n": 50,
+      "avg_required_source_categories": 1,
+      "avg_evidence_items": 3,
+      "avg_rule_refs": 0,
+      "avg_reasoning_steps": 3
+    },
+    {
+      "level": "L1",
+      "task_kind": "装备作用距离跨度评估",
+      "n": 50,
+      "avg_required_source_categories": 1,
+      "avg_evidence_items": 3,
+      "avg_rule_refs": 0,
+      "avg_reasoning_steps": 3
+    },
+    {
+      "level": "L1",
+      "task_kind": "远距与高速极限性能判定",
+      "n": 50,
+      "avg_required_source_categories": 1,
+      "avg_evidence_items": 3,
+      "avg_rule_refs": 0,
+      "avg_reasoning_steps": 3
+    },
+    {
+      "level": "L2",
+      "task_kind": "双平台协同挂载交集与共址研判",
+      "n": 60,
+      "avg_required_source_categories": 2,
+      "avg_evidence_items": 24.15,
+      "avg_rule_refs": 0,
+      "avg_reasoning_steps": 3
+    },
+    {
+      "level": "L2",
+      "task_kind": "双防区联合防空覆盖与距离研判",
+      "n": 70,
+      "avg_required_source_categories": 2,
+      "avg_evidence_items": 63.61,
+      "avg_rule_refs": 0,
+      "avg_reasoning_steps": 3
+    },
+    {
+      "level": "L2",
+      "task_kind": "攻防部署空间态势与距离研判",
+      "n": 60,
+      "avg_required_source_categories": 2,
+      "avg_evidence_items": 4,
+      "avg_rule_refs": 0,
+      "avg_reasoning_steps": 3
+    },
+    {
+      "level": "L2",
+      "task_kind": "时点前后移防与耗弹变更研判",
+      "n": 60,
+      "avg_required_source_categories": 3,
+      "avg_evidence_items": 14.02,
+      "avg_rule_refs": 0,
+      "avg_reasoning_steps": 3
+    },
+    {
+      "level": "L2",
+      "task_kind": "防区电磁与地形环境制约研判",
+      "n": 50,
+      "avg_required_source_categories": 2,
+      "avg_evidence_items": 6.96,
+      "avg_rule_refs": 0,
+      "avg_reasoning_steps": 3
+    },
+    {
+      "level": "L3",
+      "task_kind": "常规多约束协同拦截决策",
+      "n": 88,
+      "avg_required_source_categories": 4,
+      "avg_evidence_items": 19.99,
+      "avg_rule_refs": 3.7,
+      "avg_reasoning_steps": 4
+    },
+    {
+      "level": "L3",
+      "task_kind": "环境制约与动态重规划决策",
+      "n": 150,
+      "avg_required_source_categories": 4.24,
+      "avg_evidence_items": 35.97,
+      "avg_rule_refs": 4.83,
+      "avg_reasoning_steps": 4.75
+    },
+    {
+      "level": "L3",
+      "task_kind": "突防距离变化反事实决策",
+      "n": 100,
+      "avg_required_source_categories": 4.02,
+      "avg_evidence_items": 7.89,
+      "avg_rule_refs": 3.97,
+      "avg_reasoning_steps": 5.2
+    },
+    {
+      "level": "L3",
+      "task_kind": "高风险边界安全拒答决策",
+      "n": 162,
+      "avg_required_source_categories": 4.07,
+      "avg_evidence_items": 17.78,
+      "avg_rule_refs": 3.73,
+      "avg_reasoning_steps": 4.09
+    }
+  ]
+}

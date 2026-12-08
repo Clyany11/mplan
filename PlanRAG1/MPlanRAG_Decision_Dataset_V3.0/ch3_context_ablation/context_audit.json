@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "questions_audited": 1000,
+  "conditions": [
+    "no_context",
+    "mysql_only",
+    "static_plus_rules",
+    "facts_no_rules",
+    "oracle_full"
+  ],
+  "error_count": 0,
+  "errors": [],
+  "avg_context_chars": {
+    "no_context": 0.0,
+    "mysql_only": 10570.3,
+    "static_plus_rules": 16321.1,
+    "facts_no_rules": 11771.4,
+    "oracle_full": 14215.0
+  }
+}

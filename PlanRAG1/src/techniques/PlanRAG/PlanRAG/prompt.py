@@ -80,11 +80,15 @@ LEVEL_L2_INSTRUCTIONS = """
 
 LEVEL_L3_INSTRUCTIONS = """
 【当前 Level 专用约束：L3】
-- 本级别只允许使用场景与规则工具：`scenario.observation_lookup`、`scenario.source_status_lookup`、`rules.lookup`；Plan 中不要安排 Graph DB / Relational DB 步骤。
-- 必须先调用 `rules.lookup` 读取观测判定规则（OBS_TIME_GATE / OBS_SOURCE_QUALITY / OBS_INDEPENDENCE / OBS_CONSENSUS 等）。
+- 本级别允许使用场景与规则工具，并可联合使用 Graph DB 与 Relational DB；Plan 必须覆盖“多源观测证据判定 → 部署/挂载/库存核查 → 交战规则筛选与排序 → 最终拦截决策”。
+- 必须先调用 `rules.lookup` 读取观测判定规则（OBS_TIME_GATE / OBS_SOURCE_QUALITY / OBS_INDEPENDENCE / OBS_CONSENSUS 等）与本级别全部交战规则。
 - 用 `scenario.observation_lookup` 按题目给定的 track_id 与 as_of_s 读取已到达的原始观测；输入可留空以使用题目默认航迹与判定时点。
 - 若观测存在晚到、接收时来源状态异常或质量无效，用 `scenario.source_status_lookup` 核实对应来源在该时点是否处于故障窗口。
 - 判定口径：仅使用 received_at_s <= as_of_s 的报告；同一 independence_group 只计 1 个独立来源；至少两个独立来源且装备标识/威胁类别/上报区域一致才可确认；字段冲突标记为证据冲突；来源数不足标记为证据不足；不得把不同 track_id 合并为同一目标。
+- 证据确认后，必须用 Relational DB 查询主防御平台的挂载、可用弹药与装备参数（射程、速度、制导方式、preferred_targets、RCS 等），用 Graph DB 查询部署点位、地点间环境关系（THREAT_ZONE / LOS_BLOCKED / SHALLOW_WATER）以及同一防御地点的其他平台清单。
+- 候选资源必须先用硬性规则（R1–R4、R18）逐条筛除，再按优先层链（R5–R14、R17）与字典序（R15）排序；射程不适配、优先目标不含当前威胁类别、或受地形遮蔽的资源不得进入排序。
+- 当指定主防御平台无任何合格拦截资源时，必须按 R19 查询同一防御地点部署的其他同阵营平台，汇总其合格挂载后按 R1–R18 统一排序接替拦截；仅当同地点全部同阵营平台均无合格资源时才判定“无合格资源”。
+- 最终答案必须写明拦截层、具体装备型号、执行平台、排序依据与是否双发齐射（命中 R16 时必须写出），不能只回答类别。
 - 最终答案的最后一行必须输出机器可读汇总，字段名以输入中“输出字段：”一行为准（顺序一致，格式 `关键字段：字段1=值；字段2=值；...`）；若输入未给出，默认用 证据状态 / 确认装备 / 确认类别 / 确认区域 / 独立来源数 / 排除报告。
   其中 证据状态 只能取 已确认 / 冲突未解决 / 证据不足。
 """

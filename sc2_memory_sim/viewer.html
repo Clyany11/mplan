@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>矿物采集记忆仿真</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.6 system-ui, sans-serif; color: #17273b; background: #edf3f7; }
+    body { margin: 0; }
+    main { max-width: 880px; margin: 0 auto; padding: 32px 20px 48px; }
+    h1, h2 { line-height: 1.2; }
+    h1 { margin: 12px 0; font-size: clamp(28px, 5vw, 40px); }
+    h2 { font-size: 20px; }
+    p { margin: 10px 0; }
+    .panel { background: #fff; border: 1px solid #d8e3ea; border-radius: 14px; margin-top: 20px; padding: 18px; }
+    .muted { color: #526275; }
+    .badge { display: inline-block; color: #154b7a; background: #dcebf8; border-radius: 6px; padding: 2px 9px; font-weight: 650; }
+    .table { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; white-space: nowrap; }
+    th, td { border-bottom: 1px solid #e6edf1; text-align: left; padding: 7px 12px; }
+    thead { color: #385268; }
+    .present { color: #075e44; }
+    .absent { color: #435573; }
+    .wrong { color: #9e322c; background: #fff4f3; }
+    .unknown { color: #705213; background: #fff9e9; }
+    .toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    input[type=range] { flex: 1 1 160px; accent-color: #0c608b; }
+    button { color: #fff; background: #145b84; padding: 6px 15px; border-radius: 8px; border: 0; font: inherit; cursor: pointer; }
+  </style>
+</head>
+<body>
+<main>
+  <span class="badge" id="source"></span>
+  <h1>矿物采集记忆仿真</h1>
+  <p class="muted" id="context"></p>
+  <section class="panel">
+    <h2>同轨迹方法对照</h2>
+    <div class="table">
+      <table>
+        <thead><tr><th scope="col">方法</th><th scope="col">正确率</th><th scope="col">错误数</th><th scope="col">未知数</th><th scope="col">误报仍存在</th></tr></thead>
+        <tbody id="counts"></tbody>
+      </table>
+    </div>
+    <p class="muted" id="denominator"></p>
+  </section>
+  <section class="panel">
+    <h2>观测时间轴</h2>
+    <div class="toolbar">
+      <button id="play" type="button">播放</button>
+      <label for="time">定位观测</label>
+      <input id="time" type="range" min="0" value="0" step="1">
+      <output id="loop" for="time"></output>
+    </div>
+    <p id="arrivals"></p>
+    <div class="table">
+      <table>
+        <thead><tr><th scope="col">矿物编号</th><th scope="col">参考状态</th><th scope="col">当前帧</th><th scope="col">首帧保留</th><th scope="col">按版本更新</th></tr></thead>
+        <tbody id="states"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script id="data" type="application/json">__REPORT_DATA__</script>
+<script>
+  const report = JSON.parse(document.getElementById("data").textContent);
+  const labels = { current: "当前帧", first: "首帧保留", versioned: "按版本更新" };
+  const time = document.getElementById("time");
+  const play = document.getElementById("play");
+  const states = document.getElementById("states");
+  let timer = null;
+
+  document.getElementById("source").textContent =
+    report.source === "sc2" ? "实际游戏采集" : "教学样例 · 合成数据";
+  document.getElementById("context").textContent =
+    report.map + " · " + report.timeline.length + " 个采样时点 · " +
+    (report.perturb ? "受控丢帧与延迟" : "完整观测交付") +
+    " · 旧记录最多复用 " + report.max_age + " 个采样间隔";
+  document.getElementById("denominator").textContent =
+    "三组均以 " + report.checks + " 次判断为分母，未知计入分母。";
+  time.max = report.timeline.length - 1;
+
+  function cell(row, value, style = "") {
+    const item = row.insertCell();
+    item.textContent = value;
+    item.className = style;
+    return item;
+  }
+
+  for (const [name, counts] of Object.entries(report.counts)) {
+    const row = document.getElementById("counts").insertRow();
+    const accuracy = (100 * counts.correct / report.checks).toFixed(1);
+    for (const value of [labels[name], accuracy + "%", counts.wrong, counts.unknown, counts.stale_present]) {
+      cell(row, value);
+    }
+  }
+
+  function render() {
+    const step = report.timeline[Number(time.value)];
+    document.getElementById("loop").textContent = "游戏帧 " + step.loop;
+    document.getElementById("arrivals").textContent =
+      "本时点收到的帧 " + (step.received.length ? step.received.join("、") : "无") +
+      (step.score === null ? "" : " · 采集得分 " + step.score);
+    states.replaceChildren();
+    for (const [index, tag] of report.targets.entries()) {
+      const row = states.insertRow();
+      const actual = step.actual.includes(tag);
+      cell(row, String(index + 1)).title = "游戏记录 ID " + tag;
+      cell(row, actual ? "存在" : "已移除", actual ? "present" : "absent");
+      for (const name of Object.keys(labels)) {
+        const { present, reference } = step.decisions[name];
+        if (present === null) {
+          cell(row, "未知", "unknown");
+          continue;
+        }
+        const prediction = present.includes(tag);
+        cell(row, (prediction ? "存在" : "已移除") + " · 帧 " + reference,
+          prediction !== actual ? "wrong" : prediction ? "present" : "absent");
+      }
+    }
+  }
+
+  function pause() {
+    clearInterval(timer);
+    timer = null;
+    play.textContent = "播放";
+  }
+  play.addEventListener("click", () => {
+    if (timer !== null) {
+      pause();
+      return;
+    }
+    if (time.value === time.max) time.value = 0;
+    render();
+    play.textContent = "暂停";
+    timer = setInterval(() => {
+      if (time.value === time.max) {
+        pause();
+        return;
+      }
+      time.value = Number(time.value) + 1;
+      render();
+    }, 480);
+  });
+  time.addEventListener("input", render);
+  render();
+</script>
+</body>
+</html>

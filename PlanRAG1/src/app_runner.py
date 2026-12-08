@@ -2,15 +2,24 @@ import json
 import logging
 import os
 import warnings
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import langchain
 import pandas as pd
-from langchain.agents import Tool
 from langchain.utils.input import print_text
 
-from utils import Neo4jDatabase, SQLDatabase
+from tools import (
+    MAX_TOOL_OUTPUT_CHARS,
+    build_scenario_tools,
+    build_tools,
+    cap_tool_output,
+    fake_tool,
+    reset_scenario_context,
+    set_scenario_context,
+    should_use_scenario_tools,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -161,10 +170,6 @@ def run_task_manager(
     return task_manager.run(model_input)
 
 
-def fake_tool(query: str) -> str:
-    return ""
-
-
 DATASET_DIR = Path("./mdqa_v6/output")
 SCENARIO_JSON_FILES = {
     "L1": DATASET_DIR / "mplanrag_L1.json",
@@ -185,8 +190,61 @@ def resolve_dataset_path(scenario: str) -> str:
     return str(dataset_path)
 
 
+V3_DATASET_DIR = (
+    Path(__file__).resolve().parents[1] / "MPlanRAG_Decision_Dataset_V3.0" / "dataset"
+)
+
+
+@lru_cache(maxsize=1)
+def _load_v3_questions() -> Dict[str, Dict[str, Any]]:
+    """按 question_id 索引 V3.0 题目，并附带 gold_hidden 中的答案。"""
+    questions_path = V3_DATASET_DIR / "questions_visible.json"
+    if not questions_path.is_file():
+        return {}
+    with questions_path.open("r", encoding="utf-8") as file:
+        records = json.load(file)
+    gold_by_id: Dict[str, Dict[str, Any]] = {}
+    gold_path = V3_DATASET_DIR / "gold_hidden.json"
+    if gold_path.is_file():
+        with gold_path.open("r", encoding="utf-8") as file:
+            gold_by_id = {
+                str(item.get("question_id")): item for item in json.load(file)
+            }
+    by_id: Dict[str, Dict[str, Any]] = {}
+    for record in records:
+        question_id = str(record.get("question_id") or "").strip()
+        if not question_id:
+            continue
+        merged = dict(record)
+        merged["__dataset_root"] = str(V3_DATASET_DIR)
+        gold = gold_by_id.get(question_id) or {}
+        if gold.get("answer") is not None:
+            merged["answer"] = gold["answer"]
+        by_id[question_id] = merged
+    return by_id
+
+
+@lru_cache(maxsize=1)
+def _load_v3_questions_by_level() -> Dict[str, List[Dict[str, Any]]]:
+    """按 level 分组 V3.0 题目，question_num 与界面（questions_visible 顺序）一致。"""
+    by_level: Dict[str, List[Dict[str, Any]]] = {}
+    for item in _load_v3_questions().values():
+        level = str(item.get("level", "")).strip().upper()
+        if not level:
+            continue
+        bucket = by_level.setdefault(level, [])
+        numbered = dict(item)
+        numbered["question_num"] = len(bucket) + 1
+        bucket.append(numbered)
+    return by_level
+
+
 def resolve_question(
-    scenario: str, question_num: int, question: Optional[str], json_path: str
+    scenario: str,
+    question_num: int,
+    question: Optional[str],
+    json_path: str,
+    question_id: Optional[str] = None,
 ) -> Tuple[str, str, str, Dict[str, Any]]:
     if question:
         return question, "", "", {}
@@ -194,7 +252,48 @@ def resolve_question(
     with open(json_path, "r", encoding="utf-8") as file:
         questions = json.load(file)
 
+    if question_id:
+        target_id = str(question_id).strip()
+        v3_item = _load_v3_questions().get(target_id)
+        if v3_item is not None:
+            answer = v3_item.get("answer", "")
+            if isinstance(answer, (dict, list)):
+                answer = json.dumps(answer, ensure_ascii=False)
+            return (
+                v3_item.get("question", ""),
+                v3_item.get("tactical_rules", "") or v3_item.get("Tactical_Rules", ""),
+                answer,
+                v3_item,
+            )
+        for item in questions:
+            item_id = str(item.get("question_id") or item.get("task_id") or "").strip()
+            if item_id == target_id:
+                return (
+                    item.get("question", ""),
+                    item.get("Tactical_Rules", "") or item.get("tactical_rules", ""),
+                    item.get("answer", ""),
+                    item,
+                )
+        raise ValueError(f"Question not found for question_id={question_id}")
+
     normalized_scenario = str(scenario).strip().upper()
+    v3_items = _load_v3_questions_by_level().get(normalized_scenario)
+    if v3_items is not None:
+        for item in v3_items:
+            if item.get("question_num") == question_num:
+                answer = item.get("answer", "")
+                if isinstance(answer, (dict, list)):
+                    answer = json.dumps(answer, ensure_ascii=False)
+                return (
+                    item.get("question", ""),
+                    item.get("tactical_rules", "") or item.get("Tactical_Rules", ""),
+                    answer,
+                    item,
+                )
+        raise ValueError(
+            f"Question not found for level={normalized_scenario}, question_num={question_num}"
+        )
+
     if normalized_scenario in FOUR_LEVEL_SCENARIOS:
         for item in questions:
             if item.get("question_num") == question_num:
@@ -228,60 +327,6 @@ def resolve_question(
     )
 
 
-def build_tools(config: Dict[str, Any], gdb_info: str, rdb_info: str) -> List[Tool]:
-    tool_description_template = (
-        "Useful for when you need to collect the data that follows the following "
-        "schema (You MUST generate a {query_type} statement to interact with this tool):"
-    )
-
-    db_config_graph = config["NEO4J"]
-    db_engine_graph = Neo4jDatabase(
-        host=db_config_graph["HOST"],
-        user=db_config_graph["USER"],
-        password=db_config_graph["PASSWORD"],
-        database="neo4j",
-    )
-    tool_description_graph = (
-        tool_description_template.format(query_type="Cypher query") + gdb_info
-    )
-
-    db_config_sql = config["MYSQL"]
-    db_name_sql = db_config_sql.get("DATABASE", "mdqa")
-    charset = db_config_sql.get("charset", "utf8mb4")
-    sql_uri = (
-        f"mysql+pymysql://{db_config_sql['USER']}:{db_config_sql['PASSWORD']}"
-        f"@{db_config_sql['HOST']}/{db_name_sql}?charset={charset}"
-    )
-    db_engine_sql = SQLDatabase.from_uri(sql_uri)
-    tool_description_sql = (
-        tool_description_template.format(query_type="MySQL") + rdb_info
-    )
-    tool_description_sql += (
-        "\n补充约束：防空/反导题在查询候选拦截武器时，不能只筛“防空导弹”，"
-        "还必须同时纳入“近防炮”“近程点防御武器”“反导拦截弹”等末端拦截资源。"
-    )
-
-    return [
-        Tool(
-            name="Graph DB",
-            func=db_engine_graph.query,
-            description=tool_description_graph,
-        ),
-        Tool(
-            name="Relational DB",
-            func=db_engine_sql.query,
-            description=tool_description_sql,
-        ),
-        Tool(
-            name="Self thinking",
-            func=fake_tool,
-            description=(
-                "Useful for when you need to reason or summarize based on collected data."
-            ),
-        ),
-    ]
-
-
 def build_task_manager(technique: str):
     if technique == "SingleRAG":
         from techniques.SingleRAG.base import TaskManagerSingleRAG
@@ -303,6 +348,10 @@ def build_task_manager(technique: str):
         from techniques.PlanRAG.PlanRAG_eval.base import TaskManagerChainEval
 
         return TaskManagerChainEval
+    if technique == "PlanRAG_multi_memory":
+        from agents.runner_adapter import MultiAgentTaskManager
+
+        return MultiAgentTaskManager
     raise ValueError(f"Unsupported technique: {technique}")
 
 
@@ -316,7 +365,7 @@ def get_episode_store(persist_dir: str = "./chroma_db/episodes") -> Any:
     global _episode_store
     if _episode_store is None:
         try:
-            from memory.episode_store import EpisodeStore
+            from memory_db.episode_store import EpisodeStore
 
             _episode_store = EpisodeStore(persist_dir=persist_dir)
             logger.info("EpisodeStore initialized at %s", persist_dir)
@@ -347,7 +396,7 @@ def _inject_historical_cases(
         )
         if not episodes:
             return model_input
-        from memory.episode_injector import inject_episodes_into_prompt
+        from memory_db.episode_injector import inject_episodes_into_prompt
 
         case_text = inject_episodes_into_prompt(episodes)
         if case_text:
@@ -375,7 +424,7 @@ def _save_episode(
     if store is None:
         return
     try:
-        from memory.episode_types import Episode
+        from memory_db.episode_types import Episode
 
         ep = Episode.from_result(
             question=question,
@@ -446,14 +495,6 @@ def build_llm(
     raise ValueError(f"Invalid model or model_method: model={model}, method={model_method}")
 
 
-def should_use_scenario_tools(dataset_record: Dict[str, Any], scenario: str) -> bool:
-    """L3/L4 才需要场景观测/事件/规则工具。"""
-    if not dataset_record.get("scenario_id"):
-        return False
-    level = str(dataset_record.get("level") or scenario).strip().upper()
-    return level in {"L3", "L4"}
-
-
 def run_planrag(
     *,
     technique: str = "PlanRAG",
@@ -464,6 +505,7 @@ def run_planrag(
     mode: str = "zero-shot",
     device: Optional[int] = None,
     question: Optional[str] = None,
+    question_id: Optional[str] = None,
     config_path: str = "./config.json",
     on_event: Optional[Callable[[Dict[str, Any]], None]] = None,
 ) -> Dict[str, Any]:
@@ -480,7 +522,13 @@ def run_planrag(
     json_path = resolve_dataset_path(scenario)
 
     resolved_question, Tactical_Rules, golden_answer, dataset_record = resolve_question(
-        scenario, question_num, question, json_path
+        scenario, question_num, question, json_path, question_id
+    )
+    resolved_question_id = str(
+        dataset_record.get("question_id")
+        or dataset_record.get("task_id")
+        or question_id
+        or ""
     )
     question_header = (
         "输出格式补充：在 Plan 之前必须先输出一行 "
@@ -518,17 +566,12 @@ def run_planrag(
     scenario_token = None
     reset_scenario = None
     if should_use_scenario_tools(dataset_record, scenario):
-        from scenario_tools import (
-            build_scenario_tools,
-            reset_scenario_context,
-            set_scenario_context,
-        )
-
         tools += build_scenario_tools()
         scenario_token = set_scenario_context(
             scenario_id=dataset_record["scenario_id"],
             as_of_s=int(dataset_record.get("as_of_s", 0) or 0),
             level=dataset_record.get("level", scenario),
+            dataset_root=dataset_record.get("__dataset_root") or None,
         )
         reset_scenario = reset_scenario_context
 
@@ -549,6 +592,7 @@ def run_planrag(
             "technique": technique,
             "scenario": scenario,
             "question_num": question_num,
+            "question_id": resolved_question_id,
             "question": resolved_question,
         })
 
@@ -563,11 +607,11 @@ def run_planrag(
                     if hasattr(event_target, "_on_event"):
                         event_target._on_event = on_event
                 # ── Attach reasoning capture callback ──────────────────
-                from memory.reasoning_callback import ReasoningCaptureCallback
+                from memory_db.reasoning_callback import ReasoningCaptureCallback
                 capture = ReasoningCaptureCallback()
                 callbacks = [capture]
                 if on_event is not None:
-                    from memory.streaming_callback import StreamingCallback
+                    from memory_db.streaming_callback import StreamingCallback
                     callbacks.append(StreamingCallback(on_event))
                 result = run_task_manager(task_manager, model_input, callbacks)
                 evaluation = get_last_evaluation(task_manager)
@@ -605,6 +649,7 @@ def run_planrag(
         "technique": technique,
         "scenario": scenario,
         "question_num": question_num,
+        "question_id": resolved_question_id,
         "question": resolved_question,
         "Tactical_Rules": Tactical_Rules,
         "model_method": model_method,

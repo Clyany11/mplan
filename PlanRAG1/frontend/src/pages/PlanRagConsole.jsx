@@ -4,12 +4,14 @@ const defaultForm = {
   technique: "PlanRAG_eval",
   scenario: "L1",
   question_num: 1,
+  question_id: null,
   model_method: "openai",
   model: "deepseek-v4-flash",
 };
 
 const techniqueOptions = [
   "PlanRAG_eval",
+  "PlanRAG_multi_memory",
   "PlanRAG",
   "SingleRAG",
   "IterRAG",
@@ -26,7 +28,7 @@ const levelOptions = [
 ];
 const modelMethodOptions = ["openai", "vllm", "huggingface"];
 
-export default function PlanRagConsole() {
+export default function PlanRagConsole({ initialTarget }) {
   const [form, setForm] = useState(defaultForm);
   const [events, setEvents] = useState([]);
   const [error, setError] = useState("");
@@ -47,12 +49,51 @@ export default function PlanRagConsole() {
         ...current,
         [name]: name === "question_num" ? Number(value) : value,
       };
+      if (name === "scenario" || name === "question_num") {
+        next.question_id = null;
+      }
       if (name === "scenario") {
         next.question_num = LEVEL_START[value] || 1;
       }
       return next;
     });
   };
+
+  useEffect(() => {
+    if (!initialTarget) return;
+    const scenario = initialTarget.scenario || "L1";
+    const questionId = initialTarget.question_id || null;
+    if (!questionId) {
+      setForm((current) => ({ ...current, scenario, question_id: null }));
+      return;
+    }
+    let cancelled = false;
+    const applyTarget = async () => {
+      let questionNum = null;
+      try {
+        const response = await fetch(
+          `/api/v1/questions/by-id/${encodeURIComponent(questionId)}`
+        );
+        if (response.ok) {
+          const item = await response.json();
+          questionNum = item.question_num || null;
+        }
+      } catch {
+        questionNum = null;
+      }
+      if (cancelled) return;
+      setForm((current) => ({
+        ...current,
+        scenario,
+        question_id: questionId,
+        question_num: questionNum || current.question_num,
+      }));
+    };
+    applyTarget();
+    return () => {
+      cancelled = true;
+    };
+  }, [initialTarget]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -525,6 +566,37 @@ function TraceEvent({ event }) {
           <div className="trace-label">重规划 (Re-plan)</div>
           {event.reason && <div className="trace-thought">原因：{event.reason}</div>}
           {event.new_plan && <div className="trace-content">{event.new_plan}</div>}
+        </div>
+      );
+    case "evaluation": {
+      const scoreText =
+        typeof event.coverage_score === "number"
+          ? `覆盖度 ${(event.coverage_score * 100).toFixed(0)}%`
+          : event.decision
+            ? `决策=${event.decision}`
+            : "";
+      const summaryText = event.summary || (event.missing_info && event.missing_info.length ? `缺失：${event.missing_info.join("；")}` : "");
+      return (
+        <div className="trace-block">
+          <div className="trace-label">
+            评估反馈 {scoreText ? `· ${scoreText}` : ""}
+          </div>
+          {summaryText && <div className="trace-content">{summaryText}</div>}
+          <div className="trace-meta">
+            {event.subtask_id ? `subtask=${event.subtask_id} · ` : ""}
+            ready_to_decide={String(Boolean(event.ready_to_decide))}
+          </div>
+        </div>
+      );
+    }
+    case "guardrail":
+      return (
+        <div className="trace-block replan">
+          <div className="trace-label">护栏拦截 ({event.reason || "guardrail"})</div>
+          {Array.isArray(event.blocking_issues) && event.blocking_issues.length > 0 && (
+            <div className="trace-content">{event.blocking_issues.join("；")}</div>
+          )}
+          {event.tool_name && <div className="trace-thought">重复工具：{event.tool_name}</div>}
         </div>
       );
     case "answer": {

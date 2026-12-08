@@ -40,7 +40,7 @@ SCENARIO_TOOL_NAMES = {
 LEVEL_TOOL_NAMES = {
     "L1": {"Relational DB"},
     "L2": {"Graph DB", "Relational DB"},
-    "L3": set(SCENARIO_TOOL_NAMES),
+    "L3": {"Graph DB", "Relational DB"} | SCENARIO_TOOL_NAMES,
     "L4": {"Graph DB", "Relational DB"} | SCENARIO_TOOL_NAMES,
 }
 
@@ -171,7 +171,7 @@ class TaskManagerChainEval(EvaluatedAgentExecutor):
         chain = cls(
             agent=agent,
             tools=selected_tools,
-            max_iterations=kwargs.pop("max_iterations", 12),
+            max_iterations=kwargs.pop("max_iterations", 16),
             **kwargs,
         )
         chain._eval_level = normalize_eval_level(level)
