@@ -9,6 +9,7 @@ from memory import MemoryManager
 
 from .llm_client import LangChainLLMAdapter
 from .orchestrator import MultiAgentOrchestrator
+from .run_logger import RunLogger
 from .schemas import OrchestratorConfig, OrchestratorResult
 
 SCENARIO_TOOL_NAMES = {
@@ -25,27 +26,31 @@ LEVEL_TOOL_NAMES = {
 }
 
 
-def _extract_question_and_rules(model_input: str) -> Tuple[str, List[str]]:
+def _unpack_model_input(model_input: str) -> Tuple[str, List[str], List[str]]:
+    """Read the legacy batch envelope. Preserve unrecognized input verbatim."""
     text = str(model_input or "")
-    rules: List[str] = []
-    rules_match = re.search(
-        r"本题业务规则如下，请先严格依据这些规则决策：\n(.*?)\n\n",
-        text,
-        re.DOTALL,
-    )
-    if rules_match:
-        raw_rules = rules_match.group(1).strip()
-        if raw_rules:
-            rules = [line.strip() for line in raw_rules.splitlines() if line.strip()]
-
-    question = ""
-    question_match = re.search(r"question:\s*(.+?)$", text, re.MULTILINE)
-    if question_match:
-        question = question_match.group(1).strip()
-
-    if not question:
-        question = text.strip()
-    return question, rules
+    header = "输出格式补充：在 Plan 之前必须先输出一行 Question: "
+    rules = []
+    marker = "本题业务规则如下，请先严格依据这些规则决策：\n"
+    if text.startswith(marker):
+        body, separator, suffix = text[len(marker):].partition("\n\n" + header)
+        if separator:
+            rules, text = [body], header + suffix
+    if text.startswith(header):
+        for match in re.finditer(r"\n\nquestion_num: ([^\n]*)\nlevel: ([^\n]*)\nquestion: ", text):
+            number, level = match.groups()
+            prefix = f"{header}question_num={number}, level={level}, question="
+            if not text.startswith(prefix):
+                continue
+            question = text[len(prefix):match.start()]
+            remainder = text[match.end():]
+            if remainder.startswith(question):
+                requirements = [text[:match.start()]]
+                fields = remainder[len(question):].strip()
+                if fields:
+                    requirements.append(fields)
+                return question, rules, requirements
+    return text, rules, []
 
 
 def _select_tools_for_level(tools: Sequence[Any], level: Optional[str]) -> List[Any]:
@@ -195,6 +200,7 @@ class MultiAgentTaskManager:
         self._on_event: Optional[Callable[[Dict[str, Any]], None]] = None
         self.last_evaluation: Dict[str, Any] = {}
         self.last_result: Optional[OrchestratorResult] = None
+        self.last_run_log_dir: Optional[str] = None
 
     @property
     def memory_manager(self) -> MemoryManager:
@@ -228,13 +234,35 @@ class MultiAgentTaskManager:
         callbacks: Optional[List[Any]] = None,
         **kwargs: Any,
     ) -> str:
-        question, constraints = _extract_question_and_rules(model_input)
-        result = self.orchestrator.run(
-            question,
-            constraints=constraints,
-            on_event=_wrap_console_event_handler(self._on_event),
-            snapshot_path=kwargs.get("snapshot_path"),
-        )
+        if "original_question" in kwargs:
+            question, constraints, requirements = kwargs["original_question"], [], []
+        else:
+            question, constraints, requirements = _unpack_model_input(model_input)
+        constraints.extend(kwargs.get("constraints") or [])
+        requirements.extend(kwargs.get("output_requirements") or [])
+        run_log = None
+        if kwargs.get("enable_run_log", True):
+            try:
+                run_log = RunLogger(metadata=kwargs.get("run_metadata"))
+                self.last_run_log_dir = str(run_log.run_dir)
+            except Exception:
+                run_log = None
+        try:
+            result = self.orchestrator.run(
+                question,
+                constraints=constraints,
+                output_requirements=requirements,
+                on_event=_wrap_console_event_handler(self._on_event),
+                snapshot_path=kwargs.get("snapshot_path"),
+                run_logger=run_log,
+            )
+        except BaseException as exc:
+            if run_log is not None:
+                try:
+                    run_log.finalize_error(exc, memory=self.orchestrator.memory)
+                except Exception:
+                    pass
+            raise
         self.last_result = result
         self.last_evaluation = dict(result.evaluation)
         return result.answer

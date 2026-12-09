@@ -17,6 +17,7 @@ from .llm_client import (
 )
 from .orchestrator import MultiAgentOrchestrator
 from .planner import PlannerAgent
+from .run_logger import RunLogger
 from .runner_adapter import MultiAgentTaskManager
 from .schemas import (
     EvaluatorDecision,
@@ -48,6 +49,7 @@ __all__ = [
     "PendingSubtaskExecution",
     "PlanOutput",
     "PlannerAgent",
+    "RunLogger",
     "ToolExecutionResult",
     "ToolExecutor",
     "ToolSpec",

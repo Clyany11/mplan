@@ -435,6 +435,12 @@ class ObservationAdapter(ABC):
 class RelationalTableAdapter(ObservationAdapter):
     """Deterministic adapter for Relational DB (MySQL) query outputs."""
 
+    # Small-scale experiment switch: when True, single-entity anchored rows are
+    # extracted as one record-level EvidenceItem (value = the whole row dict)
+    # instead of one field-level EvidenceItem per column. Joined platform+equipment
+    # rows keep the field-level shape for now.
+    record_level: bool = False
+
     def can_handle(self, record: ObservationRecord) -> bool:
         name = (record.tool_name or "").strip().lower()
         return "relational db" in name or any(
@@ -519,6 +525,27 @@ class RelationalTableAdapter(ObservationAdapter):
             # Single-entity anchored row
             subject = _first_non_blank(row, _ENTITY_ID_KEYS)
             if not subject:
+                continue
+
+            if self.record_level:
+                record_fields = {
+                    col: val
+                    for col, val in row.items()
+                    if not _is_blank(val)
+                    and col not in _TIME_FIELD_SET
+                    and not (row.get(col) == subject and col in _ENTITY_ID_KEYS)
+                }
+                if record_fields:
+                    candidates.append(
+                        make_candidate(
+                            subject=subject,
+                            predicate="record",
+                            value=record_fields,
+                            source=source,
+                            observation_id=record.observation_id,
+                            timestamp=eff_ts,
+                        )
+                    )
                 continue
 
             for col, val in row.items():

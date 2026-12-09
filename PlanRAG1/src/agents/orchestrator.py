@@ -94,6 +94,28 @@ class MultiAgentOrchestrator:
             max_tokens=self.config.max_tokens,
         )
 
+    def _verify_final_answer(
+        self, final_answer: str, final_claims: Optional[List[Dict[str, Any]]] = None
+    ) -> Dict[str, Any]:
+        """Answer verification, gated by ``enable_answer_verification``.
+
+        When disabled (default), return a pass-through result so the model's own
+        judgment is authoritative and a non-passing check can never blank the answer.
+        """
+        if not self.config.enable_answer_verification:
+            claims = final_claims or []
+            return {
+                "passed": True,
+                "violations": [],
+                "structural_violations": [],
+                "semantic_diagnostics": [],
+                "domain_policy_checked": False,
+                "claim_count": len(claims),
+                "claims_not_found_verbatim": [],
+                "entailment_status": "not_assessed",
+            }
+        return self.memory.verify_final_answer(final_answer, final_claims)
+
     def _select_next_subtask(self) -> Optional[SubtaskItem]:
         wm = self.memory.working_memory
         assert wm is not None
@@ -142,6 +164,13 @@ class MultiAgentOrchestrator:
         assert wm is not None
         issues: List[str] = []
 
+        for st in wm.task_memory.current_plan:
+            if st.status in (SubtaskStatus.BLOCKED, SubtaskStatus.FAILED) or st.evaluation_status == "failed":
+                issues.append(f"blocked_subtask={st.subtask_id}")
+        for gap in wm.gap_memory.values():
+            if gap.gap_type == GapType.NEEDS_REVERIFY and gap.status != GapStatus.RESOLVED:
+                issues.append(f"needs_reverify_gap={gap.gap_id}")
+
         conflict_gaps = [
             g.gap_id
             for g in wm.gap_memory.values()
@@ -163,6 +192,56 @@ class MultiAgentOrchestrator:
                 f"rejected_reasonings={len(fb_result['rejected_reasonings'])}"
             )
         return issues
+
+    def _validate_feedback_targets(self, decision: EvaluatorDecision, active: SubtaskItem) -> None:
+        wm = self.memory.working_memory
+        tasks = {item.subtask_id: item for item in wm.task_memory.current_plan}
+        for eid in decision.verified_evidence_ids:
+            if eid not in wm.evidence_memory:
+                raise ValueError(f"Unknown evidence: {eid}")
+        for entry in decision.invalidated_evidence:
+            eid = entry["evidence_id"] if isinstance(entry, dict) else entry
+            if eid not in wm.evidence_memory:
+                raise ValueError(f"Unknown evidence: {eid}")
+        for gid in decision.resolved_gap_ids:
+            if gid not in wm.gap_memory:
+                raise ValueError(f"Unknown gap: {gid}")
+        for gap in decision.new_gaps:
+            if isinstance(gap, dict):
+                if any(eid not in wm.evidence_memory for eid in gap.get("supporting_evidence_ids", [])):
+                    raise ValueError("Unknown supporting evidence for gap")
+                if gap.get("related_task_id") and gap["related_task_id"] not in tasks:
+                    raise ValueError("Unknown task for gap")
+        for reasoning in decision.new_reasonings:
+            tid = reasoning.get("related_task_id")
+            if tid and tid not in tasks:
+                raise ValueError("Unknown task for reasoning")
+        for index, update in enumerate(decision.subtask_updates):
+            sid = update["subtask_id"]
+            st = tasks.get(sid)
+            if st is None:
+                raise ValueError(f"Unknown subtask: {sid}")
+            status = SubtaskStatus(update["status"])
+            if st.status == status and ("notes" not in update or st.notes == update["notes"]):
+                continue
+            if sid != active.subtask_id and not (
+                decision.decision == "finish" and st.status == SubtaskStatus.PENDING
+                and status == SubtaskStatus.SKIPPED
+            ):
+                field = "status" if status != st.status else "notes"
+                raise ValueError(
+                    f"Invalid update to inactive subtask: {sid} "
+                    f"(subtask_updates[{index}].{field}, active={active.subtask_id}, "
+                    f"current={st.status.value}, requested={status.value}, decision={decision.decision})"
+                )
+            if st.status == status:
+                continue
+            if status == SubtaskStatus.PENDING or st.status not in (SubtaskStatus.PENDING, SubtaskStatus.IN_PROGRESS):
+                raise ValueError(f"Invalid subtask transition: {sid}")
+            if status == SubtaskStatus.DONE and any(
+                dep not in tasks or tasks[dep].status != SubtaskStatus.DONE for dep in st.dependencies
+            ):
+                raise ValueError(f"Incomplete dependencies: {sid}")
 
     def _trigger_replan(
         self,
@@ -207,21 +286,40 @@ class MultiAgentOrchestrator:
         question: str,
         *,
         goal: str = "",
+        output_requirements: Optional[Sequence[str]] = None,
         constraints: Optional[Sequence[str]] = None,
         task_id: Optional[str] = None,
         on_event: Optional[Callable[[Dict[str, Any]], None]] = None,
         snapshot_path: Optional[Union[str, Path]] = None,
+        run_logger: Optional[Any] = None,
     ) -> OrchestratorResult:
         """Execute a complete single-task Plan -> Execute -> Evaluate loop."""
         usage_tracker = LLMUsageTracker()
+        run_log = run_logger if getattr(run_logger, "enabled", False) else None
+        if run_log is not None:
+            try:
+                run_log.start_run(question=question, config=self.config)
+            except Exception:
+                run_log = None
+        if run_log is not None:
+            _user_on_event = on_event
+
+            def _logged_on_event(event: Dict[str, Any]) -> None:
+                try:
+                    run_log.record_event(event)
+                except Exception:
+                    pass
+                _emit(_user_on_event, event)
+
+            on_event = _logged_on_event
         self.planner.llm_client = TrackedLLMClient(
-            self._planner_base_llm, "planner", usage_tracker
+            self._planner_base_llm, "planner", usage_tracker, run_logger=run_log
         )
         self.executor.llm_client = TrackedLLMClient(
-            self._executor_base_llm, "executor", usage_tracker
+            self._executor_base_llm, "executor", usage_tracker, run_logger=run_log
         )
         self.evaluator.llm_client = TrackedLLMClient(
-            self._evaluator_base_llm, "evaluator", usage_tracker
+            self._evaluator_base_llm, "evaluator", usage_tracker, run_logger=run_log
         )
 
         tool_desc = self.tool_executor.format_tools_for_prompt()
@@ -230,16 +328,27 @@ class MultiAgentOrchestrator:
         init_plan = self.planner.create_initial_plan(
             question,
             goal=goal,
-            constraints=constraints,
+            constraints=list(constraints or []) + list(output_requirements or []),
             tool_descriptions=tool_desc,
         )
         wm = self.memory.initialize(
             original_question=question,
-            goal=init_plan.goal or goal,
-            constraints=init_plan.constraints,
+            goal=goal or init_plan.goal,
+            constraints=list(constraints or []),
+            output_requirements=output_requirements,
+            derived_constraints=[
+                item for item in init_plan.constraints
+                if item not in (constraints or ()) and item not in (output_requirements or ())
+            ],
             initial_plan=init_plan.subtasks,
             task_id=task_id,
         )
+        if run_log is not None:
+            try:
+                run_log.bind_memory(self.memory)
+                run_log.record_initial_plan(self.memory, init_plan)
+            except Exception:
+                pass
         _emit(
             on_event,
             {
@@ -253,11 +362,16 @@ class MultiAgentOrchestrator:
         executed_success_queries: Set[Tuple[str, str]] = set()
         steps_executed = 0
         replan_count = 0
-        finish_blocks = 0
         early_stopped_by_gate = False
-        pending_eval_warning = ""
         term_status = "max_steps"
         accepted_final_answer = ""
+        final_claims = []
+        drafts = []
+        delivery_issues = []
+        synthesis_error = None
+        rewrite_error = None
+        pending_finish_updates = []
+        proposal_verification = None
 
         # 2. Orchestrator execution loop
         while steps_executed < self.config.max_steps:
@@ -275,11 +389,12 @@ class MultiAgentOrchestrator:
                     ):
                         replan_count += 1
                         continue
-                term_status = "completed" if all_finished else "blocked"
+                term_status = "incomplete" if all_finished else "blocked"
                 break
 
             steps_executed += 1
             subtask_idx = self._subtask_plan_index(subtask.subtask_id)
+            status_before = subtask.status.value
             if subtask.status == SubtaskStatus.PENDING:
                 self.memory.update_memory(
                     "update",
@@ -289,6 +404,18 @@ class MultiAgentOrchestrator:
                         "reason": "start_subtask",
                     },
                 )
+            step_rec = None
+            if run_log is not None:
+                try:
+                    run_log.sync_memory(None)
+                    step_rec = run_log.begin_step(
+                        step=steps_executed,
+                        subtask=subtask,
+                        plan_index=subtask_idx,
+                        status_before=status_before,
+                    )
+                except Exception:
+                    step_rec = None
 
             # 3. Executor step
             exec_ctx = self.memory.build_context(
@@ -300,6 +427,11 @@ class MultiAgentOrchestrator:
             action = self.executor.decide_action(
                 subtask, exec_ctx, tool_desc
             )
+            if run_log is not None and step_rec is not None:
+                try:
+                    run_log.note_action(step_rec, action)
+                except Exception:
+                    pass
 
             if action.action_type == "need_replan":
                 if replan_count < self.config.max_replans and self._trigger_replan(
@@ -376,6 +508,11 @@ class MultiAgentOrchestrator:
                     tool_res = self.tool_executor.execute(
                         action.tool_name, action.action_input
                     )
+                    if run_log is not None and step_rec is not None:
+                        try:
+                            run_log.note_tool(step_rec, tool_res)
+                        except Exception:
+                            pass
                     _emit(
                         on_event,
                         {
@@ -398,6 +535,11 @@ class MultiAgentOrchestrator:
                         raw_output=tool_res.raw_output,
                         error=tool_res.error,
                     )
+                    if run_log is not None and step_rec is not None:
+                        try:
+                            run_log.note_ingest(step_rec, self.memory, latest_ingest)
+                        except Exception:
+                            pass
                     obs_preview = str(tool_res.raw_output or "")[:1500]
                     ev_cnt = len(latest_ingest.get("evidence_ids") or [])
                     gap_cnt = len(latest_ingest.get("gap_ids") or [])
@@ -468,6 +610,11 @@ class MultiAgentOrchestrator:
                         "skipped_duplicate": True,
                         "tool_name": action.tool_name,
                     }
+                    if run_log is not None and step_rec is not None:
+                        try:
+                            run_log.note_ingest(step_rec, self.memory, latest_ingest)
+                        except Exception:
+                            pass
             elif action.action_type == "subtask_done":
                 done_text = (
                     action.reason
@@ -480,6 +627,11 @@ class MultiAgentOrchestrator:
                     "reason": done_text[:1200],
                 }
                 obs_preview = done_text[:1500]
+                if run_log is not None and step_rec is not None:
+                    try:
+                        run_log.note_ingest(step_rec, self.memory, latest_ingest)
+                    except Exception:
+                        pass
                 _emit(
                     on_event,
                     {
@@ -510,8 +662,7 @@ class MultiAgentOrchestrator:
                 },
             )
 
-            eval_warning = pending_eval_warning
-            pending_eval_warning = ""
+            eval_warning = ""
             eval_dec = EvaluatorDecision(
                 decision="eval_failed",
                 evaluation_status="failed",
@@ -525,6 +676,7 @@ class MultiAgentOrchestrator:
                     mode=self.config.memory_mode,
                     subtask_id=pending_exec.subtask_id,
                     focus_entities=subtask.target_entities,
+                    evidence_ids=list(pending_exec.latest_ingest.get("evidence_ids") or []),
                 )
                 eval_dec = self.evaluator.evaluate_step(
                     eval_ctx,
@@ -533,7 +685,24 @@ class MultiAgentOrchestrator:
                     latest_observation_preview=pending_exec.obs_preview,
                     constraint_warning=eval_warning,
                 )
+                if eval_dec.evaluation_status == "success":
+                    try:
+                        self._validate_feedback_targets(eval_dec, subtask)
+                    except ValueError as exc:
+                        eval_dec = EvaluatorDecision(
+                            decision="eval_failed", evaluation_status="failed",
+                            summary=str(exc), error_type="FeedbackContractError", error_message=str(exc),
+                            error_stage="evaluator_feedback_targets", raw_feedback=eval_dec.raw_feedback,
+                            retry_attempts=eval_dec.retry_attempts, finish_reason=eval_dec.finish_reason,
+                        )
                 pending_exec.eval_attempts = eval_attempt + 1
+                if run_log is not None and step_rec is not None:
+                    try:
+                        run_log.note_evaluator_attempt(
+                            step_rec, eval_attempt + 1, eval_dec
+                        )
+                    except Exception:
+                        pass
 
                 if (
                     eval_dec.evaluation_status == "success"
@@ -552,12 +721,13 @@ class MultiAgentOrchestrator:
                 pending_exec.last_eval_error = eval_dec.summary
                 self.memory.execution_log.exceptions.append(
                     ExceptionRecord(
-                        stage="evaluator_json_parse",
+                        stage=eval_dec.error_stage or "evaluator_internal",
                         error_type=eval_dec.error_type or "EvaluatorError",
                         message=eval_dec.summary,
                         subtask_id=subtask.subtask_id,
                         details={
                             "eval_attempt": eval_attempt + 1,
+                            "raw_feedback": eval_dec.raw_feedback,
                             "max_eval_retries": self.config.max_eval_retries,
                             "finish_reason": eval_dec.finish_reason,
                             "retry_attempts": eval_dec.retry_attempts,
@@ -576,6 +746,7 @@ class MultiAgentOrchestrator:
                         "ready_to_decide": False,
                         "summary": eval_dec.summary,
                         "error_type": eval_dec.error_type,
+                        "error_stage": eval_dec.error_stage,
                         "finish_reason": eval_dec.finish_reason,
                         "retry_attempts": eval_dec.retry_attempts,
                         "rejected_reasonings": [],
@@ -602,9 +773,10 @@ class MultiAgentOrchestrator:
                     )
                     eval_warning = (
                         f"上一次评估失败（{eval_dec.summary}）。"
-                        "该子任务已生成的待验证结果已保留在上下文中，请勿要求重复执行工具；"
-                        "请大幅精简 summary 与 notes，仅输出完整闭合的 JSON 评估对象。"
+                        "本步执行结果已保留，仅重试评估。"
                     )
+                    if eval_dec.error_stage == "evaluator_json_parse":
+                        eval_warning += "请精简 summary 与 notes，输出完整闭合的 JSON 对象。"
                     continue
 
                 # Retries exhausted: preserve result & block subtask without faking completion
@@ -653,11 +825,70 @@ class MultiAgentOrchestrator:
                 eval_dec.evaluation_status == "failed"
                 or eval_dec.decision == "eval_failed"
             ):
-                continue
+                # A transient LLM output failure (malformed/empty JSON) is NOT a
+                # task failure. Fall back to a deterministic accept: the tool already
+                # succeeded and evidence was extracted deterministically, so mark the
+                # subtask done with a reverify gap and keep going instead of aborting.
+                if eval_dec.error_stage in ("evaluator_json_parse", "evaluator_llm_call"):
+                    self.memory.update_memory(
+                        "update",
+                        {
+                            "subtask_id": subtask.subtask_id,
+                            "status": SubtaskStatus.DONE.value,
+                            "evaluation_status": "passed_with_warning",
+                            "notes": (
+                                f"评估器瞬时故障({eval_dec.error_stage})，按确定性兜底接受执行结果："
+                                f"{eval_dec.error_message or eval_dec.summary}"
+                            ),
+                            "reason": "evaluator_transient_fallback",
+                        },
+                    )
+                    self.memory.apply_feedback(
+                        {
+                            "subtask_id": subtask.subtask_id,
+                            "summary": eval_dec.summary,
+                            "new_gaps": [
+                                {
+                                    "description": (
+                                        f"Subtask {subtask.subtask_id} 结果已按确定性兜底接受，"
+                                        f"但评估器输出异常需后续复核："
+                                        f"{eval_dec.error_message or eval_dec.summary}"
+                                    ),
+                                    "gap_type": GapType.NEEDS_REVERIFY.value,
+                                    "status": GapStatus.RETRYABLE.value,
+                                    "related_task_id": subtask.subtask_id,
+                                }
+                            ],
+                        }
+                    )
+                    _emit(
+                        on_event,
+                        {
+                            "type": "guardrail",
+                            "step": steps_executed,
+                            "reason": "evaluator_transient_fallback",
+                            "blocking_issues": [eval_dec.summary],
+                        },
+                    )
+                    continue
 
-            fb_res = self.memory.apply_feedback(
-                eval_dec.to_feedback_dict(subtask_id=subtask.subtask_id)
-            )
+                term_status = "blocked"
+                break
+
+            feedback = eval_dec.to_feedback_dict(subtask_id=subtask.subtask_id)
+            if eval_dec.decision == "finish":
+                feedback["subtask_updates"] = []
+            fb_res = self.memory.apply_feedback(feedback)
+            if run_log is not None and step_rec is not None:
+                try:
+                    run_log.note_feedback(
+                        step_rec,
+                        feedback=feedback,
+                        result=fb_res,
+                        memory=self.memory,
+                    )
+                except Exception:
+                    pass
             _emit(
                 on_event,
                 {
@@ -684,7 +915,7 @@ class MultiAgentOrchestrator:
                 for g in active_gates
                 if g.action in ("terminal_abstain", "terminal_conflict")
             ]
-            if terminal_gates and eval_dec.decision not in ("finish", "abort"):
+            if terminal_gates and eval_dec.decision != "abort":
                 gate_issues = [f"{g.gate_type}: {g.reason}" for g in terminal_gates]
                 _emit(
                     on_event,
@@ -709,7 +940,11 @@ class MultiAgentOrchestrator:
                                 "reason": "memory_gate_early_stop",
                             },
                         )
-                term_status = "completed"
+                term_status = "abstained"
+                if eval_dec.final_answer:
+                    drafts.append({"source": "evaluator", "answer": eval_dec.final_answer,
+                                   "claims": eval_dec.final_claims, "verification": self._verify_final_answer(
+                                       eval_dec.final_answer, eval_dec.final_claims)})
                 early_stopped_by_gate = True
                 accepted_final_answer = ""
                 break
@@ -717,6 +952,7 @@ class MultiAgentOrchestrator:
             if eval_dec.decision == "abort":
                 term_status = "aborted"
                 accepted_final_answer = eval_dec.final_answer
+                final_claims = eval_dec.final_claims
                 break
 
             if eval_dec.decision == "replan":
@@ -726,69 +962,40 @@ class MultiAgentOrchestrator:
                     on_event=on_event,
                 ):
                     replan_count += 1
-                continue
+                    continue
+                term_status = "blocked"
+                delivery_issues.append("replan_unavailable")
+                break
 
             if eval_dec.decision == "finish":
                 blocking = self._find_blocking_issues(fb_res)
-                ans_check = self.memory.verify_final_answer(
+                proposal_verification = self._verify_final_answer(
                     eval_dec.final_answer,
                     eval_dec.final_claims,
                 )
-                if not ans_check["passed"]:
-                    blocking.extend(ans_check["violations"])
-                if (
-                    blocking
-                    and steps_executed < self.config.max_steps
-                    and finish_blocks < self.config.max_finish_blocks
-                ):
-                    finish_blocks += 1
-                    pending_eval_warning = "; ".join(blocking)
-                    _emit(
-                        on_event,
-                        {
-                            "type": "guardrail",
-                            "step": steps_executed,
-                            "reason": "finish_blocked",
-                            "blocking_issues": blocking,
-                        },
-                    )
-                    has_conflict = any("unresolved_conflicts" in b for b in blocking)
-                    if has_conflict and replan_count < self.config.max_replans:
-                        if self._trigger_replan(
-                            reason=f"Resolve blocking issues: {blocking}",
-                            tool_desc=tool_desc,
-                            on_event=on_event,
-                        ):
-                            replan_count += 1
-                    continue
-
-                for st in wm.task_memory.current_plan:
-                    if st.status in (SubtaskStatus.PENDING, SubtaskStatus.IN_PROGRESS):
-                        if st.subtask_id == subtask.subtask_id:
-                            self.memory.update_memory(
-                                "update",
-                                {
-                                    "subtask_id": st.subtask_id,
-                                    "status": SubtaskStatus.DONE.value,
-                                    "notes": st.notes
-                                    or "Completed on accepted finish decision",
-                                    "reason": "finish_auto_close",
-                                },
-                            )
-                        else:
-                            self.memory.update_memory(
-                                "update",
-                                {
-                                    "subtask_id": st.subtask_id,
-                                    "status": SubtaskStatus.SKIPPED.value,
-                                    "notes": st.notes
-                                    or "Subsumed by accepted finish decision",
-                                    "reason": "finish_subsumed",
-                                },
-                            )
-
-                term_status = "completed"
                 accepted_final_answer = eval_dec.final_answer
+                final_claims = eval_dec.final_claims
+                proposed = {u["subtask_id"]: u["status"] for u in eval_dec.subtask_updates}
+                for st in wm.task_memory.current_plan:
+                    default = "done" if st.subtask_id == subtask.subtask_id else st.status.value
+                    if proposed.get(st.subtask_id, default) not in ("done", "skipped"):
+                        blocking.append(f"unfinished_subtask={st.subtask_id}")
+                if proposed.get(subtask.subtask_id) == "skipped":
+                    blocking.append(f"active_subtask_skipped={subtask.subtask_id}")
+                delivery_issues = blocking
+                updates = list(eval_dec.subtask_updates)
+                if subtask.subtask_id not in proposed:
+                    updates.append({"subtask_id": subtask.subtask_id, "status": "done"})
+                if not blocking:
+                    pending_finish_updates = updates
+                if blocking or not proposal_verification["passed"]:
+                    term_status = "blocked"
+                    _emit(on_event, {"type": "guardrail", "step": steps_executed,
+                                     "reason": "finish_blocked",
+                                     "blocking_issues": blocking + proposal_verification["violations"]})
+                    break
+                self.memory.update_memory("update", {"subtask_updates": updates})
+                term_status = "completed"
                 break
 
         # 5. Final answer synthesis (when not cleanly provided by an unblocked finish)
@@ -796,9 +1003,11 @@ class MultiAgentOrchestrator:
         active_gate_msgs = [
             f"{g.gate_type} ({g.action}): {g.reason}" for g in wm.decision_gates
         ]
+        eval_decision_answer = bool(accepted_final_answer)
         if not accepted_final_answer:
             self.evaluator.llm_client = TrackedLLMClient(
-                self._evaluator_base_llm, "synthesizer", usage_tracker
+                self._evaluator_base_llm, "synthesizer", usage_tracker,
+                run_logger=run_log,
             )
             final_ctx = self.memory.build_context(
                 role="evaluator",
@@ -817,84 +1026,114 @@ class MultiAgentOrchestrator:
                     "Do NOT fabricate a resolution; report conflicts or insufficient evidence."
                 )
             conflict_warning = " ".join(warn_parts)
-            accepted_final_answer = self.evaluator.synthesize_final_answer(
-                final_ctx,
-                reason=term_status,
-                conflict_warning=conflict_warning,
-            )
+            try:
+                accepted_final_answer = self.evaluator.synthesize_final_answer(
+                    final_ctx, reason=term_status, conflict_warning=conflict_warning)
+            except RuntimeError as exc:
+                synthesis_error = str(exc.__cause__ or exc)
+            if not accepted_final_answer.strip():
+                synthesis_error = synthesis_error or "Empty synthesizer output"
 
-        final_answer_verif = self.memory.verify_final_answer(accepted_final_answer)
-        if not final_answer_verif["passed"]:
+        final_answer_verif = proposal_verification or self._verify_final_answer(accepted_final_answer, final_claims)
+        drafts.append({"source": "evaluator" if eval_decision_answer else "synthesizer",
+                       "answer": accepted_final_answer, "claims": final_claims,
+                       "verification": final_answer_verif})
+        selected_revision = len(drafts) - 1
+        rewrite_hints = list(final_answer_verif["semantic_diagnostics"])
+        if final_answer_verif["claims_not_found_verbatim"]:
+            rewrite_hints.append("Declared claims could not be located verbatim in the answer.")
+        if (self.config.rewrite_final_answer and self.config.max_finish_blocks > 0
+                and rewrite_hints
+                and not final_answer_verif["structural_violations"] and not delivery_issues):
             self.evaluator.llm_client = TrackedLLMClient(
-                self._evaluator_base_llm, "synthesizer", usage_tracker
+                self._evaluator_base_llm, "answer_rewrite", usage_tracker,
+                run_logger=run_log,
             )
-            repair_ctx = self.memory.build_context(
-                role="evaluator",
-                mode=self.config.memory_mode,
+            draft = self.evaluator.rewrite_answer(
+                self.memory.build_context(role="evaluator", mode=self.config.memory_mode),
+                accepted_final_answer, final_claims, rewrite_hints,
             )
-            repair_warning = (
-                "Previous draft violated WorkingMemory constraints: "
-                + "; ".join(final_answer_verif["violations"])
-                + ". Rewrite strictly obeying EvidenceMemory, ReasoningMemory, and [Active Memory Gates]."
-            )
-            repaired_answer = self.evaluator.synthesize_final_answer(
-                repair_ctx,
-                reason=f"{term_status}_repair",
-                conflict_warning=repair_warning,
-            )
-            if repaired_answer:
-                accepted_final_answer = repaired_answer
-                final_answer_verif = self.memory.verify_final_answer(accepted_final_answer)
-            _emit(
-                on_event,
-                {
-                    "type": "guardrail",
-                    "step": steps_executed,
-                    "reason": "final_answer_repaired",
-                    "blocking_issues": final_answer_verif.get("violations", []),
-                },
-            )
+            if draft.evaluation_status == "failed":
+                rewrite_error = draft.error_message
+                drafts.append({"source": "answer_rewrite", "answer": draft.final_answer, "claims": [],
+                               "verification": {"passed": False, "violations": [rewrite_error],
+                                                "structural_violations": [rewrite_error],
+                                                "semantic_diagnostics": [], "entailment_status": "not_assessed"}})
+            else:
+                checked = self._verify_final_answer(draft.final_answer, draft.final_claims)
+                drafts.append({"source": "answer_rewrite", "answer": draft.final_answer,
+                               "claims": draft.final_claims, "verification": checked})
+                selected_revision = len(drafts) - 1
+                accepted_final_answer, final_answer_verif = draft.final_answer, checked
+                if pending_finish_updates and checked["passed"]:
+                    self.memory.update_memory("update", {"subtask_updates": pending_finish_updates})
+                    term_status = "completed"
 
-        target_snapshot_path = snapshot_path or self.config.snapshot_path
+        if term_status == "blocked":
+            for st in wm.task_memory.current_plan:
+                if st.status == SubtaskStatus.IN_PROGRESS:
+                    self.memory.update_memory("update", {"subtask_id": st.subtask_id, "status": "blocked",
+                                                        "reason": "termination_blocked"})
         snapshot = self.memory.export_snapshot(save_path=None)
-        metrics = snapshot.get("summary_metrics", {})
+        metrics = snapshot["summary_metrics"]
         metrics["llm_usage"] = usage_tracker.summary()
-        if target_snapshot_path is not None:
-            target = Path(target_snapshot_path)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(
-                json.dumps(snapshot, ensure_ascii=False, indent=2),
-                encoding="utf-8",
-            )
-
         total_st = len(wm.task_memory.current_plan) or 1
         done_st = sum(
             1
             for st in wm.task_memory.current_plan
-            if st.status in (SubtaskStatus.DONE, SubtaskStatus.SKIPPED)
+            if st.status == SubtaskStatus.DONE
         )
         coverage_score = round(done_st / total_st, 3)
 
-        return OrchestratorResult(
+        failed_eval = any(st.evaluation_status == "failed" for st in wm.task_memory.current_plan)
+        issues = list(dict.fromkeys(final_blocking + delivery_issues + final_answer_verif["violations"]))
+        evaluation = {
+            "coverage_score": coverage_score,
+            "run_status": "error" if synthesis_error or failed_eval else "finished",
+            "inference_status": term_status,
+            "ready_to_decide": term_status == "completed" and not issues,
+            "blocking_issues": issues,
+            "early_stopped_by_gate": early_stopped_by_gate,
+            "active_gates": [g.to_dict() for g in wm.decision_gates],
+            "answer_verification": final_answer_verif,
+            "consistency_status": "failed" if final_answer_verif["violations"] else "passed_checks",
+            "external_score": {"status": "not_evaluated"},
+            "synthesis_error": synthesis_error,
+            "rewrite_error": rewrite_error,
+            "selected_answer_revision": selected_revision,
+            "summary_metrics": metrics,
+        }
+        snapshot["evaluation"] = evaluation
+        snapshot["answer_history"] = drafts
+        target_path = snapshot_path or self.config.snapshot_path
+        if target_path:
+            target = Path(target_path)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        result = OrchestratorResult(
             task_id=wm.task_memory.task_id,
             question=question,
-            answer=accepted_final_answer,
+            answer=accepted_final_answer if (final_answer_verif["passed"] and
+                                             not (term_status == "blocked" and eval_decision_answer)) else "",
             status=term_status,
             steps_executed=steps_executed,
             replan_count=replan_count,
             summary_metrics=metrics,
-            evaluation={
-                "coverage_score": coverage_score,
-                "ready_to_decide": (
-                    len(final_blocking) == 0
-                    and term_status == "completed"
-                    and bool(final_answer_verif["passed"])
-                ),
-                "blocking_issues": final_blocking,
-                "early_stopped_by_gate": early_stopped_by_gate,
-                "active_gates": [g.to_dict() for g in wm.decision_gates],
-                "answer_verification": final_answer_verif,
-                "summary_metrics": metrics,
-            },
+            evaluation=evaluation,
             snapshot=snapshot,
         )
+        if run_log is not None:
+            try:
+                run_log.bind_memory(self.memory)
+                run_log.sync_memory(
+                    locals().get("step_rec") if steps_executed > 0 else None
+                )
+                run_log.finalize_success(
+                    result=result,
+                    memory=self.memory,
+                    evaluation=evaluation,
+                )
+            except Exception:
+                pass
+        return result

@@ -196,7 +196,7 @@ V3_DATASET_DIR = (
 
 
 @lru_cache(maxsize=1)
-def _load_v3_questions() -> Dict[str, Dict[str, Any]]:
+def _load_v3_questions(include_gold: bool = True) -> Dict[str, Dict[str, Any]]:
     """按 question_id 索引 V3.0 题目，并附带 gold_hidden 中的答案。"""
     questions_path = V3_DATASET_DIR / "questions_visible.json"
     if not questions_path.is_file():
@@ -205,7 +205,7 @@ def _load_v3_questions() -> Dict[str, Dict[str, Any]]:
         records = json.load(file)
     gold_by_id: Dict[str, Dict[str, Any]] = {}
     gold_path = V3_DATASET_DIR / "gold_hidden.json"
-    if gold_path.is_file():
+    if include_gold and gold_path.is_file():
         with gold_path.open("r", encoding="utf-8") as file:
             gold_by_id = {
                 str(item.get("question_id")): item for item in json.load(file)
@@ -225,10 +225,10 @@ def _load_v3_questions() -> Dict[str, Dict[str, Any]]:
 
 
 @lru_cache(maxsize=1)
-def _load_v3_questions_by_level() -> Dict[str, List[Dict[str, Any]]]:
+def _load_v3_questions_by_level(include_gold: bool = True) -> Dict[str, List[Dict[str, Any]]]:
     """按 level 分组 V3.0 题目，question_num 与界面（questions_visible 顺序）一致。"""
     by_level: Dict[str, List[Dict[str, Any]]] = {}
-    for item in _load_v3_questions().values():
+    for item in _load_v3_questions(include_gold).values():
         level = str(item.get("level", "")).strip().upper()
         if not level:
             continue
@@ -245,16 +245,31 @@ def resolve_question(
     question: Optional[str],
     json_path: str,
     question_id: Optional[str] = None,
+    *, include_gold: bool = True,
 ) -> Tuple[str, str, str, Dict[str, Any]]:
+    q, rules, answer, record = _resolve_question_record(
+        scenario, question_num, question, json_path, question_id, include_gold=include_gold,
+    )
+    if include_gold:
+        return q, rules, answer, record
+    visible_fields = ("question", "tactical_rules", "Tactical_Rules", "question_id", "task_id",
+                      "question_num", "scenario_id", "as_of_s", "level", "__dataset_root", "output_fields")
+    return q, rules, "", {key: record[key] for key in visible_fields if key in record}
+
+
+def _resolve_question_record(
+    scenario, question_num, question, json_path, question_id, *, include_gold,
+):
     if question:
         return question, "", "", {}
 
-    with open(json_path, "r", encoding="utf-8") as file:
-        questions = json.load(file)
+    def legacy_questions():
+        with open(json_path, "r", encoding="utf-8") as file:
+            return json.load(file)
 
     if question_id:
         target_id = str(question_id).strip()
-        v3_item = _load_v3_questions().get(target_id)
+        v3_item = _load_v3_questions(include_gold).get(target_id)
         if v3_item is not None:
             answer = v3_item.get("answer", "")
             if isinstance(answer, (dict, list)):
@@ -265,7 +280,7 @@ def resolve_question(
                 answer,
                 v3_item,
             )
-        for item in questions:
+        for item in legacy_questions():
             item_id = str(item.get("question_id") or item.get("task_id") or "").strip()
             if item_id == target_id:
                 return (
@@ -277,7 +292,7 @@ def resolve_question(
         raise ValueError(f"Question not found for question_id={question_id}")
 
     normalized_scenario = str(scenario).strip().upper()
-    v3_items = _load_v3_questions_by_level().get(normalized_scenario)
+    v3_items = _load_v3_questions_by_level(include_gold).get(normalized_scenario)
     if v3_items is not None:
         for item in v3_items:
             if item.get("question_num") == question_num:
@@ -295,7 +310,7 @@ def resolve_question(
         )
 
     if normalized_scenario in FOUR_LEVEL_SCENARIOS:
-        for item in questions:
+        for item in legacy_questions():
             if item.get("question_num") == question_num:
                 actual_level = str(item.get("level", "")).strip().upper()
                 if actual_level and actual_level != normalized_scenario:
@@ -313,7 +328,7 @@ def resolve_question(
             f"Question not found for question_num={question_num}"
         )
 
-    for item in questions:
+    for item in legacy_questions():
         if item.get("question_num") == question_num:
             return (
                 item.get("question", ""),
@@ -521,8 +536,8 @@ def run_planrag(
 
     json_path = resolve_dataset_path(scenario)
 
-    resolved_question, Tactical_Rules, golden_answer, dataset_record = resolve_question(
-        scenario, question_num, question, json_path, question_id
+    resolved_question, Tactical_Rules, _, dataset_record = resolve_question(
+        scenario, question_num, question, json_path, question_id, include_gold=False
     )
     resolved_question_id = str(
         dataset_record.get("question_id")
@@ -530,9 +545,13 @@ def run_planrag(
         or question_id
         or ""
     )
-    question_header = (
+    header_requirement = (
         "输出格式补充：在 Plan 之前必须先输出一行 "
-        f"Question: question_num={question_num}, level={scenario}, question={resolved_question}\n\n"
+        f"Question: question_num={question_num}, level={scenario}, question={resolved_question}"
+    )
+    output_requirements = [header_requirement]
+    question_header = (
+        f"{header_requirement}\n\n"
         f"question_num: {question_num}\n"
         f"level: {scenario}\n"
         f"question: {resolved_question}"
@@ -541,11 +560,13 @@ def run_planrag(
     if str(scenario).upper() in {"L3", "L4"} and output_fields:
         fields = [str(f) for f in output_fields]
         template = "；".join(f"{f}=<值>" for f in fields)
-        question_header += (
+        field_requirement = (
             f"\n输出字段：{'、'.join(fields)}"
             f"\n最终答案最后一行必须严格为：关键字段：{template}"
             "（布尔值统一写 是/否）"
         )
+        output_requirements.append(field_requirement.strip())
+        question_header += field_requirement
     model_input = question_header
     if Tactical_Rules:
         model_input = (
@@ -556,11 +577,6 @@ def run_planrag(
 
     if mode == "few-shot":
         raise ValueError("few-shot mode is not available in the current minimal backend wrapper.")
-
-    # ── Episodic Memory: retrieve historical cases ─────────────────
-    model_input = _inject_historical_cases(
-        model_input, resolved_question, technique
-    )
 
     tools = build_tools(config, GDB_INFO, RDB_INFO)
     scenario_token = None
@@ -582,9 +598,6 @@ def run_planrag(
 
     result = None
     evaluation: Dict[str, Any] = {}
-    reasoning_steps: Optional[List[Dict[str, Any]]] = None
-    plan_summary = ""
-    extracted_facts: Optional[Dict[str, Any]] = None
 
     if on_event is not None:
         on_event({
@@ -606,18 +619,30 @@ def run_planrag(
                     event_target = getattr(task_manager, "agent", task_manager)
                     if hasattr(event_target, "_on_event"):
                         event_target._on_event = on_event
-                # ── Attach reasoning capture callback ──────────────────
-                from memory_db.reasoning_callback import ReasoningCaptureCallback
-                capture = ReasoningCaptureCallback()
-                callbacks = [capture]
-                if on_event is not None:
-                    from memory_db.streaming_callback import StreamingCallback
-                    callbacks.append(StreamingCallback(on_event))
-                result = run_task_manager(task_manager, model_input, callbacks)
+                if technique == "PlanRAG_multi_memory":
+                    result = task_manager.run(
+                        model_input, original_question=resolved_question,
+                        constraints=[Tactical_Rules] if Tactical_Rules else [],
+                        output_requirements=output_requirements,
+                        run_metadata={
+                            "technique": technique,
+                            "scenario": scenario,
+                            "level": scenario,
+                            "question_num": question_num,
+                            "question_id": resolved_question_id,
+                            "model": model,
+                            "model_method": model_method,
+                            "mode": mode,
+                            "config_path": str(resolved_config_path),
+                        },
+                    )
+                else:
+                    callbacks = []
+                    if on_event is not None:
+                        from memory_db.streaming_callback import StreamingCallback
+                        callbacks.append(StreamingCallback(on_event))
+                    result = run_task_manager(task_manager, model_input, callbacks)
                 evaluation = get_last_evaluation(task_manager)
-                reasoning_steps = capture.steps
-                plan_summary = capture.plan_text
-                extracted_facts = capture.extract_key_facts()
                 break
             except Exception as exc:
                 message = str(exc)
@@ -625,25 +650,11 @@ def run_planrag(
                     "Empty LLM output" in message
                     or "Could not parse LLM output" in message
                 )
-                if not is_retryable or attempt == 2:
+                if technique == "PlanRAG_multi_memory" or not is_retryable or attempt == 2:
                     raise
     finally:
         if reset_scenario is not None and scenario_token is not None:
             reset_scenario(scenario_token)
-
-    # ── Episodic Memory: store this episode ─────────────────────────
-    if result:
-        _save_episode(
-            question=resolved_question,
-            question_num=question_num,
-            level=scenario,
-            technique=technique,
-            final_answer=str(result),
-            ground_truth=golden_answer,
-            reasoning_steps=reasoning_steps,
-            plan_summary=plan_summary,
-            extracted_facts=extracted_facts,
-        )
 
     return {
         "technique": technique,

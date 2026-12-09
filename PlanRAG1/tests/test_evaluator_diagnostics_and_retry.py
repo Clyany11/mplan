@@ -38,7 +38,7 @@ def test_langchain_adapter_extracts_generate_metadata_reasoning_and_error_meta(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     if "langchain.schema" not in sys.modules:
-        lc_mod = sys.modules.setdefault("langchain", types.ModuleType("langchain"))
+        lc_mod = sys.modules.get("langchain", types.ModuleType("langchain"))
         lc_schema = types.ModuleType("langchain.schema")
 
         class _Msg:

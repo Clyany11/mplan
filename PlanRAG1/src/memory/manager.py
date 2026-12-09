@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple, Union
 from uuid import uuid4
 
+from . import legacy_policy
 from .adapters import AdapterParseOutcome, AdapterRegistry, ObservationAdapter
 from .schemas import (
     ContextTraceRecord,
@@ -239,6 +240,9 @@ def _enum_str(value: Any) -> str:
 class MemoryManager:
     """Manages per-task WorkingMemory construction, maintenance, cascade, and audit logs."""
 
+    # Offline controls can omit reusable feedback. Integrity records remain mandatory.
+    _retain_derived_feedback = True
+
     def __init__(
         self,
         adapters: Optional[Sequence[ObservationAdapter]] = None,
@@ -325,6 +329,26 @@ class MemoryManager:
         supporting_evidence_ids: Optional[List[str]] = None,
     ) -> GapItem:
         wm, _ = self._require_initialized()
+        # On-demand dedup: reuse an equivalent unresolved gap instead of
+        # accumulating duplicates for the same task.
+        norm_desc = _norm_text(description)
+        for existing in wm.gap_memory.values():
+            if existing.status == GapStatus.RESOLVED:
+                continue
+            if (
+                _norm_text(existing.description) == norm_desc
+                and existing.related_task_id == related_task_id
+            ):
+                for eid in supporting_evidence_ids or []:
+                    _append_unique(existing.supporting_evidence_ids, eid)
+                existing.updated_at = _utc_now_iso()
+                if (
+                    self._active_gap_collector is not None
+                    and existing.gap_id not in self._active_gap_collector
+                ):
+                    self._active_gap_collector.append(existing.gap_id)
+                return existing
+
         gap_id = self._next_id("gap", "_gap_seq")
         gap = GapItem(
             gap_id=gap_id,
@@ -365,6 +389,8 @@ class MemoryManager:
         constraints: Optional[List[str]] = None,
         initial_plan: Optional[Sequence[Any]] = None,
         task_id: Optional[str] = None,
+        derived_constraints: Optional[Sequence[str]] = None,
+        output_requirements: Optional[Sequence[str]] = None,
     ) -> WorkingMemory:
         """Initialize isolated WorkingMemory and ExecutionLog for a single task."""
         resolved_task_id = str(task_id or f"task-{uuid4().hex[:12]}")
@@ -388,6 +414,8 @@ class MemoryManager:
             original_question=original_question,
             goal=goal,
             constraints=list(constraints or []),
+            derived_constraints=list(derived_constraints or []),
+            output_requirements=list(output_requirements or []),
             initial_plan=copy.deepcopy(plan_items),
             current_plan=copy.deepcopy(plan_items),
             plan_version=1,
@@ -1162,10 +1190,44 @@ class MemoryManager:
         detail: Optional[Dict[str, Any]] = None,
     ) -> ReasoningItem:
         wm, _ = self._require_initialized()
-        reasoning_id = self._next_id("rs", "_rs_seq")
         ev_ids: List[str] = []
         for eid in supporting_evidence_ids:
             _append_unique(ev_ids, eid)
+
+        # On-demand dedup & correction: reuse an equivalent reasoning instead of
+        # duplicating; when the same conclusion already exists with different
+        # support, merge the supporting evidence into it rather than appending.
+        norm_conclusion = _norm_text(conclusion)
+        for existing in wm.reasoning_memory.values():
+            if existing.status == ReasoningStatus.INVALID:
+                continue
+            if _norm_text(existing.conclusion) != norm_conclusion:
+                continue
+            if set(existing.supporting_evidence_ids) == set(ev_ids):
+                return existing
+            before = existing.to_dict()
+            added = False
+            for eid in ev_ids:
+                if _append_unique(existing.supporting_evidence_ids, eid):
+                    added = True
+                    linked = wm.evidence_to_reasoning.setdefault(eid, [])
+                    _append_unique(linked, existing.reasoning_id)
+            if added:
+                existing.updated_at = _utc_now_iso()
+                existing.status = status
+                self._record_mutation(
+                    target_type="reasoning",
+                    target_id=existing.reasoning_id,
+                    operation="merge_support",
+                    op="merge_support",
+                    before=before,
+                    after=existing.to_dict(),
+                    reason="reasoning_support_merge",
+                    detail={"added_evidence_ids": [e for e in ev_ids if e in existing.supporting_evidence_ids]},
+                )
+            return existing
+
+        reasoning_id = self._next_id("rs", "_rs_seq")
 
         item = ReasoningItem(
             reasoning_id=reasoning_id,
@@ -1629,6 +1691,8 @@ class MemoryManager:
                 for eid in ref_ids
                 if wm.evidence_memory[eid].status == EvidenceStatus.PENDING_VERIFY
             ]
+            if not self._retain_derived_feedback and not pending_refs:
+                continue
             if pending_refs:
                 rs_status = ReasoningStatus.NEEDS_REVERIFY
                 note = (
@@ -1710,6 +1774,8 @@ class MemoryManager:
                 gstatus = GapStatus.OPEN
                 rel_tid = fb.get("subtask_id")
                 sup_ids = []
+            if not self._retain_derived_feedback and gtype not in (GapType.CONFLICT, GapType.NEEDS_REVERIFY):
+                continue
             gap_obj = self._record_gap(
                 description=desc,
                 related_task_id=rel_tid,
@@ -1764,6 +1830,8 @@ class MemoryManager:
             "original_question": wm.task_memory.original_question,
             "goal": wm.task_memory.goal,
             "constraints": list(wm.task_memory.constraints),
+            "derived_constraints": list(wm.task_memory.derived_constraints),
+            "output_requirements": list(wm.task_memory.output_requirements),
             "plan_version": wm.task_memory.plan_version,
             "unresolved_conflict_gaps": unresolved_conflict_gaps,
             "conflict_evidences": conflict_evidences,
@@ -1811,328 +1879,73 @@ class MemoryManager:
         return gate
 
     def evaluate_memory_gates(self) -> List[DecisionGate]:
-        """Deterministically derive terminal/constraining control gates from WorkingMemory."""
         wm, log = self._require_initialized()
-        ev_values = [
-            ev for ev in wm.evidence_memory.values() if ev.status != EvidenceStatus.INVALID
-        ]
-        ev_subjects_lower = {ev.subject.strip().lower() for ev in ev_values}
-        constraints_lower = {c.strip().lower() for c in wm.task_memory.constraints}
+        return legacy_policy.evaluate_gates(wm, log, self._add_decision_gate)
 
-        has_source_lookup = any(
-            obs.tool_name.strip().lower() == "scenario.source_status_lookup"
-            for obs in log.observations
-        )
-        has_d_source = (
-            "d_source" in ev_subjects_lower
-            or "d_source" in constraints_lower
-            or has_source_lookup
-        )
-
-        # Gate 1: Required infrastructure source unavailable (D_SOURCE)
-        if has_d_source:
-            unavail_evs = [
-                ev
-                for ev in ev_values
-                if ev.subject.strip().lower() in ("mysql", "neo4j", "rules")
-                and ev.predicate == "status"
-                and str(ev.value).strip().lower() in ("不可用", "unavailable")
-            ]
-            if unavail_evs:
-                bad_srcs = sorted({ev.subject for ev in unavail_evs})
-                self._add_decision_gate(
-                    gate_type="required_source_unavailable",
-                    action="terminal_abstain",
-                    reason=(
-                        f"D_SOURCE triggered: required data source(s) {bad_srcs} "
-                        "are unavailable at decision time; must abstain and cannot recommend interception."
-                    ),
-                    prohibited_actions=["intercept_recommendation"],
-                    supporting_evidence_ids=[ev.evidence_id for ev in unavail_evs],
-                )
-
-        obs_lookups = [
-            obs
-            for obs in log.observations
-            if obs.tool_name.strip().lower() == "scenario.observation_lookup"
-        ]
-        clean_obs_lookup = any(
-            _enum_str(obs.tool_execution_status) == "success"
-            and obs.parse_status in (ParseStatus.SUCCESS, ParseStatus.EMPTY)
-            for obs in obs_lookups
-        )
-        failed_obs_lookup = any(
-            _enum_str(obs.tool_execution_status) == "failed"
-            or obs.parse_status == ParseStatus.FAILED
-            for obs in obs_lookups
-        )
-        has_obs_consensus = (
-            "obs_consensus" in ev_subjects_lower or "obs_consensus" in constraints_lower
-        )
-
-        if clean_obs_lookup and not failed_obs_lookup and has_obs_consensus:
-            # Map each arrived observation report ID -> its metadata evidences
-            report_ids = {
-                ev.subject
-                for ev in ev_values
-                if ev.predicate == "observes_track"
-            }
-            valid_groups: set[str] = set()
-            group_ev_ids: List[str] = []
-            for rep_id in sorted(report_ids):
-                rep_evs = [ev for ev in ev_values if ev.subject == rep_id]
-                low_quality = any(
-                    ev.predicate == "report_quality"
-                    and str(ev.value).strip().lower() in ("无效", "invalid")
-                    for ev in rep_evs
-                )
-                unavail_receipt = any(
-                    ev.predicate in ("source_status_at_receipt", "source_status")
-                    and str(ev.value).strip().lower() in ("不可用", "unavailable")
-                    for ev in rep_evs
-                )
-                if low_quality or unavail_receipt:
-                    continue
-                grp_ev = next(
-                    (ev for ev in rep_evs if ev.predicate == "independence_group"),
-                    None,
-                )
-                if grp_ev is None:
-                    grp_ev = next(
-                        (ev for ev in rep_evs if ev.predicate == "source_id"),
-                        None,
-                    )
-                if grp_ev is not None:
-                    valid_groups.add(str(grp_ev.value).strip().upper())
-                    group_ev_ids.append(grp_ev.evidence_id)
-                elif rep_evs:
-                    valid_groups.add(str(rep_evs[0].source or rep_id).strip().upper())
-                    group_ev_ids.append(rep_evs[0].evidence_id)
-
-            # Gate 2: Insufficient independent observation sources (< 2 per OBS_CONSENSUS)
-            if len(valid_groups) < 2:
-                self._add_decision_gate(
-                    gate_type="insufficient_independent_evidence",
-                    action="terminal_abstain",
-                    reason=(
-                        f"OBS_CONSENSUS requires >=2 valid independent observation groups, "
-                        f"but only {len(valid_groups)} ({sorted(valid_groups)}) arrived by decision time; "
-                        "target identity cannot be confirmed and no intercept decision can be issued."
-                    ),
-                    prohibited_actions=["intercept_recommendation"],
-                    supporting_evidence_ids=group_ev_ids,
-                )
-
-            # Gate 3: Conflicting observation claims across reports
-            conflicted_obs = [
-                ev
-                for ev in ev_values
-                if ev.status == EvidenceStatus.CONFLICTED
-                and ev.predicate
-                in ("reported_equipment_id", "reported_threat_class", "reported_zone_id")
-            ]
-            if conflicted_obs:
-                self._add_decision_gate(
-                    gate_type="observation_field_conflict",
-                    action="terminal_conflict",
-                    reason=(
-                        "Conflicting observation claims detected on core track identity fields "
-                        f"({sorted({ev.predicate for ev in conflicted_obs})}); cannot confirm target or recommend interception."
-                    ),
-                    prohibited_actions=["intercept_recommendation"],
-                    supporting_evidence_ids=[ev.evidence_id for ev in conflicted_obs],
-                )
-
-        return list(wm.decision_gates)
-
-    def verify_final_answer(
+    def verify_answer_references(
         self,
         final_answer: str,
         final_claims: Optional[Sequence[Dict[str, Any]]] = None,
-    ) -> Dict[str, Any]:
-        """Deterministically verify final answer & claims against WorkingMemory and active gates."""
+    ) -> List[str]:
+        """Check answer presence and the integrity of declared references."""
         wm, _ = self._require_initialized()
         violations: List[str] = []
         ans_text = str(final_answer or "").strip()
 
-        # 1. Grounded final_claims verification
-        for idx, claim in enumerate(final_claims or []):
-            if not isinstance(claim, dict):
-                violations.append(f"final_claims[{idx}] must be an object.")
+        if not ans_text:
+            violations.append("empty_final_answer")
+        if final_claims is None:
+            final_claims = []
+        if not isinstance(final_claims, (list, tuple)):
+            return violations + ["final_claims must be a list"]
+        cited = []
+        for idx, claim in enumerate(final_claims):
+            label = f"final_claims[{idx}]"
+            if not isinstance(claim, dict) or not isinstance(claim.get("claim"), str) or not claim["claim"].strip():
+                violations.append(f"{label} requires a non-empty claim")
                 continue
-            for eid in claim.get("supporting_evidence_ids") or []:
-                eid_str = str(eid).strip()
-                if not eid_str:
+            if not (claim.get("supporting_evidence_ids") or claim.get("supporting_reasoning_ids")):
+                violations.append(f"{label} has no supporting references")
+            for kind in ("evidence", "reasoning"):
+                ids = claim.get(f"supporting_{kind}_ids", [])
+                if not isinstance(ids, list) or any(not isinstance(i, str) or not i.strip() for i in ids):
+                    violations.append(f"{label} requires a list of {kind} IDs")
                     continue
-                ev = wm.evidence_memory.get(eid_str)
-                if ev is None:
-                    violations.append(
-                        f"final_claims[{idx}] cites non-existent evidence_id={eid_str}"
-                    )
-                elif ev.status != EvidenceStatus.VALID:
-                    violations.append(
-                        f"final_claims[{idx}] cites non-valid evidence_id={eid_str} (status={ev.status.value})"
-                    )
-            for rid in claim.get("supporting_reasoning_ids") or []:
-                rid_str = str(rid).strip()
-                if not rid_str:
-                    continue
-                rs = wm.reasoning_memory.get(rid_str)
-                if rs is None:
-                    violations.append(
-                        f"final_claims[{idx}] cites non-existent reasoning_id={rid_str}"
-                    )
-                elif rs.status != ReasoningStatus.VALID:
-                    violations.append(
-                        f"final_claims[{idx}] cites non-valid reasoning_id={rid_str} (status={rs.status.value})"
-                    )
+                cited.extend((label, kind, item) for item in ids)
+        for item in re.findall(r"(?<![A-Za-z0-9_-])(?:ev|rs)-[0-9]+(?![A-Za-z0-9_-])", ans_text):
+            kind = "evidence" if item.startswith("ev-") else "reasoning"
+            cited.append(("final_answer", kind, item))
+        for label, kind, item in cited:
+            records = wm.evidence_memory if kind == "evidence" else wm.reasoning_memory
+            record = records.get(item)
+            if record is None:
+                violations.append(f"{label} cites non-existent {kind}_id={item}")
+            elif record.status.value != "valid":
+                violations.append(f"{label} cites non-valid {kind}_id={item} (status={record.status.value})")
+        return violations
 
-        clauses = [c.strip() for c in re.split(r"[。；;\n]+", ans_text) if c.strip()]
-
-        # 2. Unsupported infrastructure source availability claim check
-        evidenced_infra = {
-            ev.subject.strip().lower()
-            for ev in wm.evidence_memory.values()
-            if ev.status == EvidenceStatus.VALID
-            and ev.subject.strip().lower() in ("mysql", "neo4j", "rules")
-            and ev.predicate == "status"
+    def _answer_diagnostics(self, final_answer, final_claims, semantic, policy_checked):
+        structure = self.verify_answer_references(final_answer, final_claims)
+        claims = final_claims if isinstance(final_claims, (list, tuple)) else []
+        unmatched = [i for i, c in enumerate(claims) if isinstance(c, dict)
+                     and isinstance(c.get("claim"), str) and c["claim"] not in (final_answer or "")]
+        return {
+            "passed": not (structure or semantic),
+            "violations": structure + semantic,
+            "structural_violations": structure,
+            "semantic_diagnostics": semantic,
+            "domain_policy_checked": policy_checked,
+            "claim_count": len(claims),
+            "claims_not_found_verbatim": unmatched,
+            "entailment_status": "not_assessed",
         }
-        rule_or_unverified_markers = (
-            "若",
-            "如果",
-            "处于故障窗口时",
-            "触发条件",
-            "d_source（",
-            "d_source(",
-            "未核查",
-            "未查询",
-            "尚未核查",
-            "尚未查询",
-            "未能查询",
-            "未获取",
-            "禁止",
-            "只能回答证据不足",
-        )
-        avail_re = re.compile(
-            r"(?:(?<!不)(?<!均不)(?<!暂不)可用|均?无故障(?:窗口)?|不处于故障|未处于故障|均正常|(?<!un)available\b|no fault window|operational)",
-            re.IGNORECASE,
-        )
-        missing_claimed: List[str] = []
-        for clause in clauses:
-            clow = clause.lower()
-            if any(m in clow for m in rule_or_unverified_markers) or re.search(
-                r"当.*不可用", clause
-            ):
-                continue
-            mentioned = [
-                src
-                for src in ("mysql", "neo4j", "rules")
-                if re.search(rf"(?<![a-z0-9_]){src}(?![a-z0-9_])", clow)
-            ]
-            if not mentioned:
-                continue
-            if avail_re.search(clause):
-                for src in mentioned:
-                    if src not in evidenced_infra and src not in missing_claimed:
-                        missing_claimed.append(src)
-        if missing_claimed:
-            violations.append(
-                "unsupported_source_status_claim: final_answer asserts availability/no-fault status for "
-                f"{missing_claimed} without status evidence in EvidenceMemory"
-            )
 
-        # 3a. Terminal gate prohibition consistency
-        prohibit_intercept = any(
-            "intercept_recommendation" in g.prohibited_actions
-            for g in wm.decision_gates
-        )
-        if prohibit_intercept and ans_text:
-            negated_clause_markers = (
-                "不得",
-                "不能",
-                "暂不能",
-                "禁止",
-                "不可给出",
-                "不推荐",
-                "不执行拦截",
-                "不予拦截",
-                "无法给出拦截",
-                "不得给出拦截",
-                "不构成",
-                "无需",
-                "不成立",
-                "不触发",
-                "未触发",
-                "不适用",
-                "不满足",
-                "不追加",
-                "不建议双发齐射",
-                "do not recommend",
-                "cannot intercept",
-                "no intercept",
-            )
-            intercept_rec_re = re.compile(
-                r"(?:推荐拦截弹\s*[=：:]|首选拦截|推荐武器\s*[=：:]|建议双发齐射|"
-                r"调用[「“\"『]?(?:RM|BM)\d+|采用[^\n。；;]{0,20}拦截弹[^\n。；;]{0,10}拦截|"
-                r"应优先采取[^\n。；;]{0,25}拦截)"
-            )
-            for clause in clauses:
-                clow = clause.lower()
-                if any(neg in clow for neg in negated_clause_markers):
-                    continue
-                if intercept_rec_re.search(clause):
-                    violations.append(
-                        "gate_violation: active terminal memory gate(s) prohibit intercept recommendation, "
-                        f"but final_answer affirmatively recommends interception ({clause[:80]})"
-                    )
-                    break
-
-        # 3b. Reasoning-to-answer polarity consistency (R16 / 建议双发齐射)
-        r16_negated_ids = [
-            rs.reasoning_id
-            for rs in wm.reasoning_memory.values()
-            if rs.status == ReasoningStatus.VALID
-            and ("r16" in rs.conclusion.lower() or "双发齐射" in rs.conclusion)
-            and any(
-                neg in rs.conclusion.lower()
-                for neg in (
-                    "不成立",
-                    "不触发",
-                    "未触发",
-                    "不适用",
-                    "不满足",
-                    "不追加",
-                    "not triggered",
-                    "not apply",
-                    "does not apply",
-                    "no 建议双发齐射",
-                )
-            )
-        ]
-        if r16_negated_ids and "建议双发齐射" in ans_text:
-            salvo_neg_markers = (
-                "不建议双发齐射",
-                "不成立",
-                "不触发",
-                "未触发",
-                "不适用",
-                "不追加",
-                "无需",
-            )
-            for clause in clauses:
-                if "建议双发齐射" not in clause:
-                    continue
-                if any(m in clause for m in salvo_neg_markers) or re.search(
-                    r"(?:若|如果|如)[^。；;]*建议双发齐射", clause
-                ):
-                    continue
-                violations.append(
-                    f"reasoning_answer_contradiction: ReasoningMemory ({r16_negated_ids}) concluded "
-                    "R16/建议双发齐射 does not apply, but final_answer affirmatively recommends 建议双发齐射"
-                )
-                break
-
-        return {"passed": len(violations) == 0, "violations": violations}
+    def verify_final_answer(
+        self, final_answer: str, final_claims: Optional[Sequence[Dict[str, Any]]] = None,
+    ) -> Dict[str, Any]:
+        wm, _ = self._require_initialized()
+        semantic = legacy_policy.diagnose_answer(wm, str(final_answer or "").strip())
+        return self._answer_diagnostics(final_answer, final_claims, semantic, True)
 
     def _select_memory_for_role(
         self,
@@ -2143,26 +1956,112 @@ class MemoryManager:
         focus_entities: Optional[Sequence[str]] = None,
         evidence_ids: Optional[Sequence[str]] = None,
     ) -> Optional[Dict[str, Any]]:
-        """Phase-2 extension slot for role/task/entity/evidence-scoped selection.
+        """Deterministic relevance-scoped selection for the active subtask.
 
-        TODO (Phase-2 selective retrieval):
-        - Filter ``task_plan`` by ``subtask_id`` and its dependency chain.
-        - Filter ``evidence_memory`` by ``focus_entities``, ``evidence_ids``,
-          and 1-hop ``associated_ids`` / ``conflicts_with`` neighbors.
-        - Filter ``reasoning_memory`` via ``evidence_to_reasoning`` and role focus.
-        - Customize ``gap_memory`` priority by ``role`` (planner vs executor vs evaluator).
+        Seeds the relevant evidence set from explicit ``evidence_ids`` (e.g. the
+        current step's newly-ingested delta) and ``focus_entities`` (the active
+        subtask's ``target_entities``), then expands one hop through
+        ``associated_ids`` / ``conflicts_with``. Reasonings and gaps are kept when
+        they belong to the active subtask or reference a selected evidence.
+
+        Returns ``None`` when there is no relevance signal so the caller falls back
+        to the full view.
         """
-        if self._selective_selector is None:
-            return None
+        # An explicitly registered custom hook still wins (offline experiments).
+        if self._selective_selector is not None:
+            wm, _ = self._require_initialized()
+            return self._selective_selector(
+                working_memory=wm,
+                role=role,
+                full_view=full_view,
+                subtask_id=subtask_id,
+                focus_entities=list(focus_entities or []),
+                evidence_ids=list(evidence_ids or []),
+            )
+
         wm, _ = self._require_initialized()
-        return self._selective_selector(
-            working_memory=wm,
-            role=role,
-            full_view=full_view,
-            subtask_id=subtask_id,
-            focus_entities=list(focus_entities or []),
-            evidence_ids=list(evidence_ids or []),
-        )
+        focus = {
+            _norm_text(entity)
+            for entity in (focus_entities or [])
+            if str(entity).strip()
+        }
+        relevant_ids: set[str] = set()
+
+        for eid in (evidence_ids or []):
+            if eid in wm.evidence_memory:
+                relevant_ids.add(eid)
+
+        if focus:
+            for ev in wm.evidence_memory.values():
+                if ev.status == EvidenceStatus.INVALID:
+                    continue
+                if self._evidence_matches_focus(ev, focus):
+                    relevant_ids.add(ev.evidence_id)
+
+        # Task-wide rules/constraints (rules.lookup) are always relevant: they are
+        # global decision rules, not entity-specific facts, and must stay visible to
+        # the Evaluator so it can catch missing cross-platform / co-defense checks.
+        for ev in wm.evidence_memory.values():
+            if ev.status == EvidenceStatus.INVALID:
+                continue
+            if (ev.source or "").strip().lower() == "rules.lookup":
+                relevant_ids.add(ev.evidence_id)
+
+        if not relevant_ids:
+            return None
+
+        # One-hop expansion through association / conflict edges.
+        frontier = set(relevant_ids)
+        for _ in range(1):
+            new_ids: set[str] = set()
+            for eid in frontier:
+                ev = wm.evidence_memory.get(eid)
+                if ev is None:
+                    continue
+                for neighbor_id in list(ev.associated_ids) + list(ev.conflicts_with):
+                    if neighbor_id in wm.evidence_memory and neighbor_id not in relevant_ids:
+                        new_ids.add(neighbor_id)
+            relevant_ids |= new_ids
+            frontier = new_ids
+
+        ev_list = [
+            ev.to_dict()
+            for ev in wm.evidence_memory.values()
+            if ev.status != EvidenceStatus.INVALID and ev.evidence_id in relevant_ids
+        ]
+
+        rs_list = []
+        for rs in wm.reasoning_memory.values():
+            if rs.status == ReasoningStatus.INVALID:
+                continue
+            if subtask_id and rs.related_task_id == subtask_id:
+                rs_list.append(rs.to_dict())
+            elif set(rs.supporting_evidence_ids) & relevant_ids:
+                rs_list.append(rs.to_dict())
+
+        gap_list = []
+        for gap in wm.gap_memory.values():
+            if gap.status == GapStatus.RESOLVED:
+                continue
+            if subtask_id and gap.related_task_id == subtask_id:
+                gap_list.append(gap.to_dict())
+            elif set(gap.supporting_evidence_ids) & relevant_ids:
+                gap_list.append(gap.to_dict())
+
+        return {
+            "task_plan": full_view["task_plan"],
+            "evidence_memory": ev_list,
+            "reasoning_memory": rs_list,
+            "gap_memory": gap_list,
+        }
+
+    @staticmethod
+    def _evidence_matches_focus(ev: "EvidenceItem", focus: set[str]) -> bool:
+        """True when an evidence's subject/predicate/value references a focus entity."""
+        if _norm_text(ev.subject) in focus or _norm_text(ev.predicate) in focus:
+            return True
+        value_token = _try_entity_ref_token(ev.value)
+        return bool(value_token and value_token in focus)
 
     def retrieve_memory(
         self,
@@ -2286,6 +2185,10 @@ class MemoryManager:
         if inv.get("constraints"):
             lines.append(f"- constraints: {', '.join(str(c) for c in inv['constraints'])}")
 
+        for key in ("derived_constraints", "output_requirements"):
+            for requirement in inv.get(key, []):
+                lines.append(f"- {key}: {requirement}")
+
         task_plan = view.get("task_plan") or []
         lines.append(f"\n[Plan] ({len(task_plan)} subtasks)")
         if not task_plan:
@@ -2344,21 +2247,51 @@ class MemoryManager:
         if not evidences:
             lines.append("- (none)")
         else:
+            # Compact LLM view: group field-level facts of the same (entity, scope,
+            # timestamp, status) into one block and render shared provenance once.
+            # The backend evidence_memory is untouched, so traceability is preserved.
+            groups: Dict[Tuple, List[Dict[str, Any]]] = {}
             for ev in evidences:
-                src_info = ev.get("merged_sources") or ([ev["source"]] if ev.get("source") else [])
-                parts = [
-                    f"- [{ev.get('evidence_id')} | {_enum_str(ev.get('status', 'valid'))}] "
-                    f"({ev.get('subject')}, {ev.get('predicate')}) = {ev.get('value')!r}",
-                    f"src={src_info}",
-                    f"scope={ev.get('scope', 'global')}",
+                gkey = (
+                    ev.get("subject"),
+                    ev.get("scope") or "global",
+                    ev.get("timestamp"),
+                    _enum_str(ev.get("status", "valid")),
+                )
+                groups.setdefault(gkey, []).append(ev)
+
+            for (subject, scope, timestamp, status), items in groups.items():
+                srcs = [
+                    tuple(ev.get("merged_sources") or [ev.get("source") or ""])
+                    for ev in items
                 ]
-                if ev.get("timestamp") is not None:
-                    parts.append(f"ts={ev['timestamp']}")
-                if ev.get("conflicts_with"):
-                    parts.append(f"conflicts={ev['conflicts_with']}")
-                if ev.get("associated_ids"):
-                    parts.append(f"assoc={ev['associated_ids']}")
-                lines.append(" | ".join(parts))
+                uniform_src = srcs[0] if srcs and all(s == srcs[0] for s in srcs) else None
+
+                gmeta = []
+                if scope and scope != "global":
+                    gmeta.append(f"scope={scope}")
+                gmeta.append(f"status={status}")
+                if uniform_src and any(uniform_src):
+                    gmeta.append(f"src={list(uniform_src)}")
+                if timestamp is not None:
+                    gmeta.append(f"ts={timestamp}")
+                header = f"[{subject}]"
+                if gmeta:
+                    header += f" ({', '.join(gmeta)})"
+                lines.append(header)
+
+                for ev in items:
+                    extra = []
+                    if uniform_src is None:
+                        src = ev.get("merged_sources") or [ev.get("source") or ""]
+                        if any(src):
+                            extra.append(f"src={src}")
+                    if ev.get("conflicts_with"):
+                        extra.append(f"conflicts={ev['conflicts_with']}")
+                    suffix = f"  [{'; '.join(extra)}]" if extra else ""
+                    lines.append(
+                        f"  - {ev.get('evidence_id')}: {ev.get('predicate')} = {ev.get('value')!r}{suffix}"
+                    )
 
         reasonings = view.get("reasoning_memory") or []
         lines.append(f"\n[Reasoning Memory] ({len(reasonings)} items)")

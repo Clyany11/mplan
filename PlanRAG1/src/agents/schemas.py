@@ -16,12 +16,14 @@ class OrchestratorConfig:
     max_duplicate_queries: int = 2
     max_finish_blocks: int = 2
     max_eval_retries: int = 2
-    memory_mode: str = "full"
+    memory_mode: str = "selective"
     llm_json_retries: int = 1
     temperature: float = 0.0
     max_tokens: int = 4096
-    enable_memory_gates: bool = True
+    enable_memory_gates: bool = False
+    enable_answer_verification: bool = False
     snapshot_path: Optional[str] = None
+    rewrite_final_answer: bool = False
 
 
 @dataclass
@@ -86,6 +88,10 @@ class EvaluatorDecision:
     error_message: Optional[str] = None
     finish_reason: Optional[str] = None
     retry_attempts: List[Dict[str, Any]] = field(default_factory=list)
+
+    # Local diagnostics only; excluded from the feedback applied to working memory.
+    raw_feedback: Optional[str] = field(default=None, repr=False, compare=False)
+    error_stage: Optional[str] = None
 
     def to_feedback_dict(self, *, subtask_id: Optional[str] = None) -> Dict[str, Any]:
         """Convert to payload accepted by ``MemoryManager.apply_feedback``."""

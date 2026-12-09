@@ -148,6 +148,8 @@ class TaskMemory(_JsonModelMixin):
     initial_plan: List[SubtaskItem] = field(default_factory=list)
     current_plan: List[SubtaskItem] = field(default_factory=list)
     plan_version: int = 1
+    derived_constraints: List[str] = field(default_factory=list)
+    output_requirements: List[str] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         self.constraints = list(self.constraints)

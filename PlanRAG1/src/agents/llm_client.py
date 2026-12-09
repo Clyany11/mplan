@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import json
 import logging
 import re
@@ -207,8 +208,8 @@ class OpenAICompatibleLLMClient:
             headers["Authorization"] = f"Bearer {self.api_key}"
 
         last_err: Optional[Exception] = None
+        t0 = time.perf_counter()
         for attempt in range(self.max_retries):
-            t0 = time.perf_counter()
             req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
@@ -234,8 +235,9 @@ class OpenAICompatibleLLMClient:
                     reasoning_content=reasoning_content,
                     raw_response_type=type(body).__name__,
                 )
+                self.last_call_meta.update(transport_attempts=attempt + 1, usage_reported=bool(usage))
                 return content
-            except (urllib.error.URLError, TimeoutError, RuntimeError, Exception) as exc:
+            except Exception as exc:
                 last_err = exc
                 latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
                 self.last_call_meta = _build_call_meta(
@@ -244,6 +246,7 @@ class OpenAICompatibleLLMClient:
                     error_type=type(exc).__name__,
                     error_message=str(exc),
                 )
+                self.last_call_meta.update(transport_attempts=attempt + 1, usage_reported=False)
                 if attempt + 1 < self.max_retries:
                     time.sleep(min(2.0**attempt, 4.0))
         raise RuntimeError(f"OpenAICompatibleLLMClient failed: {last_err}")
@@ -258,7 +261,10 @@ class LangChainLLMAdapter:
 
     @staticmethod
     def _to_langchain_messages(messages: List[Dict[str, str]]) -> Any:
-        from langchain.schema import AIMessage, HumanMessage, SystemMessage
+        try:
+            from langchain.schema import AIMessage, HumanMessage, SystemMessage
+        except ImportError:
+            return messages
 
         converted = []
         for msg in messages:
@@ -363,7 +369,7 @@ class LangChainLLMAdapter:
                     ctok = int(token_usage.get("completion_tokens") or token_usage.get("output_tokens") or 0)
                     ttok = int(token_usage.get("total_tokens") or (ptok + ctok))
 
-        return _build_call_meta(
+        meta = _build_call_meta(
             finish_reason=finish_reason,
             prompt_tokens=ptok,
             completion_tokens=ctok,
@@ -376,74 +382,68 @@ class LangChainLLMAdapter:
             error_message=str(error) if error is not None else None,
         )
 
+        containers = (resp_meta, llm_output, add_kwargs)
+        meta["usage_reported"] = bool(usage_meta) or any(
+            isinstance(source, dict) and bool(source.get("token_usage") or source.get("usage"))
+            for source in containers
+        )
+        return meta
+
     def chat(
-        self,
-        messages: List[Dict[str, str]],
-        *,
-        temperature: float = 0.0,
+        self, messages: List[Dict[str, str]], *, temperature: float = 0.0,
         max_tokens: int = 2048,
     ) -> str:
         t0 = time.perf_counter()
+        options = {"temperature": temperature, "max_tokens": max_tokens}
         try:
-            # Prefer .generate([lc_msgs]) on ChatOpenAI/BaseChatModel (langchain 0.1.x)
-            # because LLMResult exposes generation_info['finish_reason'] & llm_output['token_usage'].
-            if hasattr(self.llm, "generate"):
-                try:
-                    lc_msgs = self._to_langchain_messages(messages)
-                    llm_res = self.llm.generate([lc_msgs])
-                    gens = getattr(llm_res, "generations", None) or []
-                    if gens and gens[0]:
-                        gen0 = gens[0][0]
-                        msg_obj = getattr(gen0, "message", None)
-                        gen_info = getattr(gen0, "generation_info", None)
-                        llm_output = getattr(llm_res, "llm_output", None)
-                        content = (
-                            self._extract_content(msg_obj)
-                            if msg_obj is not None
-                            else self._extract_content(getattr(gen0, "text", ""))
-                        )
-                        reasoning_content = self._extract_reasoning_content(msg_obj, gen_info)
-                        self.last_call_meta = self._extract_meta(
-                            msg_obj if msg_obj is not None else gen0,
-                            round((time.perf_counter() - t0) * 1000.0, 2),
-                            gen_info=gen_info,
-                            llm_output=llm_output,
-                            content=content,
-                            reasoning_content=reasoning_content,
-                        )
-                        return content
-                except (TypeError, NotImplementedError, AttributeError):
-                    pass
-
-            if hasattr(self.llm, "invoke"):
-                try:
-                    lc_msgs = self._to_langchain_messages(messages)
-                    resp = self.llm.invoke(lc_msgs)
-                except Exception:
-                    prompt = self._messages_to_prompt(messages)
-                    resp = self.llm.invoke(prompt)
-            elif hasattr(self.llm, "predict_messages"):
-                lc_msgs = self._to_langchain_messages(messages)
-                resp = self.llm.predict_messages(lc_msgs)
+            try:
+                from langchain_core.language_models.llms import BaseLLM
+                text_model = isinstance(self.llm, BaseLLM)
+            except ImportError:
+                text_model = False
+            name = next((name for name in ("generate", "invoke", "predict_messages", "predict")
+                         if callable(getattr(self.llm, name, None))), None)
+            method = getattr(self.llm, name) if name else self.llm
+            if text_model or name == "predict" or method is self.llm:
+                payload = self._messages_to_prompt(messages)
             else:
-                prompt = self._messages_to_prompt(messages)
-                if hasattr(self.llm, "predict"):
-                    resp = self.llm.predict(prompt)
-                elif callable(self.llm):
-                    resp = self.llm(prompt)
-                else:
-                    raise TypeError(
-                        f"Unsupported LLM object for LangChainLLMAdapter: {type(self.llm)!r}"
-                    )
-
-            content = self._extract_content(resp)
-            reasoning_content = self._extract_reasoning_content(resp)
+                payload = self._to_langchain_messages(messages)
+            params = inspect.signature(method).parameters
+            accepts_options = any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values())
+            kwargs = {k: v for k, v in options.items() if accepts_options or k in params}
+            # The project's LangChain HuggingFacePipeline._generate ignores call kwargs.
+            # Forward generation settings to its text-generation pipeline on this call.
+            if (type(self.llm).__module__.endswith(".huggingface_pipeline")
+                    and getattr(getattr(self.llm, "pipeline", None), "task", None) == "text-generation"):
+                generation_options = {"max_new_tokens": max_tokens, "do_sample": temperature > 0,
+                                      "return_full_text": False}
+                if temperature > 0:
+                    generation_options["temperature"] = temperature
+                rows = self.llm.pipeline(self._messages_to_prompt(messages), **generation_options)
+                content = rows[0]["generated_text"]
+                self.last_call_meta = self._extract_meta(content, (time.perf_counter() - t0) * 1000.0,
+                                                         content=content)
+                return content
+            result = method([payload] if name == "generate" else payload, **kwargs)
+            generation_info = llm_output = None
+            if name == "generate":
+                if not result.generations or not result.generations[0]:
+                    raise ValueError("Empty LangChain generations")
+                generation = result.generations[0][0]
+                generation_info = getattr(generation, "generation_info", None)
+                llm_output = getattr(result, "llm_output", None)
+                response = getattr(generation, "message", None)
+                if response is None:
+                    response = getattr(generation, "text", "")
+            else:
+                response = result
+            content = self._extract_content(response)
             self.last_call_meta = self._extract_meta(
-                resp,
-                round((time.perf_counter() - t0) * 1000.0, 2),
-                content=content,
-                reasoning_content=reasoning_content,
+                response, (time.perf_counter() - t0) * 1000.0,
+                gen_info=generation_info, llm_output=llm_output, content=content,
+                reasoning_content=self._extract_reasoning_content(response, generation_info),
             )
+            self.last_call_meta["unapplied_parameters"] = sorted(set(options) - set(kwargs))
             return content
         except Exception as exc:
             self.last_call_meta = self._extract_meta(
@@ -510,8 +510,9 @@ class MockLLMClient:
             prompt_chars = sum(len(str(m.get("content") or "")) for m in messages)
             est_prompt = max(1, (prompt_chars + 3) // 4) if prompt_chars else 0
             est_comp = max(1, (len(out_str) + 3) // 4) if out_str else 0
-            ptok = int(explicit_meta.get("prompt_tokens", est_prompt))
-            ctok = int(explicit_meta.get("completion_tokens", est_comp))
+            estimated = not any(k in explicit_meta for k in ("prompt_tokens", "completion_tokens", "total_tokens"))
+            ptok = int(explicit_meta.get("prompt_tokens", est_prompt if estimated else 0))
+            ctok = int(explicit_meta.get("completion_tokens", est_comp if estimated else 0))
             ttok = int(explicit_meta.get("total_tokens", ptok + ctok))
             self.last_call_meta = _build_call_meta(
                 finish_reason=explicit_meta.get("finish_reason", "stop"),
@@ -526,6 +527,10 @@ class MockLLMClient:
                 content=out_str,
                 reasoning_content=reasoning_str,
                 raw_response_type="MockResponse",
+            )
+            self.last_call_meta.update(
+                usage_estimated=estimated, usage_reported=not estimated,
+                transport_attempts=0,
             )
             return out_str
         except Exception as exc:
@@ -555,6 +560,12 @@ class LLMUsageTracker:
                 "completion_tokens": 0,
                 "total_tokens": 0,
                 "latency_ms": 0.0,
+                "calls_without_usage": 0,
+                "calls_with_estimated_usage": 0,
+                "observed_transport_attempts": 0,
+                "calls_with_unknown_transport_attempts": 0,
+                "failed_transport_attempts": 0,
+                "calls_with_unapplied_parameters": 0,
                 "length_truncations": 0,
                 "empty_responses": 0,
                 "errors": 0,
@@ -563,6 +574,17 @@ class LLMUsageTracker:
             },
         )
         bucket["calls"] += 1
+        if not m.get("usage_reported", "total_tokens" in m and not m.get("error_type")):
+            bucket["calls_without_usage"] += 1
+        if m.get("usage_estimated"):
+            bucket["calls_with_estimated_usage"] += 1
+        if "transport_attempts" in m:
+            bucket["observed_transport_attempts"] += m["transport_attempts"]
+            bucket["failed_transport_attempts"] += max(0, m["transport_attempts"] - int(not m.get("error_type")))
+        else:
+            bucket["calls_with_unknown_transport_attempts"] += 1
+        if m.get("unapplied_parameters"):
+            bucket["calls_with_unapplied_parameters"] += 1
         ptok = int(m.get("prompt_tokens") or 0)
         ctok = int(m.get("completion_tokens") or 0)
         ttok = int(m.get("total_tokens") or (ptok + ctok))
@@ -592,6 +614,9 @@ class LLMUsageTracker:
         empties = sum(b["empty_responses"] for b in self.by_role.values())
         errors = sum(b["errors"] for b in self.by_role.values())
         return {
+            **{key: sum(b[key] for b in self.by_role.values()) for key in
+               ("calls_without_usage", "calls_with_estimated_usage", "observed_transport_attempts",
+                "calls_with_unknown_transport_attempts", "failed_transport_attempts", "calls_with_unapplied_parameters")},
             "total_calls": total_calls,
             "prompt_tokens": prompt_tokens,
             "completion_tokens": completion_tokens,
@@ -607,11 +632,44 @@ class LLMUsageTracker:
 class TrackedLLMClient:
     """Thin proxy recording per-role call metadata into an LLMUsageTracker."""
 
-    def __init__(self, client: LLMClient, role: str, tracker: LLMUsageTracker) -> None:
+    def __init__(
+        self,
+        client: LLMClient,
+        role: str,
+        tracker: LLMUsageTracker,
+        run_logger: Any = None,
+    ) -> None:
         self._client = client
         self._role = role
         self._tracker = tracker
+        self._run_logger = run_logger
         self.last_call_meta: Dict[str, Any] = {}
+
+    def _log_call(
+        self,
+        messages: List[Dict[str, str]],
+        *,
+        temperature: float,
+        max_tokens: int,
+        raw: Optional[str],
+        meta: Dict[str, Any],
+        error: Optional[BaseException] = None,
+    ) -> None:
+        if self._run_logger is None:
+            return
+        try:
+            self._run_logger.record_llm_call(
+                role=self._role,
+                messages=messages,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                raw_output=raw,
+                meta=meta,
+                error=error,
+                attempt=getattr(self, "_chat_json_attempt", None),
+            )
+        except Exception:
+            pass
 
     def chat(
         self,
@@ -621,24 +679,25 @@ class TrackedLLMClient:
         max_tokens: int = 2048,
     ) -> str:
         t0 = time.perf_counter()
+        previous = getattr(self._client, 'last_call_meta', None)
         try:
             raw = self._client.chat(messages, temperature=temperature, max_tokens=max_tokens)
         except Exception as exc:
             meta = dict(getattr(self._client, "last_call_meta", None) or {})
-            if not meta.get("error_type"):
-                meta = _build_call_meta(
-                    finish_reason=meta.get("finish_reason"),
-                    prompt_tokens=int(meta.get("prompt_tokens") or 0),
-                    completion_tokens=int(meta.get("completion_tokens") or 0),
-                    total_tokens=int(meta.get("total_tokens") or 0),
-                    latency_ms=float(
-                        meta.get("latency_ms", round((time.perf_counter() - t0) * 1000.0, 2))
-                    ),
-                    error_type=type(exc).__name__,
-                    error_message=str(exc),
-                )
+            if not meta.get("error_type") or getattr(self._client, "last_call_meta", None) is previous:
+                meta = _build_call_meta(latency_ms=(time.perf_counter() - t0) * 1000.0,
+                                        error_type=type(exc).__name__, error_message=str(exc))
+                meta["usage_reported"] = False
             self.last_call_meta = meta
             self._tracker.record(self._role, meta)
+            self._log_call(
+                messages,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                raw=None,
+                meta=meta,
+                error=exc,
+            )
             raise
 
         meta = dict(getattr(self._client, "last_call_meta", None) or {})
@@ -649,6 +708,13 @@ class TrackedLLMClient:
             meta["has_content"] = bool((raw or "").strip())
         self.last_call_meta = meta
         self._tracker.record(self._role, meta)
+        self._log_call(
+            messages,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            raw=raw,
+            meta=meta,
+        )
         return raw
 
 
@@ -674,6 +740,10 @@ def chat_json(
     total_tries = max(0, int(max_retries)) + 1
     for attempt in range(total_tries):
         try:
+            try:
+                setattr(client, "_chat_json_attempt", attempt + 1)
+            except Exception:
+                pass
             raw = client.chat(convo, temperature=temperature, max_tokens=max_tokens)
             meta = dict(getattr(client, "last_call_meta", None) or {})
         except Exception as exc:

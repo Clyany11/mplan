@@ -32,8 +32,6 @@ from app_runner import (  # noqa: E402
     run_task_manager,
     setup_runtime,
     should_use_scenario_tools,
-    _inject_historical_cases,
-    _save_episode,
 )
 from scenario_tools import (  # noqa: E402
     build_scenario_tools,
@@ -324,7 +322,6 @@ def run_one(
     technique: str,
     task_manager: Any,
     model_input: str,
-    golden_answer: str,
     max_retries: int,
 ) -> Dict[str, Any]:
     started = time.time()
@@ -456,13 +453,6 @@ def main() -> None:
 
         model_input = build_model_input(item, include_rules=not args.no_rules)
 
-        # ── Episodic Memory: inject historical cases ──────────────
-        question_text = str(item.get("question", ""))
-        model_input = _inject_historical_cases(
-            model_input, question_text, technique
-        )
-
-        golden_answer = str(item.get("answer", ""))
         scenario_token = None
         if should_use_scenario_tools(item, level):
             scenario_token = set_scenario_context(
@@ -475,7 +465,6 @@ def main() -> None:
                 technique=technique,
                 task_manager=task_manager,
                 model_input=model_input,
-                golden_answer=golden_answer,
                 max_retries=args.max_retries,
             )
         finally:
@@ -486,22 +475,7 @@ def main() -> None:
         else:
             record["final_answer"] = run_result.get("answer", "")
 
-        # ── Episodic Memory: store this episode ───────────────────
-        if run_result["status"] == "ok":
-            _save_episode(
-                question=question_text,
-                question_num=int(item.get("question_num", 0)),
-                level=str(item.get("level", "")),
-                technique=technique,
-                final_answer=str(run_result.get("answer", "")),
-                ground_truth=golden_answer,
-                reasoning_steps=run_result.get("_reasoning_steps"),
-                plan_summary=run_result.get("_plan_summary", ""),
-                extracted_facts=run_result.get("_extracted_facts"),
-            )
-
-        record["original_answer"] = golden_answer
-
+        record["original_answer"] = str(item.get("answer", ""))
         write_json_atomic(out_path, records)
 
         if run_result["status"] == "error":

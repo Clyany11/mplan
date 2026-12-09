@@ -5,11 +5,14 @@ from __future__ import annotations
 import json
 from typing import Any, Dict, List, Optional
 
+from .feedback_contract import validate_feedback
 from .llm_client import AgentOutputParseError, LLMClient, chat_json
 from .schemas import EvaluatorDecision
 
-_EVALUATOR_SYSTEM_PROMPT = """You are the Evaluator in a structured multi-agent decision system.
+_EVALUATION_CONTRACT = """You are the Evaluator in a structured multi-agent decision system.
 Evaluate the structured WorkingMemory context and latest tool outcome, then emit validated feedback.
+The summary may assess local progress and the whole plan. Such assessments are read-only.
+The Orchestrator owns task state. Entries in subtask_updates are proposed writes, including edits to notes.
 Rules:
 1. Reply ONLY with a single JSON object.
 2. NEVER invent or write EvidenceItems directly. Every item in new_reasonings MUST cite existing evidence_ids from [Evidence Memory] (supporting_evidence_ids cannot be empty, and cannot reference conflicted or invalid evidence).
@@ -36,8 +39,12 @@ Rules:
 }
 4. Only set decision="finish" and ready_to_decide=true when all required evidence is verified and no unresolved conflicts or blocking gaps remain.
 5. Keep summary and notes concise (<= 120 words) so the JSON output never truncates.
-6. Strictly honor [Active Memory Gates] and [Reasoning Memory]: do NOT recommend intercept weapons/actions when a terminal abstain/conflict gate is active; do NOT assert infrastructure source status (mysql/neo4j/rules) unless evidenced in [Evidence Memory]; do NOT contradict valid reasonings in final_answer.
-7. When returning decision="finish" and ready_to_decide=true, also include subtask_updates marking completed or subsumed subtasks ("done" / "skipped"), and write final_answer with exact entity IDs (e.g., equip_id, platform_id, track_id whenever present in Evidence Memory) alongside entity names and key metrics, preserving any required output format (such as "关键字段：..." if requested by the question or rules).
+6. INCREMENTAL ONLY: Do NOT re-list or re-confirm evidence that is already valid in [Evidence Memory]. Leave verified_evidence_ids and invalidated_evidence empty unless you are actively changing a status. Report deltas (new reasonings, new gaps, resolved gaps, the active subtask's status change) only.
+7. NO REDUNDANT RESTATEMENT: "summary" must be a single-line overall assessment, NOT a paraphrase of the new_reasonings[*].conclusion or subtask_updates[*].notes. Omit "notes" entirely unless a subtask status change needs clarification. Only add new_reasonings for conclusions that are NOT already in [Reasoning Memory]; prefer reusing existing reasoning_ids via a concise summary instead.
+"""
+
+_EVALUATOR_SYSTEM_PROMPT = _EVALUATION_CONTRACT + """6. Strictly honor [Active Memory Gates] and [Reasoning Memory]: do NOT recommend intercept weapons/actions when a terminal abstain/conflict gate is active; do NOT assert infrastructure source status (mysql/neo4j/rules) unless evidenced in [Evidence Memory]; do NOT contradict valid reasonings in final_answer.
+7. A finish request does not authorize marking other subtasks done. When returning decision="finish" and ready_to_decide=true, write final_answer with exact entity IDs (e.g., equip_id, platform_id, track_id whenever present in Evidence Memory) alongside entity names and key metrics, preserving any required output format (such as "关键字段：..." if requested by the question or rules).
 8. Language Requirement:
 - All human-readable natural-language content must be written in Simplified Chinese. (Applies to "summary", "new_reasonings[*].conclusion", "subtask_updates[*].notes", "new_gaps", "replan_reason", "final_answer", and "final_claims[*].claim".)
 - Preserve the original wording of retrieved evidence.
@@ -60,6 +67,10 @@ Answer the original question strictly from the provided structured WorkingMemory
 
 class EvaluatorAgent:
     """Stateless Evaluator role producing MemoryManager.apply_feedback payloads."""
+
+    evaluation_prompt = _EVALUATOR_SYSTEM_PROMPT
+    synthesis_prompt = _SYNTHESIZER_SYSTEM_PROMPT
+    include_ingest_summary = True
 
     def __init__(
         self,
@@ -85,7 +96,7 @@ class EvaluatorAgent:
     ) -> EvaluatorDecision:
         ingest_str = (
             json.dumps(latest_ingest, ensure_ascii=False)
-            if latest_ingest is not None
+            if latest_ingest is not None and self.include_ingest_summary
             else "{}"
         )
         obs_block = (
@@ -94,7 +105,7 @@ class EvaluatorAgent:
             else ""
         )
         warn_block = (
-            f"\nMEMORY CONSTRAINT VIOLATION WARNING (fix before finishing):\n{constraint_warning}\n"
+            f"\nPrevious evaluation failure:\n{constraint_warning}\n"
             if constraint_warning
             else ""
         )
@@ -107,12 +118,13 @@ class EvaluatorAgent:
             "Return the evaluation JSON."
         )
         messages = [
-            {"role": "system", "content": _EVALUATOR_SYSTEM_PROMPT},
+            {"role": "system", "content": self.evaluation_prompt},
             {"role": "user", "content": user_content},
         ]
         attempt_records: List[Dict[str, Any]] = []
+        raw = None
         try:
-            data, _ = chat_json(
+            data, raw = chat_json(
                 self.llm_client,
                 messages,
                 max_retries=self.max_json_retries,
@@ -121,9 +133,16 @@ class EvaluatorAgent:
                 out_attempts=attempt_records,
             )
             meta = dict(getattr(self.llm_client, "last_call_meta", None) or {})
-            decision = str(data.get("decision") or "continue").strip().lower()
-            if decision not in ("continue", "replan", "finish", "abort"):
-                decision = "continue"
+            try:
+                validate_feedback(data)
+            except ValueError as exc:
+                return EvaluatorDecision(
+                    decision="eval_failed", evaluation_status="failed", summary=str(exc),
+                    error_stage="evaluator_feedback_schema", error_type="FeedbackContractError",
+                    error_message=str(exc), raw_feedback=raw, finish_reason=meta.get("finish_reason"),
+                    retry_attempts=attempt_records,
+                )
+            decision = data["decision"]
             return EvaluatorDecision(
                 decision=decision,
                 evaluation_status="success",
@@ -148,12 +167,12 @@ class EvaluatorAgent:
                 ],
                 new_gaps=list(data.get("new_gaps") or []),
                 replan_reason=str(data.get("replan_reason") or "").strip(),
-                final_answer=str(data.get("final_answer") or "").strip(),
+                final_answer=data.get("final_answer", ""),
                 final_claims=[
                     c for c in (data.get("final_claims") or []) if isinstance(c, dict)
                 ],
                 finish_reason=meta.get("finish_reason"),
-                retry_attempts=attempt_records,
+                retry_attempts=attempt_records, raw_feedback=raw,
             )
         except AgentOutputParseError as exc:
             attempts = list(exc.attempt_records or attempt_records)
@@ -164,9 +183,12 @@ class EvaluatorAgent:
             )
             c_len = int(last_meta.get("content_len") or 0)
             r_len = int(last_meta.get("reasoning_content_len") or 0)
+            call_failed = bool(attempts and attempts[-1].get("status") == "llm_error")
             return EvaluatorDecision(
                 decision="eval_failed",
                 evaluation_status="failed",
+                error_stage="evaluator_llm_call" if call_failed else "evaluator_json_parse",
+                raw_feedback=None if call_failed else exc.raw_text,
                 ready_to_decide=False,
                 summary=(
                     f"evaluator_parse_fallback：评估器输出解析失败"
@@ -189,11 +211,35 @@ class EvaluatorAgent:
                     f"evaluator_parse_fallback：评估器输出解析异常"
                     f"（{exc}；attempts={len(attempt_records)}）"
                 ),
+                error_stage="evaluator_internal", raw_feedback=raw,
                 error_type=type(exc).__name__,
                 error_message=str(exc),
                 finish_reason=last_meta.get("finish_reason"),
                 retry_attempts=attempt_records,
             )
+
+    def rewrite_answer(self, context, answer, claims, violations) -> EvaluatorDecision:
+        feedback = json.dumps({"original_answer": answer, "original_claims": claims,
+                               "diagnostics": violations}, ensure_ascii=False)
+        messages = [
+            {"role": "system", "content": self.synthesis_prompt},
+            {"role": "user", "content": context + "\n" + feedback +
+             '\nReturn a JSON object with final_answer and final_claims for the revised text.'},
+        ]
+        candidate = ""
+        try:
+            data, raw = chat_json(self.llm_client, messages, max_retries=self.max_json_retries,
+                                temperature=self.temperature, max_tokens=self.max_tokens)
+            candidate = data.get("final_answer") if isinstance(data.get("final_answer"), str) else raw
+            revised = {"decision": "finish", "ready_to_decide": True,
+                       "final_answer": data.get("final_answer"), "final_claims": data.get("final_claims")}
+            validate_feedback(revised)
+            if claims and not revised["final_claims"]:
+                raise ValueError("Revision removed all declared references")
+            return EvaluatorDecision(**revised)
+        except (ValueError, TypeError) as exc:
+            return EvaluatorDecision(decision="eval_failed", evaluation_status="failed", error_message=str(exc),
+                                     final_answer=getattr(exc, "raw_text", candidate))
 
     def synthesize_final_answer(
         self,
@@ -210,7 +256,7 @@ class EvaluatorAgent:
             "Provide the final answer clearly and concisely."
         )
         messages: List[Dict[str, str]] = [
-            {"role": "system", "content": _SYNTHESIZER_SYSTEM_PROMPT},
+            {"role": "system", "content": self.synthesis_prompt},
             {"role": "user", "content": user_content},
         ]
         try:
@@ -221,6 +267,6 @@ class EvaluatorAgent:
                     max_tokens=self.max_tokens,
                 )
                 or ""
-            ).strip()
+            )
         except Exception as exc:
-            return f"由于模型调用异常，未能生成最终答案：{exc}"
+            raise RuntimeError("Final answer synthesis failed") from exc
