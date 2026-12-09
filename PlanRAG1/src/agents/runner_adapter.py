@@ -74,6 +74,24 @@ def _format_plan_text(subtasks: Sequence[Any]) -> str:
     return "\n".join(lines)
 
 
+def _extract_subtask_num(subtask_id: str) -> Optional[int]:
+    m = re.search(r"(\d+)$", str(subtask_id or "").strip())
+    return int(m.group(1)) if m else None
+
+
+def _build_step_label(event: Dict[str, Any]) -> Tuple[int, str, str]:
+    step = int(event.get("step", 0) or 0)
+    sid = str(event.get("subtask_id") or "")
+    desc = str(event.get("subtask_description") or "")
+    plan_step = event.get("subtask_index") or _extract_subtask_num(sid) or step
+    step_label = (
+        f"Step {plan_step}: [{sid}] {desc}".strip()
+        if sid
+        else f"Step {plan_step}: {desc}".strip()
+    )
+    return step, sid, step_label
+
+
 def _wrap_console_event_handler(
     on_event: Optional[Callable[[Dict[str, Any]], None]]
 ) -> Optional[Callable[[Dict[str, Any]], None]]:
@@ -118,10 +136,7 @@ def _wrap_console_event_handler(
             return
 
         if etype == "tool":
-            step = event.get("step", 0)
-            sid = event.get("subtask_id") or ""
-            desc = event.get("subtask_description") or ""
-            step_label = f"Step {step}: [{sid}] {desc}".strip() if sid else f"Step {step}: {desc}".strip()
+            step, _sid, step_label = _build_step_label(event)
             on_event(
                 {
                     "type": "action",
@@ -130,6 +145,31 @@ def _wrap_console_event_handler(
                     "thought": event.get("thought") or "",
                     "tool": str(event.get("tool_name") or ""),
                     "tool_input": str(event.get("action_input") or ""),
+                }
+            )
+            return
+
+        if etype == "subtask_done":
+            step, sid, step_label = _build_step_label(event)
+            on_event(
+                {
+                    "type": "action",
+                    "step": step,
+                    "current_step": step_label,
+                    "thought": event.get("thought") or "",
+                    "tool": "WorkingMemory",
+                    "tool_input": "",
+                }
+            )
+            reason = str(
+                event.get("reason") or "所需证据已在工作记忆中，交由 Evaluator 核验。"
+            ).strip()
+            on_event(
+                {
+                    "type": "observation",
+                    "step": step,
+                    "subtask_id": sid,
+                    "summary": f"[subtask_done | 复用记忆] {reason}",
                 }
             )
             return

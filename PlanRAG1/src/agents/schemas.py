@@ -15,10 +15,12 @@ class OrchestratorConfig:
     max_subtask_retries: int = 2
     max_duplicate_queries: int = 2
     max_finish_blocks: int = 2
+    max_eval_retries: int = 2
     memory_mode: str = "full"
     llm_json_retries: int = 1
     temperature: float = 0.0
-    max_tokens: int = 2048
+    max_tokens: int = 4096
+    enable_memory_gates: bool = True
     snapshot_path: Optional[str] = None
 
 
@@ -67,7 +69,8 @@ class ExecutorAction:
 class EvaluatorDecision:
     """Structured step evaluation returned by EvaluatorAgent."""
 
-    decision: str = "continue"  # continue | replan | finish | abort
+    decision: str = "continue"  # continue | replan | finish | abort | eval_failed
+    evaluation_status: str = "success"  # success | failed
     ready_to_decide: bool = False
     summary: str = ""
     invalidated_evidence: List[Any] = field(default_factory=list)
@@ -78,6 +81,11 @@ class EvaluatorDecision:
     new_gaps: List[Any] = field(default_factory=list)
     replan_reason: str = ""
     final_answer: str = ""
+    final_claims: List[Dict[str, Any]] = field(default_factory=list)
+    error_type: Optional[str] = None
+    error_message: Optional[str] = None
+    finish_reason: Optional[str] = None
+    retry_attempts: List[Dict[str, Any]] = field(default_factory=list)
 
     def to_feedback_dict(self, *, subtask_id: Optional[str] = None) -> Dict[str, Any]:
         """Convert to payload accepted by ``MemoryManager.apply_feedback``."""
@@ -91,6 +99,19 @@ class EvaluatorDecision:
             "resolved_gap_ids": list(self.resolved_gap_ids),
             "new_gaps": list(self.new_gaps),
         }
+
+
+@dataclass
+class PendingSubtaskExecution:
+    """Preserved subtask execution outcome awaiting valid Evaluator verification."""
+
+    subtask_id: str
+    step: int
+    action: ExecutorAction
+    latest_ingest: Optional[Dict[str, Any]] = None
+    obs_preview: str = ""
+    eval_attempts: int = 0
+    last_eval_error: str = ""
 
 
 @dataclass

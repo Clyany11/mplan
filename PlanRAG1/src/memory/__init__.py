@@ -15,11 +15,13 @@ from .adapters import (
 from .manager import MemoryManager
 from .schemas import (
     ContextTraceRecord,
+    DecisionGate,
     EvalFeedbackRecord,
     EvidenceItem,
     EvidenceStatus,
     ExceptionRecord,
     ExecutionLog,
+    ExtractionStatus,
     GapItem,
     GapStatus,
     GapType,
@@ -32,17 +34,20 @@ from .schemas import (
     SubtaskItem,
     SubtaskStatus,
     TaskMemory,
+    ToolExecutionStatus,
     WorkingMemory,
 )
 
 __all__ = [
     "AdapterRegistry",
     "ContextTraceRecord",
+    "DecisionGate",
     "EvalFeedbackRecord",
     "EvidenceItem",
     "EvidenceStatus",
     "ExceptionRecord",
     "ExecutionLog",
+    "ExtractionStatus",
     "GapItem",
     "GapStatus",
     "GapType",
@@ -62,6 +67,7 @@ __all__ = [
     "SubtaskItem",
     "SubtaskStatus",
     "TaskMemory",
+    "ToolExecutionStatus",
     "UnstructuredAdapter",
     "WorkingMemory",
 ]

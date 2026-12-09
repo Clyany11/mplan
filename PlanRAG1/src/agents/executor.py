@@ -22,7 +22,13 @@ Rules:
   "reason": "<optional reason when action_type is need_replan or subtask_done>"
 }
 3. Do NOT repeat an already executed query unless prior attempt failed and you changed query parameters.
-4. Never fabricate tool observations or evidence."""
+4. Never fabricate tool observations or evidence.
+5. When the database schema is provided, prefer selecting only the columns and JSON fields needed for the active subtask (e.g., MySQL JSON extraction such as core_specs->>'$.speed_mach') instead of broad SELECT *, to avoid flooding WorkingMemory with unrelated fields.
+6. Language Requirement:
+- All human-readable natural-language content must be written in Simplified Chinese. (Applies to "thought" and "reason".)
+- Preserve the original wording of retrieved evidence.
+- Do not translate entity names, identifiers, tool names, database schemas, field names, JSON keys, enum values, SQL or Cypher queries.
+- This language requirement must not alter the original task semantics, evidence requirements, or execution logic."""
 
 
 class ExecutorAgent:
@@ -88,5 +94,5 @@ class ExecutorAgent:
             return ExecutorAction(
                 thought="",
                 action_type="need_replan",
-                reason=f"executor_parse_failed: {exc}",
+                reason=f"执行器输出解析失败（executor_parse_failed）：{exc}",
             )

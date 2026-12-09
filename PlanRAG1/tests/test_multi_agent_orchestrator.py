@@ -564,3 +564,153 @@ def test_runner_adapter_emits_frontend_compatible_sse_events() -> None:
     assert "Step 1:" in act0["current_step"]
     assert "observation" in by_type and "status=success" in by_type["observation"][0]["summary"]
     assert "evaluation" in by_type and by_type["evaluation"][-1]["ready_to_decide"] is True
+
+
+# ---------------------------------------------------------------------------
+# 8. Regression Tests: Full Schema Preservation, Brace Unescaping,
+#    subtask_done Events, Plan Step Numbering, and Early-Finish Closure
+# ---------------------------------------------------------------------------
+
+
+def test_tool_executor_preserves_full_schema_and_unescapes_braces() -> None:
+    from agents import ToolExecutor
+    from data_loaders.db_schema import GDB_INFO, RDB_INFO
+
+    te = ToolExecutor(
+        [
+            ToolSpec("Relational DB", RDB_INFO, lambda _q: "{}"),
+            ToolSpec("Graph DB", GDB_INFO, lambda _q: "{}"),
+        ]
+    )
+    prompt_text = te.format_tools_for_prompt()
+
+    assert "equipment_catalog" in prompt_text
+    assert "platform_loadout" in prompt_text
+    assert "SHALLOW_WATER" in prompt_text
+    assert "{{" not in prompt_text
+    assert "}}" not in prompt_text
+    assert "{id: 'LOC-R2'}" in prompt_text
+
+    truncated = te.format_tools_for_prompt(max_desc_chars=120)
+    assert "..." in truncated
+    assert "equipment_catalog" not in truncated
+
+
+def test_subtask_done_event_plan_step_numbering_and_early_finish_closure() -> None:
+    rdb_calls = {"n": 0}
+
+    def rdb_tool(_q: str) -> str:
+        rdb_calls["n"] += 1
+        if rdb_calls["n"] == 1:
+            return json.dumps(
+                {
+                    "row_count": 2,
+                    "rows": [{"TABLE_NAME": "equipment_catalog"}, {"TABLE_NAME": "platform_loadout"}],
+                }
+            )
+        return json.dumps(
+            {
+                "row_count": 2,
+                "rows": [
+                    {"equip_id": "BM129", "max_range_km": 195.0, "speed_mach": 3.7},
+                    {"equip_id": "RM110", "max_range_km": 95.0, "speed_mach": 6.8},
+                ],
+            }
+        )
+
+    def handler(messages: List[Dict[str, str]], _idx: int) -> Any:
+        sys_p = messages[0]["content"]
+        usr_p = messages[-1]["content"]
+        if "Planner" in sys_p:
+            if "Replan Trigger" not in usr_p:
+                return {
+                    "goal": "Compare missiles",
+                    "subtasks": [
+                        {"subtask_id": "ST-1", "description": "Query missile specs", "dependencies": []},
+                        {"subtask_id": "ST-2", "description": "Filter >= 40km", "dependencies": ["ST-1"]},
+                        {"subtask_id": "ST-3", "description": "Pick fastest", "dependencies": ["ST-2"]},
+                    ],
+                }
+            return {
+                "goal": "Compare missiles",
+                "subtasks": [
+                    {"subtask_id": "ST-1", "description": "Query equipment_catalog directly", "dependencies": []},
+                    {"subtask_id": "ST-2", "description": "Filter >= 40km", "dependencies": ["ST-1"]},
+                    {"subtask_id": "ST-3", "description": "Pick fastest", "dependencies": ["ST-2"]},
+                ],
+                "replan_reason": "Retry ST-1 directly on equipment_catalog",
+            }
+        if "Executor" in sys_p:
+            if "Active Subtask:\n- subtask_id: ST-1" in usr_p:
+                if rdb_calls["n"] == 0:
+                    return {
+                        "thought": "Check schema",
+                        "action_type": "tool_call",
+                        "tool_name": "Relational DB",
+                        "action_input": "SELECT table_name FROM information_schema.columns",
+                    }
+                return {
+                    "thought": "Query missiles",
+                    "action_type": "tool_call",
+                    "tool_name": "Relational DB",
+                    "action_input": "SELECT equip_id, max_range_km FROM equipment_catalog",
+                }
+            return {
+                "thought": "Evidence already in WorkingMemory",
+                "action_type": "subtask_done",
+                "reason": "Metrics for BM129 and RM110 are already in WorkingMemory",
+            }
+        if "Evaluator" in sys_p:
+            if "Active Subtask ID: ST-1" in usr_p:
+                if rdb_calls["n"] == 1:
+                    return {"decision": "replan", "replan_reason": "obs-0001 had no entity evidence"}
+                return {
+                    "decision": "continue",
+                    "summary": "ST-1 finished",
+                    "subtask_updates": [{"subtask_id": "ST-1", "status": "done"}],
+                }
+            # Early finish during ST-2 without manually closing ST-3
+            return {
+                "decision": "finish",
+                "ready_to_decide": True,
+                "summary": "RM110 is fastest at Mach 6.8",
+                "final_answer": "RM110 (95 km, Mach 6.8)",
+            }
+        raise AssertionError("Unexpected prompt")
+
+    tm = MultiAgentTaskManager.from_llm_and_tools(
+        MockLLMClient(handler=handler),
+        [ToolSpec("Relational DB", "SQL", rdb_tool)],
+        level="L1",
+    )
+    events: List[Dict[str, Any]] = []
+    tm._on_event = events.append
+    ans = tm.run("question: Compare missiles")
+
+    assert "RM110" in ans
+    actions = [ev for ev in events if ev["type"] == "action"]
+    observations = [ev for ev in events if ev["type"] == "observation"]
+    assert len(actions) == 3
+    assert len(observations) == 3
+
+    # Step 2 reran ST-1 -> should display "Step 1: [ST-1]..." not "Step 2:"
+    assert actions[1]["step"] == 2
+    assert actions[1]["current_step"].startswith("Step 1: [ST-1]")
+
+    # Step 3 used subtask_done -> emits WorkingMemory action + paired observation
+    assert actions[2]["step"] == 3
+    assert actions[2]["tool"] == "WorkingMemory"
+    assert actions[2]["current_step"].startswith("Step 2: [ST-2]")
+    assert "subtask_done" in observations[2]["summary"]
+
+    # Early finish closed ST-2 as DONE and subsumed ST-3 as SKIPPED -> coverage_score == 1.0
+    plan_statuses = {
+        st.subtask_id: st.status
+        for st in tm.memory_manager.working_memory.task_memory.current_plan
+    }
+    assert plan_statuses == {
+        "ST-1": SubtaskStatus.DONE,
+        "ST-2": SubtaskStatus.DONE,
+        "ST-3": SubtaskStatus.SKIPPED,
+    }
+    assert tm.last_evaluation["coverage_score"] == 1.0

@@ -26,7 +26,12 @@ Rules:
   "replan_reason": ""
 }
 3. When replanning, keep already completed (done) subtasks unchanged and revise/add only remaining work.
-4. Do NOT fabricate facts or tool results."""
+4. Do NOT fabricate facts or tool results.
+5. Language Requirement:
+- All human-readable natural-language content must be written in Simplified Chinese. (Applies to "goal", "subtasks[*].description", and "replan_reason".)
+- Preserve the original wording of retrieved evidence.
+- Do not translate entity names, identifiers, tool names, database schemas, field names, JSON keys, enum values, SQL or Cypher queries.
+- This language requirement must not alter the original task semantics, evidence requirements, or execution logic."""
 
 
 def _normalize_subtasks(raw_subtasks: Any, fallback_question: str) -> List[Dict[str, Any]]:
@@ -62,7 +67,7 @@ def _normalize_subtasks(raw_subtasks: Any, fallback_question: str) -> List[Dict[
         normalized.append(
             {
                 "subtask_id": "ST-1",
-                "description": f"Investigate and gather evidence for: {fallback_question}",
+                "description": f"围绕问题检索并核验相关证据：{fallback_question}",
                 "dependencies": [],
                 "target_entities": [],
             }
@@ -171,5 +176,5 @@ class PlannerAgent:
         except (AgentOutputParseError, Exception) as exc:
             return PlanOutput(
                 subtasks=[],
-                replan_reason=f"replan_parse_failed: {exc}",
+                replan_reason=f"重规划输出解析失败（replan_parse_failed）：{exc}",
             )

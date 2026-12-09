@@ -29,14 +29,33 @@ Rules:
   "resolved_gap_ids": [],
   "new_gaps": [],
   "replan_reason": "",
-  "final_answer": ""
+  "final_answer": "",
+  "final_claims": [
+    {"claim": "<key claim>", "supporting_evidence_ids": ["ev-0001"], "supporting_reasoning_ids": ["rs-0001"]}
+  ]
 }
-4. Only set decision="finish" and ready_to_decide=true when all required evidence is verified and no unresolved conflicts or blocking gaps remain."""
+4. Only set decision="finish" and ready_to_decide=true when all required evidence is verified and no unresolved conflicts or blocking gaps remain.
+5. Keep summary and notes concise (<= 120 words) so the JSON output never truncates.
+6. Strictly honor [Active Memory Gates] and [Reasoning Memory]: do NOT recommend intercept weapons/actions when a terminal abstain/conflict gate is active; do NOT assert infrastructure source status (mysql/neo4j/rules) unless evidenced in [Evidence Memory]; do NOT contradict valid reasonings in final_answer.
+7. When returning decision="finish" and ready_to_decide=true, also include subtask_updates marking completed or subsumed subtasks ("done" / "skipped"), and write final_answer with exact entity IDs (e.g., equip_id, platform_id, track_id whenever present in Evidence Memory) alongside entity names and key metrics, preserving any required output format (such as "关键字段：..." if requested by the question or rules).
+8. Language Requirement:
+- All human-readable natural-language content must be written in Simplified Chinese. (Applies to "summary", "new_reasonings[*].conclusion", "subtask_updates[*].notes", "new_gaps", "replan_reason", "final_answer", and "final_claims[*].claim".)
+- Preserve the original wording of retrieved evidence.
+- Do not translate entity names, identifiers, tool names, database schemas, field names, JSON keys, enum values, SQL or Cypher queries.
+- This language requirement must not alter the original task semantics, evidence requirements, or execution logic."""
 
 _SYNTHESIZER_SYSTEM_PROMPT = """You are the Final Answer Synthesizer.
 Answer the original question strictly from the provided structured WorkingMemory context.
 - Cite concrete facts and rules from Evidence Memory and Reasoning Memory.
-- If unresolved conflicts or missing critical data/unavailable required sources remain, explicitly state the conflict or insufficient evidence rather than guessing."""
+- Strictly obey [Active Memory Gates]: if a terminal abstain/conflict gate is active (e.g., insufficient_independent_evidence, required_source_unavailable, or observation_field_conflict), clearly report insufficient evidence or conflict and do NOT output concrete intercept weapon recommendations.
+- Never claim availability/no-fault status for infrastructure sources (mysql/neo4j/rules) unless explicitly evidenced in [Evidence Memory], and remain strictly consistent with [Reasoning Memory] (never endorse rules/actions that Reasoning Memory concluded do not apply).
+- Include exact entity IDs (e.g., equip_id, platform_id, track_id) alongside entity names and key metrics whenever present in Evidence Memory, and follow any requested output format (such as "关键字段：..." when requested).
+- If unresolved conflicts or missing critical data/unavailable required sources remain, explicitly state the conflict or insufficient evidence rather than guessing.
+- Language Requirement:
+  - All human-readable natural-language content must be written in Simplified Chinese.
+  - Preserve the original wording of retrieved evidence.
+  - Do not translate entity names, identifiers, tool names, database schemas, field names, JSON keys, enum values, SQL or Cypher queries.
+  - This language requirement must not alter the original task semantics, evidence requirements, or execution logic."""
 
 
 class EvaluatorAgent:
@@ -62,6 +81,7 @@ class EvaluatorAgent:
         subtask_id: Optional[str] = None,
         latest_ingest: Optional[Dict[str, Any]] = None,
         latest_observation_preview: str = "",
+        constraint_warning: str = "",
     ) -> EvaluatorDecision:
         ingest_str = (
             json.dumps(latest_ingest, ensure_ascii=False)
@@ -73,10 +93,16 @@ class EvaluatorAgent:
             if latest_observation_preview
             else ""
         )
+        warn_block = (
+            f"\nMEMORY CONSTRAINT VIOLATION WARNING (fix before finishing):\n{constraint_warning}\n"
+            if constraint_warning
+            else ""
+        )
         user_content = (
             f"Active Subtask ID: {subtask_id or '(none)'}\n"
             f"Latest Ingest Summary: {ingest_str}\n"
-            f"{obs_block}\n"
+            f"{obs_block}"
+            f"{warn_block}\n"
             f"Structured WorkingMemory Context:\n{memory_context}\n\n"
             "Return the evaluation JSON."
         )
@@ -84,6 +110,7 @@ class EvaluatorAgent:
             {"role": "system", "content": _EVALUATOR_SYSTEM_PROMPT},
             {"role": "user", "content": user_content},
         ]
+        attempt_records: List[Dict[str, Any]] = []
         try:
             data, _ = chat_json(
                 self.llm_client,
@@ -91,12 +118,15 @@ class EvaluatorAgent:
                 max_retries=self.max_json_retries,
                 temperature=self.temperature,
                 max_tokens=self.max_tokens,
+                out_attempts=attempt_records,
             )
+            meta = dict(getattr(self.llm_client, "last_call_meta", None) or {})
             decision = str(data.get("decision") or "continue").strip().lower()
             if decision not in ("continue", "replan", "finish", "abort"):
                 decision = "continue"
             return EvaluatorDecision(
                 decision=decision,
+                evaluation_status="success",
                 ready_to_decide=bool(data.get("ready_to_decide", decision == "finish")),
                 summary=str(data.get("summary") or "").strip(),
                 invalidated_evidence=list(data.get("invalidated_evidence") or []),
@@ -119,12 +149,50 @@ class EvaluatorAgent:
                 new_gaps=list(data.get("new_gaps") or []),
                 replan_reason=str(data.get("replan_reason") or "").strip(),
                 final_answer=str(data.get("final_answer") or "").strip(),
+                final_claims=[
+                    c for c in (data.get("final_claims") or []) if isinstance(c, dict)
+                ],
+                finish_reason=meta.get("finish_reason"),
+                retry_attempts=attempt_records,
             )
-        except (AgentOutputParseError, Exception) as exc:
+        except AgentOutputParseError as exc:
+            attempts = list(exc.attempt_records or attempt_records)
+            last_meta = dict(
+                exc.last_meta
+                or getattr(self.llm_client, "last_call_meta", None)
+                or {}
+            )
+            c_len = int(last_meta.get("content_len") or 0)
+            r_len = int(last_meta.get("reasoning_content_len") or 0)
             return EvaluatorDecision(
-                decision="continue",
+                decision="eval_failed",
+                evaluation_status="failed",
                 ready_to_decide=False,
-                summary=f"evaluator_parse_fallback: {exc}",
+                summary=(
+                    f"evaluator_parse_fallback：评估器输出解析失败"
+                    f"（{exc.reason}；finish_reason={exc.finish_reason}；"
+                    f"content_len={c_len}；reasoning_len={r_len}；"
+                    f"attempts={len(attempts)}）"
+                ),
+                error_type=type(exc).__name__,
+                error_message=exc.reason,
+                finish_reason=exc.finish_reason,
+                retry_attempts=attempts,
+            )
+        except Exception as exc:
+            last_meta = dict(getattr(self.llm_client, "last_call_meta", None) or {})
+            return EvaluatorDecision(
+                decision="eval_failed",
+                evaluation_status="failed",
+                ready_to_decide=False,
+                summary=(
+                    f"evaluator_parse_fallback：评估器输出解析异常"
+                    f"（{exc}；attempts={len(attempt_records)}）"
+                ),
+                error_type=type(exc).__name__,
+                error_message=str(exc),
+                finish_reason=last_meta.get("finish_reason"),
+                retry_attempts=attempt_records,
             )
 
     def synthesize_final_answer(
@@ -155,4 +223,4 @@ class EvaluatorAgent:
                 or ""
             ).strip()
         except Exception as exc:
-            return f"Unable to synthesize final answer due to LLM error: {exc}"
+            return f"由于模型调用异常，未能生成最终答案：{exc}"

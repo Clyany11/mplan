@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 from abc import ABC, abstractmethod
+from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from .schemas import EvidenceStatus, ObservationRecord
@@ -153,26 +154,85 @@ def _is_blank(value: Any) -> bool:
     return False
 
 
+_EMPTY_STR_VALUES = {"", "none", "null", "nan", "()", "结果为空", "无结果"}
+_NOT_FOUND_STR_PREFIXES = ("未找到规则：", "未找到规则:", "未找到数据源：", "未找到数据源:")
+
+
 def _is_error_text(text: str) -> bool:
     stripped = text.strip().lower()
     return stripped.startswith(("error:", "tool error", "traceback", "exception:"))
 
 
+def _parse_json_payload_diagnostic(
+    raw: Any,
+) -> Tuple[Optional[Any], bool, Optional[str], Optional[str]]:
+    """Parse JSON payload with explicit empty vs malformed format diagnostics.
+
+    Returns ``(payload, is_empty, error_type, error_message)``.
+    """
+    if raw is None:
+        return None, True, None, None
+    if isinstance(raw, (dict, list)):
+        if len(raw) == 0:
+            return raw, True, None, None
+        return raw, False, None, None
+    if not isinstance(raw, str):
+        return None, False, "TypeError", f"Unsupported raw output type: {type(raw).__name__}"
+
+    stripped = raw.strip()
+    if stripped.lower() in _EMPTY_STR_VALUES or stripped.startswith(_NOT_FOUND_STR_PREFIXES):
+        return None, True, None, None
+    if _is_error_text(stripped):
+        return None, False, "ToolOutputError", stripped[:300]
+    is_quoted_json = stripped.startswith('"') and stripped.endswith('"')
+    if not (stripped.startswith(("{", "[")) or is_quoted_json):
+        return (
+            None,
+            False,
+            "InvalidFormatError",
+            f"Expected JSON payload, got text starting with {stripped[:80]!r}",
+        )
+    try:
+        parsed = json.loads(stripped)
+    except Exception as exc:
+        return None, False, type(exc).__name__, str(exc)
+
+    # Defensive unwrap for accidental double-serialized JSON object/array strings
+    if isinstance(parsed, str):
+        inner = parsed.strip()
+        if inner.lower() in _EMPTY_STR_VALUES or inner.startswith(_NOT_FOUND_STR_PREFIXES):
+            return None, True, None, None
+        if inner.startswith(("{", "[")):
+            try:
+                parsed = json.loads(inner)
+            except Exception as exc:
+                return None, False, type(exc).__name__, str(exc)
+        else:
+            return (
+                None,
+                False,
+                "InvalidFormatError",
+                f"Expected JSON object or array, got str starting with {inner[:80]!r}",
+            )
+
+    if not isinstance(parsed, (dict, list)):
+        return (
+            None,
+            False,
+            "InvalidFormatError",
+            f"Expected JSON object or array, got {type(parsed).__name__}",
+        )
+    if len(parsed) == 0:
+        return parsed, True, None, None
+    return parsed, False, None, None
+
+
 def _parse_json_payload(raw: Any) -> Optional[Any]:
     """Safely parse dict/list or JSON string; return None on non-JSON or error text."""
-    if isinstance(raw, (dict, list)):
-        return raw
-    if not isinstance(raw, str):
+    payload, is_empty, err_type, _ = _parse_json_payload_diagnostic(raw)
+    if is_empty or err_type is not None:
         return None
-    stripped = raw.strip()
-    if not stripped or _is_error_text(stripped):
-        return None
-    if not stripped.startswith(("{", "[")):
-        return None
-    try:
-        return json.loads(stripped)
-    except Exception:
-        return None
+    return payload
 
 
 def extract_data_timestamp(
@@ -286,6 +346,70 @@ def _first_non_blank(row: Dict[str, Any], keys: Iterable[str]) -> Optional[str]:
     return None
 
 
+@dataclass
+class AdapterParseOutcome:
+    """Diagnostic result from attempting to parse an ObservationRecord."""
+
+    adapter_name: str
+    candidates: List[Dict[str, Any]] = field(default_factory=list)
+    parsed: bool = True
+    is_empty: bool = False
+    row_count: int = 0
+    error_type: Optional[str] = None
+    error_message: Optional[str] = None
+
+
+def _extract_tabular_rows_diagnostic(
+    raw: Any, adapter_name: str
+) -> Tuple[Optional[List[Any]], Optional[str], Optional[AdapterParseOutcome]]:
+    """Validate tabular envelope (dict with 'rows' list, or list of row dicts)."""
+    payload, is_empty, err_type, err_msg = _parse_json_payload_diagnostic(raw)
+    if is_empty:
+        return None, None, AdapterParseOutcome(
+            adapter_name=adapter_name, parsed=True, is_empty=True, row_count=0
+        )
+    if err_type is not None or payload is None:
+        return None, None, AdapterParseOutcome(
+            adapter_name=adapter_name,
+            parsed=False,
+            is_empty=False,
+            error_type=err_type or "InvalidFormatError",
+            error_message=err_msg or "Failed to parse JSON payload",
+        )
+
+    rows: Optional[List[Any]] = None
+    payload_ts: Optional[str] = None
+    if isinstance(payload, dict):
+        raw_rows = payload.get("rows")
+        if not isinstance(raw_rows, list):
+            return None, None, AdapterParseOutcome(
+                adapter_name=adapter_name,
+                parsed=False,
+                is_empty=False,
+                error_type="InvalidEnvelopeError",
+                error_message="Expected 'rows' list in query result JSON object",
+            )
+        rows = raw_rows
+        payload_ts = extract_data_timestamp(payload)
+    elif isinstance(payload, list):
+        rows = payload
+    else:
+        return None, None, AdapterParseOutcome(
+            adapter_name=adapter_name,
+            parsed=False,
+            is_empty=False,
+            error_type="InvalidEnvelopeError",
+            error_message=f"Unsupported payload type {type(payload).__name__}",
+        )
+
+    if len(rows) == 0:
+        return None, None, AdapterParseOutcome(
+            adapter_name=adapter_name, parsed=True, is_empty=True, row_count=0
+        )
+
+    return rows, payload_ts, None
+
+
 class ObservationAdapter(ABC):
     """Abstract base class for converting ObservationRecord into candidate facts."""
 
@@ -296,6 +420,16 @@ class ObservationAdapter(ABC):
     @abstractmethod
     def parse(self, record: ObservationRecord) -> List[Dict[str, Any]]:
         """Parse ObservationRecord into standardized candidate evidence dicts."""
+
+    def parse_with_diagnostics(self, record: ObservationRecord) -> AdapterParseOutcome:
+        """Parse ObservationRecord and return structured parse/empty/error diagnostics."""
+        candidates = self.parse(record)
+        return AdapterParseOutcome(
+            adapter_name=type(self).__name__,
+            candidates=candidates,
+            parsed=True,
+            is_empty=False,
+        )
 
 
 class RelationalTableAdapter(ObservationAdapter):
@@ -308,22 +442,16 @@ class RelationalTableAdapter(ObservationAdapter):
         )
 
     def parse(self, record: ObservationRecord) -> List[Dict[str, Any]]:
-        payload = _parse_json_payload(record.observation)
-        if payload is None:
-            return []
+        return self.parse_with_diagnostics(record).candidates
 
-        rows: Optional[List[Any]] = None
-        payload_ts: Optional[str] = None
-        if isinstance(payload, dict):
-            raw_rows = payload.get("rows")
-            if isinstance(raw_rows, list):
-                rows = raw_rows
-                payload_ts = extract_data_timestamp(payload)
-        elif isinstance(payload, list):
-            rows = payload
-
-        if not rows:
-            return []
+    def parse_with_diagnostics(self, record: ObservationRecord) -> AdapterParseOutcome:
+        adapter_name = type(self).__name__
+        rows, payload_ts, early_outcome = _extract_tabular_rows_diagnostic(
+            record.observation, adapter_name
+        )
+        if early_outcome is not None:
+            return early_outcome
+        assert rows is not None
 
         candidates: List[Dict[str, Any]] = []
         source = record.tool_name or "Relational DB"
@@ -408,7 +536,13 @@ class RelationalTableAdapter(ObservationAdapter):
                     timestamp=eff_ts,
                 )
 
-        return candidates
+        return AdapterParseOutcome(
+            adapter_name=adapter_name,
+            candidates=candidates,
+            parsed=True,
+            is_empty=False,
+            row_count=len(rows),
+        )
 
 
 class GraphQueryAdapter(ObservationAdapter):
@@ -467,28 +601,112 @@ class GraphQueryAdapter(ObservationAdapter):
                 )
         return node_id
 
+    _ID_EXACT_COLUMNS = {
+        "id",
+        "entity_id",
+        "node_id",
+        "platform_id",
+        "location_id",
+        "loc_id",
+        "equip_id",
+        "src_id",
+        "dst_id",
+    }
+    _NAME_EXACT_COLUMNS = {"name", "label", "title"}
+
+    @classmethod
+    def _is_id_column(cls, col: str) -> bool:
+        if col in _TIME_FIELD_SET:
+            return False
+        lower = col.strip().lower()
+        return (
+            lower in cls._ID_EXACT_COLUMNS
+            or lower.endswith("_id")
+            or lower.endswith(".id")
+        )
+
+    @classmethod
+    def _detect_id_anchors(cls, row: Dict[str, Any]) -> List[Tuple[str, str]]:
+        anchors: List[Tuple[str, str]] = []
+        for col, val in row.items():
+            col_str = str(col).strip()
+            if not cls._is_id_column(col_str):
+                continue
+            if _is_blank(val) or isinstance(val, (dict, list, bool)):
+                continue
+            anchors.append((col_str, str(val).strip()))
+        return anchors
+
+    @staticmethod
+    def _anchor_prefix(col: str) -> str:
+        lower = col.lower()
+        if lower.endswith("_id") and len(col) > 3:
+            return col[:-3] + "_"
+        if lower.endswith(".id") and len(col) > 3:
+            return col[:-3] + "."
+        return ""
+
+    @staticmethod
+    def _is_structural_graph_val(val: Any) -> bool:
+        return isinstance(val, dict) and val.get("type") in (
+            "node",
+            "relationship",
+            "path",
+        )
+
+    @classmethod
+    def _unique_name_subject(
+        cls, non_blank_cols: List[Tuple[str, Any]]
+    ) -> Optional[Tuple[str, str]]:
+        if len(non_blank_cols) <= 1:
+            return None
+        name_candidates: List[Tuple[str, str]] = []
+        for col, val in non_blank_cols:
+            lower = col.lower()
+            if (
+                lower in cls._NAME_EXACT_COLUMNS
+                or lower.endswith("_name")
+                or lower.endswith(".name")
+            ) and not isinstance(val, (dict, list, bool)):
+                name_candidates.append((col, str(val).strip()))
+        if len(name_candidates) == 1:
+            return name_candidates[0]
+        return None
+
     def parse(self, record: ObservationRecord) -> List[Dict[str, Any]]:
-        payload = _parse_json_payload(record.observation)
-        if payload is None:
-            return []
+        return self.parse_with_diagnostics(record).candidates
 
-        rows: Optional[List[Any]] = None
-        payload_ts: Optional[str] = None
-        if isinstance(payload, dict):
-            raw_rows = payload.get("rows")
-            if isinstance(raw_rows, list):
-                rows = raw_rows
-                payload_ts = extract_data_timestamp(payload)
-        elif isinstance(payload, list):
-            rows = payload
-
-        if not rows:
-            return []
+    def parse_with_diagnostics(self, record: ObservationRecord) -> AdapterParseOutcome:
+        adapter_name = type(self).__name__
+        rows, payload_ts, early_outcome = _extract_tabular_rows_diagnostic(
+            record.observation, adapter_name
+        )
+        if early_outcome is not None:
+            return early_outcome
+        assert rows is not None
 
         candidates: List[Dict[str, Any]] = []
         source = record.tool_name or "Graph DB"
+        obs_tag = record.observation_id or "obs"
 
-        for row in rows:
+        # Precompute single/composite anchor occurrence counts across rows so
+        # multi-row results for the same subject do not collide within one observation.
+        anchor_row_counts: Dict[str, int] = {}
+        for r in rows:
+            if not isinstance(r, dict) or not r:
+                continue
+            r_anchors = self._detect_id_anchors(r)
+            seen_vals: List[str] = []
+            for _, aval in r_anchors:
+                if aval not in seen_vals:
+                    seen_vals.append(aval)
+            for aval in seen_vals:
+                anchor_row_counts[aval] = anchor_row_counts.get(aval, 0) + 1
+            if len(seen_vals) >= 2:
+                comp = "<->".join(seen_vals)
+                anchor_row_counts[comp] = anchor_row_counts.get(comp, 0) + 1
+
+        for row_idx, row in enumerate(rows):
             if not isinstance(row, dict) or not row:
                 continue
             row_ts = extract_data_timestamp(row)
@@ -613,7 +831,7 @@ class GraphQueryAdapter(ObservationAdapter):
                                 timestamp=eff_ts,
                             )
 
-            # 2. Tabular Cypher projection rows (pair or single-entity)
+            # 2. Tabular Cypher projection rows (pair anchor candidates)
             pair_src: Optional[str] = None
             pair_dst: Optional[str] = None
             pair_keys_used: Tuple[str, str] = ("", "")
@@ -668,11 +886,7 @@ class GraphQueryAdapter(ObservationAdapter):
                 for col, val in row.items():
                     if _is_blank(val) or col in _TIME_FIELD_SET:
                         continue
-                    if isinstance(val, dict) and val.get("type") in (
-                        "node",
-                        "relationship",
-                        "path",
-                    ):
+                    if self._is_structural_graph_val(val):
                         continue
                     if col in pair_keys_used or col in (
                         "hazard_type",
@@ -695,42 +909,182 @@ class GraphQueryAdapter(ObservationAdapter):
             if handled_structural:
                 continue
 
-            single_anchor = _first_non_blank(
-                row,
-                ("platform_id", "location_id", "l.id", "p.id", "id", "entity_id"),
-            )
-            if not single_anchor:
+            # 3. General domain-agnostic tabular row extraction (single/multi/zero ID anchors)
+            id_anchors = self._detect_id_anchors(row)
+
+            # 3a. Single ID anchor in row
+            if len(id_anchors) == 1:
+                anchor_col, anchor_val = id_anchors[0]
+                row_scope = (
+                    f"{obs_tag}:row_{row_idx + 1}"
+                    if anchor_row_counts.get(anchor_val, 0) > 1
+                    else "global"
+                )
+                before_cnt = len(candidates)
+                for col, val in row.items():
+                    col_str = str(col).strip()
+                    if _is_blank(val) or col_str in _TIME_FIELD_SET:
+                        continue
+                    if self._is_structural_graph_val(val):
+                        continue
+                    if col_str == anchor_col:
+                        continue
+                    _emit_flattened(
+                        candidates,
+                        subject=anchor_val,
+                        predicate=col_str,
+                        raw_value=val,
+                        source=source,
+                        observation_id=record.observation_id,
+                        timestamp=eff_ts,
+                        scope=row_scope,
+                    )
+                # Anchor-only / single-column fallback (e.g. {"l.id": "LOC-B32"} or all others null)
+                if len(candidates) == before_cnt:
+                    candidates.append(
+                        make_candidate(
+                            subject=anchor_val,
+                            predicate=anchor_col,
+                            value=anchor_val,
+                            source=source,
+                            observation_id=record.observation_id,
+                            timestamp=eff_ts,
+                            scope=row_scope,
+                        )
+                    )
                 continue
 
-            for col, val in row.items():
-                if _is_blank(val) or col in _TIME_FIELD_SET:
-                    continue
-                if isinstance(val, dict) and val.get("type") in (
-                    "node",
-                    "relationship",
-                    "path",
-                ):
-                    continue
-                if str(val).strip() == single_anchor and col in (
-                    "platform_id",
-                    "location_id",
-                    "l.id",
-                    "p.id",
-                    "id",
-                    "entity_id",
-                ):
-                    continue
+            # 3b. Multiple ID anchors in row (aliased multi-entity / multi-hop projections)
+            if len(id_anchors) >= 2:
+                anchor_cols_set = {acol for acol, _ in id_anchors}
+                anchor_prefixes = [
+                    (acol, aval, self._anchor_prefix(acol))
+                    for acol, aval in id_anchors
+                ]
+                matched_counts = {acol: 0 for acol, _ in id_anchors}
+
+                unique_vals: List[str] = []
+                for _, aval in id_anchors:
+                    if aval not in unique_vals:
+                        unique_vals.append(aval)
+                composite_subj = "<->".join(unique_vals)
+                comp_scope = (
+                    f"{obs_tag}:row_{row_idx + 1}"
+                    if anchor_row_counts.get(composite_subj, 0) > 1
+                    else "global"
+                )
+
+                unmatched_cols: List[Tuple[str, Any]] = []
+                for col, val in row.items():
+                    col_str = str(col).strip()
+                    if (
+                        _is_blank(val)
+                        or col_str in _TIME_FIELD_SET
+                        or col_str in anchor_cols_set
+                        or self._is_structural_graph_val(val)
+                    ):
+                        continue
+
+                    col_lower = col_str.lower()
+                    best_len = 0
+                    matches: List[Tuple[str, str, str]] = []
+                    for acol, aval, pref in anchor_prefixes:
+                        if not pref:
+                            continue
+                        if col_lower.startswith(pref.lower()):
+                            if len(pref) > best_len:
+                                best_len = len(pref)
+                                matches = [(acol, aval, pref)]
+                            elif len(pref) == best_len:
+                                matches.append((acol, aval, pref))
+
+                    if len(matches) == 1:
+                        m_col, m_val, m_pref = matches[0]
+                        matched_counts[m_col] += 1
+                        sub_pred = col_str[len(m_pref):].strip() or col_str
+                        target_scope = (
+                            f"{obs_tag}:row_{row_idx + 1}"
+                            if anchor_row_counts.get(m_val, 0) > 1
+                            else "global"
+                        )
+                        _emit_flattened(
+                            candidates,
+                            subject=m_val,
+                            predicate=sub_pred,
+                            raw_value=val,
+                            source=source,
+                            observation_id=record.observation_id,
+                            timestamp=eff_ts,
+                            scope=target_scope,
+                        )
+                    else:
+                        unmatched_cols.append((col_str, val))
+
+                if len(id_anchors) > 2 or any(cnt == 0 for cnt in matched_counts.values()):
+                    for acol, aval in id_anchors:
+                        candidates.append(
+                            make_candidate(
+                                subject=composite_subj,
+                                predicate=acol,
+                                value=aval,
+                                source=source,
+                                observation_id=record.observation_id,
+                                timestamp=eff_ts,
+                                scope=comp_scope,
+                            )
+                        )
+
+                for col_str, val in unmatched_cols:
+                    _emit_flattened(
+                        candidates,
+                        subject=composite_subj,
+                        predicate=col_str,
+                        raw_value=val,
+                        source=source,
+                        observation_id=record.observation_id,
+                        timestamp=eff_ts,
+                        scope=comp_scope,
+                    )
+                continue
+
+            # 3c. No ID anchor in row (name-anchored or aggregate/scalar projections)
+            non_blank_cols: List[Tuple[str, Any]] = [
+                (str(col).strip(), val)
+                for col, val in row.items()
+                if not _is_blank(val)
+                and str(col).strip() not in _TIME_FIELD_SET
+                and not self._is_structural_graph_val(val)
+                and not (isinstance(val, list) and len(val) == 0)
+            ]
+            if not non_blank_cols:
+                continue
+
+            name_subj = self._unique_name_subject(non_blank_cols)
+            if name_subj is not None:
+                name_col, subject_val = name_subj
+                emit_cols = [(c, v) for c, v in non_blank_cols if c != name_col]
+            else:
+                subject_val = f"{obs_tag}:row_{row_idx + 1}"
+                emit_cols = non_blank_cols
+
+            for col_str, val in emit_cols:
                 _emit_flattened(
                     candidates,
-                    subject=single_anchor,
-                    predicate=str(col),
+                    subject=subject_val,
+                    predicate=col_str,
                     raw_value=val,
                     source=source,
                     observation_id=record.observation_id,
                     timestamp=eff_ts,
                 )
 
-        return candidates
+        return AdapterParseOutcome(
+            adapter_name=adapter_name,
+            candidates=candidates,
+            parsed=True,
+            is_empty=False,
+            row_count=len(rows),
+        )
 
 
 class ScenarioObservationAdapter(ObservationAdapter):
@@ -740,15 +1094,41 @@ class ScenarioObservationAdapter(ObservationAdapter):
         return (record.tool_name or "").strip().lower() == "scenario.observation_lookup"
 
     def parse(self, record: ObservationRecord) -> List[Dict[str, Any]]:
-        payload = _parse_json_payload(record.observation)
-        if not isinstance(payload, dict):
-            return []
+        return self.parse_with_diagnostics(record).candidates
+
+    def parse_with_diagnostics(self, record: ObservationRecord) -> AdapterParseOutcome:
+        adapter_name = type(self).__name__
+        payload, is_empty, err_type, err_msg = _parse_json_payload_diagnostic(
+            record.observation
+        )
+        if is_empty:
+            return AdapterParseOutcome(
+                adapter_name=adapter_name, parsed=True, is_empty=True, row_count=0
+            )
+        if err_type is not None or not isinstance(payload, dict):
+            return AdapterParseOutcome(
+                adapter_name=adapter_name,
+                parsed=False,
+                is_empty=False,
+                error_type=err_type or "InvalidEnvelopeError",
+                error_message=err_msg or "Expected JSON object for scenario observation",
+            )
 
         reports = payload.get("arrived_reports")
         if reports is None:
             reports = payload.get("已到达报告")
-        if not isinstance(reports, list) or not reports:
-            return []
+        if not isinstance(reports, list):
+            return AdapterParseOutcome(
+                adapter_name=adapter_name,
+                parsed=False,
+                is_empty=False,
+                error_type="InvalidEnvelopeError",
+                error_message="Missing 'arrived_reports' list in scenario observation",
+            )
+        if not reports:
+            return AdapterParseOutcome(
+                adapter_name=adapter_name, parsed=True, is_empty=True, row_count=0
+            )
 
         as_of = payload.get("as_of_s")
         if as_of is None:
@@ -841,7 +1221,13 @@ class ScenarioObservationAdapter(ObservationAdapter):
                         status=EvidenceStatus.VALID,
                     )
 
-        return candidates
+        return AdapterParseOutcome(
+            adapter_name=adapter_name,
+            candidates=candidates,
+            parsed=True,
+            is_empty=False,
+            row_count=len(reports),
+        )
 
 
 class ScenarioSourceStatusAdapter(ObservationAdapter):
@@ -851,9 +1237,25 @@ class ScenarioSourceStatusAdapter(ObservationAdapter):
         return (record.tool_name or "").strip().lower() == "scenario.source_status_lookup"
 
     def parse(self, record: ObservationRecord) -> List[Dict[str, Any]]:
-        payload = _parse_json_payload(record.observation)
-        if not isinstance(payload, dict):
-            return []
+        return self.parse_with_diagnostics(record).candidates
+
+    def parse_with_diagnostics(self, record: ObservationRecord) -> AdapterParseOutcome:
+        adapter_name = type(self).__name__
+        payload, is_empty, err_type, err_msg = _parse_json_payload_diagnostic(
+            record.observation
+        )
+        if is_empty:
+            return AdapterParseOutcome(
+                adapter_name=adapter_name, parsed=True, is_empty=True, row_count=0
+            )
+        if err_type is not None or not isinstance(payload, dict):
+            return AdapterParseOutcome(
+                adapter_name=adapter_name,
+                parsed=False,
+                is_empty=False,
+                error_type=err_type or "InvalidEnvelopeError",
+                error_message=err_msg or "Expected JSON object for source status",
+            )
 
         as_of = payload.get("as_of_s")
         if as_of is None:
@@ -862,6 +1264,7 @@ class ScenarioSourceStatusAdapter(ObservationAdapter):
         scope = f"scenario:as_of_{eff_ts}" if eff_ts is not None else "global"
 
         items: List[Dict[str, Any]] = []
+        found_list_key = False
         for list_key in (
             "observation_sources",
             "观测来源",
@@ -872,10 +1275,21 @@ class ScenarioSourceStatusAdapter(ObservationAdapter):
         ):
             val = payload.get(list_key)
             if isinstance(val, list):
+                found_list_key = True
                 items.extend(x for x in val if isinstance(x, dict))
 
+        if not found_list_key:
+            return AdapterParseOutcome(
+                adapter_name=adapter_name,
+                parsed=False,
+                is_empty=False,
+                error_type="InvalidEnvelopeError",
+                error_message="Missing source list keys in source_status payload",
+            )
         if not items:
-            return []
+            return AdapterParseOutcome(
+                adapter_name=adapter_name, parsed=True, is_empty=True, row_count=0
+            )
 
         candidates: List[Dict[str, Any]] = []
         source = record.tool_name or "scenario.source_status_lookup"
@@ -902,7 +1316,13 @@ class ScenarioSourceStatusAdapter(ObservationAdapter):
                     scope=scope,
                 )
 
-        return candidates
+        return AdapterParseOutcome(
+            adapter_name=adapter_name,
+            candidates=candidates,
+            parsed=True,
+            is_empty=False,
+            row_count=len(items),
+        )
 
 
 class RulesLookupAdapter(ObservationAdapter):
@@ -912,15 +1332,40 @@ class RulesLookupAdapter(ObservationAdapter):
         return (record.tool_name or "").strip().lower() == "rules.lookup"
 
     def parse(self, record: ObservationRecord) -> List[Dict[str, Any]]:
+        return self.parse_with_diagnostics(record).candidates
+
+    def parse_with_diagnostics(self, record: ObservationRecord) -> AdapterParseOutcome:
+        adapter_name = type(self).__name__
+        if record.observation is None:
+            return AdapterParseOutcome(
+                adapter_name=adapter_name, parsed=True, is_empty=True, row_count=0
+            )
         if not isinstance(record.observation, str):
-            return []
+            return AdapterParseOutcome(
+                adapter_name=adapter_name,
+                parsed=False,
+                is_empty=False,
+                error_type="TypeError",
+                error_message=f"Expected str for rules.lookup, got {type(record.observation).__name__}",
+            )
         text = record.observation.strip()
-        if not text:
-            return []
+        if text.lower() in _EMPTY_STR_VALUES or text.startswith(("未找到规则：", "未找到规则:")):
+            return AdapterParseOutcome(
+                adapter_name=adapter_name, parsed=True, is_empty=True, row_count=0
+            )
+        if _is_error_text(text):
+            return AdapterParseOutcome(
+                adapter_name=adapter_name,
+                parsed=False,
+                is_empty=False,
+                error_type="ToolOutputError",
+                error_message=text[:300],
+            )
 
         candidates: List[Dict[str, Any]] = []
         source = record.tool_name or "rules.lookup"
-        for line in text.splitlines():
+        lines = [line for line in text.splitlines() if line.strip()]
+        for line in lines:
             match = _RULE_LINE_RE.match(line)
             if match:
                 rule_id = match.group(1).strip()
@@ -962,7 +1407,13 @@ class RulesLookupAdapter(ObservationAdapter):
                     )
                 )
 
-        return candidates
+        return AdapterParseOutcome(
+            adapter_name=adapter_name,
+            candidates=candidates,
+            parsed=True,
+            is_empty=False,
+            row_count=len(lines),
+        )
 
 
 class UnstructuredAdapter(ObservationAdapter):
@@ -982,14 +1433,60 @@ class UnstructuredAdapter(ObservationAdapter):
         return True
 
     def parse(self, record: ObservationRecord) -> List[Dict[str, Any]]:
+        return self.parse_with_diagnostics(record).candidates
+
+    def parse_with_diagnostics(self, record: ObservationRecord) -> AdapterParseOutcome:
+        adapter_name = type(self).__name__
+        raw = record.observation
+        if raw is None:
+            return AdapterParseOutcome(
+                adapter_name=adapter_name, parsed=True, is_empty=True, row_count=0
+            )
+        if isinstance(raw, str):
+            stripped = raw.strip()
+            if stripped.lower() in _EMPTY_STR_VALUES:
+                return AdapterParseOutcome(
+                    adapter_name=adapter_name, parsed=True, is_empty=True, row_count=0
+                )
+            if _is_error_text(stripped):
+                return AdapterParseOutcome(
+                    adapter_name=adapter_name,
+                    parsed=False,
+                    is_empty=False,
+                    error_type="ToolOutputError",
+                    error_message=stripped[:300],
+                )
+        elif isinstance(raw, (list, dict)) and len(raw) == 0:
+            return AdapterParseOutcome(
+                adapter_name=adapter_name, parsed=True, is_empty=True, row_count=0
+            )
+
         if self.extractor is None:
-            return []
+            return AdapterParseOutcome(
+                adapter_name=adapter_name,
+                parsed=False,
+                is_empty=False,
+                error_type="NoExtractorError",
+                error_message="No deterministic adapter matched and no unstructured extractor is configured",
+            )
         try:
             raw_items = self.extractor(record)
-        except Exception:
-            return []
+        except Exception as exc:
+            return AdapterParseOutcome(
+                adapter_name=adapter_name,
+                parsed=False,
+                is_empty=False,
+                error_type=type(exc).__name__,
+                error_message=str(exc),
+            )
         if not isinstance(raw_items, list):
-            return []
+            return AdapterParseOutcome(
+                adapter_name=adapter_name,
+                parsed=False,
+                is_empty=False,
+                error_type="InvalidExtractorOutputError",
+                error_message=f"Expected list from extractor, got {type(raw_items).__name__}",
+            )
 
         candidates: List[Dict[str, Any]] = []
         for item in raw_items:
@@ -1015,7 +1512,13 @@ class UnstructuredAdapter(ObservationAdapter):
                     status=EvidenceStatus.PENDING_VERIFY,
                 )
             )
-        return candidates
+        return AdapterParseOutcome(
+            adapter_name=adapter_name,
+            candidates=candidates,
+            parsed=True,
+            is_empty=False,
+            row_count=len(raw_items),
+        )
 
 
 def default_deterministic_adapters() -> List[ObservationAdapter]:
@@ -1044,8 +1547,20 @@ class AdapterRegistry:
         )
         self.unstructured_adapter = UnstructuredAdapter(extractor=unstructured_extractor)
 
-    def parse(self, record: ObservationRecord) -> List[Dict[str, Any]]:
+    def select_adapter(self, record: ObservationRecord) -> ObservationAdapter:
+        """Select the first matching adapter for the given ObservationRecord."""
         for adapter in self.adapters:
             if adapter.can_handle(record):
-                return adapter.parse(record)
-        return self.unstructured_adapter.parse(record)
+                return adapter
+        return self.unstructured_adapter
+
+    def parse_with_diagnostics(self, record: ObservationRecord) -> AdapterParseOutcome:
+        """Route ObservationRecord to selected adapter and return structured diagnostics."""
+        adapter = self.select_adapter(record)
+        outcome = adapter.parse_with_diagnostics(record)
+        if not outcome.adapter_name:
+            outcome.adapter_name = type(adapter).__name__
+        return outcome
+
+    def parse(self, record: ObservationRecord) -> List[Dict[str, Any]]:
+        return self.parse_with_diagnostics(record).candidates

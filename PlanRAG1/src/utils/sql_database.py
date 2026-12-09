@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import os
+import re
 import warnings
 from typing import Any, Iterable, List, Optional, Sequence
 
@@ -11,9 +13,40 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.exc import ProgrammingError, SQLAlchemyError
 from sqlalchemy.schema import CreateTable
 
-from langchain.utils import get_from_env
+try:
+    from langchain.utils import get_from_env
+except ImportError:  # pragma: no cover
+    def get_from_env(
+        key: str, env_key: str, default: Optional[str] = None
+    ) -> str:
+        """Fallback environment variable lookup when langchain is absent."""
+        val = os.environ.get(env_key)
+        if val is not None and val != "":
+            return val
+        if default is not None:
+            return default
+        raise ValueError(
+            f"Did not find {key}, please add an environment variable `{env_key}`."
+        )
 
 import pandas as pd
+
+_SQL_SINGLE_QUOTED_RE = re.compile(r"'([^'\\]|\\.|'')*'")
+
+
+def _escape_literal_colons(sql_str: str) -> str:
+    """Escape unescaped ':' inside SQL single-quoted string literals for text()."""
+    def _repl(match: re.Match[str]) -> str:
+        literal = match.group(0)
+        return re.sub(r"(?<!\\):", r"\\:", literal)
+
+    return _SQL_SINGLE_QUOTED_RE.sub(_repl, sql_str)
+
+
+def _prepare_text_clause(command: str, has_params: bool):
+    """Build a SQLAlchemy TextClause without corrupting '%' wildcards or string colons."""
+    prepared = command if has_params else _escape_literal_colons(command)
+    return text(prepared)
 
 def _format_index(index: sqlalchemy.engine.interfaces.ReflectedIndex) -> str:
     return (
@@ -477,13 +510,14 @@ class SQLDatabase:
             return f"Error: {e}"
 
     # Similar to run, but return results in more structured form
-    def query(self, command: str) -> str:
+    def query(self, command: str, params: Optional[dict] = None) -> str:
         command = "\n".join(
             [q for q in command.split("\n") if "```" not in q]
         ).strip()
+        stmt = _prepare_text_clause(command, has_params=params is not None)
         with self._engine.begin() as connection:
             try:
-                result = pd.read_sql_query(sql=command, con=connection)
+                result = pd.read_sql_query(sql=stmt, con=connection, params=params)
             except Exception as error:
                 return f"Error: {error}"
 

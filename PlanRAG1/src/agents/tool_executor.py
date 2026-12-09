@@ -43,10 +43,14 @@ class ToolExecutor:
     def available_tool_names(self) -> List[str]:
         return list(self._order)
 
-    def format_tools_for_prompt(self, *, max_desc_chars: int = 800) -> str:
+    def format_tools_for_prompt(
+        self, *, max_desc_chars: int = 0, unescape_braces: bool = True
+    ) -> str:
         lines: List[str] = []
         for name in self._order:
             desc = self._specs[name].description.strip()
+            if unescape_braces and desc:
+                desc = desc.replace("{{", "{").replace("}}", "}")
             if max_desc_chars > 0 and len(desc) > max_desc_chars:
                 desc = desc[: max_desc_chars - 3] + "..."
             lines.append(f"- {name}: {desc}" if desc else f"- {name}")

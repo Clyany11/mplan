@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import logging
 import math
 import re
 from enum import Enum
@@ -11,14 +12,16 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple, Union
 from uuid import uuid4
 
-from .adapters import AdapterRegistry, ObservationAdapter
+from .adapters import AdapterParseOutcome, AdapterRegistry, ObservationAdapter
 from .schemas import (
     ContextTraceRecord,
+    DecisionGate,
     EvalFeedbackRecord,
     EvidenceItem,
     EvidenceStatus,
     ExceptionRecord,
     ExecutionLog,
+    ExtractionStatus,
     GapItem,
     GapStatus,
     GapType,
@@ -31,9 +34,12 @@ from .schemas import (
     SubtaskItem,
     SubtaskStatus,
     TaskMemory,
+    ToolExecutionStatus,
     WorkingMemory,
     _utc_now_iso,
 )
+
+logger = logging.getLogger(__name__)
 
 _EMPTY_TEXT_MARKERS = {"", "[]", "{}", "()", "none", "null", "nan", "结果为空", "无结果"}
 _SOFT_ERROR_PREFIXES = ("error:", "tool error", "traceback", "exception:")
@@ -250,6 +256,7 @@ class MemoryManager:
         self._rs_seq = 0
         self._gap_seq = 0
         self._mut_seq = 0
+        self._gate_seq = 0
         self._active_gap_collector: Optional[List[str]] = None
         self._selective_selector = selective_selector
         self._adapter_registry = AdapterRegistry(
@@ -368,6 +375,7 @@ class MemoryManager:
         self._rs_seq = 0
         self._gap_seq = 0
         self._mut_seq = 0
+        self._gate_seq = 0
         self._active_gap_collector = None
 
         plan_items = [
@@ -408,6 +416,21 @@ class MemoryManager:
 
         return self.working_memory
 
+    @staticmethod
+    def _diagnostic_payload(record: ObservationRecord) -> Dict[str, Any]:
+        """Build the 9-field diagnostic summary for an ObservationRecord."""
+        return {
+            "observation_id": record.observation_id,
+            "tool_name": record.tool_name,
+            "adapter_name": record.adapter_name,
+            "raw_output_type": record.raw_output_type,
+            "tool_execution_status": _enum_str(record.tool_execution_status),
+            "parse_status": _enum_str(record.parse_status),
+            "extraction_status": _enum_str(record.extraction_status),
+            "error_type": record.error_type,
+            "error_message": record.error_message,
+        }
+
     def ingest_observation(
         self,
         subtask_id: Optional[str],
@@ -421,6 +444,17 @@ class MemoryManager:
         self._step += 1
         observation_id = self._next_id("obs", "_obs_seq")
 
+        selected_adapter = self._adapter_registry.select_adapter(
+            ObservationRecord(
+                observation_id=observation_id,
+                action=action_input,
+                observation=raw_output,
+                tool_name=str(tool_name or ""),
+                subtask_id=subtask_id,
+            )
+        )
+        adapter_name = type(selected_adapter).__name__
+
         # (a) Persist raw observation first for complete auditability.
         record = ObservationRecord(
             observation_id=observation_id,
@@ -430,22 +464,33 @@ class MemoryManager:
             subtask_id=subtask_id,
             error=str(error) if error is not None and str(error).strip() != "" else None,
             parse_status=ParseStatus.SKIPPED,
+            adapter_name=adapter_name,
+            raw_output_type=type(raw_output).__name__,
+            tool_execution_status=ToolExecutionStatus.SUCCESS.value,
+            extraction_status=ExtractionStatus.SKIPPED.value,
         )
         log.observations.append(record)
         self._observation_index[observation_id] = record
 
-        # (b) Explicit or soft tool error handling.
+        # (b) State 1: Tool execution failed (explicit error or soft tool error string).
         if record.error is not None:
+            record.tool_execution_status = ToolExecutionStatus.FAILED.value
             record.parse_status = ParseStatus.FAILED
+            record.extraction_status = ExtractionStatus.TOOL_FAILED.value
+            record.error_type = "ToolExecutionError"
+            record.error_message = record.error
+            diag = self._diagnostic_payload(record)
             log.exceptions.append(
                 ExceptionRecord(
                     stage="tool_execution",
-                    error_type="ToolExecutionError",
+                    error_type=record.error_type,
                     message=record.error,
                     subtask_id=subtask_id,
                     observation_id=observation_id,
+                    details=diag,
                 )
             )
+            logger.warning("Observation ingestion failed (tool_execution): %s", diag)
             gap = self._record_gap(
                 description=(
                     f"Tool '{record.tool_name}' failed for observation_id="
@@ -458,18 +503,18 @@ class MemoryManager:
                 observation_id=observation_id,
             )
             return {
-                "observation_id": observation_id,
-                "parse_status": record.parse_status.value,
+                **diag,
                 "evidence_ids": [],
                 "gap_ids": [gap.gap_id],
                 "candidate_count": 0,
             }
 
         if record.tool_name.strip().lower() == "self thinking":
+            record.tool_execution_status = ToolExecutionStatus.SKIPPED.value
             record.parse_status = ParseStatus.SKIPPED
+            record.extraction_status = ExtractionStatus.SKIPPED.value
             return {
-                "observation_id": observation_id,
-                "parse_status": record.parse_status.value,
+                **self._diagnostic_payload(record),
                 "evidence_ids": [],
                 "gap_ids": [],
                 "candidate_count": 0,
@@ -477,16 +522,23 @@ class MemoryManager:
 
         soft_error = _detect_soft_tool_error(raw_output)
         if soft_error is not None:
+            record.tool_execution_status = ToolExecutionStatus.FAILED.value
             record.parse_status = ParseStatus.FAILED
+            record.extraction_status = ExtractionStatus.TOOL_FAILED.value
+            record.error_type = "ToolOutputError"
+            record.error_message = soft_error
+            diag = self._diagnostic_payload(record)
             log.exceptions.append(
                 ExceptionRecord(
                     stage="tool_output_error",
-                    error_type="ToolOutputError",
+                    error_type=record.error_type,
                     message=soft_error,
                     subtask_id=subtask_id,
                     observation_id=observation_id,
+                    details=diag,
                 )
             )
+            logger.warning("Observation ingestion failed (tool_output_error): %s", diag)
             gap = self._record_gap(
                 description=(
                     f"Tool '{record.tool_name}' returned error/truncated output "
@@ -499,75 +551,146 @@ class MemoryManager:
                 observation_id=observation_id,
             )
             return {
-                "observation_id": observation_id,
-                "parse_status": record.parse_status.value,
+                **diag,
                 "evidence_ids": [],
                 "gap_ids": [gap.gap_id],
                 "candidate_count": 0,
             }
 
-        # (c) Run adapters deterministically.
-        candidates: List[Dict[str, Any]] = []
-        adapter_error: Optional[Exception] = None
+        # (c) Run adapters deterministically with structured diagnostics.
+        outcome: AdapterParseOutcome
         try:
-            candidates = self._adapter_registry.parse(record)
+            outcome = self._adapter_registry.parse_with_diagnostics(record)
         except Exception as exc:
-            adapter_error = exc
+            outcome = AdapterParseOutcome(
+                adapter_name=adapter_name,
+                candidates=[],
+                parsed=False,
+                is_empty=False,
+                row_count=0,
+                error_type=type(exc).__name__,
+                error_message=str(exc),
+            )
+        record.adapter_name = outcome.adapter_name or adapter_name
+
+        # State 2: Tool execution succeeded, result is empty / not found.
+        if outcome.is_empty or (
+            outcome.parsed
+            and not outcome.candidates
+            and (_is_empty_output(raw_output) or _is_not_found_text(raw_output))
+        ):
+            record.tool_execution_status = ToolExecutionStatus.SUCCESS.value
+            record.parse_status = ParseStatus.EMPTY
+            record.extraction_status = ExtractionStatus.EMPTY.value
+            gap = self._record_gap(
+                description=(
+                    f"Tool '{record.tool_name}' returned empty output "
+                    f"(observation_id={observation_id})."
+                ),
+                related_task_id=subtask_id,
+                gap_type=GapType.NOT_FOUND,
+                status=GapStatus.UNRESOLVABLE,
+                reason="empty_observation",
+                observation_id=observation_id,
+            )
+            return {
+                **self._diagnostic_payload(record),
+                "evidence_ids": [],
+                "gap_ids": [gap.gap_id],
+                "candidate_count": 0,
+            }
+
+        # State 3: Tool execution succeeded, result failed to parse.
+        if not outcome.parsed:
+            record.tool_execution_status = ToolExecutionStatus.SUCCESS.value
+            record.parse_status = ParseStatus.FAILED
+            record.extraction_status = ExtractionStatus.PARSE_FAILED.value
+            record.error_type = outcome.error_type or "ParseError"
+            record.error_message = (
+                outcome.error_message
+                or f"Adapter {record.adapter_name} failed to parse payload."
+            )
+            diag = self._diagnostic_payload(record)
             log.exceptions.append(
                 ExceptionRecord(
                     stage="adapter_parse",
-                    error_type=type(exc).__name__,
-                    message=str(exc),
+                    error_type=record.error_type,
+                    message=record.error_message,
                     subtask_id=subtask_id,
                     observation_id=observation_id,
+                    details=diag,
                 )
             )
-
-        if not candidates:
-            if adapter_error is None and (
-                _is_empty_output(raw_output) or _is_not_found_text(raw_output)
-            ):
-                record.parse_status = ParseStatus.EMPTY
-                gap = self._record_gap(
-                    description=(
-                        f"Tool '{record.tool_name}' returned empty output "
-                        f"(observation_id={observation_id})."
-                    ),
-                    related_task_id=subtask_id,
-                    gap_type=GapType.NOT_FOUND,
-                    status=GapStatus.UNRESOLVABLE,
-                    reason="empty_observation",
-                    observation_id=observation_id,
-                )
-            else:
-                record.parse_status = ParseStatus.FAILED
-                gap = self._record_gap(
-                    description=(
-                        f"Unable to reliably parse non-empty output from '{record.tool_name}'; "
-                        f"raw output preserved at observation_id={observation_id}."
-                    ),
-                    related_task_id=subtask_id,
-                    gap_type=GapType.UNQUERIED,
-                    status=GapStatus.OPEN,
-                    reason="unparseable_observation",
-                    observation_id=observation_id,
-                )
+            logger.warning("Observation ingestion failed (adapter_parse): %s", diag)
+            gap = self._record_gap(
+                description=(
+                    f"Failed to parse output from '{record.tool_name}' via "
+                    f"{record.adapter_name} (observation_id={observation_id}, "
+                    f"{record.error_type}: {record.error_message}); raw output preserved."
+                ),
+                related_task_id=subtask_id,
+                gap_type=GapType.UNQUERIED,
+                status=GapStatus.OPEN,
+                reason="unparseable_observation",
+                observation_id=observation_id,
+            )
             return {
-                "observation_id": observation_id,
-                "parse_status": record.parse_status.value,
+                **diag,
                 "evidence_ids": [],
                 "gap_ids": [gap.gap_id],
                 "candidate_count": 0,
             }
 
-        # (d) Route parsed candidates through Merge / Conflict / Insert + Associate.
+        # State 4: Tool execution & parsing succeeded, but 0 valid evidence items extracted.
+        if not outcome.candidates:
+            record.tool_execution_status = ToolExecutionStatus.SUCCESS.value
+            record.parse_status = ParseStatus.SUCCESS
+            record.extraction_status = ExtractionStatus.NO_EVIDENCE.value
+            record.error_type = "NoExtractableEvidence"
+            record.error_message = (
+                f"Parsed {outcome.row_count} row(s) via {record.adapter_name}, "
+                "but no extractable entity/fact evidence items were found."
+            )
+            diag = self._diagnostic_payload(record)
+            log.exceptions.append(
+                ExceptionRecord(
+                    stage="evidence_extraction",
+                    error_type=record.error_type,
+                    message=record.error_message,
+                    subtask_id=subtask_id,
+                    observation_id=observation_id,
+                    details=diag,
+                )
+            )
+            logger.warning("Observation yielded no extractable evidence: %s", diag)
+            gap = self._record_gap(
+                description=(
+                    f"Tool '{record.tool_name}' parsed cleanly via {record.adapter_name} "
+                    f"(observation_id={observation_id}, rows={outcome.row_count}) "
+                    "but yielded 0 extractable evidence items."
+                ),
+                related_task_id=subtask_id,
+                gap_type=GapType.UNQUERIED,
+                status=GapStatus.OPEN,
+                reason="no_extractable_evidence",
+                observation_id=observation_id,
+            )
+            return {
+                **diag,
+                "evidence_ids": [],
+                "gap_ids": [gap.gap_id],
+                "candidate_count": 0,
+            }
+
+        # (d) State 5: Route parsed candidates through Merge / Conflict / Insert + Associate.
+        record.tool_execution_status = ToolExecutionStatus.SUCCESS.value
         record.parse_status = ParseStatus.SUCCESS
         evidence_ids: List[str] = []
         created_gap_ids: List[str] = []
         prev_collector = self._active_gap_collector
         self._active_gap_collector = created_gap_ids
         try:
-            for candidate in candidates:
+            for candidate in outcome.candidates:
                 item = self._ingest_fact(
                     candidate,
                     observation_id=observation_id,
@@ -575,15 +698,51 @@ class MemoryManager:
                 )
                 if item.evidence_id not in evidence_ids:
                     evidence_ids.append(item.evidence_id)
+        except Exception as exc:
+            record.extraction_status = ExtractionStatus.WRITE_FAILED.value
+            record.error_type = type(exc).__name__
+            record.error_message = str(exc)
+            diag = self._diagnostic_payload(record)
+            log.exceptions.append(
+                ExceptionRecord(
+                    stage="memory_write",
+                    error_type=record.error_type,
+                    message=record.error_message,
+                    subtask_id=subtask_id,
+                    observation_id=observation_id,
+                    details=diag,
+                )
+            )
+            logger.warning("Observation evidence write failed: %s", diag)
+            self._active_gap_collector = prev_collector
+            gap = self._record_gap(
+                description=(
+                    f"Failed writing extracted evidence from '{record.tool_name}' "
+                    f"(observation_id={observation_id}, {record.error_type}: {record.error_message})."
+                ),
+                related_task_id=subtask_id,
+                gap_type=GapType.UNQUERIED,
+                status=GapStatus.OPEN,
+                reason="evidence_write_failed",
+                observation_id=observation_id,
+            )
+            if gap.gap_id not in created_gap_ids:
+                created_gap_ids.append(gap.gap_id)
+            return {
+                **diag,
+                "evidence_ids": evidence_ids,
+                "gap_ids": created_gap_ids,
+                "candidate_count": len(outcome.candidates),
+            }
         finally:
             self._active_gap_collector = prev_collector
 
+        record.extraction_status = ExtractionStatus.EXTRACTED.value
         return {
-            "observation_id": observation_id,
-            "parse_status": record.parse_status.value,
+            **self._diagnostic_payload(record),
             "evidence_ids": evidence_ids,
             "gap_ids": created_gap_ids,
-            "candidate_count": len(candidates),
+            "candidate_count": len(outcome.candidates),
         }
 
     def get_raw_observation(self, observation_id: str) -> Optional[ObservationRecord]:
@@ -1102,6 +1261,8 @@ class MemoryManager:
             target.retry_count = int(update["retry_count"])
         if "notes" in update and update["notes"] is not None:
             target.notes = str(update["notes"])
+        if "evaluation_status" in update and update["evaluation_status"] is not None:
+            target.evaluation_status = str(update["evaluation_status"]).strip()
         if "description" in update and update["description"] is not None:
             target.description = str(update["description"])
         if "dependencies" in update and isinstance(update["dependencies"], list):
@@ -1606,7 +1767,372 @@ class MemoryManager:
             "plan_version": wm.task_memory.plan_version,
             "unresolved_conflict_gaps": unresolved_conflict_gaps,
             "conflict_evidences": conflict_evidences,
+            "decision_gates": [g.to_dict() for g in wm.decision_gates],
         }
+
+    # ------------------------------------------------------------------
+    # Memory-Constrained Control: Deterministic Gates & Answer Grounding
+    # ------------------------------------------------------------------
+
+    def _add_decision_gate(
+        self,
+        *,
+        gate_type: str,
+        action: str,
+        reason: str,
+        prohibited_actions: List[str],
+        supporting_evidence_ids: List[str],
+    ) -> Optional[DecisionGate]:
+        wm, _ = self._require_initialized()
+        for existing in wm.decision_gates:
+            if existing.gate_type == gate_type and existing.action == action:
+                return None
+
+        gate_id = self._next_id("gate", "_gate_seq")
+        gate = DecisionGate(
+            gate_id=gate_id,
+            gate_type=gate_type,
+            action=action,
+            reason=reason,
+            prohibited_actions=list(prohibited_actions),
+            supporting_evidence_ids=list(supporting_evidence_ids),
+        )
+        wm.decision_gates.append(gate)
+        self._record_mutation(
+            target_type="gate",
+            target_id=gate_id,
+            operation="create",
+            op="insert",
+            before=None,
+            after=gate.to_dict(),
+            reason=gate_type,
+            detail={"action": action, "prohibited_actions": list(prohibited_actions)},
+        )
+        return gate
+
+    def evaluate_memory_gates(self) -> List[DecisionGate]:
+        """Deterministically derive terminal/constraining control gates from WorkingMemory."""
+        wm, log = self._require_initialized()
+        ev_values = [
+            ev for ev in wm.evidence_memory.values() if ev.status != EvidenceStatus.INVALID
+        ]
+        ev_subjects_lower = {ev.subject.strip().lower() for ev in ev_values}
+        constraints_lower = {c.strip().lower() for c in wm.task_memory.constraints}
+
+        has_source_lookup = any(
+            obs.tool_name.strip().lower() == "scenario.source_status_lookup"
+            for obs in log.observations
+        )
+        has_d_source = (
+            "d_source" in ev_subjects_lower
+            or "d_source" in constraints_lower
+            or has_source_lookup
+        )
+
+        # Gate 1: Required infrastructure source unavailable (D_SOURCE)
+        if has_d_source:
+            unavail_evs = [
+                ev
+                for ev in ev_values
+                if ev.subject.strip().lower() in ("mysql", "neo4j", "rules")
+                and ev.predicate == "status"
+                and str(ev.value).strip().lower() in ("不可用", "unavailable")
+            ]
+            if unavail_evs:
+                bad_srcs = sorted({ev.subject for ev in unavail_evs})
+                self._add_decision_gate(
+                    gate_type="required_source_unavailable",
+                    action="terminal_abstain",
+                    reason=(
+                        f"D_SOURCE triggered: required data source(s) {bad_srcs} "
+                        "are unavailable at decision time; must abstain and cannot recommend interception."
+                    ),
+                    prohibited_actions=["intercept_recommendation"],
+                    supporting_evidence_ids=[ev.evidence_id for ev in unavail_evs],
+                )
+
+        obs_lookups = [
+            obs
+            for obs in log.observations
+            if obs.tool_name.strip().lower() == "scenario.observation_lookup"
+        ]
+        clean_obs_lookup = any(
+            _enum_str(obs.tool_execution_status) == "success"
+            and obs.parse_status in (ParseStatus.SUCCESS, ParseStatus.EMPTY)
+            for obs in obs_lookups
+        )
+        failed_obs_lookup = any(
+            _enum_str(obs.tool_execution_status) == "failed"
+            or obs.parse_status == ParseStatus.FAILED
+            for obs in obs_lookups
+        )
+        has_obs_consensus = (
+            "obs_consensus" in ev_subjects_lower or "obs_consensus" in constraints_lower
+        )
+
+        if clean_obs_lookup and not failed_obs_lookup and has_obs_consensus:
+            # Map each arrived observation report ID -> its metadata evidences
+            report_ids = {
+                ev.subject
+                for ev in ev_values
+                if ev.predicate == "observes_track"
+            }
+            valid_groups: set[str] = set()
+            group_ev_ids: List[str] = []
+            for rep_id in sorted(report_ids):
+                rep_evs = [ev for ev in ev_values if ev.subject == rep_id]
+                low_quality = any(
+                    ev.predicate == "report_quality"
+                    and str(ev.value).strip().lower() in ("无效", "invalid")
+                    for ev in rep_evs
+                )
+                unavail_receipt = any(
+                    ev.predicate in ("source_status_at_receipt", "source_status")
+                    and str(ev.value).strip().lower() in ("不可用", "unavailable")
+                    for ev in rep_evs
+                )
+                if low_quality or unavail_receipt:
+                    continue
+                grp_ev = next(
+                    (ev for ev in rep_evs if ev.predicate == "independence_group"),
+                    None,
+                )
+                if grp_ev is None:
+                    grp_ev = next(
+                        (ev for ev in rep_evs if ev.predicate == "source_id"),
+                        None,
+                    )
+                if grp_ev is not None:
+                    valid_groups.add(str(grp_ev.value).strip().upper())
+                    group_ev_ids.append(grp_ev.evidence_id)
+                elif rep_evs:
+                    valid_groups.add(str(rep_evs[0].source or rep_id).strip().upper())
+                    group_ev_ids.append(rep_evs[0].evidence_id)
+
+            # Gate 2: Insufficient independent observation sources (< 2 per OBS_CONSENSUS)
+            if len(valid_groups) < 2:
+                self._add_decision_gate(
+                    gate_type="insufficient_independent_evidence",
+                    action="terminal_abstain",
+                    reason=(
+                        f"OBS_CONSENSUS requires >=2 valid independent observation groups, "
+                        f"but only {len(valid_groups)} ({sorted(valid_groups)}) arrived by decision time; "
+                        "target identity cannot be confirmed and no intercept decision can be issued."
+                    ),
+                    prohibited_actions=["intercept_recommendation"],
+                    supporting_evidence_ids=group_ev_ids,
+                )
+
+            # Gate 3: Conflicting observation claims across reports
+            conflicted_obs = [
+                ev
+                for ev in ev_values
+                if ev.status == EvidenceStatus.CONFLICTED
+                and ev.predicate
+                in ("reported_equipment_id", "reported_threat_class", "reported_zone_id")
+            ]
+            if conflicted_obs:
+                self._add_decision_gate(
+                    gate_type="observation_field_conflict",
+                    action="terminal_conflict",
+                    reason=(
+                        "Conflicting observation claims detected on core track identity fields "
+                        f"({sorted({ev.predicate for ev in conflicted_obs})}); cannot confirm target or recommend interception."
+                    ),
+                    prohibited_actions=["intercept_recommendation"],
+                    supporting_evidence_ids=[ev.evidence_id for ev in conflicted_obs],
+                )
+
+        return list(wm.decision_gates)
+
+    def verify_final_answer(
+        self,
+        final_answer: str,
+        final_claims: Optional[Sequence[Dict[str, Any]]] = None,
+    ) -> Dict[str, Any]:
+        """Deterministically verify final answer & claims against WorkingMemory and active gates."""
+        wm, _ = self._require_initialized()
+        violations: List[str] = []
+        ans_text = str(final_answer or "").strip()
+
+        # 1. Grounded final_claims verification
+        for idx, claim in enumerate(final_claims or []):
+            if not isinstance(claim, dict):
+                violations.append(f"final_claims[{idx}] must be an object.")
+                continue
+            for eid in claim.get("supporting_evidence_ids") or []:
+                eid_str = str(eid).strip()
+                if not eid_str:
+                    continue
+                ev = wm.evidence_memory.get(eid_str)
+                if ev is None:
+                    violations.append(
+                        f"final_claims[{idx}] cites non-existent evidence_id={eid_str}"
+                    )
+                elif ev.status != EvidenceStatus.VALID:
+                    violations.append(
+                        f"final_claims[{idx}] cites non-valid evidence_id={eid_str} (status={ev.status.value})"
+                    )
+            for rid in claim.get("supporting_reasoning_ids") or []:
+                rid_str = str(rid).strip()
+                if not rid_str:
+                    continue
+                rs = wm.reasoning_memory.get(rid_str)
+                if rs is None:
+                    violations.append(
+                        f"final_claims[{idx}] cites non-existent reasoning_id={rid_str}"
+                    )
+                elif rs.status != ReasoningStatus.VALID:
+                    violations.append(
+                        f"final_claims[{idx}] cites non-valid reasoning_id={rid_str} (status={rs.status.value})"
+                    )
+
+        clauses = [c.strip() for c in re.split(r"[。；;\n]+", ans_text) if c.strip()]
+
+        # 2. Unsupported infrastructure source availability claim check
+        evidenced_infra = {
+            ev.subject.strip().lower()
+            for ev in wm.evidence_memory.values()
+            if ev.status == EvidenceStatus.VALID
+            and ev.subject.strip().lower() in ("mysql", "neo4j", "rules")
+            and ev.predicate == "status"
+        }
+        rule_or_unverified_markers = (
+            "若",
+            "如果",
+            "处于故障窗口时",
+            "触发条件",
+            "d_source（",
+            "d_source(",
+            "未核查",
+            "未查询",
+            "尚未核查",
+            "尚未查询",
+            "未能查询",
+            "未获取",
+            "禁止",
+            "只能回答证据不足",
+        )
+        avail_re = re.compile(
+            r"(?:(?<!不)(?<!均不)(?<!暂不)可用|均?无故障(?:窗口)?|不处于故障|未处于故障|均正常|(?<!un)available\b|no fault window|operational)",
+            re.IGNORECASE,
+        )
+        missing_claimed: List[str] = []
+        for clause in clauses:
+            clow = clause.lower()
+            if any(m in clow for m in rule_or_unverified_markers) or re.search(
+                r"当.*不可用", clause
+            ):
+                continue
+            mentioned = [
+                src
+                for src in ("mysql", "neo4j", "rules")
+                if re.search(rf"(?<![a-z0-9_]){src}(?![a-z0-9_])", clow)
+            ]
+            if not mentioned:
+                continue
+            if avail_re.search(clause):
+                for src in mentioned:
+                    if src not in evidenced_infra and src not in missing_claimed:
+                        missing_claimed.append(src)
+        if missing_claimed:
+            violations.append(
+                "unsupported_source_status_claim: final_answer asserts availability/no-fault status for "
+                f"{missing_claimed} without status evidence in EvidenceMemory"
+            )
+
+        # 3a. Terminal gate prohibition consistency
+        prohibit_intercept = any(
+            "intercept_recommendation" in g.prohibited_actions
+            for g in wm.decision_gates
+        )
+        if prohibit_intercept and ans_text:
+            negated_clause_markers = (
+                "不得",
+                "不能",
+                "暂不能",
+                "禁止",
+                "不可给出",
+                "不推荐",
+                "不执行拦截",
+                "不予拦截",
+                "无法给出拦截",
+                "不得给出拦截",
+                "不构成",
+                "无需",
+                "不成立",
+                "不触发",
+                "未触发",
+                "不适用",
+                "不满足",
+                "不追加",
+                "不建议双发齐射",
+                "do not recommend",
+                "cannot intercept",
+                "no intercept",
+            )
+            intercept_rec_re = re.compile(
+                r"(?:推荐拦截弹\s*[=：:]|首选拦截|推荐武器\s*[=：:]|建议双发齐射|"
+                r"调用[「“\"『]?(?:RM|BM)\d+|采用[^\n。；;]{0,20}拦截弹[^\n。；;]{0,10}拦截|"
+                r"应优先采取[^\n。；;]{0,25}拦截)"
+            )
+            for clause in clauses:
+                clow = clause.lower()
+                if any(neg in clow for neg in negated_clause_markers):
+                    continue
+                if intercept_rec_re.search(clause):
+                    violations.append(
+                        "gate_violation: active terminal memory gate(s) prohibit intercept recommendation, "
+                        f"but final_answer affirmatively recommends interception ({clause[:80]})"
+                    )
+                    break
+
+        # 3b. Reasoning-to-answer polarity consistency (R16 / 建议双发齐射)
+        r16_negated_ids = [
+            rs.reasoning_id
+            for rs in wm.reasoning_memory.values()
+            if rs.status == ReasoningStatus.VALID
+            and ("r16" in rs.conclusion.lower() or "双发齐射" in rs.conclusion)
+            and any(
+                neg in rs.conclusion.lower()
+                for neg in (
+                    "不成立",
+                    "不触发",
+                    "未触发",
+                    "不适用",
+                    "不满足",
+                    "不追加",
+                    "not triggered",
+                    "not apply",
+                    "does not apply",
+                    "no 建议双发齐射",
+                )
+            )
+        ]
+        if r16_negated_ids and "建议双发齐射" in ans_text:
+            salvo_neg_markers = (
+                "不建议双发齐射",
+                "不成立",
+                "不触发",
+                "未触发",
+                "不适用",
+                "不追加",
+                "无需",
+            )
+            for clause in clauses:
+                if "建议双发齐射" not in clause:
+                    continue
+                if any(m in clause for m in salvo_neg_markers) or re.search(
+                    r"(?:若|如果|如)[^。；;]*建议双发齐射", clause
+                ):
+                    continue
+                violations.append(
+                    f"reasoning_answer_contradiction: ReasoningMemory ({r16_negated_ids}) concluded "
+                    "R16/建议双发齐射 does not apply, but final_answer affirmatively recommends 建议双发齐射"
+                )
+                break
+
+        return {"passed": len(violations) == 0, "violations": violations}
 
     def _select_memory_for_role(
         self,
@@ -1782,6 +2308,17 @@ class MemoryManager:
                 extra_str = f" ({'; '.join(extras)})" if extras else ""
                 lines.append(f"- [{status}] {sid}: {desc}{extra_str}{marker}")
 
+        active_gates = inv.get("decision_gates") or []
+        if active_gates:
+            lines.append(f"\n[Active Memory Gates] ({len(active_gates)} gates)")
+            for gt in active_gates:
+                prohib = gt.get("prohibited_actions") or []
+                ev_refs = gt.get("supporting_evidence_ids") or []
+                lines.append(
+                    f"- [{gt.get('gate_id')} | {gt.get('action')} | {gt.get('gate_type')}] "
+                    f"{gt.get('reason')} (prohibited={prohib}, evidence={ev_refs})"
+                )
+
         conflict_gaps = inv.get("unresolved_conflict_gaps") or []
         conflict_evs = inv.get("conflict_evidences") or []
         if conflict_gaps or conflict_evs:
@@ -1916,6 +2453,7 @@ class MemoryManager:
                     1 for r in rs_values if r.status == ReasoningStatus.INVALID
                 ),
                 "open_gaps": open_gaps,
+                "active_gates": len(wm.decision_gates),
                 "total_context_chars": total_context_chars,
                 "context_trace_count": len(log.context_traces),
                 "total_mutations": len(log.memory_mutations),

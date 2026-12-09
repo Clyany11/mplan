@@ -198,11 +198,17 @@ def scenario_source_status_lookup(query: str = "") -> str:
         return "当前题目未绑定演训场景，无法查询数据源状态。"
     params = _parse_query(query)
     cutoff = _as_of(context, params)
-    wanted = str(
-        params.get("source_id")
-        or (params["_bare"][0] if params["_bare"] else "")
-        or ""
-    )
+    wanted_parts: List[str] = []
+    if params.get("source_id"):
+        wanted_parts.append(str(params["source_id"]))
+    if params.get("_bare"):
+        wanted_parts.extend(str(tok) for tok in params["_bare"])
+    wanted_raw = " ".join(wanted_parts).strip()
+    wanted_tokens = [
+        tok.strip()
+        for tok in re.split(r"[,，\s]+", wanted_raw)
+        if tok.strip()
+    ]
 
     runtime = _read_json(context, "runtime_state.json")
     registry = {
@@ -237,18 +243,18 @@ def scenario_source_status_lookup(query: str = "") -> str:
             }
         )
 
-    if wanted:
-        matched = [
-            item for item in observation_sources
-            if item["source_id"].lower() == wanted.lower()
-        ]
+    if wanted_tokens:
+        by_id = {item["source_id"].lower(): item for item in observation_sources}
+        by_id.update({item["source"].lower(): item for item in infrastructure})
+        matched: List[Dict[str, Any]] = []
+        seen_keys: set[str] = set()
+        for tok in wanted_tokens:
+            key = tok.lower()
+            if key in by_id and key not in seen_keys:
+                matched.append(by_id[key])
+                seen_keys.add(key)
         if not matched:
-            matched = [
-                item for item in infrastructure
-                if item["source"].lower() == wanted.lower()
-            ]
-        if not matched:
-            return f"未找到数据源：{wanted}（可选 S-A/B/C 或 mysql/neo4j/rules）"
+            return f"未找到数据源：{wanted_raw}（可选 S-A/B/C 或 mysql/neo4j/rules）"
         payload: Dict[str, Any] = {"as_of_s": cutoff, "sources": matched}
     else:
         payload = {
