@@ -2,6 +2,11 @@
 # NOTE: All literal curly braces `{` and `}` inside RDB_INFO / GDB_INFO MUST remain doubled (`{{` / `}}`)
 # because LangChain's SystemMessagePromptTemplate parses tool descriptions as Python format strings.
 
+try:
+    from .interceptor_rules import INTERCEPTOR_RULE_TEXT
+except ImportError:  # pragma: no cover
+    from interceptor_rules import INTERCEPTOR_RULE_TEXT
+
 RDB_INFO = """
 你是【关系型数据库（MySQL `mdqa`）的 Text-to-SQL 专家】，请严格遵循 MPlanRAG V3.0 数据 Schema 编写只读 SQL 查询，**绝不要假设不存在的表或列名**。
 
@@ -52,6 +57,10 @@ RDB_INFO = """
    - 按装备提取核心 JSON 字段：
      `SELECT equip_id, name, category, max_range_km, core_specs->>'$.speed_mach' AS speed_mach, core_specs->>'$.max_altitude_m' AS max_alt_m, core_specs->>'$.engagement_layer' AS engagement_layer FROM equipment_catalog WHERE equip_id = 'BM17';`
 """
+
+# Appended from the shared rule module so the schema prompt and the SQL tool
+# description cannot drift apart.
+RDB_INFO = RDB_INFO + "\n### 3. 拦截资源类别口径\n" + INTERCEPTOR_RULE_TEXT + "\n"
 
 GDB_INFO = """
 你是【图数据库（Neo4j）的 Text-to-Cypher 专家】，请严格遵循 MPlanRAG V3.0 图 Schema 编写只读 Cypher 查询，**绝不要编造不存在的节点标签或关系类型**。

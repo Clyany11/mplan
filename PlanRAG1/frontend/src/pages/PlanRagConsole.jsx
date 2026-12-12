@@ -211,6 +211,17 @@ export default function PlanRagConsole({ initialTarget }) {
     }
   }, [events]);
 
+  // 任务结束后由后端 LLM 裁判给出的 gold 比对结论
+  const verdict = useMemo(() => {
+    for (let index = events.length - 1; index >= 0; index -= 1) {
+      const item = events[index];
+      if (item.type === "answer" && item.verdict) {
+        return item.verdict;
+      }
+    }
+    return null;
+  }, [events]);
+
   return (
     <div className="page-shell planrag-page">
       <div className="background-grid" />
@@ -324,8 +335,20 @@ export default function PlanRagConsole({ initialTarget }) {
 
             <section className="panel-card result-card">
               <div className="card-header">
-                <h2>推理轨迹</h2>
-                <span>按步骤聚合：计划更新 / 思考 / 工具调用 / 观测</span>
+                <h2>
+                  推理轨迹
+                  {verdict ? (
+                    <span
+                      className={`verdict-badge ${verdict.verdict}`}
+                      title={verdict.reason || ""}
+                    >
+                      {verdict.label}
+                    </span>
+                  ) : null}
+                </h2>
+                <span>
+                  {verdict?.reason || "按步骤聚合：计划更新 / 思考 / 工具调用 / 观测"}
+                </span>
               </div>
               <div className="trace-box" ref={resultRef}>
                 {events.length === 0

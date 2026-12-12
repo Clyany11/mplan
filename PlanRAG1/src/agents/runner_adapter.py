@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple, Union
 
 from memory import MemoryManager
 
@@ -11,6 +11,11 @@ from .llm_client import LangChainLLMAdapter
 from .orchestrator import MultiAgentOrchestrator
 from .run_logger import RunLogger
 from .schemas import OrchestratorConfig, OrchestratorResult
+
+STATE_TOOL_NAMES = {
+    "scenario.deployment_state",
+    "scenario.loadout_state",
+}
 
 SCENARIO_TOOL_NAMES = {
     "scenario.observation_lookup",
@@ -20,9 +25,8 @@ SCENARIO_TOOL_NAMES = {
 
 LEVEL_TOOL_NAMES = {
     "L1": {"Relational DB"},
-    "L2": {"Graph DB", "Relational DB"},
-    "L3": {"Graph DB", "Relational DB"} | SCENARIO_TOOL_NAMES,
-    "L4": {"Graph DB", "Relational DB"} | SCENARIO_TOOL_NAMES,
+    "L2": {"Graph DB", "Relational DB"} | STATE_TOOL_NAMES,
+    "L3": {"Graph DB", "Relational DB"} | STATE_TOOL_NAMES | SCENARIO_TOOL_NAMES,
 }
 
 
@@ -216,6 +220,7 @@ class MultiAgentTaskManager:
         verbose: bool = False,
         config: Optional[OrchestratorConfig] = None,
         memory_manager: Optional[MemoryManager] = None,
+        historical_experiences: Union[str, Dict[str, str]] = "",
         **kwargs: Any,
     ) -> "MultiAgentTaskManager":
         selected_tools = _select_tools_for_level(tools, level)
@@ -225,6 +230,7 @@ class MultiAgentTaskManager:
             tools=selected_tools,
             memory_manager=memory_manager,
             config=config,
+            historical_experiences=historical_experiences,
         )
         return cls(orchestrator, level=level, verbose=verbose)
 

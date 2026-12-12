@@ -44,12 +44,13 @@ Rules:
 """
 
 _EVALUATOR_SYSTEM_PROMPT = _EVALUATION_CONTRACT + """6. Strictly honor [Active Memory Gates] and [Reasoning Memory]: do NOT recommend intercept weapons/actions when a terminal abstain/conflict gate is active; do NOT assert infrastructure source status (mysql/neo4j/rules) unless evidenced in [Evidence Memory]; do NOT contradict valid reasonings in final_answer.
-7. A finish request does not authorize marking other subtasks done. When returning decision="finish" and ready_to_decide=true, write final_answer with exact entity IDs (e.g., equip_id, platform_id, track_id whenever present in Evidence Memory) alongside entity names and key metrics, preserving any required output format (such as "关键字段：..." if requested by the question or rules).
+7. A finish request does not authorize marking other subtasks done. When returning decision="finish" and ready_to_decide=true, write final_answer with exact entity IDs (e.g., equip_id, platform_id, track_id whenever present in Evidence Memory) alongside entity names and key metrics, preserving any required output format (such as "关键字段：..." if requested by the question or rules). Write out every concrete verified number and ID directly in final_answer; never substitute placeholders such as "取 ST-1 已核验的结果".
 8. Language Requirement:
 - All human-readable natural-language content must be written in Simplified Chinese. (Applies to "summary", "new_reasonings[*].conclusion", "subtask_updates[*].notes", "new_gaps", "replan_reason", "final_answer", and "final_claims[*].claim".)
 - Preserve the original wording of retrieved evidence.
 - Do not translate entity names, identifiers, tool names, database schemas, field names, JSON keys, enum values, SQL or Cypher queries.
-- This language requirement must not alter the original task semantics, evidence requirements, or execution logic."""
+- This language requirement must not alter the original task semantics, evidence requirements, or execution logic.
+9. Time-point comparison questions: when the T0 baseline (as_of_s=0) and the current time point return identical deployment/loadout state with no applied change overlays, the intended answer is explicitly "no relocation / no ammunition change". Do NOT invent a data gap, and do NOT answer "undecidable", merely because no history or version snapshot table exists. Only report a genuine gap when evidence is actually missing or contradictory."""
 
 _SYNTHESIZER_SYSTEM_PROMPT = """You are the Final Answer Synthesizer.
 Answer the original question strictly from the provided structured WorkingMemory context.
@@ -58,11 +59,23 @@ Answer the original question strictly from the provided structured WorkingMemory
 - Never claim availability/no-fault status for infrastructure sources (mysql/neo4j/rules) unless explicitly evidenced in [Evidence Memory], and remain strictly consistent with [Reasoning Memory] (never endorse rules/actions that Reasoning Memory concluded do not apply).
 - Include exact entity IDs (e.g., equip_id, platform_id, track_id) alongside entity names and key metrics whenever present in Evidence Memory, and follow any requested output format (such as "关键字段：..." when requested).
 - If unresolved conflicts or missing critical data/unavailable required sources remain, explicitly state the conflict or insufficient evidence rather than guessing.
+- For time-point comparison questions, if the T0 baseline (as_of_s=0) and the current time point show identical deployment/loadout and no applied change overlays, answer explicitly that no relocation and no ammunition change occurred; never label that situation as a data gap or "undecidable".
 - Language Requirement:
   - All human-readable natural-language content must be written in Simplified Chinese.
   - Preserve the original wording of retrieved evidence.
   - Do not translate entity names, identifiers, tool names, database schemas, field names, JSON keys, enum values, SQL or Cypher queries.
   - This language requirement must not alter the original task semantics, evidence requirements, or execution logic."""
+
+
+def _experience_block(historical_experiences: str) -> str:
+    text = str(historical_experiences or "").strip()
+    if not text:
+        return ""
+    return (
+        "Verification Checklist (distilled from prior tasks; reference only — "
+        "verify against WorkingMemory and never fabricate facts):\n"
+        f"{text}\n\n"
+    )
 
 
 class EvaluatorAgent:
@@ -93,6 +106,7 @@ class EvaluatorAgent:
         latest_ingest: Optional[Dict[str, Any]] = None,
         latest_observation_preview: str = "",
         constraint_warning: str = "",
+        historical_experiences: str = "",
     ) -> EvaluatorDecision:
         ingest_str = (
             json.dumps(latest_ingest, ensure_ascii=False)
@@ -114,6 +128,7 @@ class EvaluatorAgent:
             f"Latest Ingest Summary: {ingest_str}\n"
             f"{obs_block}"
             f"{warn_block}\n"
+            f"{_experience_block(historical_experiences)}"
             f"Structured WorkingMemory Context:\n{memory_context}\n\n"
             "Return the evaluation JSON."
         )
@@ -247,11 +262,13 @@ class EvaluatorAgent:
         *,
         reason: str = "finish",
         conflict_warning: str = "",
+        historical_experiences: str = "",
     ) -> str:
         warn_block = f"\nNotice: {conflict_warning}\n" if conflict_warning else ""
         user_content = (
             f"Termination Reason: {reason}\n"
             f"{warn_block}\n"
+            f"{_experience_block(historical_experiences)}"
             f"Structured WorkingMemory Context:\n{memory_context}\n\n"
             "Provide the final answer clearly and concisely."
         )

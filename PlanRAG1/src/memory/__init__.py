@@ -12,7 +12,9 @@ from .adapters import (
     ScenarioSourceStatusAdapter,
     UnstructuredAdapter,
 )
+from .episode_store import EpisodeStore, build_episode_from_run, new_episode_id
 from .manager import MemoryManager
+from .raw_history import RawHistoryMemory
 from .schemas import (
     ContextTraceRecord,
     DecisionGate,
@@ -43,6 +45,7 @@ __all__ = [
     "ContextTraceRecord",
     "DecisionGate",
     "EvalFeedbackRecord",
+    "EpisodeStore",
     "EvidenceItem",
     "EvidenceStatus",
     "ExceptionRecord",
@@ -58,6 +61,7 @@ __all__ = [
     "ObservationRecord",
     "ParseStatus",
     "PlanHistoryRecord",
+    "RawHistoryMemory",
     "ReasoningItem",
     "ReasoningStatus",
     "RelationalTableAdapter",
@@ -70,4 +74,6 @@ __all__ = [
     "ToolExecutionStatus",
     "UnstructuredAdapter",
     "WorkingMemory",
+    "build_episode_from_run",
+    "new_episode_id",
 ]

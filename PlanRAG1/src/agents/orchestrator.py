@@ -62,6 +62,7 @@ class MultiAgentOrchestrator:
         tools: Sequence[Any] = (),
         memory_manager: Optional[MemoryManager] = None,
         config: Optional[OrchestratorConfig] = None,
+        historical_experiences: Union[str, Dict[str, str]] = "",
     ) -> None:
         base_llm = llm_client or planner_llm or executor_llm or evaluator_llm
         if base_llm is None:
@@ -70,6 +71,17 @@ class MultiAgentOrchestrator:
         self.config = config or OrchestratorConfig()
         self.memory = memory_manager or MemoryManager()
         self.tool_executor = ToolExecutor(tools)
+        # Retrieved deep memory, routed per agent role (string input routes to Planner for compat).
+        if isinstance(historical_experiences, dict):
+            self.role_experiences: Dict[str, str] = {
+                "planner": str(historical_experiences.get("planner") or ""),
+                "executor": str(historical_experiences.get("executor") or ""),
+                "evaluator": str(historical_experiences.get("evaluator") or ""),
+            }
+        else:
+            text = str(historical_experiences or "")
+            self.role_experiences = {"planner": text, "executor": "", "evaluator": ""}
+        self.historical_experiences = self.role_experiences["planner"]
 
         self._planner_base_llm = planner_llm or base_llm
         self._executor_base_llm = executor_llm or base_llm
@@ -179,13 +191,9 @@ class MultiAgentOrchestrator:
         if conflict_gaps:
             issues.append(f"unresolved_conflicts={conflict_gaps}")
 
-        reverify_rs = [
-            r.reasoning_id
-            for r in wm.reasoning_memory.values()
-            if r.status == ReasoningStatus.NEEDS_REVERIFY
-        ]
-        if reverify_rs:
-            issues.append(f"needs_reverify_reasonings={reverify_rs}")
+        # needs_reverify reasonings are treated as a soft warning, not a hard
+        # blocking issue: they indicate "should double-check", not "cannot answer".
+        # The model remains free to re-verify or proceed at its own discretion.
 
         if fb_result and fb_result.get("rejected_reasonings"):
             issues.append(
@@ -258,6 +266,7 @@ class MultiAgentOrchestrator:
             ctx,
             replan_reason=reason,
             tool_descriptions=tool_desc,
+            historical_experiences=self.historical_experiences,
         )
         if not revised.subtasks:
             return False
@@ -330,6 +339,7 @@ class MultiAgentOrchestrator:
             goal=goal,
             constraints=list(constraints or []) + list(output_requirements or []),
             tool_descriptions=tool_desc,
+            historical_experiences=self.historical_experiences,
         )
         wm = self.memory.initialize(
             original_question=question,
@@ -425,7 +435,8 @@ class MultiAgentOrchestrator:
                 focus_entities=subtask.target_entities,
             )
             action = self.executor.decide_action(
-                subtask, exec_ctx, tool_desc
+                subtask, exec_ctx, tool_desc,
+                historical_experiences=self.role_experiences["executor"],
             )
             if run_log is not None and step_rec is not None:
                 try:
@@ -482,6 +493,7 @@ class MultiAgentOrchestrator:
                             f"Query ({action.tool_name}, {action.action_input}) was already "
                             "executed successfully. Use a different query or mark subtask_done."
                         ),
+                        historical_experiences=self.role_experiences["executor"],
                     )
                     if action.action_type != "tool_call":
                         break
@@ -670,13 +682,24 @@ class MultiAgentOrchestrator:
             )
             max_eval_attempts = max(0, int(self.config.max_eval_retries)) + 1
 
+            is_last_subtask = all(
+                st.subtask_id == subtask.subtask_id
+                or st.status in (SubtaskStatus.DONE, SubtaskStatus.SKIPPED)
+                for st in wm.task_memory.current_plan
+            )
+            eval_mode = "full" if is_last_subtask else self.config.memory_mode
+
             for eval_attempt in range(max_eval_attempts):
                 eval_ctx = self.memory.build_context(
                     role="evaluator",
-                    mode=self.config.memory_mode,
+                    mode=eval_mode,
                     subtask_id=pending_exec.subtask_id,
-                    focus_entities=subtask.target_entities,
-                    evidence_ids=list(pending_exec.latest_ingest.get("evidence_ids") or []),
+                    focus_entities=None if is_last_subtask else subtask.target_entities,
+                    evidence_ids=(
+                        None
+                        if is_last_subtask
+                        else list(pending_exec.latest_ingest.get("evidence_ids") or [])
+                    ),
                 )
                 eval_dec = self.evaluator.evaluate_step(
                     eval_ctx,
@@ -684,6 +707,7 @@ class MultiAgentOrchestrator:
                     latest_ingest=pending_exec.latest_ingest,
                     latest_observation_preview=pending_exec.obs_preview,
                     constraint_warning=eval_warning,
+                    historical_experiences=self.role_experiences["evaluator"],
                 )
                 if eval_dec.evaluation_status == "success":
                     try:
@@ -1011,7 +1035,7 @@ class MultiAgentOrchestrator:
             )
             final_ctx = self.memory.build_context(
                 role="evaluator",
-                mode=self.config.memory_mode,
+                mode="full",
             )
             warn_parts: List[str] = []
             if active_gate_msgs:
@@ -1028,7 +1052,11 @@ class MultiAgentOrchestrator:
             conflict_warning = " ".join(warn_parts)
             try:
                 accepted_final_answer = self.evaluator.synthesize_final_answer(
-                    final_ctx, reason=term_status, conflict_warning=conflict_warning)
+                    final_ctx,
+                    reason=term_status,
+                    conflict_warning=conflict_warning,
+                    historical_experiences=self.role_experiences["evaluator"],
+                )
             except RuntimeError as exc:
                 synthesis_error = str(exc.__cause__ or exc)
             if not accepted_final_answer.strip():
@@ -1050,7 +1078,7 @@ class MultiAgentOrchestrator:
                 run_logger=run_log,
             )
             draft = self.evaluator.rewrite_answer(
-                self.memory.build_context(role="evaluator", mode=self.config.memory_mode),
+                self.memory.build_context(role="evaluator", mode="full"),
                 accepted_final_answer, final_claims, rewrite_hints,
             )
             if draft.evaluation_status == "failed":

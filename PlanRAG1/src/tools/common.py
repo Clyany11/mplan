@@ -14,6 +14,8 @@ RELATIONAL_DB_TOOL = "Relational DB"
 SELF_THINKING_TOOL = "Self thinking"
 SCENARIO_OBSERVATION_TOOL = "scenario.observation_lookup"
 SCENARIO_SOURCE_STATUS_TOOL = "scenario.source_status_lookup"
+SCENARIO_DEPLOYMENT_STATE_TOOL = "scenario.deployment_state"
+SCENARIO_LOADOUT_STATE_TOOL = "scenario.loadout_state"
 RULES_LOOKUP_TOOL = "rules.lookup"
 
 

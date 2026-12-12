@@ -13,6 +13,7 @@ from langchain.utils.input import print_text
 from tools import (
     MAX_TOOL_OUTPUT_CHARS,
     build_scenario_tools,
+    build_state_tools,
     build_tools,
     cap_tool_output,
     fake_tool,
@@ -253,15 +254,56 @@ def resolve_question(
     if include_gold:
         return q, rules, answer, record
     visible_fields = ("question", "tactical_rules", "Tactical_Rules", "question_id", "task_id",
-                      "question_num", "scenario_id", "as_of_s", "level", "__dataset_root", "output_fields")
+                      "question_num", "scenario_id", "as_of_s", "level", "task_kind",
+                      "__dataset_root", "output_fields")
     return q, rules, "", {key: record[key] for key in visible_fields if key in record}
+
+
+def _lookup_record_for_question(
+    question, question_id, scenario, question_num, json_path, *, include_gold,
+) -> Dict[str, Any]:
+    """按 question_id 或题目原文回查数据集记录，用于给前端直传的题目补充场景元数据。"""
+    target_id = str(question_id or "").strip()
+    if target_id:
+        v3_item = _load_v3_questions(include_gold).get(target_id)
+        if v3_item is not None:
+            return v3_item
+        try:
+            with open(json_path, "r", encoding="utf-8") as file:
+                for item in json.load(file):
+                    item_id = str(item.get("question_id") or item.get("task_id") or "").strip()
+                    if item_id == target_id:
+                        return item
+        except (OSError, ValueError):
+            pass
+
+    text = str(question or "").strip()
+    if not text:
+        return {}
+    for item in _load_v3_questions(include_gold).values():
+        if str(item.get("question") or "").strip() == text:
+            return item
+    try:
+        with open(json_path, "r", encoding="utf-8") as file:
+            for item in json.load(file):
+                if str(item.get("question") or "").strip() == text:
+                    return item
+    except (OSError, ValueError):
+        pass
+    return {}
 
 
 def _resolve_question_record(
     scenario, question_num, question, json_path, question_id, *, include_gold,
 ):
     if question:
-        return question, "", "", {}
+        # 前端会直接传题目文本；仍按 question_id 或题目原文回查数据集记录，
+        # 以便绑定 scenario_id / as_of_s，使场景状态工具可用。自定义题无匹配则返回空记录。
+        record = _lookup_record_for_question(
+            question, question_id, scenario, question_num, json_path, include_gold=include_gold
+        )
+        rules = record.get("tactical_rules") or record.get("Tactical_Rules") or ""
+        return question, rules, "", record
 
     def legacy_questions():
         with open(json_path, "r", encoding="utf-8") as file:
@@ -510,6 +552,34 @@ def build_llm(
     raise ValueError(f"Invalid model or model_method: model={model}, method={model_method}")
 
 
+def _judge_final_answer(
+    question_id: str,
+    question: str,
+    answer: str,
+    llm: Any,
+    level: str = "",
+) -> Dict[str, Any]:
+    """Compare the final answer with the hidden gold using a dedicated LLM judge."""
+    from agents.llm_client import LangChainLLMAdapter
+    from answer_judge import judge_answer
+
+    gold_record = _load_v3_questions(True).get(str(question_id or "")) or {}
+    gold = gold_record.get("answer")
+    if gold is None:
+        return {
+            "verdict": "unknown",
+            "label": "未判定",
+            "reason": "该题没有可用的 gold",
+        }
+    return judge_answer(
+        LangChainLLMAdapter(llm),
+        question=question,
+        gold=gold,
+        answer=answer,
+        level=str(gold_record.get("level") or level),
+    )
+
+
 def run_planrag(
     *,
     technique: str = "PlanRAG",
@@ -523,6 +593,10 @@ def run_planrag(
     question_id: Optional[str] = None,
     config_path: str = "./config.json",
     on_event: Optional[Callable[[Dict[str, Any]], None]] = None,
+    dynamic_memory: bool = True,
+    judge_with_gold: bool = False,
+    record_episode: bool = False,
+    use_deep_memory: bool = False,
 ) -> Dict[str, Any]:
     setup_runtime()
 
@@ -557,7 +631,7 @@ def run_planrag(
         f"question: {resolved_question}"
     )
     output_fields = dataset_record.get("output_fields") or []
-    if str(scenario).upper() in {"L3", "L4"} and output_fields:
+    if str(scenario).upper() == "L3" and output_fields:
         fields = [str(f) for f in output_fields]
         template = "；".join(f"{f}=<值>" for f in fields)
         field_requirement = (
@@ -578,11 +652,32 @@ def run_planrag(
     if mode == "few-shot":
         raise ValueError("few-shot mode is not available in the current minimal backend wrapper.")
 
+    historical_experiences: Any = ""
+    deep_memory_ids: List[str] = []
+    if use_deep_memory:
+        try:
+            from memory.deep_store import DeepMemoryStore, format_experiences_by_role
+
+            resolved_level = str(dataset_record.get("level") or scenario).strip().upper()
+            resolved_task_kind = str(dataset_record.get("task_kind") or "").strip() or None
+            memories = DeepMemoryStore().search(
+                resolved_question,
+                k=2,
+                difficulty=resolved_level,
+                task_kind=resolved_task_kind,
+            )
+            historical_experiences = format_experiences_by_role(memories)
+            deep_memory_ids = [str(item.get("memory_id")) for item in memories]
+        except Exception:
+            logger.warning("Failed to retrieve deep memory", exc_info=True)
+
     tools = build_tools(config, GDB_INFO, RDB_INFO)
     scenario_token = None
     reset_scenario = None
-    if should_use_scenario_tools(dataset_record, scenario):
-        tools += build_scenario_tools()
+    if dataset_record.get("scenario_id"):
+        level = str(dataset_record.get("level", scenario)).strip().upper()
+        if level in {"L2", "L3"}:
+            tools += build_state_tools()
         scenario_token = set_scenario_context(
             scenario_id=dataset_record["scenario_id"],
             as_of_s=int(dataset_record.get("as_of_s", 0) or 0),
@@ -590,9 +685,20 @@ def run_planrag(
             dataset_root=dataset_record.get("__dataset_root") or None,
         )
         reset_scenario = reset_scenario_context
+        if should_use_scenario_tools(dataset_record, scenario):
+            tools += build_scenario_tools()
 
     task_manager_class = build_task_manager(technique)
     llm = build_llm(model, model_method, technique, device, config["OPENAI_API_KEY"])
+
+    # Memory gates / answer verification are configurable from config.json so the
+    # paper's gated early-stop experiments and "let the model decide" experiments
+    # can both run without editing code.
+    from agents.schemas import OrchestratorConfig
+    orchestrator_config = OrchestratorConfig(
+        enable_memory_gates=bool(config.get("enable_memory_gates", False)),
+        enable_answer_verification=bool(config.get("enable_answer_verification", False)),
+    )
 
     from techniques.eval_support import get_last_evaluation
 
@@ -612,8 +718,22 @@ def run_planrag(
     try:
         for attempt in range(3):
             try:
+                manager_kwargs: Dict[str, Any] = {}
+                if technique == "PlanRAG_multi_memory":
+                    if not dynamic_memory:
+                        from memory import RawHistoryMemory
+
+                        manager_kwargs["memory_manager"] = RawHistoryMemory()
+                    has_experiences = (
+                        any(historical_experiences.values())
+                        if isinstance(historical_experiences, dict)
+                        else bool(historical_experiences)
+                    )
+                    if has_experiences:
+                        manager_kwargs["historical_experiences"] = historical_experiences
                 task_manager = task_manager_class.from_llm_and_tools(
-                    llm=llm, tools=tools, verbose=True, level=scenario
+                    llm=llm, tools=tools, verbose=True, level=scenario,
+                    config=orchestrator_config, **manager_kwargs,
                 )
                 if on_event is not None:
                     event_target = getattr(task_manager, "agent", task_manager)
@@ -634,6 +754,7 @@ def run_planrag(
                             "model_method": model_method,
                             "mode": mode,
                             "config_path": str(resolved_config_path),
+                            "dynamic_memory": dynamic_memory,
                         },
                     )
                 else:
@@ -656,11 +777,52 @@ def run_planrag(
         if reset_scenario is not None and scenario_token is not None:
             reset_scenario(scenario_token)
 
+    verdict = None
+    if judge_with_gold:
+        verdict = _judge_final_answer(
+            resolved_question_id, resolved_question, str(result or ""), llm, scenario,
+        )
+
+    episode_id = None
+    run_log_dir = str(getattr(task_manager, "last_run_log_dir", "") or "")
+    if record_episode and run_log_dir:
+        try:
+            from memory.episode_store import EpisodeStore, build_episode_from_run
+
+            episode = build_episode_from_run(
+                run_log_dir=run_log_dir,
+                question=resolved_question,
+                question_id=resolved_question_id,
+                task_type=technique,
+                difficulty=str(dataset_record.get("level") or scenario),
+                task_kind=str(dataset_record.get("task_kind") or ""),
+                deep_memory_ids=deep_memory_ids,
+                final_answer=str(result or ""),
+                verdict=verdict,
+                model=model,
+            )
+            episode_id = EpisodeStore().append(episode)
+        except Exception:
+            logger.warning("Failed to record episode", exc_info=True)
+        if use_deep_memory and deep_memory_ids and verdict:
+            try:
+                from memory.deep_store import DeepMemoryStore
+
+                DeepMemoryStore().record_outcome(
+                    deep_memory_ids, str(verdict.get("verdict") or ""),
+                )
+            except Exception:
+                logger.warning("Failed to record deep memory outcome", exc_info=True)
+
     return {
         "technique": technique,
         "scenario": scenario,
         "question_num": question_num,
         "question_id": resolved_question_id,
+        "dynamic_memory": dynamic_memory,
+        "verdict": verdict,
+        "episode_id": episode_id,
+        "deep_memory_ids": deep_memory_ids,
         "question": resolved_question,
         "Tactical_Rules": Tactical_Rules,
         "model_method": model_method,

@@ -2031,10 +2031,13 @@ class MemoryManager:
         ]
 
         rs_list = []
+        keep_all_reasonings = str(role or "").strip().lower() == "evaluator"
         for rs in wm.reasoning_memory.values():
             if rs.status == ReasoningStatus.INVALID:
                 continue
-            if subtask_id and rs.related_task_id == subtask_id:
+            if keep_all_reasonings:
+                rs_list.append(rs.to_dict())
+            elif subtask_id and rs.related_task_id == subtask_id:
                 rs_list.append(rs.to_dict())
             elif set(rs.supporting_evidence_ids) & relevant_ids:
                 rs_list.append(rs.to_dict())

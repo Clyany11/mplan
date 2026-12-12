@@ -12,6 +12,11 @@ from .common import (
     fake_tool,
 )
 
+try:
+    from data_loaders.interceptor_rules import INTERCEPTOR_RULE_TEXT
+except ImportError:  # pragma: no cover
+    from ..data_loaders.interceptor_rules import INTERCEPTOR_RULE_TEXT
+
 if TYPE_CHECKING:  # pragma: no cover
     from langchain.agents import Tool
 
@@ -55,8 +60,8 @@ def build_db_tools(
         tool_description_template.format(query_type="MySQL") + rdb_info
     )
     tool_description_sql += (
-        "\n补充约束：防空/反导题在查询候选拦截武器时，不能只筛“防空导弹”，"
-        "还必须同时纳入“近防炮”“近程点防御武器”“反导拦截弹”等末端拦截资源。"
+        "\n补充约束：防空/反导题查询在挂拦截资源时，必须用类别条件限定候选范围，"
+        "不得无条件取出全部挂载。" + INTERCEPTOR_RULE_TEXT
     )
 
     return [

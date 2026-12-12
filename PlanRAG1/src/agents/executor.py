@@ -24,11 +24,23 @@ Rules:
 3. Do NOT repeat an already executed query unless prior attempt failed and you changed query parameters.
 4. Never fabricate tool observations or evidence.
 5. When the database schema is provided, prefer selecting only the columns and JSON fields needed for the active subtask (e.g., MySQL JSON extraction such as core_specs->>'$.speed_mach') instead of broad SELECT *, to avoid flooding WorkingMemory with unrelated fields.
-6. Language Requirement:
+6. For "compared with T0" subtasks, call the state tools (scenario.deployment_state / scenario.loadout_state) for the platform at the current time point: one call already returns both the T0 baseline (base_*) and the as_of state (current_*) plus deployment_changed_since_t0 / any_change_since_t0 and the exact deltas. If both time points are identical and applied_overlay_ids is empty, the correct conclusion is "no change occurred" — never "data gap" or "undecidable" just because the database has no history/snapshot tables.
+7. Language Requirement:
 - All human-readable natural-language content must be written in Simplified Chinese. (Applies to "thought" and "reason".)
 - Preserve the original wording of retrieved evidence.
 - Do not translate entity names, identifiers, tool names, database schemas, field names, JSON keys, enum values, SQL or Cypher queries.
 - This language requirement must not alter the original task semantics, evidence requirements, or execution logic."""
+
+
+def _experience_block(historical_experiences: str) -> str:
+    text = str(historical_experiences or "").strip()
+    if not text:
+        return ""
+    return (
+        "Execution Experience (reference only; apply only if relevant to this subtask and "
+        "never fabricate facts from it):\n"
+        f"{text}\n\n"
+    )
 
 
 class ExecutorAgent:
@@ -54,6 +66,7 @@ class ExecutorAgent:
         tool_descriptions: str,
         *,
         duplicate_warning: str = "",
+        historical_experiences: str = "",
     ) -> ExecutorAction:
         warn_block = f"\nWARNING: {duplicate_warning}\n" if duplicate_warning else ""
         user_content = (
@@ -65,6 +78,7 @@ class ExecutorAgent:
             f"- notes: {subtask.notes}\n"
             f"{warn_block}\n"
             f"Available Tools:\n{tool_descriptions}\n\n"
+            f"{_experience_block(historical_experiences)}"
             f"Structured WorkingMemory Context:\n{memory_context}\n\n"
             "Return the next single action JSON."
         )

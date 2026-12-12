@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from typing import Mapping, Optional, Sequence
 
-from memory import ContextTraceRecord, MemoryManager
+from memory import MemoryManager, RawHistoryMemory
 from .evaluator import _EVALUATION_CONTRACT
 from .feedback_contract import RESEARCH_FEEDBACK_SCOPE
 from .llm_client import LLMClient, MockLLMClient
@@ -12,7 +12,7 @@ from .orchestrator import MultiAgentOrchestrator
 from .schemas import OrchestratorConfig, ToolSpec
 
 
-class _ExperimentMemory(MemoryManager):
+class _ExperimentMemory(RawHistoryMemory):
     def __init__(self, dynamic_memory: bool, domain_policy: bool):
         super().__init__()
         self._retain_derived_feedback = dynamic_memory
@@ -20,29 +20,8 @@ class _ExperimentMemory(MemoryManager):
 
     def build_context(self, role="general", **kwargs):
         if self._retain_derived_feedback:
-            return super().build_context(role=role, **kwargs)
-        wm, log = self._require_initialized()
-        task = wm.task_memory
-        context = json.dumps({
-            "original_question": task.original_question, "goal": task.goal,
-            "constraints": task.constraints, "output_requirements": task.output_requirements,
-            "derived_constraints": task.derived_constraints,
-            "plan": [{"subtask_id": s.subtask_id, "description": s.description,
-                      "status": s.status.value, "dependencies": s.dependencies}
-                     for s in task.current_plan],
-            "raw_observations": [{"observation_id": r.observation_id, "tool_name": r.tool_name,
-                                  "observation": r.observation} for r in log.observations],
-            "citation_index": [{"evidence_id": e.evidence_id, "observation_id": e.observation_id,
-                                "field": e.predicate, "status": e.status.value}
-                               for e in wm.evidence_memory.values()],
-        }, ensure_ascii=False)
-        log.context_traces.append(ContextTraceRecord(
-            step_index=self._step, step=self._step, role=role, stage=role, mode="raw_history",
-            subtask_id=kwargs.get("subtask_id"), char_length=len(context),
-            token_estimate=(len(context) + 3) // 4,
-            included_counts={"observations": len(log.observations)},
-        ))
-        return context
+            return MemoryManager.build_context(self, role=role, **kwargs)
+        return super().build_context(role=role, **kwargs)
 
     def verify_final_answer(self, final_answer, final_claims=None):
         if self.domain_policy:

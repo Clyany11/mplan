@@ -15,6 +15,8 @@ from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
 from .common import (
     RULES_LOOKUP_TOOL,
+    SCENARIO_DEPLOYMENT_STATE_TOOL,
+    SCENARIO_LOADOUT_STATE_TOOL,
     SCENARIO_OBSERVATION_TOOL,
     SCENARIO_SOURCE_STATUS_TOOL,
 )
@@ -360,6 +362,231 @@ def rules_lookup(query: str = "") -> str:
             f"四舍五入 {l3_precision.get('decimal_places', 6)} 位。"
         )
     return "\n".join(lines)
+
+
+STATE_BASELINE_NOTE = (
+    "静态台账中的部署/挂载记录即 T0 基线；仅 visible_at_s <= as_of_s 的动态变更会叠加到基线上。"
+    "applied_overlay_ids 为空表示该时点相较 T0 未发生变更，这是“无变更”的正向证据，不是数据缺口。"
+)
+
+
+def _load_kb(context: ScenarioContext) -> Optional[Dict[str, Any]]:
+    path = context.dataset_root / "kb_snapshot.json"
+    if not path.is_file():
+        return None
+    with path.open("r", encoding="utf-8") as file:
+        return json.load(file)
+
+
+def _platform_id_param(params: Dict[str, Any]) -> str:
+    pid = str(params.get("platform_id") or params.get("platform") or "").strip()
+    if not pid and params["_bare"]:
+        pid = str(params["_bare"][0]).strip()
+    return pid
+
+
+def _sorted_overlays(runtime: Dict[str, Any]) -> List[Dict[str, Any]]:
+    return sorted(
+        runtime.get("overlays", []),
+        key=lambda item: (int(item.get("visible_at_s", 0)), int(item.get("change_seq", 0))),
+    )
+
+
+def _location_payload(kb: Dict[str, Any], location_id: Optional[str]) -> Dict[str, Any]:
+    for loc in kb.get("locations", []):
+        if loc.get("location_id") == location_id:
+            return {
+                "location_id": location_id,
+                "location_name": loc.get("location_name"),
+                "location_type": loc.get("location_type"),
+                "latitude": loc.get("latitude"),
+                "longitude": loc.get("longitude"),
+            }
+    return {"location_id": location_id}
+
+
+def _base_loadout_map(kb: Dict[str, Any], platform_id: str) -> Dict[str, int]:
+    return {
+        str(item.get("equipment_id")): int(item.get("quantity", 0))
+        for item in kb.get("loadouts", [])
+        if item.get("platform_id") == platform_id
+    }
+
+
+def _loadout_rows(kb: Dict[str, Any], qty_map: Dict[str, int]) -> List[Dict[str, Any]]:
+    equipment = {e["equipment_id"]: e for e in kb.get("equipment", [])}
+    rows: List[Dict[str, Any]] = []
+    for equip_id, qty in sorted(qty_map.items()):
+        if qty <= 0:
+            continue
+        equip = equipment.get(equip_id) or {}
+        rows.append(
+            {
+                "equip_id": equip_id,
+                "equip_name": equip.get("equipment_name"),
+                "category": equip.get("equipment_category"),
+                "quantity": qty,
+                "max_range_km": equip.get("max_range_km"),
+                "speed_mach": equip.get("speed_mach"),
+                "interceptor_class": equip.get("interceptor_class"),
+            }
+        )
+    return rows
+
+
+def deployment_state_lookup(query: str = "") -> str:
+    """查询平台在指定时点的部署点位（T0 静态基线叠加已生效的移防变更）。"""
+    context = _context()
+    if context is None:
+        return "当前题目未绑定演训场景，无法查询部署状态。"
+    params = _parse_query(query)
+    platform_id = _platform_id_param(params)
+    if not platform_id:
+        return "请提供 platform_id，例如 'platform_id=RP76; as_of_s=3600'。"
+    kb = _load_kb(context)
+    if kb is None:
+        return "未找到知识库快照 kb_snapshot.json，无法查询部署状态。"
+
+    cutoff = _as_of(context, params)
+    platform = next(
+        (item for item in kb.get("platforms", []) if item.get("platform_id") == platform_id),
+        None,
+    )
+    if platform is None:
+        return f"未找到平台：{platform_id}"
+
+    base_location_id = next(
+        (
+            item.get("location_id")
+            for item in kb.get("deployments", [])
+            if item.get("platform_id") == platform_id
+        ),
+        None,
+    )
+    current_location_id = base_location_id
+    applied: List[str] = []
+    for overlay in _sorted_overlays(_read_json(context, "runtime_state.json")):
+        if overlay.get("kind") != "deployment" or overlay.get("target_id") != platform_id:
+            continue
+        if int(overlay.get("visible_at_s", 0)) > cutoff:
+            continue
+        current_location_id = (overlay.get("changes") or {}).get(
+            "location_id", current_location_id
+        )
+        applied.append(str(overlay.get("overlay_id")))
+
+    payload = {
+        "platform_id": platform_id,
+        "platform_name": platform.get("platform_name"),
+        "faction": platform.get("faction"),
+        "platform_type": platform.get("platform_type"),
+        "as_of_s": cutoff,
+        "base_location": _location_payload(kb, base_location_id),
+        "current_location": _location_payload(kb, current_location_id),
+        "applied_overlay_ids": applied,
+        "deployment_changed_since_t0": current_location_id != base_location_id,
+        "note": STATE_BASELINE_NOTE,
+    }
+    return json.dumps(payload, ensure_ascii=False, indent=2)
+
+
+def loadout_state_lookup(query: str = "") -> str:
+    """查询平台在指定时点的挂载清单（T0 静态基线叠加已生效的耗弹/增补变更）。"""
+    context = _context()
+    if context is None:
+        return "当前题目未绑定演训场景，无法查询挂载状态。"
+    params = _parse_query(query)
+    platform_id = _platform_id_param(params)
+    if not platform_id:
+        return "请提供 platform_id，例如 'platform_id=RP76; as_of_s=3600'。"
+    kb = _load_kb(context)
+    if kb is None:
+        return "未找到知识库快照 kb_snapshot.json，无法查询挂载状态。"
+
+    cutoff = _as_of(context, params)
+    base_map = _base_loadout_map(kb, platform_id)
+    if not base_map:
+        return f"平台 {platform_id} 无挂载记录。"
+    current_map = dict(base_map)
+    applied: List[str] = []
+    for overlay in _sorted_overlays(_read_json(context, "runtime_state.json")):
+        if overlay.get("kind") != "loadout" or overlay.get("target_id") != platform_id:
+            continue
+        if int(overlay.get("visible_at_s", 0)) > cutoff:
+            continue
+        changes = overlay.get("changes") or {}
+        for item in (changes.get("replace") or []) + (changes.get("add") or []):
+            equip_id = item.get("equip_id") or item.get("equipment_id")
+            if equip_id:
+                current_map[str(equip_id)] = int(item.get("quantity", 0))
+        applied.append(str(overlay.get("overlay_id")))
+
+    removed = sorted(
+        equip_id for equip_id, qty in base_map.items()
+        if qty > 0 and current_map.get(equip_id, 0) <= 0
+    )
+    added = sorted(
+        equip_id for equip_id, qty in current_map.items()
+        if qty > 0 and base_map.get(equip_id, 0) <= 0
+    )
+    quantity_changes = [
+        {
+            "equip_id": equip_id,
+            "base_quantity": base_map[equip_id],
+            "current_quantity": current_map[equip_id],
+        }
+        for equip_id in sorted(base_map)
+        if base_map[equip_id] > 0
+        and current_map.get(equip_id, 0) > 0
+        and current_map[equip_id] != base_map[equip_id]
+    ]
+
+    platform = next(
+        (item for item in kb.get("platforms", []) if item.get("platform_id") == platform_id),
+        None,
+    )
+    payload = {
+        "platform_id": platform_id,
+        "platform_name": (platform or {}).get("platform_name"),
+        "as_of_s": cutoff,
+        "base_loadout": _loadout_rows(kb, base_map),
+        "current_loadout": _loadout_rows(kb, current_map),
+        "applied_overlay_ids": applied,
+        "removed_equipment_ids": removed,
+        "added_equipment_ids": added,
+        "quantity_changes": quantity_changes,
+        "any_change_since_t0": bool(removed or added or quantity_changes),
+        "note": STATE_BASELINE_NOTE,
+    }
+    return json.dumps(payload, ensure_ascii=False, indent=2)
+
+
+def build_state_tools() -> List["Tool"]:
+    """构造时点状态工具：读取 T0 静态台账并叠加 as_of_s 之前生效的场景变更。"""
+    from langchain.agents import Tool
+
+    return [
+        Tool(
+            name=SCENARIO_DEPLOYMENT_STATE_TOOL,
+            func=deployment_state_lookup,
+            description=(
+                "查询作战平台在指定时点的部署点位：T0 静态台账基线叠加 visible_at_s <= as_of_s 的移防变更。"
+                "输入形如 'platform_id=RP76; as_of_s=3600'，省略 as_of_s 时取题目当前时点，as_of_s=0 为 T0。"
+                "单次调用即返回 base_location（T0 基线）与 current_location（as_of 时点）、生效变更编号及 deployment_changed_since_t0。"
+                "applied_overlay_ids 为空即表示未发生移防。"
+            ),
+        ),
+        Tool(
+            name=SCENARIO_LOADOUT_STATE_TOOL,
+            func=loadout_state_lookup,
+            description=(
+                "查询作战平台在指定时点的挂载清单：T0 静态台账基线叠加 visible_at_s <= as_of_s 的耗弹/增补变更。"
+                "输入形如 'platform_id=RP76; as_of_s=3600'，省略 as_of_s 时取题目当前时点，as_of_s=0 为 T0。"
+                "单次调用即返回 base_loadout（T0 基线）与 current_loadout（as_of 时点）、移除/新增装备、数量变化与 any_change_since_t0。"
+                "applied_overlay_ids 为空即表示挂载未发生变化。"
+            ),
+        ),
+    ]
 
 
 def build_scenario_tools() -> List["Tool"]:
